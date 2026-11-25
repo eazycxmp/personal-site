@@ -8,6 +8,13 @@ export const metadata = shareMetadata(SHARES["play"], "Play — Espen Campbell")
 /* Newest first. Release dates are when each game first shipped to /play (git history). */
 const GAMES = [
   {
+    slug: "norsk",
+    title: "Norsk",
+    tag: "Language · Tutor",
+    body: "A Babbel-style Norwegian course for talking with family. Fix the habits that give away an American accent, learn the dinner-table phrases and the slang your cousins use (each marked by how safe it is in front of grandma), with audio, speaking practice and spaced-repetition review.",
+    released: "Nov 2026",
+  },
+  {
     slug: "pocemon",
     title: "Pocemon",
     tag: "2D · Pocemon Catching",

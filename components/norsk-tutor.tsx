@@ -1,0 +1,989 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
+import * as E from "./norsk/engine";
+
+const STORE_KEY = "norsk:v1";
+
+/* ---------------- speech ---------------- */
+
+type SpeechRec = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  abort: () => void;
+};
+
+type Speech = {
+  /** null while the browser is still loading its voice list */
+  hasVoice: boolean | null;
+  speak: (text: string, slow?: boolean) => void;
+  canListen: boolean;
+  listen: (onHeard: (text: string | null) => void) => void;
+};
+
+function useSpeech(): Speech {
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null | undefined>(undefined);
+  const [canListen, setCanListen] = useState(false);
+
+  useEffect(() => {
+    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+    setCanListen(!!(w.SpeechRecognition || w.webkitSpeechRecognition));
+    if (!("speechSynthesis" in window)) {
+      setVoice(null);
+      return;
+    }
+    const pick = () => {
+      const vs = window.speechSynthesis.getVoices();
+      const no = vs.filter((v) => /^(nb|no|nn)([-_]|$)/i.test(v.lang));
+      // Prefer Bokmål, then a non-"compact" voice.
+      no.sort((a, b) => Number(/^nb/i.test(b.lang)) - Number(/^nb/i.test(a.lang)) || Number(b.localService) - Number(a.localService));
+      if (no.length) setVoice(no[0]);
+      else if (vs.length) setVoice(null);
+    };
+    pick();
+    window.speechSynthesis.addEventListener("voiceschanged", pick);
+    // Some browsers never fire voiceschanged when they have no voices at all.
+    const t = setTimeout(() => setVoice((v) => (v === undefined ? null : v)), 2500);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", pick);
+      clearTimeout(t);
+    };
+  }, []);
+
+  const speak = useCallback(
+    (text: string, slow = false) => {
+      if (!voice) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = slow ? 0.6 : 0.92;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    },
+    [voice],
+  );
+
+  const listen = useCallback((onHeard: (text: string | null) => void) => {
+    const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
+    const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!Ctor) return onHeard(null);
+    const r = new Ctor();
+    r.lang = "nb-NO";
+    r.interimResults = false;
+    r.maxAlternatives = 1;
+    let done = false;
+    r.onresult = (e) => {
+      done = true;
+      onHeard(e.results[0]?.[0]?.transcript ?? "");
+    };
+    r.onerror = () => {
+      if (!done) onHeard(null);
+      done = true;
+    };
+    r.onend = () => {
+      if (!done) onHeard("");
+      done = true;
+    };
+    r.start();
+  }, []);
+
+  const hasVoice = voice === undefined ? null : !!voice;
+  return useMemo(() => ({ hasVoice, speak, canListen, listen }), [hasVoice, speak, canListen, listen]);
+}
+
+/* ---------------- progress ---------------- */
+
+function useProgress() {
+  const [p, setP] = useState<E.Progress>(E.emptyProgress);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      setP(E.parseProgress(localStorage.getItem(STORE_KEY)));
+    } catch {
+      /* private mode: progress lives only in memory */
+    }
+    setLoaded(true);
+  }, []);
+  const update = useCallback((fn: (p: E.Progress) => E.Progress) => {
+    setP((cur) => {
+      const next = fn(cur);
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+  return { p, update, loaded };
+}
+
+const unitOf = new Map<string, Unit>(ALL_LESSONS.flatMap(({ unit, lesson }) => lesson.cards.map((c) => [c.no, unit] as const)));
+const unitPools = new Map<string, E.Pools>(UNITS.map((u) => [u.id, E.poolsFrom(u.lessons.flatMap((l) => l.cards))]));
+const poolsForCard = (c: Card) => unitPools.get(unitOf.get(c.no)!.id)!;
+
+/* ---------------- small UI bits ---------------- */
+
+function PlayButton({ speech, text, size = "md" }: { speech: Speech; text: string; size?: "md" | "lg" }) {
+  if (!speech.hasVoice) return null;
+  const big = size === "lg";
+  return (
+    <span className="inline-flex gap-1.5 align-middle">
+      <button
+        type="button"
+        onClick={() => speech.speak(text)}
+        aria-label={`Play: ${text}`}
+        className={`${big ? "w-12 h-12 text-xl" : "w-8 h-8 text-sm"} rounded-full bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)] transition-colors inline-flex items-center justify-center`}
+      >
+        ▶
+      </button>
+      <button
+        type="button"
+        onClick={() => speech.speak(text, true)}
+        aria-label={`Play slowly: ${text}`}
+        title="Slow"
+        className={`${big ? "w-12 h-12 text-base" : "w-8 h-8 text-xs"} rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)] transition-colors inline-flex items-center justify-center`}
+      >
+        🐢
+      </button>
+    </span>
+  );
+}
+
+const LEVEL_STYLE: Record<Level, string> = {
+  safe: "bg-[#e3f4ec] text-[#11694d]",
+  mild: "bg-[#fbf1d9] text-[#8a6410]",
+  strong: "bg-[#fbe4dc] text-[#9a2f12]",
+};
+
+function LevelBadge({ level }: { level?: Level }) {
+  if (!level) return null;
+  return (
+    <span className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${LEVEL_STYLE[level]}`}>
+      {LEVEL_LABEL[level]}
+    </span>
+  );
+}
+
+function SayIt({ speech, card }: { speech: Speech; card: Card }) {
+  const [state, setState] = useState<"idle" | "listening" | { heard: string; score: number } | "error">("idle");
+  useEffect(() => setState("idle"), [card]);
+  if (!speech.canListen) return null;
+  const go = () => {
+    setState("listening");
+    speech.listen((heard) => {
+      if (heard === null) setState("error");
+      else setState({ heard, score: E.spokenScore(heard, card) });
+    });
+  };
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-3 justify-center">
+      <button
+        type="button"
+        onClick={go}
+        disabled={state === "listening"}
+        className="px-4 py-2 rounded-full border border-[var(--color-line-strong)] bg-white text-sm hover:border-[var(--color-ink)] disabled:opacity-60"
+      >
+        {state === "listening" ? "🎙️ Listening…" : "🎙️ Say it"}
+      </button>
+      {typeof state === "object" && (
+        <span className="text-sm">
+          {state.score >= 0.85 ? "✅ Bra!" : state.score >= 0.6 ? "🟡 Close." : "🔁 Try again."}{" "}
+          <span className="text-[var(--color-muted)]">Heard: “{state.heard || "…"}”</span>
+        </span>
+      )}
+      {state === "error" && <span className="text-sm text-[var(--color-muted)]">Mic unavailable. Check browser permission.</span>}
+    </div>
+  );
+}
+
+/* ---------------- session (a lesson or a review) ---------------- */
+
+type Item = { step: E.Step; retry: number };
+type Feedback = { right: boolean; verdict?: E.Verdict["kind"]; picked?: string };
+
+type Summary = { title: string; questions: number; firstTry: number; missed: Card[]; lessonId?: string };
+
+function Session({
+  title,
+  steps,
+  speech,
+  onAnswer,
+  onDone,
+  onQuit,
+  lessonId,
+}: {
+  title: string;
+  steps: E.Step[];
+  speech: Speech;
+  onAnswer: (card: Card, right: boolean) => void;
+  onDone: (s: Summary) => void;
+  onQuit: () => void;
+  lessonId?: string;
+}) {
+  const [queue, setQueue] = useState<Item[]>(() => steps.map((step) => ({ step, retry: 0 })));
+  const [i, setI] = useState(0);
+  const [fb, setFb] = useState<Feedback | null>(null);
+  const [typed, setTyped] = useState("");
+  const [built, setBuilt] = useState<number[]>([]);
+  const stats = useRef({ questions: 0, firstTry: 0, missed: new Map<string, Card>() });
+  const inputRef = useRef<HTMLInputElement>(null);
+  const speechRef = useRef(speech);
+  speechRef.current = speech;
+
+  const item = queue[i];
+  const step = item?.step;
+  const listenMode = step?.kind === "listen" && speech.hasVoice;
+  const total = queue.length;
+
+  // Reset per-step input; autoplay intros and listening steps.
+  useEffect(() => {
+    setTyped("");
+    setBuilt([]);
+    setFb(null);
+    if (!step) return;
+    const sp = speechRef.current;
+    if (step.kind === "intro" || step.kind === "pickEn" || (step.kind === "listen" && sp.hasVoice)) {
+      const t = setTimeout(() => sp.speak(step.card.no), 250);
+      return () => clearTimeout(t);
+    }
+    if (step.kind === "type") setTimeout(() => inputRef.current?.focus(), 50);
+  }, [i, step]);
+
+  const answer = useCallback(
+    (right: boolean, extra: Omit<Feedback, "right"> = {}) => {
+      if (!step || fb) return;
+      setFb({ right, ...extra });
+      if (item.retry === 0) {
+        stats.current.questions++;
+        if (right) stats.current.firstTry++;
+      }
+      if (!right) {
+        stats.current.missed.set(step.card.no, step.card);
+        if (item.retry < E.MAX_RETRIES) setQueue((q) => [...q, { step: item.step, retry: item.retry + 1 }]);
+      }
+      onAnswer(step.card, right);
+      if (right) speech.speak(step.card.no);
+    },
+    [step, fb, item, onAnswer, speech],
+  );
+
+  const next = useCallback(() => {
+    if (i + 1 >= queue.length) {
+      const s = stats.current;
+      onDone({ title, questions: s.questions, firstTry: s.firstTry, missed: [...s.missed.values()], lessonId });
+    } else setI(i + 1);
+  }, [i, queue.length, onDone, title, lessonId]);
+
+  const options: string[] = !step
+    ? []
+    : step.kind === "pickNo"
+      ? step.options
+      : step.kind === "pickEn"
+        ? step.options
+        : step.kind === "listen"
+          ? listenMode
+            ? step.options
+            : step.fallback
+          : [];
+  const optionAnswer = !step ? "" : step.kind === "pickEn" || (step.kind === "listen" && !listenMode) ? step.card.en : step.card.no;
+
+  const pick = useCallback((o: string) => answer(E.normalize(o) === E.normalize(optionAnswer), { picked: o }), [answer, optionAnswer]);
+
+  const checkTyped = useCallback(() => {
+    if (!step || !typed.trim()) return;
+    const v = E.checkTyped(typed, step.card);
+    answer(v.kind === "correct" || v.kind === "letters", { verdict: v.kind });
+  }, [step, typed, answer]);
+
+  const checkBuilt = useCallback(() => {
+    if (!step || step.kind !== "build" || !built.length) return;
+    answer(E.checkBuilt(built.map((k) => step.tiles[k]), step.card));
+  }, [step, built, answer]);
+
+  // Keyboard: Enter to check / continue, 1–4 to pick an option.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!step) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (fb || step.kind === "intro") return next();
+        if (step.kind === "type") return checkTyped();
+        if (step.kind === "build") return checkBuilt();
+      }
+      if (!fb && options.length && /^[1-4]$/.test(e.key) && document.activeElement?.tagName !== "INPUT") {
+        const o = options[Number(e.key) - 1];
+        if (o) pick(o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [step, fb, next, checkTyped, checkBuilt, options, pick]);
+
+  if (!step) return null;
+  const card = step.card;
+
+  const prompt = (() => {
+    switch (step.kind) {
+      case "intro":
+        return "New";
+      case "pickNo":
+        return "How do you say it in Norwegian?";
+      case "pickEn":
+        return "What does this mean?";
+      case "listen":
+        return listenMode ? "What did you hear?" : "What does this mean?";
+      case "type":
+        return "Type it in Norwegian";
+      case "build":
+        return "Build the sentence";
+    }
+  })();
+
+  return (
+    <div className="max-w-2xl mx-auto" data-testid="session" data-step={step.kind} data-card={card.no}>
+      <div className="flex items-center gap-4 mb-6">
+        <button type="button" onClick={onQuit} className="text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]" aria-label="Quit">
+          ✕
+        </button>
+        <div className="flex-1 h-2 rounded-full bg-[var(--color-line-strong)] overflow-hidden">
+          <div className="h-full bg-[var(--color-accent)] transition-all duration-300" style={{ width: `${(i / total) * 100}%` }} />
+        </div>
+        <span className="font-mono text-xs text-[var(--color-muted)] tabular-nums">
+          {i + 1}/{total}
+        </span>
+      </div>
+
+      <div className="rounded-2xl border border-[var(--color-line-strong)] bg-white p-6 md:p-10 min-h-[360px] flex flex-col">
+        <div className="flex items-center justify-between mb-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
+            {item.retry > 0 ? "Again · " : ""}
+            {prompt}
+          </p>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-mute-2)]">{title}</span>
+        </div>
+
+        {step.kind === "intro" && (
+          <div className="flex-1 flex flex-col items-center justify-center text-center">
+            <div className="flex items-center gap-3 mb-3 flex-wrap justify-center">
+              <h2 className="serif-display text-[34px] md:text-[44px] leading-tight" lang="nb">
+                {card.no}
+              </h2>
+            </div>
+            <PlayButton speech={speech} text={card.no} />
+            <p className="text-lg mt-4">{card.en}</p>
+            {card.level && (
+              <div className="mt-3">
+                <LevelBadge level={card.level} />
+              </div>
+            )}
+            {card.note && <p className="mt-5 text-sm text-[var(--color-ink-soft)] max-w-md leading-relaxed bg-[var(--color-cream)] rounded-lg px-4 py-3">💡 {card.note}</p>}
+            <SayIt speech={speech} card={card} />
+          </div>
+        )}
+
+        {(step.kind === "pickNo" || step.kind === "pickEn" || step.kind === "listen") && (
+          <div className="flex-1 flex flex-col">
+            <div className="text-center mb-8">
+              {step.kind === "pickNo" && <h2 className="serif-display text-[28px] md:text-[34px] leading-tight">{card.en}</h2>}
+              {(step.kind === "pickEn" || (step.kind === "listen" && !listenMode)) && (
+                <div className="flex flex-col items-center gap-3">
+                  <h2 className="serif-display text-[28px] md:text-[34px] leading-tight" lang="nb">
+                    {card.no}
+                  </h2>
+                  <PlayButton speech={speech} text={card.no} />
+                </div>
+              )}
+              {listenMode && (
+                <div className="flex justify-center">
+                  <PlayButton speech={speech} text={card.no} size="lg" />
+                </div>
+              )}
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {options.map((o, k) => {
+                const isAns = E.normalize(o) === E.normalize(optionAnswer);
+                const state = fb ? (isAns ? "ans" : fb.picked === o ? "bad" : "dim") : "idle";
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    disabled={!!fb}
+                    onClick={() => pick(o)}
+                    data-option={o}
+                    lang={step.kind === "pickEn" || (step.kind === "listen" && !listenMode) ? "en" : "nb"}
+                    className={`text-left px-4 py-3.5 rounded-xl border-2 transition-colors flex gap-3 items-baseline ${
+                      state === "ans"
+                        ? "border-[var(--color-good)] bg-[#e3f4ec]"
+                        : state === "bad"
+                          ? "border-[var(--color-bad)] bg-[#fbe4dc]"
+                          : state === "dim"
+                            ? "border-[var(--color-line)] opacity-50"
+                            : "border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"
+                    }`}
+                  >
+                    <span className="font-mono text-[11px] text-[var(--color-mute-2)]">{k + 1}</span>
+                    <span>{o}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {step.kind === "type" && (
+          <div className="flex-1 flex flex-col">
+            <h2 className="serif-display text-[28px] md:text-[34px] leading-tight text-center mb-8">{card.en}</h2>
+            <input
+              ref={inputRef}
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              disabled={!!fb}
+              lang="nb"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              placeholder="Skriv på norsk…"
+              aria-label="Your answer in Norwegian"
+              className="w-full text-xl px-4 py-3.5 rounded-xl border-2 border-[var(--color-line-strong)] focus:border-[var(--color-ink)] outline-none bg-white"
+            />
+            <div className="flex gap-2 mt-3">
+              {["æ", "ø", "å"].map((ch) => (
+                <button
+                  key={ch}
+                  type="button"
+                  disabled={!!fb}
+                  onClick={() => {
+                    setTyped((t) => t + ch);
+                    inputRef.current?.focus();
+                  }}
+                  className="w-11 h-11 rounded-lg border border-[var(--color-line-strong)] bg-white text-lg hover:border-[var(--color-ink)]"
+                >
+                  {ch}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {step.kind === "build" && (
+          <div className="flex-1 flex flex-col">
+            <h2 className="serif-display text-[26px] md:text-[32px] leading-tight text-center mb-6">{card.en}</h2>
+            <div className="min-h-[60px] border-b-2 border-[var(--color-line-strong)] pb-3 mb-5 flex flex-wrap gap-2" data-testid="built">
+              {built.map((k, pos) => (
+                <button
+                  key={`${k}-${pos}`}
+                  type="button"
+                  disabled={!!fb}
+                  onClick={() => setBuilt((b) => b.filter((_, j) => j !== pos))}
+                  className="px-3 py-2 rounded-lg bg-[var(--color-ink)] text-white"
+                  lang="nb"
+                >
+                  {step.tiles[k]}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" data-testid="tiles">
+              {step.tiles.map((t, k) => (
+                <button
+                  key={k}
+                  type="button"
+                  disabled={!!fb || built.includes(k)}
+                  onClick={() => setBuilt((b) => [...b, k])}
+                  data-tile={t}
+                  className={`px-3 py-2 rounded-lg border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)] ${built.includes(k) ? "opacity-25" : ""}`}
+                  lang="nb"
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* footer: check / feedback */}
+      <div
+        className={`mt-4 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${
+          !fb ? "" : fb.right ? "bg-[#e3f4ec]" : "bg-[#fbe4dc]"
+        }`}
+        data-testid="feedback"
+        data-right={fb ? String(fb.right) : ""}
+      >
+        <div className="flex-1 min-h-[1.5rem]">
+          {fb && fb.right && (
+            <>
+              <p className="font-semibold text-[var(--color-good)]">{["Riktig!", "Bra!", "Supert!", "Helt rett!"][i % 4]}</p>
+              {fb.verdict === "letters" && (
+                <p className="text-sm mt-1">
+                  Watch the letters: <span lang="nb" className="font-semibold">{card.no}</span>
+                </p>
+              )}
+              <p className="text-sm mt-1 text-[var(--color-ink-soft)]">
+                <span lang="nb">{card.no}</span> = {card.en}
+              </p>
+            </>
+          )}
+          {fb && !fb.right && (
+            <>
+              <p className="font-semibold text-[var(--color-bad)]">{fb.verdict === "typo" ? "So close, one letter off." : "Not quite."}</p>
+              <p className="text-sm mt-1">
+                <span lang="nb" className="font-semibold">
+                  {card.no}
+                </span>{" "}
+                = {card.en}
+              </p>
+              {card.note && <p className="text-sm mt-1 text-[var(--color-ink-soft)]">💡 {card.note}</p>}
+              {item.retry < E.MAX_RETRIES && <p className="text-xs mt-2 text-[var(--color-muted)]">This one will come back before the end.</p>}
+            </>
+          )}
+        </div>
+        {step.kind === "intro" || fb ? (
+          <button
+            type="button"
+            onClick={next}
+            className="px-7 py-3 rounded-full bg-[var(--color-ink)] text-white font-medium hover:bg-[var(--color-accent)] transition-colors"
+            data-testid="continue"
+          >
+            Continue
+          </button>
+        ) : step.kind === "type" || step.kind === "build" ? (
+          <button
+            type="button"
+            onClick={step.kind === "type" ? checkTyped : checkBuilt}
+            disabled={step.kind === "type" ? !typed.trim() : !built.length}
+            className="px-7 py-3 rounded-full bg-[var(--color-ink)] text-white font-medium hover:bg-[var(--color-accent)] transition-colors disabled:opacity-40"
+            data-testid="check"
+          >
+            Check
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- results ---------------- */
+
+function Results({ s, speech, onHome, onAgain }: { s: Summary; speech: Speech; onHome: () => void; onAgain: () => void }) {
+  const pct = s.questions ? Math.round((s.firstTry / s.questions) * 100) : 100;
+  return (
+    <div className="max-w-2xl mx-auto rounded-2xl border border-[var(--color-line-strong)] bg-white p-8 md:p-10 text-center" data-testid="results">
+      <p className="text-5xl mb-4">{pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : "💪"}</p>
+      <h2 className="serif-display text-[36px] leading-tight mb-2">{pct >= 90 ? "Strålende!" : pct >= 70 ? "Godt jobbet!" : "Øvelse gjør mester."}</h2>
+      <p className="text-sm text-[var(--color-muted)] mb-6">
+        {s.title} · <span data-testid="score">{pct}%</span> right first time ({s.firstTry}/{s.questions})
+      </p>
+      {s.missed.length > 0 && (
+        <div className="text-left bg-[var(--color-cream)] rounded-xl p-5 mb-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-3">Worth another look. These are first in your review queue.</p>
+          <ul className="space-y-2">
+            {s.missed.map((c) => (
+              <li key={c.no} className="flex items-center gap-3">
+                <PlayButton speech={speech} text={c.no} />
+                <span lang="nb" className="font-medium">
+                  {c.no}
+                </span>
+                <span className="text-sm text-[var(--color-muted)]">{c.en}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="flex gap-3 justify-center flex-wrap">
+        <button type="button" onClick={onAgain} className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]">
+          Practise again
+        </button>
+        <button type="button" onClick={onHome} className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" data-testid="home">
+          Back to the course
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- phrasebook ---------------- */
+
+function Phrasebook({ speech }: { speech: Speech }) {
+  const [q, setQ] = useState("");
+  const [slangOnly, setSlangOnly] = useState(false);
+  const n = E.normalize(q);
+  const fn = E.foldNordic(n);
+  const match = (c: Card) =>
+    (!slangOnly || !!c.level) &&
+    (!n || E.foldNordic(E.normalize(c.no)).includes(fn) || E.normalize(c.en).includes(n) || (c.alt ?? []).some((a) => E.foldNordic(E.normalize(a)).includes(fn)));
+  const groups = ALL_LESSONS.map(({ unit, lesson }) => ({ unit, lesson, cards: lesson.cards.filter(match) })).filter((g) => g.cards.length);
+  return (
+    <div>
+      <div className="flex flex-col sm:flex-row gap-3 mb-8">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search Norwegian or English…"
+          aria-label="Search the phrasebook"
+          className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-line-strong)] bg-white outline-none focus:border-[var(--color-ink)]"
+        />
+        <button
+          type="button"
+          onClick={() => setSlangOnly((s) => !s)}
+          className={`px-4 py-3 rounded-xl border text-sm ${slangOnly ? "bg-[var(--color-ink)] text-white border-[var(--color-ink)]" : "bg-white border-[var(--color-line-strong)]"}`}
+        >
+          Slang only
+        </button>
+      </div>
+      {!groups.length && <p className="text-[var(--color-muted)]">Nothing matches “{q}”.</p>}
+      <div className="space-y-10">
+        {groups.map(({ unit, lesson, cards }) => (
+          <section key={lesson.id}>
+            <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-3">
+              {unit.emoji} {unit.en} · {lesson.en}
+            </p>
+            <ul className="divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line-strong)] bg-white">
+              {cards.map((c) => (
+                <li key={c.no} className="px-4 py-3 flex items-start gap-3">
+                  <div className="pt-0.5">
+                    <PlayButton speech={speech} text={c.no} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span lang="nb" className="font-medium">
+                        {c.no}
+                      </span>
+                      <LevelBadge level={c.level} />
+                    </div>
+                    <p className="text-sm text-[var(--color-muted)]">{c.en}</p>
+                    {c.note && <p className="text-xs text-[var(--color-ink-soft)] mt-1">💡 {c.note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- main ---------------- */
+
+type View =
+  | { kind: "home" }
+  | { kind: "session"; key: number; title: string; steps: E.Step[]; lessonId?: string; again: () => void }
+  | { kind: "results"; summary: Summary; again: () => void };
+
+type Tab = "course" | "review" | "phrasebook";
+
+export function NorskTutor() {
+  const speech = useSpeech();
+  const { p, update, loaded } = useProgress();
+  const [view, setView] = useState<View>({ kind: "home" });
+  const [tab, setTab] = useState<Tab>("course");
+  const [now, setNow] = useState(() => Date.now());
+  const top = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const learned = useMemo(() => Object.keys(p.cards).filter((k) => CARD_BY_NO.has(k)), [p.cards]);
+  const due = useMemo(() => learned.filter((k) => E.isDue(p.cards[k], now)), [learned, p.cards, now]);
+  const nextDue = useMemo(() => Math.min(...learned.map((k) => p.cards[k].due).filter((d) => d > now)), [learned, p.cards, now]);
+  const mastered = learned.filter((k) => p.cards[k].box >= 4).length;
+
+  const scrollTop = () => top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const startLesson = useCallback(
+    (unit: Unit, lesson: Lesson) => {
+      const go = () => {
+        const steps = E.lessonSteps(lesson, unitPools.get(unit.id)!, E.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        setView({ kind: "session", key: Date.now(), title: lesson.en, steps, lessonId: lesson.id, again: go });
+        scrollTop();
+      };
+      go();
+    },
+    [],
+  );
+
+  const startReview = useCallback(
+    (keys: string[], title: string) => {
+      const go = () => {
+        const cards = keys.map((k) => CARD_BY_NO.get(k)!).filter(Boolean);
+        const steps = E.reviewSteps(cards, poolsForCard, E.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        setView({ kind: "session", key: Date.now(), title, steps, again: go });
+        scrollTop();
+      };
+      go();
+    },
+    [],
+  );
+
+  const onAnswer = useCallback(
+    (card: Card, right: boolean) => {
+      const t = Date.now();
+      update((cur) => ({ ...cur, xp: cur.xp + (right ? 1 : 0), cards: { ...cur.cards, [card.no]: E.grade(cur.cards[card.no], right, t) } }));
+    },
+    [update],
+  );
+
+  const onDone = useCallback(
+    (s: Summary, again: () => void) => {
+      const t = Date.now();
+      const pct = s.questions ? s.firstTry / s.questions : 1;
+      update((cur) => {
+        const lessons = { ...cur.lessons };
+        if (s.lessonId) {
+          const prev = lessons[s.lessonId];
+          lessons[s.lessonId] = { best: Math.max(prev?.best ?? 0, pct), times: (prev?.times ?? 0) + 1, at: t };
+        }
+        return { ...cur, lessons, xp: cur.xp + 10, streak: E.bumpStreak(cur.streak, t) };
+      });
+      setNow(t);
+      setView({ kind: "results", summary: s, again });
+      scrollTop();
+    },
+    [update],
+  );
+
+  const nextLesson = ALL_LESSONS.find(({ lesson }) => !p.lessons[lesson.id]);
+  const reviewBatch = (keys: string[]) =>
+    [...keys].sort((a, b) => p.cards[a].box - p.cards[b].box || p.cards[a].due - p.cards[b].due).slice(0, 12);
+
+  // Weakest cards: most wrong relative to right, for practice when nothing is due.
+  const weakest = [...learned]
+    .sort((a, b) => p.cards[b].wrong - p.cards[b].right * 0.3 - (p.cards[a].wrong - p.cards[a].right * 0.3) || p.cards[a].box - p.cards[b].box)
+    .slice(0, 12);
+
+  return (
+    <div ref={top} className="scroll-mt-24">
+      {speech.hasVoice === false && view.kind !== "results" && (
+        <div className="mb-6 rounded-xl bg-[#fbf1d9] text-[#6b4d0b] px-5 py-4 text-sm leading-relaxed" data-testid="no-voice">
+          <strong>No Norwegian voice on this device, so audio and listening exercises are off.</strong> Listening steps turn into reading
+          steps for now. To turn audio on: on a Mac, go to System Settings → Accessibility → Spoken Content → System voice → Manage Voices and add
+          Norwegian (Nora). On iPhone, go to Settings → Accessibility → Spoken Content → Voices. Android phones and Safari usually already have one.
+        </div>
+      )}
+
+      {view.kind === "session" && (
+        <Session
+          key={view.key}
+          title={view.title}
+          steps={view.steps}
+          speech={speech}
+          lessonId={view.lessonId}
+          onAnswer={onAnswer}
+          onDone={(s) => onDone(s, view.again)}
+          onQuit={() => setView({ kind: "home" })}
+        />
+      )}
+
+      {view.kind === "results" && (
+        <Results s={view.summary} speech={speech} onHome={() => setView({ kind: "home" })} onAgain={view.again} />
+      )}
+
+      {view.kind === "home" && (
+        <>
+          {/* stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" data-testid="stats" data-loaded={loaded ? "1" : "0"}>
+            {[
+              { k: "Streak", v: `${p.streak.count} 🔥`, sub: p.streak.count === 1 ? "day" : "days" },
+              { k: "Words learned", v: String(learned.length), sub: `of ${CARD_BY_NO.size}` },
+              { k: "Mastered", v: String(mastered), sub: "long-term memory" },
+              { k: "Due for review", v: String(due.length), sub: due.length ? "ready now" : "all caught up", id: "due" },
+            ].map((s) => (
+              <div key={s.k} className="rounded-xl border border-[var(--color-line-strong)] bg-white px-5 py-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted)]">{s.k}</p>
+                <p className="serif-display text-3xl mt-1" data-testid={s.id}>
+                  {s.v}
+                </p>
+                <p className="text-xs text-[var(--color-muted)]">{s.sub}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* tabs */}
+          <div className="flex gap-1 mb-8 border-b border-[var(--color-line-strong)]" role="tablist">
+            {(
+              [
+                ["course", "Kurs · Course"],
+                ["review", `Repetisjon · Review${due.length ? ` (${due.length})` : ""}`],
+                ["phrasebook", "Parlør · Phrasebook"],
+              ] as [Tab, string][]
+            ).map(([t, label]) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={tab === t}
+                onClick={() => setTab(t)}
+                className={`px-4 py-3 text-sm -mb-px border-b-2 transition-colors ${tab === t ? "border-[var(--color-ink)] font-medium" : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)]"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {tab === "course" && (
+            <div>
+              {due.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => startReview(reviewBatch(due), "Review")}
+                  className="w-full mb-8 rounded-xl grad-1 text-white px-6 py-5 text-left flex items-center justify-between hover:opacity-95"
+                >
+                  <span>
+                    <span className="block font-mono text-xs uppercase tracking-wider opacity-80">Start here</span>
+                    <span className="block text-lg font-medium mt-1">
+                      {due.length} {due.length === 1 ? "word is" : "words are"} due for review
+                    </span>
+                  </span>
+                  <span className="text-2xl">→</span>
+                </button>
+              )}
+              <div className="space-y-12">
+                {UNITS.map((unit) => (
+                  <section key={unit.id}>
+                    <div className="mb-5">
+                      <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
+                        {unit.emoji} {unit.en}
+                      </p>
+                      <h2 className="serif-display text-3xl mt-1" lang="nb">
+                        {unit.title}
+                      </h2>
+                      <p className="text-sm text-[var(--color-muted)] mt-2 max-w-2xl leading-relaxed">{unit.blurb}</p>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {unit.lessons.map((lesson, li) => {
+                        const done = p.lessons[lesson.id];
+                        const isNext = nextLesson?.lesson.id === lesson.id;
+                        return (
+                          <div
+                            key={lesson.id}
+                            className={`rounded-xl border bg-white p-6 flex flex-col ${isNext ? "border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]" : "border-[var(--color-line-strong)]"}`}
+                          >
+                            <div className="flex items-baseline justify-between mb-2">
+                              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-muted)]">
+                                Lesson {li + 1} · {lesson.cards.length} phrases
+                              </p>
+                              {done ? (
+                                <span className="font-mono text-[11px] text-[var(--color-good)]">✓ best {Math.round(done.best * 100)}%</span>
+                              ) : isNext ? (
+                                <span className="font-mono text-[11px] text-[var(--color-accent)]">Up next</span>
+                              ) : null}
+                            </div>
+                            <h3 className="text-xl font-medium">{lesson.en}</h3>
+                            <p className="text-sm text-[var(--color-muted)] italic mb-3" lang="nb">
+                              {lesson.title}
+                            </p>
+                            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-5 flex-1">{lesson.tip}</p>
+                            <button
+                              type="button"
+                              onClick={() => startLesson(unit, lesson)}
+                              data-lesson={lesson.id}
+                              className={`self-start px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${isNext || !done ? "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" : "border border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"}`}
+                            >
+                              {done ? "Practise again" : "Start lesson"}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab === "review" && (
+            <div className="max-w-2xl">
+              <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-6">
+                Every phrase you learn goes into spaced repetition. Get it right and it comes back later: 1 day, then 3, 7, 16, 35, 90. Get it
+                wrong and it starts over. A few minutes a day here moves more into long-term memory than any lesson.
+              </p>
+              {!learned.length ? (
+                <p className="text-[var(--color-muted)]">Start a lesson first. Its phrases will show up here.</p>
+              ) : due.length ? (
+                <button
+                  type="button"
+                  onClick={() => startReview(reviewBatch(due), "Review")}
+                  className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]"
+                  data-testid="start-review"
+                >
+                  Review {Math.min(due.length, 12)} of {due.length} due
+                </button>
+              ) : (
+                <div className="space-y-4">
+                  <p>
+                    All caught up. 🎉{" "}
+                    {Number.isFinite(nextDue) && (
+                      <span className="text-[var(--color-muted)]">
+                        Next review: {new Date(nextDue).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}.
+                      </span>
+                    )}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => startReview(weakest, "Weak spots")}
+                    className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]"
+                  >
+                    Practise my weak spots anyway
+                  </button>
+                </div>
+              )}
+              {learned.length > 0 && (
+                <div className="mt-10">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-3">Memory strength</p>
+                  <div className="flex gap-1 items-end h-24">
+                    {E.INTERVALS.map((_, b) => {
+                      const n = learned.filter((k) => p.cards[k].box === b).length;
+                      const max = Math.max(1, ...E.INTERVALS.map((__, bb) => learned.filter((k) => p.cards[k].box === bb).length));
+                      return (
+                        <div key={b} className="flex-1 flex flex-col items-center gap-1">
+                          <span className="text-xs tabular-nums">{n}</span>
+                          <div className="w-full rounded-t bg-[var(--color-accent)]" style={{ height: `${(n / max) * 64}px`, opacity: 0.35 + (b / E.MAX_BOX) * 0.65 }} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="flex gap-1 mt-1">
+                    {E.INTERVALS.map((d, b) => (
+                      <span key={b} className="flex-1 text-center font-mono text-[10px] text-[var(--color-muted)]">
+                        {b === 0 ? "new" : `${d}d`}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === "phrasebook" && <Phrasebook speech={speech} />}
+
+          {loaded && p.xp > 0 && (
+            <div className="mt-16 flex justify-between items-center text-xs text-[var(--color-muted)]">
+              <span>
+                {p.xp} XP · progress is saved in this browser
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirm("Reset all progress? This can't be undone.")) update(() => E.emptyProgress());
+                }}
+                className="underline hover:text-[var(--color-ink)]"
+              >
+                Reset progress
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
