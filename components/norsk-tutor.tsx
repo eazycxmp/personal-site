@@ -5,6 +5,7 @@ import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, type Card, type Lesson, ty
 import * as E from "./norsk/engine";
 
 const STORE_KEY = "norsk:v1";
+const PREF_SPEAK = "norsk:speak";
 
 /* ---------------- speech ---------------- */
 
@@ -13,7 +14,7 @@ type SpeechRec = {
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   abort: () => void;
@@ -24,7 +25,16 @@ type Speech = {
   hasVoice: boolean | null;
   speak: (text: string, slow?: boolean) => void;
   canListen: boolean;
-  listen: (onHeard: (text: string | null) => void) => void;
+  listen: (onHeard: (r: Heard) => void) => void;
+};
+
+/** What the recognizer heard: every alternative it offered, or why it heard nothing. */
+type Heard = { alts: string[] } | { error: "denied" | "silence" | "failed" };
+
+const HEARD_ERROR: Record<"denied" | "silence" | "failed", string> = {
+  denied: "Microphone blocked. Allow it in the browser's address bar, then try again.",
+  silence: "Didn't catch anything. Tap the mic and speak right away.",
+  failed: "Speech recognition failed. Check your connection and try again.",
 };
 
 function useSpeech(): Speech {
@@ -69,28 +79,44 @@ function useSpeech(): Speech {
     [voice],
   );
 
-  const listen = useCallback((onHeard: (text: string | null) => void) => {
+  const listen = useCallback((onHeard: (r: Heard) => void) => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!Ctor) return onHeard(null);
+    if (!Ctor) return onHeard({ error: "failed" });
     const r = new Ctor();
     r.lang = "nb-NO";
     r.interimResults = false;
-    r.maxAlternatives = 1;
+    r.maxAlternatives = 5;
     let done = false;
+    // Some recognizers never report back (no mic, stalled network). Give up rather than listen forever.
+    const timer = setTimeout(() => {
+      finish({ error: "silence" });
+      try {
+        r.abort();
+      } catch {
+        /* ignore */
+      }
+    }, 10_000);
+    const finish = (h: Heard) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      onHeard(h);
+    };
     r.onresult = (e) => {
-      done = true;
-      onHeard(e.results[0]?.[0]?.transcript ?? "");
+      const res = e.results[0];
+      const alts: string[] = [];
+      for (let k = 0; res && k < res.length; k++) if (res[k]?.transcript) alts.push(res[k].transcript);
+      finish(alts.length ? { alts } : { error: "silence" });
     };
-    r.onerror = () => {
-      if (!done) onHeard(null);
-      done = true;
-    };
-    r.onend = () => {
-      if (!done) onHeard("");
-      done = true;
-    };
-    r.start();
+    r.onerror = (e) =>
+      finish({ error: e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "silence" : "failed" });
+    r.onend = () => finish({ error: "silence" });
+    try {
+      r.start();
+    } catch {
+      finish({ error: "failed" });
+    }
   }, []);
 
   const hasVoice = voice === undefined ? null : !!voice;
@@ -171,15 +197,26 @@ function LevelBadge({ level }: { level?: Level }) {
   );
 }
 
+/** The recognizer alternative closest to the card, to show the learner what was heard. */
+function bestAlt(alts: string[], card: Card): string {
+  return alts.reduce((b, a) => (E.spokenScore(a, card) > E.spokenScore(b, card) ? a : b), alts[0] ?? "");
+}
+
+/** What to remember when the right words came out in the wrong order. */
+function orderHint(card: Card): string {
+  return /\bikke\b/i.test(card.no) ? "Check where 'ikke' goes." : "Remember: the verb comes second.";
+}
+
 function SayIt({ speech, card }: { speech: Speech; card: Card }) {
-  const [state, setState] = useState<"idle" | "listening" | { heard: string; score: number } | "error">("idle");
+  const [state, setState] = useState<"idle" | "listening" | { heard: string; score: number } | { error: string }>("idle");
   useEffect(() => setState("idle"), [card]);
   if (!speech.canListen) return null;
   const go = () => {
     setState("listening");
-    speech.listen((heard) => {
-      if (heard === null) setState("error");
-      else setState({ heard, score: E.spokenScore(heard, card) });
+    speech.listen((h) => {
+      if ("error" in h) return setState({ error: HEARD_ERROR[h.error] });
+      const score = E.spokenScore(h.alts, card);
+      setState({ heard: bestAlt(h.alts, card), score });
     });
   };
   return (
@@ -192,13 +229,13 @@ function SayIt({ speech, card }: { speech: Speech; card: Card }) {
       >
         {state === "listening" ? "🎙️ Listening…" : "🎙️ Say it"}
       </button>
-      {typeof state === "object" && (
+      {typeof state === "object" && "heard" in state && (
         <span className="text-sm">
-          {state.score >= 0.85 ? "✅ Bra!" : state.score >= 0.6 ? "🟡 Close." : "🔁 Try again."}{" "}
+          {state.score >= E.SPEAK_PASS ? "✅ Bra!" : state.score >= 0.6 ? "🟡 Close." : "🔁 Try again."}{" "}
           <span className="text-[var(--color-muted)]">Heard: “{state.heard || "…"}”</span>
         </span>
       )}
-      {state === "error" && <span className="text-sm text-[var(--color-muted)]">Mic unavailable. Check browser permission.</span>}
+      {typeof state === "object" && "error" in state && <span className="text-sm text-[var(--color-muted)]">{state.error}</span>}
     </div>
   );
 }
@@ -206,7 +243,9 @@ function SayIt({ speech, card }: { speech: Speech; card: Card }) {
 /* ---------------- session (a lesson or a review) ---------------- */
 
 type Item = { step: E.Step; retry: number };
-type Feedback = { right: boolean; verdict?: E.Verdict["kind"]; picked?: string };
+type Feedback = { right: boolean; verdict?: E.Verdict["kind"]; picked?: string; heard?: string; order?: boolean };
+/** A speaking step in progress: attempts used, and what the last attempt heard. */
+type Spk = { tries: number; listening: boolean; heard?: string; score?: number; error?: string; order?: boolean };
 
 type Summary = { title: string; questions: number; firstTry: number; missed: Card[]; lessonId?: string };
 
@@ -232,6 +271,8 @@ function Session({
   const [fb, setFb] = useState<Feedback | null>(null);
   const [typed, setTyped] = useState("");
   const [built, setBuilt] = useState<number[]>([]);
+  const [spk, setSpk] = useState<Spk>({ tries: 0, listening: false });
+  const stepId = useRef(0);
   const stats = useRef({ questions: 0, firstTry: 0, missed: new Map<string, Card>() });
   const inputRef = useRef<HTMLInputElement>(null);
   const speechRef = useRef(speech);
@@ -247,6 +288,8 @@ function Session({
     setTyped("");
     setBuilt([]);
     setFb(null);
+    setSpk({ tries: 0, listening: false });
+    stepId.current++;
     if (!step) return;
     const sp = speechRef.current;
     if (step.kind === "intro" || step.kind === "pickEn" || (step.kind === "listen" && sp.hasVoice)) {
@@ -273,6 +316,29 @@ function Session({
     },
     [step, fb, item, onAnswer, speech],
   );
+
+  /** Listen once. A good match is right straight away; after the last try a miss is marked wrong. */
+  const speakNow = useCallback(() => {
+    if (!step || step.kind !== "speak" || fb || spk.listening) return;
+    const id = stepId.current;
+    setSpk((s) => ({ ...s, listening: true, error: undefined }));
+    speech.listen((h) => {
+      if (id !== stepId.current) return; // the learner moved on while we were listening
+      if ("error" in h) return setSpk((s) => ({ ...s, listening: false, error: HEARD_ERROR[h.error] }));
+      const score = E.spokenScore(h.alts, step.card);
+      const heard = bestAlt(h.alts, step.card);
+      const tries = spk.tries + 1;
+      const order = E.wordOrderSlip(h.alts, step.card);
+      setSpk({ tries, listening: false, heard, score, order });
+      if (score >= E.SPEAK_PASS && !order) answer(true, { heard });
+      else if (tries >= E.SPEAK_TRIES) answer(false, { heard, order });
+    });
+  }, [step, fb, spk, speech, answer]);
+
+  /** No mic right now: this and every later speaking step in the session become typing steps, ungraded until answered. */
+  const cantSpeak = useCallback(() => {
+    setQueue((q) => q.map((it, k) => (k >= i && it.step.kind === "speak" ? { ...it, step: { kind: "type", card: it.step.card } } : it)));
+  }, [i]);
 
   const next = useCallback(() => {
     if (i + 1 >= queue.length) {
@@ -316,6 +382,7 @@ function Session({
         if (fb || step.kind === "intro") return next();
         if (step.kind === "type") return checkTyped();
         if (step.kind === "build") return checkBuilt();
+        if (step.kind === "speak") return speakNow();
       }
       if (!fb && options.length && /^[1-4]$/.test(e.key) && document.activeElement?.tagName !== "INPUT") {
         const o = options[Number(e.key) - 1];
@@ -324,7 +391,7 @@ function Session({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, fb, next, checkTyped, checkBuilt, options, pick]);
+  }, [step, fb, next, checkTyped, checkBuilt, speakNow, options, pick]);
 
   if (!step) return null;
   const card = step.card;
@@ -343,6 +410,8 @@ function Session({
         return "Type it in Norwegian";
       case "build":
         return "Build the sentence";
+      case "speak":
+        return "Say it out loud in Norwegian";
     }
   })();
 
@@ -473,6 +542,43 @@ function Session({
           </div>
         )}
 
+        {step.kind === "speak" && (
+          <div className="flex-1 flex flex-col items-center text-center" data-testid="speak">
+            <h2 className="serif-display text-[28px] md:text-[34px] leading-tight mb-8">{card.en}</h2>
+            <button
+              type="button"
+              onClick={speakNow}
+              disabled={!!fb || spk.listening}
+              aria-label="Tap and speak"
+              data-testid="mic"
+              className={`w-20 h-20 rounded-full text-3xl inline-flex items-center justify-center transition-colors ${
+                spk.listening ? "bg-[var(--color-bad)] text-white animate-pulse" : "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]"
+              } disabled:cursor-default`}
+            >
+              🎙️
+            </button>
+            <p className="text-sm text-[var(--color-muted)] mt-3 min-h-[1.25rem]">
+              {spk.listening ? "Listening… speak now" : fb ? "" : spk.tries ? `Try ${spk.tries + 1} of ${E.SPEAK_TRIES}` : "Tap the mic (or press Enter) and say it"}
+            </p>
+            {!fb && spk.heard !== undefined && spk.score !== undefined && (
+              <p className="text-sm mt-2" data-testid="heard">
+                {spk.score >= 0.6 ? "🟡 Close" : "🔁 Not quite"}. Heard: <span lang="nb">“{spk.heard}”</span>
+              </p>
+            )}
+            {!fb && spk.order && (
+              <p className="text-sm mt-2 max-w-sm text-[var(--color-ink-soft)]" data-testid="order-hint">
+                ↔️ Right words, wrong order. {orderHint(card)}
+              </p>
+            )}
+            {!fb && spk.error && <p className="text-sm mt-2 text-[var(--color-bad)]">{spk.error}</p>}
+            {!fb && (
+              <button type="button" onClick={cantSpeak} className="mt-auto pt-6 text-xs underline text-[var(--color-muted)] hover:text-[var(--color-ink)]" data-testid="cant-speak">
+                Can&apos;t speak now
+              </button>
+            )}
+          </div>
+        )}
+
         {step.kind === "build" && (
           <div className="flex-1 flex flex-col">
             <h2 className="serif-display text-[26px] md:text-[32px] leading-tight text-center mb-6">{card.en}</h2>
@@ -529,11 +635,17 @@ function Session({
               <p className="text-sm mt-1 text-[var(--color-ink-soft)]">
                 <span lang="nb">{card.no}</span> = {card.en}
               </p>
+              {fb.heard && <p className="text-xs mt-1 text-[var(--color-muted)]">Heard: “{fb.heard}”</p>}
             </>
           )}
           {fb && !fb.right && (
             <>
               <p className="font-semibold text-[var(--color-bad)]">{fb.verdict === "typo" ? "So close, one letter off." : "Not quite."}</p>
+              {fb.heard !== undefined && (
+                <p className="text-xs mt-1 text-[var(--color-muted)]">
+                  Heard: “{fb.heard || "…"}”. {fb.order ? `Right words, wrong order. ${orderHint(card)}` : "Listen and try copying the rhythm."}
+                </p>
+              )}
               <p className="text-sm mt-1">
                 <span lang="nb" className="font-semibold">
                   {card.no}
@@ -687,6 +799,25 @@ export function NorskTutor() {
   const [tab, setTab] = useState<Tab>("course");
   const [now, setNow] = useState(() => Date.now());
   const top = useRef<HTMLDivElement>(null);
+  const [speakPref, setSpeakPref] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(PREF_SPEAK) === "0") setSpeakPref(false);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  const toggleSpeak = () => {
+    const v = !speakPref;
+    setSpeakPref(v);
+    try {
+      localStorage.setItem(PREF_SPEAK, v ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  };
+  /** Speaking steps are only built when the browser can recognize speech and the learner wants them. */
+  const speakOn = speech.canListen && speakPref;
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 60_000);
@@ -703,26 +834,26 @@ export function NorskTutor() {
   const startLesson = useCallback(
     (unit: Unit, lesson: Lesson) => {
       const go = () => {
-        const steps = E.lessonSteps(lesson, unitPools.get(unit.id)!, E.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        const steps = E.lessonSteps(lesson, unitPools.get(unit.id)!, E.mulberry32((Math.random() * 2 ** 32) >>> 0), speakOn);
         setView({ kind: "session", key: Date.now(), title: lesson.en, steps, lessonId: lesson.id, again: go });
         scrollTop();
       };
       go();
     },
-    [],
+    [speakOn],
   );
 
   const startReview = useCallback(
     (keys: string[], title: string) => {
       const go = () => {
         const cards = keys.map((k) => CARD_BY_NO.get(k)!).filter(Boolean);
-        const steps = E.reviewSteps(cards, poolsForCard, E.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        const steps = E.reviewSteps(cards, poolsForCard, E.mulberry32((Math.random() * 2 ** 32) >>> 0), speakOn);
         setView({ kind: "session", key: Date.now(), title, steps, again: go });
         scrollTop();
       };
       go();
     },
-    [],
+    [speakOn],
   );
 
   const onAnswer = useCallback(
@@ -828,6 +959,20 @@ export function NorskTutor() {
                 {label}
               </button>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 -mt-4 mb-8 text-sm" data-testid="speak-setting">
+            {speech.canListen ? (
+              <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" checked={speakPref} onChange={toggleSpeak} className="accent-[var(--color-accent)] w-4 h-4" data-testid="speak-toggle" />
+                🎙️ Speaking exercises
+                <span className="text-[var(--color-muted)]">· you say the phrase out loud and the tutor checks it</span>
+              </label>
+            ) : (
+              <span className="text-[var(--color-muted)]">
+                🎙️ Speaking exercises need a browser with speech recognition: Chrome, Edge or Safari (not Firefox).
+              </span>
+            )}
           </div>
 
           {tab === "course" && (

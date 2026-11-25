@@ -71,17 +71,56 @@ export function checkTyped(input: string, card: Card): Verdict {
   return { kind: "wrong", matched: card.no };
 }
 
-/** How close something heard by speech recognition is to the card, from 0 to 1. */
-export function spokenScore(heard: string, card: Card): number {
-  const h = foldNordic(normalize(heard));
+/* ---------- speaking ---------- */
+
+/** Speech recognizers write numbers as digits ("Jeg klatrer 3 ganger"); spell them out to compare. */
+const NUMBER_WORDS = [
+  "null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti",
+  "elleve", "tolv", "tretten", "fjorten", "femten", "seksten", "sytten", "atten", "nitten", "tjue",
+];
+
+function normalizeSpoken(s: string): string {
+  return foldNordic(
+    normalize(s)
+      .replace(/\b(\d+)\b/g, (d) => NUMBER_WORDS[Number(d)] ?? d)
+      .replace(/\bsyv\b/g, "sju")
+      .replace(/\bett\b/g, "en"),
+  );
+}
+
+/**
+ * How close something heard by speech recognition is to the card, from 0 to 1. Takes every
+ * alternative the recognizer offered and keeps the best, since its first guess for a learner's
+ * accent is often not its only one.
+ */
+export function spokenScore(heard: string | string[], card: Card): number {
+  const guesses = (Array.isArray(heard) ? heard : [heard]).map(normalizeSpoken);
   let best = 0;
   for (const a of accepted(card)) {
-    const n = foldNordic(normalize(a));
-    const len = Math.max(n.length, h.length) || 1;
-    best = Math.max(best, 1 - levenshtein(n, h) / len);
+    const n = normalizeSpoken(a);
+    for (const h of guesses) {
+      const len = Math.max(n.length, h.length) || 1;
+      best = Math.max(best, 1 - levenshtein(n, h) / len);
+    }
   }
   return best;
 }
+
+/**
+ * True when the learner said exactly the right words in the wrong order, the signature mistake of
+ * English speakers ("I morgen vi drar" for "I morgen drar vi").
+ */
+export function wordOrderSlip(heard: string | string[], card: Card): boolean {
+  const bag = (s: string) => normalizeSpoken(s).split(" ").sort().join(" ");
+  return (Array.isArray(heard) ? heard : [heard]).some((h) =>
+    accepted(card).some((a) => normalizeSpoken(h) !== normalizeSpoken(a) && bag(h) === bag(a)),
+  );
+}
+
+/** At or above this score a spoken answer counts as right. */
+export const SPEAK_PASS = 0.8;
+/** Attempts per speaking step before it's marked wrong and the answer is shown. */
+export const SPEAK_TRIES = 3;
 
 /* ---------- sentence building ---------- */
 
@@ -139,6 +178,8 @@ export type Step =
   /** hear Norwegian, pick what was said (falls back to pickEn when there is no Norwegian voice) */
   | { kind: "listen"; card: Card; options: string[]; fallback: string[] }
   | { kind: "type"; card: Card }
+  /** see English, say the Norwegian out loud */
+  | { kind: "speak"; card: Card }
   | { kind: "build"; card: Card; tiles: string[] };
 
 export function isQuestion(s: Step): boolean {
@@ -182,6 +223,7 @@ export function makeStep(kind: Step["kind"], card: Card, pools: Pools, rng: Rng)
         fallback: optionsFor(card.en, pools.en, 4, rng),
       };
     case "type":
+    case "speak":
       return { kind, card };
     case "build": {
       const own = tokens(card.no);
@@ -204,9 +246,10 @@ function produce(card: Card): Step["kind"] {
 /**
  * A lesson, Babbel-style: introduce cards in groups of three and check recognition straight away,
  * then a mixed round at the end that asks you to produce every card yourself.
+ * With `speak`, every other reading check in that round becomes "say it out loud".
  * `pools` supplies distractors; pass the whole unit so short lessons still get four options.
  */
-export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng): Step[] {
+export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng, speak = false): Step[] {
   const steps: Step[] = [];
   const cards = lesson.cards;
   for (let i = 0; i < cards.length; i += 3) {
@@ -218,7 +261,7 @@ export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng): Step[] {
   cards.forEach((c, i) => {
     final.push(makeStep(produce(c), c, pools, rng));
     if (i % 2 === 0) final.push(makeStep("listen", c, pools, rng));
-    else final.push(makeStep("pickEn", c, pools, rng));
+    else final.push(makeStep(speak ? "speak" : "pickEn", c, pools, rng));
   });
   // Shuffle the final round, but never put two steps for the same card next to each other.
   let mixed = shuffle(final, rng);
@@ -231,12 +274,13 @@ function hasAdjacentRepeat(steps: Step[]): boolean {
   return false;
 }
 
-/** A review session: one production exercise per due card, plus a listening check on every third one. */
-export function reviewSteps(cards: Card[], poolsFor: (c: Card) => Pools, rng: Rng): Step[] {
+/** A review session: one production exercise per due card, a listening check on every third, and (with `speak`) a speaking check on every third. */
+export function reviewSteps(cards: Card[], poolsFor: (c: Card) => Pools, rng: Rng, speak = false): Step[] {
   const steps: Step[] = [];
   shuffle(cards, rng).forEach((c, i) => {
     steps.push(makeStep(produce(c), c, poolsFor(c), rng));
     if (i % 3 === 2) steps.push(makeStep("listen", c, poolsFor(c), rng));
+    if (speak && i % 3 === 1) steps.push(makeStep("speak", c, poolsFor(c), rng));
   });
   return steps;
 }
