@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* Skyward is a self-contained three.js page in /public/skyward, framed like Build Your Empire.
+/* Skyward is a self-contained three.js page in /public/skyward, framed by its route.
    It fills its frame, so the frame sets the size: a wide cinematic view on a computer, most of the
    screen on a phone. The ⛶ button asks the browser for real full screen. */
 export function SkywardFrame() {

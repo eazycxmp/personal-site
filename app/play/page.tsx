@@ -15,24 +15,10 @@ const GAMES = [
     released: "Nov 2026",
   },
   {
-    slug: "pocemon",
-    title: "Pocemon",
-    tag: "2D · Pocemon Catching",
-    body: "Walk into the tall grass to battle and catch over 200 strange creatures, from djinns and ghost flames to ice devils and cosmic dragons. Train a team, beat eight gyms, climb a glacier for a sea-god, then take on the Champion, all to a live drum & bass soundtrack.",
-    released: "Oct 2026",
-  },
-  {
     slug: "skyward",
     title: "Skyward",
     tag: "3D · Flight Sim",
     body: "Fly an F-16, a P-51 Mustang, an Airbus A380 or an Extra stunt plane over a mountain valley. Easy controls that level the plane for you, working cockpits, a sonic boom past Mach 1, and a twelve-ring course to race for a lap time.",
-    released: "Oct 2026",
-  },
-  {
-    slug: "build-your-empire",
-    title: "Build Your Empire",
-    tag: "3D · Build & Conquer",
-    body: "Catch fish, cook over the fire and feed hungry travelers, then grow one campfire into an empire: castles with drawbridges, armies from Romans to special forces, galleons, steam and bullet trains, an airport, a concert hall, air strikes over the mountains, and finally a rocket to the Moon.",
     released: "Oct 2026",
   },
   {
