@@ -698,7 +698,7 @@ export function PianoTutor() {
                       </span>
                       <span className="block p-5">
                         <span className="block text-xl font-bold leading-tight">{u.title}</span>
-                        <span className="block text-sm text-[#7a6b8a]">{u.stage.split("·")[1]?.trim()}</span>
+                        <span className="block text-sm text-[#7a6b8a] line-clamp-2">{u.blurb}</span>
                         <span className="mt-4 block h-2 rounded-full bg-[#f3e8ff] overflow-hidden">
                           <span className="block h-full" style={{ width: `${(d / u.lessons.length) * 100}%`, background: grad(u) }} />
                         </span>
