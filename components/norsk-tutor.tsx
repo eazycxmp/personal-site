@@ -1083,12 +1083,38 @@ type View =
 
 type Tab = "course" | "review" | "talk" | "phrasebook";
 
+/* ---------------- theme ---------------- */
+
+const AURORA =
+  "radial-gradient(900px 500px at 0% -10%, rgba(167,139,250,0.45), transparent 60%), radial-gradient(800px 500px at 100% 10%, rgba(34,211,238,0.35), transparent 60%), radial-gradient(900px 600px at 50% 120%, rgba(52,211,153,0.30), transparent 60%), linear-gradient(160deg, #120d3a 0%, #1d1660 45%, #0c2f55 100%)";
+const AURORA_BUTTON = "linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #06b6d4 100%)";
+
+/** One gradient per stage, so every unit, lesson and button in a stage shares a colour. */
+const STAGE_GRADIENTS: Record<number, string> = {
+  1: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
+  2: "linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%)",
+  3: "linear-gradient(135deg, #ec4899 0%, #f97316 100%)",
+  4: "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
+  5: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
+  6: "linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)",
+  7: "linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)",
+  8: "linear-gradient(135deg, #14b8a6 0%, #22c55e 50%, #a855f7 100%)",
+  9: "linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #1e3a8a 100%)",
+};
+const stageGradient = (u: Unit) => STAGE_GRADIENTS[Number(u.stage.match(/\d+/)?.[0] ?? 1)] ?? STAGE_GRADIENTS[1];
+
+/** Light panel that sits on the aurora background, for anything text-heavy. Module-level so it keeps its identity across renders. */
+function Panel({ children }: { children: React.ReactNode }) {
+  return <div className="rounded-[28px] bg-[#fbfaff] text-[var(--color-ink)] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.45)] p-4 sm:p-6 md:p-8">{children}</div>;
+}
+
 export function NorskTutor() {
   const speech = useSpeech();
   const { p, update, loaded } = useProgress();
   const [view, setView] = useState<View>({ kind: "home" });
   const [tab, setTab] = useState<Tab>("course");
   const [openPrimer, setOpenPrimer] = useState<string | null>(null);
+  const [openUnit, setOpenUnit] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const top = useRef<HTMLDivElement>(null);
   const [speakPref, setSpeakPref] = useState(true);
@@ -1206,285 +1232,454 @@ export function NorskTutor() {
     .sort((a, b) => p.cards[b].wrong - p.cards[b].right * 0.3 - (p.cards[a].wrong - p.cards[a].right * 0.3) || p.cards[a].box - p.cards[b].box)
     .slice(0, 12);
 
+  const unitDone = (u: Unit) => u.lessons.filter((l) => p.lessons[l.id]).length;
+  const totalLessons = ALL_LESSONS.length;
+  const lessonsDone = ALL_LESSONS.filter(({ lesson }) => p.lessons[lesson.id]).length;
+  const shownUnit = UNITS.find((u) => u.id === openUnit) ?? null;
+  const stages = UNITS.reduce<{ stage: string; units: Unit[] }[]>((acc, u) => {
+    const last = acc[acc.length - 1];
+    if (last && last.stage === u.stage) last.units.push(u);
+    else acc.push({ stage: u.stage, units: [u] });
+    return acc;
+  }, []);
+
   return (
     <div ref={top} className="scroll-mt-24">
-      {speech.hasVoice === false && view.kind !== "results" && (
-        <div className="mb-6 rounded-xl bg-[#fbf1d9] text-[#6b4d0b] px-5 py-4 text-sm leading-relaxed" data-testid="no-voice">
-          <strong>No Norwegian voice on this device, so audio and listening exercises are off.</strong> Listening steps turn into reading
-          steps for now. To turn audio on: on a Mac, go to System Settings → Accessibility → Spoken Content → System voice → Manage Voices and add
-          Norwegian (Nora). On iPhone, go to Settings → Accessibility → Spoken Content → Voices. Android phones and Safari usually already have one.
-        </div>
-      )}
+      <div
+        className="relative overflow-hidden rounded-[32px] px-3 py-4 sm:px-5 md:p-8 text-white"
+        style={{ background: AURORA }}
+        data-testid="app"
+      >
+        <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#a78bfa] opacity-30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-[#22d3ee] opacity-25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-72 rounded-full bg-[#34d399] opacity-20 blur-3xl" />
 
-      {view.kind === "session" && (
-        <Session
-          key={view.key}
-          title={view.title}
-          steps={view.steps}
-          speech={speech}
-          lessonId={view.lessonId}
-          onAnswer={onAnswer}
-          onDone={(s) => onDone(s, view.again)}
-          onQuit={() => setView({ kind: "home" })}
-        />
-      )}
-
-      {view.kind === "brief" && (
-        <Brief unit={view.unit} lesson={view.lesson} speech={speech} onStart={view.start} onBack={() => setView({ kind: "home" })} />
-      )}
-
-      {view.kind === "results" && (
-        <Results s={view.summary} speech={speech} onHome={() => setView({ kind: "home" })} onAgain={view.again} />
-      )}
-
-      {view.kind === "home" && (
-        <>
-          {/* stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" data-testid="stats" data-loaded={loaded ? "1" : "0"}>
-            {[
-              { k: "Streak", v: `${p.streak.count} 🔥`, sub: p.streak.count === 1 ? "day" : "days" },
-              { k: "Words learned", v: String(learned.length), sub: `of ${CARD_BY_NO.size}` },
-              { k: "Mastered", v: String(mastered), sub: "long-term memory" },
-              { k: "Due for review", v: String(due.length), sub: due.length ? "ready now" : "all caught up", id: "due" },
-            ].map((s) => (
-              <div key={s.k} className="rounded-xl border border-[var(--color-line-strong)] bg-white px-5 py-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted)]">{s.k}</p>
-                <p className="serif-display text-3xl mt-1" data-testid={s.id}>
-                  {s.v}
-                </p>
-                <p className="text-xs text-[var(--color-muted)]">{s.sub}</p>
-              </div>
-            ))}
+        <div className="relative">
+          {/* ---------- top bar ---------- */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("course"); }} className="flex items-center gap-3 text-left">
+              <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🇳🇴</span>
+              <span>
+                <span className="block text-lg font-semibold leading-tight">Norsk</span>
+                <span className="block text-xs text-white/70">Din personlige lærer</span>
+              </span>
+            </button>
+            <div className="flex flex-wrap gap-2" data-testid="stats" data-loaded={loaded ? "1" : "0"}>
+              {[
+                { icon: "🔥", v: p.streak.count, label: p.streak.count === 1 ? "day" : "days" },
+                { icon: "📚", v: learned.length, label: "learned" },
+                { icon: "🧠", v: mastered, label: "mastered" },
+                { icon: "⏰", v: due.length, label: "due", id: "due" },
+              ].map((c) => (
+                <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white/12 backdrop-blur px-3 py-1.5 text-sm border border-white/15">
+                  <span aria-hidden>{c.icon}</span>
+                  <span className="font-semibold tabular-nums" data-testid={c.id}>
+                    {c.v}
+                  </span>
+                  <span className="text-white/70 text-xs">{c.label}</span>
+                </span>
+              ))}
+            </div>
           </div>
 
-          {/* tabs */}
-          <div className="flex mb-8 border-b border-[var(--color-line-strong)]" role="tablist">
-            {(
-              [
-                ["course", "Kurs", "Course"],
-                ["review", "Repetisjon", `Review${due.length ? ` (${due.length})` : ""}`],
-                ["talk", "Samtale", "Talk"],
-                ["phrasebook", "Parlør", "Phrasebook"],
-              ] as [Tab, string, string][]
-            ).map(([t, no, en]) => (
-              <button
-                key={t}
-                type="button"
-                role="tab"
-                aria-selected={tab === t}
-                onClick={() => setTab(t)}
-                className={`flex-1 md:flex-none min-w-0 px-1.5 md:px-5 py-2.5 -mb-px border-b-2 text-center transition-colors ${tab === t ? "border-[var(--color-ink)]" : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)]"}`}
-              >
-                <span className={`block text-[13px] md:text-sm truncate ${tab === t ? "font-medium" : ""}`} lang="nb">
-                  {no}
-                </span>
-                <span className="block text-[11px] text-[var(--color-muted)] truncate">{en}</span>
-              </button>
-            ))}
-          </div>
-
-          {(tab === "course" || tab === "review") && (
-          <div className="flex flex-wrap items-center gap-3 -mt-4 mb-8 text-sm" data-testid="speak-setting">
-              {speech.canListen ? (
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" checked={speakPref} onChange={toggleSpeak} className="accent-[var(--color-accent)] w-4 h-4" data-testid="speak-toggle" />
-                  🎙️ Speaking exercises
-                  <span className="text-[var(--color-muted)]">· you say the phrase out loud and the tutor checks it</span>
-                </label>
-              ) : (
-                <span className="text-[var(--color-muted)]">
-                  🎙️ Speaking exercises need a browser with speech recognition: Chrome, Edge or Safari (not Firefox).
-                </span>
-              )}
+          {speech.hasVoice === false && view.kind !== "results" && (
+            <div className="mb-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-4 py-3 text-sm leading-relaxed text-white/90" data-testid="no-voice">
+              <strong>🔇 No Norwegian voice on this device, so audio and listening exercises are off.</strong> Listening steps turn into reading
+              steps for now. On a Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → add Norwegian (Nora). On
+              iPhone: Settings → Accessibility → Spoken Content → Voices. Android phones and Safari usually already have one.
             </div>
           )}
 
-          {tab === "course" && (
-            <div>
-              {due.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => startReview(reviewBatch(due), "Review")}
-                  className="w-full mb-8 rounded-xl grad-1 text-white px-6 py-5 text-left flex items-center justify-between hover:opacity-95"
-                >
-                  <span>
-                    <span className="block font-mono text-xs uppercase tracking-wider opacity-80">Start here</span>
-                    <span className="block text-lg font-medium mt-1">
-                      {due.length} {due.length === 1 ? "word is" : "words are"} due for review
+          {view.kind === "session" && (
+            <Panel>
+              <Session
+                key={view.key}
+                title={view.title}
+                steps={view.steps}
+                speech={speech}
+                lessonId={view.lessonId}
+                onAnswer={onAnswer}
+                onDone={(s) => onDone(s, view.again)}
+                onQuit={() => setView({ kind: "home" })}
+              />
+            </Panel>
+          )}
+
+          {view.kind === "brief" && (
+            <Panel>
+              <Brief unit={view.unit} lesson={view.lesson} speech={speech} onStart={view.start} onBack={() => setView({ kind: "home" })} />
+            </Panel>
+          )}
+
+          {view.kind === "results" && (
+            <Panel>
+              <Results s={view.summary} speech={speech} onHome={() => setView({ kind: "home" })} onAgain={view.again} />
+            </Panel>
+          )}
+
+          {view.kind === "home" && (
+            <>
+              {/* ---------- tabs ---------- */}
+              <div className="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
+                {(
+                  [
+                    ["course", "🧭", "Kurs", "Course"],
+                    ["review", "🔁", "Repetisjon", `Review${due.length ? ` (${due.length})` : ""}`],
+                    ["talk", "💬", "Samtale", "Talk"],
+                    ["phrasebook", "📖", "Parlør", "Phrasebook"],
+                  ] as [Tab, string, string, string][]
+                ).map(([t, icon, no, en]) => (
+                  <button
+                    key={t}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === t}
+                    onClick={() => setTab(t)}
+                    className={`min-w-0 rounded-xl px-1.5 py-2 md:py-2.5 text-center transition-all ${tab === t ? "bg-white text-[#1b1466] shadow-lg" : "text-white/80 hover:bg-white/10"}`}
+                  >
+                    <span className="block text-base leading-none mb-1" aria-hidden>
+                      {icon}
                     </span>
-                  </span>
-                  <span className="text-2xl">→</span>
-                </button>
-              )}
-              <div className="space-y-12">
-                {UNITS.map((unit, ui) => (
-                  <section key={unit.id}>
-                    {unit.stage !== UNITS[ui - 1]?.stage && (
-                      <div className="flex items-center gap-3 mb-6" data-testid="stage">
-                        <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] whitespace-nowrap">{unit.stage}</span>
-                        <span className="flex-1 h-px bg-[var(--color-line-strong)]" />
-                      </div>
-                    )}
-                    <div className="mb-5">
-                      <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
-                        {unit.emoji} {unit.en}
-                      </p>
-                      <h2 className="serif-display text-3xl mt-1" lang="nb">
-                        {unit.title}
-                      </h2>
-                      <p className="text-sm text-[var(--color-muted)] mt-2 max-w-2xl leading-relaxed">{unit.blurb}</p>
-                      {!lockOf(unit).open && (
-                        <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[var(--color-cream)] border border-[var(--color-line-strong)] px-3 py-2 text-sm" data-testid="locked">
-                          🔒 Unlocks after {lockOf(unit).names.join(", ")}: {lockOf(unit).done} of {lockOf(unit).total} lessons done
-                        </p>
-                      )}
-                    </div>
-                    {unit.primer && (
-                      <div className="mb-4">
-                        <button
-                          type="button"
-                          onClick={() => setOpenPrimer(openPrimer === unit.id ? null : unit.id)}
-                          aria-expanded={openPrimer === unit.id}
-                          data-primer={unit.id}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-line-strong)] bg-white text-sm hover:border-[var(--color-ink)]"
-                        >
-                          📖 {openPrimer === unit.id ? "Hide grammar & words" : "Read first: grammar & words"}
-                          {p.lessons[`words-${unit.id}`] && <span className="text-[var(--color-good)]">✓</span>}
-                        </button>
-                      </div>
-                    )}
-                    {openPrimer === unit.id && unit.primer && <PrimerPanel unit={unit} speech={speech} onPractice={() => startWords(unit)} />}
-                    <div className={`grid md:grid-cols-2 gap-4 ${lockOf(unit).open ? "" : "opacity-60"}`}>
-                      {unit.lessons.map((lesson, li) => {
-                        const locked = !lockOf(unit).open;
-                        const done = p.lessons[lesson.id];
-                        const isNext = nextLesson?.lesson.id === lesson.id;
-                        return (
-                          <div
-                            key={lesson.id}
-                            className={`rounded-xl border bg-white p-6 flex flex-col ${isNext ? "border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]" : "border-[var(--color-line-strong)]"}`}
-                          >
-                            <div className="flex items-baseline justify-between mb-2">
-                              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-muted)]">
-                                Lesson {li + 1} · {lesson.cards.length} phrases
-                              </p>
-                              {done ? (
-                                <span className="font-mono text-[11px] text-[var(--color-good)]">✓ best {Math.round(done.best * 100)}%</span>
-                              ) : isNext ? (
-                                <span className="font-mono text-[11px] text-[var(--color-accent)]">Up next</span>
-                              ) : null}
-                            </div>
-                            <h3 className="text-xl font-medium">{lesson.en}</h3>
-                            <p className="text-sm text-[var(--color-muted)] italic mb-3" lang="nb">
-                              {lesson.title}
-                            </p>
-                            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-5 flex-1 line-clamp-3">{lesson.tip}</p>
-                            <button
-                              type="button"
-                              onClick={() => startLesson(unit, lesson)}
-                              disabled={locked}
-                              data-lesson={lesson.id}
-                              className={`self-start px-5 py-2.5 rounded-full text-sm font-medium transition-colors disabled:cursor-not-allowed ${locked ? "border border-[var(--color-line-strong)] text-[var(--color-muted)]" : isNext || !done ? "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" : "border border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"}`}
-                            >
-                              {locked ? "🔒 Locked" : done ? "Practice again" : "Start lesson"}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </section>
+                    <span className="block text-[12px] md:text-sm font-semibold truncate" lang="nb">
+                      {no}
+                    </span>
+                    <span className={`block text-[10px] md:text-[11px] truncate ${tab === t ? "text-[#1b1466]/60" : "text-white/55"}`}>{en}</span>
+                  </button>
                 ))}
               </div>
-            </div>
-          )}
 
-          {tab === "review" && (
-            <div className="max-w-2xl">
-              <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-6">
-                Every phrase you learn goes into spaced repetition. Get it right and it comes back later: 1 day, then 3, 7, 16, 35, 90. Get it
-                wrong and it starts over. A few minutes a day here moves more into long-term memory than any lesson.
-              </p>
-              {!learned.length ? (
-                <p className="text-[var(--color-muted)]">Start a lesson first. Its phrases will show up here.</p>
-              ) : due.length ? (
-                <button
-                  type="button"
-                  onClick={() => startReview(reviewBatch(due), "Review")}
-                  className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]"
-                  data-testid="start-review"
-                >
-                  Review {Math.min(due.length, 12)} of {due.length} due
-                </button>
-              ) : (
-                <div className="space-y-4">
-                  <p>
-                    All caught up. 🎉{" "}
-                    {Number.isFinite(nextDue) && (
-                      <span className="text-[var(--color-muted)]">
-                        Next review: {new Date(nextDue).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}.
-                      </span>
-                    )}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => startReview(weakest, "Weak spots")}
-                    className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]"
-                  >
-                    Practice my weak spots anyway
-                  </button>
+              {(tab === "course" || tab === "review") && (
+                <div className="flex flex-wrap items-center gap-3 mb-6 text-sm text-white/85" data-testid="speak-setting">
+                  {speech.canListen ? (
+                    <label className="inline-flex items-center gap-2 cursor-pointer select-none rounded-full bg-white/10 border border-white/15 px-3 py-1.5">
+                      <input type="checkbox" checked={speakPref} onChange={toggleSpeak} className="accent-[#34d399] w-4 h-4" data-testid="speak-toggle" />
+                      🎙️ Speaking exercises
+                      <span className="text-white/60 hidden sm:inline">· say it out loud, the tutor checks it</span>
+                    </label>
+                  ) : (
+                    <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-white/75">
+                      🎙️ Speaking exercises need Chrome, Edge or Safari
+                    </span>
+                  )}
                 </div>
               )}
-              {learned.length > 0 && (
-                <div className="mt-10">
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-3">Memory strength</p>
-                  <div className="flex gap-1 items-end h-24">
-                    {E.INTERVALS.map((_, b) => {
-                      const n = learned.filter((k) => p.cards[k].box === b).length;
-                      const max = Math.max(1, ...E.INTERVALS.map((__, bb) => learned.filter((k) => p.cards[k].box === bb).length));
+
+              {/* ---------- course: all units ---------- */}
+              {tab === "course" && !shownUnit && (
+                <div className="space-y-10">
+                  <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr] gap-4">
+                    {nextLesson ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenUnit(nextLesson.unit.id);
+                          startLesson(nextLesson.unit, nextLesson.lesson);
+                        }}
+                        className="text-left rounded-[28px] p-6 md:p-7 shadow-xl hover:-translate-y-0.5 transition-transform"
+                        style={{ background: stageGradient(nextLesson.unit) }}
+                        data-testid="continue-hero"
+                      >
+                        <span className="text-xs font-semibold uppercase tracking-widest text-white/80">Fortsett · Continue</span>
+                        <span className="flex items-center gap-4 mt-3">
+                          <span className="text-5xl" aria-hidden>
+                            {nextLesson.unit.emoji}
+                          </span>
+                          <span>
+                            <span className="block text-2xl md:text-3xl font-bold leading-tight">{nextLesson.lesson.en}</span>
+                            <span className="block text-sm text-white/80 mt-1">
+                              {nextLesson.unit.en} · {nextLesson.unit.stage}
+                            </span>
+                          </span>
+                        </span>
+                        <span className="mt-5 block h-2 rounded-full bg-white/25 overflow-hidden">
+                          <span className="block h-full bg-white rounded-full" style={{ width: `${(lessonsDone / totalLessons) * 100}%` }} />
+                        </span>
+                        <span className="mt-2 flex justify-between text-xs text-white/80">
+                          <span>
+                            {lessonsDone} of {totalLessons} lessons
+                          </span>
+                          <span className="font-semibold">Start →</span>
+                        </span>
+                      </button>
+                    ) : (
+                      <div className="rounded-[28px] p-6 bg-white/10 border border-white/15">
+                        <p className="text-2xl font-bold">🏆 Every lesson done!</p>
+                        <p className="text-white/80 text-sm mt-2">Keep your reviews going, and practice with the tutor.</p>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => (due.length ? startReview(reviewBatch(due), "Review") : setTab("review"))}
+                      className="text-left rounded-[28px] p-6 bg-white/10 border border-white/15 backdrop-blur hover:bg-white/15 transition-colors"
+                    >
+                      <span className="text-xs font-semibold uppercase tracking-widest text-white/70">Repetisjon · Review</span>
+                      <span className="block text-4xl font-bold mt-3 tabular-nums">{due.length}</span>
+                      <span className="block text-sm text-white/80">{due.length ? (due.length === 1 ? "word is due today" : "words are due today") : "Nothing due. All caught up! 🎉"}</span>
+                      {due.length > 0 && <span className="mt-4 inline-block rounded-full bg-white text-[#1b1466] px-4 py-1.5 text-sm font-semibold">Review now →</span>}
+                    </button>
+                  </div>
+
+                  {stages.map(({ stage, units }) => (
+                    <section key={stage}>
+                      <div className="flex items-center gap-3 mb-4" data-testid="stage" data-stage={stage}>
+                        <span className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow" style={{ background: stageGradient(units[0]) }}>
+                          {stage.split("·")[0].trim()}
+                        </span>
+                        <span className="text-lg md:text-xl font-semibold">{stage.split("·")[1]?.trim()}</span>
+                        <span className="flex-1 h-px bg-white/20" />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {units.map((u) => {
+                          const lock = lockOf(u);
+                          const d = unitDone(u);
+                          return (
+                            <button
+                              key={u.id}
+                              type="button"
+                              onClick={() => {
+                                setOpenUnit(u.id);
+                                setOpenPrimer(null);
+                                scrollTop();
+                              }}
+                              data-unit={u.id}
+                              data-testid={lock.open ? undefined : "locked"}
+                              className={`group text-left rounded-[26px] bg-white text-[var(--color-ink)] overflow-hidden shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-transform ${lock.open ? "" : "opacity-80"}`}
+                            >
+                              <span className="block h-24 relative" style={{ background: stageGradient(u) }}>
+                                <span className="absolute left-5 bottom-3 text-5xl drop-shadow" aria-hidden>
+                                  {u.emoji}
+                                </span>
+                                {!lock.open && (
+                                  <span className="absolute right-4 top-4 rounded-full bg-black/30 text-white text-xs px-2.5 py-1">🔒 {lock.done}/{lock.total}</span>
+                                )}
+                                {lock.open && d === u.lessons.length && (
+                                  <span className="absolute right-4 top-4 rounded-full bg-white text-xs font-semibold px-2.5 py-1 text-[#11694d]">✓ Done</span>
+                                )}
+                              </span>
+                              <span className="block p-5">
+                                <span className="block text-xl font-bold leading-tight" lang="nb">
+                                  {u.title}
+                                </span>
+                                <span className="block text-sm text-[var(--color-muted)]">{u.en}</span>
+                                <span className="mt-4 block h-2 rounded-full bg-[#eeeaf7] overflow-hidden">
+                                  <span className="block h-full rounded-full" style={{ width: `${(d / u.lessons.length) * 100}%`, background: stageGradient(u) }} />
+                                </span>
+                                <span className="mt-2 block text-xs text-[var(--color-muted)]">
+                                  {lock.open ? `${d} of ${u.lessons.length} lessons` : `Unlocks after ${lock.names.join(", ")}`}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              )}
+
+              {/* ---------- course: one unit ---------- */}
+              {tab === "course" && shownUnit && (
+                <div>
+                  <button type="button" onClick={() => setOpenUnit(null)} className="mb-4 text-sm text-white/80 hover:text-white" data-testid="unit-back">
+                    ← All units
+                  </button>
+                  <div className="rounded-[28px] p-6 md:p-8 shadow-xl mb-5" style={{ background: stageGradient(shownUnit) }} data-testid="unit-view">
+                    <div className="flex items-start gap-4">
+                      <span className="text-6xl" aria-hidden>
+                        {shownUnit.emoji}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-white/80">{shownUnit.stage}</p>
+                        <h2 className="text-3xl md:text-4xl font-bold leading-tight mt-1" lang="nb">
+                          {shownUnit.title}
+                        </h2>
+                        <p className="text-white/85">{shownUnit.en}</p>
+                      </div>
+                    </div>
+                    <p className="text-sm md:text-[15px] text-white/90 leading-relaxed mt-4 max-w-3xl">{shownUnit.blurb}</p>
+                    <div className="mt-5 h-2 rounded-full bg-white/25 overflow-hidden max-w-md">
+                      <div className="h-full bg-white rounded-full" style={{ width: `${(unitDone(shownUnit) / shownUnit.lessons.length) * 100}%` }} />
+                    </div>
+                    <p className="text-xs text-white/80 mt-2">
+                      {unitDone(shownUnit)} of {shownUnit.lessons.length} lessons done
+                    </p>
+                    {!lockOf(shownUnit).open && (
+                      <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-black/25 px-3 py-2 text-sm">
+                        🔒 Unlocks after {lockOf(shownUnit).names.join(", ")}: {lockOf(shownUnit).done} of {lockOf(shownUnit).total} lessons done
+                      </p>
+                    )}
+                  </div>
+
+                  {shownUnit.primer && (
+                    <button
+                      type="button"
+                      onClick={() => setOpenPrimer(openPrimer === shownUnit.id ? null : shownUnit.id)}
+                      aria-expanded={openPrimer === shownUnit.id}
+                      data-primer={shownUnit.id}
+                      className="w-full text-left rounded-[24px] bg-white text-[var(--color-ink)] p-5 mb-5 flex items-center gap-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-transform"
+                    >
+                      <span className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl text-white shrink-0" style={{ background: stageGradient(shownUnit) }} aria-hidden>
+                        📖
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block font-bold">{openPrimer === shownUnit.id ? "Hide grammar & words" : "Read first: grammar & words"}</span>
+                        <span className="block text-sm text-[var(--color-muted)]">
+                          {shownUnit.primer.grammar.length} grammar notes · {shownUnit.primer.words.length} words
+                          {p.lessons[`words-${shownUnit.id}`] ? " · ✓ words practiced" : ""}
+                        </span>
+                      </span>
+                      <span className="text-xl text-[var(--color-muted)]" aria-hidden>
+                        {openPrimer === shownUnit.id ? "▴" : "▾"}
+                      </span>
+                    </button>
+                  )}
+                  {openPrimer === shownUnit.id && shownUnit.primer && <PrimerPanel unit={shownUnit} speech={speech} onPractice={() => startWords(shownUnit)} />}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {shownUnit.lessons.map((lesson, li) => {
+                      const locked = !lockOf(shownUnit).open;
+                      const done = p.lessons[lesson.id];
+                      const isNext = nextLesson?.lesson.id === lesson.id;
                       return (
-                        <div key={b} className="flex-1 flex flex-col items-center gap-1">
-                          <span className="text-xs tabular-nums">{n}</span>
-                          <div className="w-full rounded-t bg-[var(--color-accent)]" style={{ height: `${(n / max) * 64}px`, opacity: 0.35 + (b / E.MAX_BOX) * 0.65 }} />
+                        <div
+                          key={lesson.id}
+                          className={`min-w-0 rounded-[24px] bg-white text-[var(--color-ink)] p-5 md:p-6 flex flex-col shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] ${isNext ? "ring-4 ring-[#fde68a]" : ""} ${locked ? "opacity-70" : ""}`}
+                        >
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="w-10 h-10 rounded-xl text-white font-bold flex items-center justify-center shrink-0" style={{ background: stageGradient(shownUnit) }}>
+                              {done ? "✓" : li + 1}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <h3 className="text-lg font-bold leading-tight">{lesson.en}</h3>
+                              <p className="text-sm text-[var(--color-muted)] italic truncate" lang="nb">
+                                {lesson.title}
+                              </p>
+                            </div>
+                            {done ? (
+                              <span className="rounded-full bg-[#e3f4ec] text-[#11694d] text-xs font-semibold px-2.5 py-1 whitespace-nowrap">{Math.round(done.best * 100)}%</span>
+                            ) : isNext ? (
+                              <span className="rounded-full bg-[#fef3c7] text-[#92400e] text-xs font-semibold px-2.5 py-1 whitespace-nowrap">Up next</span>
+                            ) : null}
+                          </div>
+                          <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-4 flex-1 line-clamp-2">{lesson.tip}</p>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="text-xs text-[var(--color-muted)]">{lesson.cards.length} phrases</span>
+                            <button
+                              type="button"
+                              onClick={() => startLesson(shownUnit, lesson)}
+                              disabled={locked}
+                              data-lesson={lesson.id}
+                              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-transform disabled:cursor-not-allowed ${locked ? "bg-[#eeeaf7] text-[var(--color-muted)]" : done && !isNext ? "bg-[#eeeaf7] text-[#1b1466] hover:scale-105" : "text-white shadow-md hover:scale-105"}`}
+                              style={!locked && (!done || isNext) ? { background: stageGradient(shownUnit) } : undefined}
+                            >
+                              {locked ? "🔒 Locked" : done ? "Practice again" : "Start →"}
+                            </button>
+                          </div>
                         </div>
                       );
                     })}
                   </div>
-                  <div className="flex gap-1 mt-1">
-                    {E.INTERVALS.map((d, b) => (
-                      <span key={b} className="flex-1 text-center font-mono text-[10px] text-[var(--color-muted)]">
-                        {b === 0 ? "new" : `${d}d`}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               )}
-            </div>
-          )}
 
-          {tab === "talk" && (
-            <TutorChat speech={speech} stage={stageReached} isOpen={(id) => lockOf(UNITS.find((u) => u.id === id)!).open} />
-          )}
+              {/* ---------- review ---------- */}
+              {tab === "review" && (
+                <Panel>
+                  <div className="max-w-2xl">
+                    <h2 className="text-2xl font-bold mb-2">Repetisjon</h2>
+                    <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-6">
+                      Every phrase you learn goes into spaced repetition. Get it right and it comes back later: 1 day, then 3, 7, 16, 35, 90. Get it
+                      wrong and it starts over. A few minutes a day here moves more into long-term memory than any lesson.
+                    </p>
+                    {!learned.length ? (
+                      <p className="text-[var(--color-muted)]">Start a lesson first. Its phrases will show up here.</p>
+                    ) : due.length ? (
+                      <button
+                        type="button"
+                        onClick={() => startReview(reviewBatch(due), "Review")}
+                        className="px-6 py-3 rounded-full text-white font-semibold shadow-md hover:scale-105 transition-transform"
+                        style={{ background: AURORA_BUTTON }}
+                        data-testid="start-review"
+                      >
+                        Review {Math.min(due.length, 12)} of {due.length} due →
+                      </button>
+                    ) : (
+                      <div className="space-y-4">
+                        <p>
+                          All caught up. 🎉{" "}
+                          {Number.isFinite(nextDue) && (
+                            <span className="text-[var(--color-muted)]">
+                              Next review: {new Date(nextDue).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}.
+                            </span>
+                          )}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => startReview(weakest, "Weak spots")}
+                          className="px-6 py-3 rounded-full bg-[#eeeaf7] text-[#1b1466] font-semibold hover:scale-105 transition-transform"
+                        >
+                          Practice my weak spots anyway
+                        </button>
+                      </div>
+                    )}
+                    {learned.length > 0 && (
+                      <div className="mt-10">
+                        <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-3">Memory strength</p>
+                        <div className="flex gap-1.5 items-end h-28">
+                          {E.INTERVALS.map((_, b) => {
+                            const n = learned.filter((k) => p.cards[k].box === b).length;
+                            const max = Math.max(1, ...E.INTERVALS.map((__, bb) => learned.filter((k) => p.cards[k].box === bb).length));
+                            return (
+                              <div key={b} className="flex-1 flex flex-col items-center gap-1">
+                                <span className="text-xs tabular-nums">{n}</span>
+                                <div className="w-full rounded-t-lg" style={{ height: `${Math.max(4, (n / max) * 72)}px`, background: AURORA_BUTTON, opacity: 0.35 + (b / E.MAX_BOX) * 0.65 }} />
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="flex gap-1.5 mt-1">
+                          {E.INTERVALS.map((d, b) => (
+                            <span key={b} className="flex-1 text-center font-mono text-[10px] text-[var(--color-muted)]">
+                              {b === 0 ? "new" : `${d}d`}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </Panel>
+              )}
 
-          {tab === "phrasebook" && <Phrasebook speech={speech} />}
+              {tab === "talk" && (
+                <Panel>
+                  <TutorChat speech={speech} stage={stageReached} isOpen={(id) => lockOf(UNITS.find((u) => u.id === id)!).open} />
+                </Panel>
+              )}
 
-          {loaded && p.xp > 0 && (
-            <div className="mt-16 flex justify-between items-center text-xs text-[var(--color-muted)]">
-              <span>
-                {p.xp} XP · progress is saved in this browser
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  if (confirm("Reset all progress? This can't be undone.")) update(() => E.emptyProgress());
-                }}
-                className="underline hover:text-[var(--color-ink)]"
-              >
-                Reset progress
-              </button>
-            </div>
+              {tab === "phrasebook" && (
+                <Panel>
+                  <Phrasebook speech={speech} />
+                </Panel>
+              )}
+
+              {loaded && p.xp > 0 && (
+                <div className="mt-10 flex justify-between items-center text-xs text-white/60">
+                  <span>⭐ {p.xp} XP · progress is saved in this browser</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (confirm("Reset all progress? This can't be undone.")) update(() => E.emptyProgress());
+                    }}
+                    className="underline hover:text-white"
+                  >
+                    Reset progress
+                  </button>
+                </div>
+              )}
+            </>
           )}
-        </>
-      )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -200,9 +200,9 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
             onChange={(e) => setPassInput(e.target.value)}
             placeholder="Passcode"
             aria-label="Tutor passcode"
-            className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-line-strong)] bg-white outline-none focus:border-[var(--color-ink)]"
+            className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-[var(--color-line-strong)] bg-white outline-none focus:border-[var(--color-ink)]"
           />
-          <button type="submit" className="px-5 py-3 rounded-xl bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]">
+          <button type="submit" className="shrink-0 px-5 py-3 rounded-xl bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]">
             Unlock
           </button>
         </form>
