@@ -2,7 +2,8 @@
  * Course content for the Norwegian tutor. Bokmål, Oslo-ish spoken norm.
  *
  * The order is the curriculum: grammar first, then common sayings, conversation, deeper
- * conversation and vocabulary, slang, and business Norwegian.
+ * conversation and vocabulary, Northern Norwegian dialect (locked until the basics are done),
+ * slang, and business Norwegian.
  *
  * Every card's `no` string must be unique across the whole course: it is the key the
  * spaced-repetition store uses. `alt` lists other Norwegian answers accepted when typing.
@@ -17,6 +18,8 @@ export type Card = {
   note?: string;
   alt?: string[];
   level?: Level;
+  /** For dialect cards: the standard Bokmål version. Shown alongside, and accepted when speaking. */
+  std?: string;
   /** For dialogue cards: what the other person says. The card itself is your reply. */
   cue?: string;
   cueEn?: string;
@@ -37,6 +40,8 @@ export type Unit = {
   en: string;
   /** Where the unit sits in the progression, e.g. "Stage 1 · Grammar". */
   stage: string;
+  /** Units whose lessons must all be finished before this one opens. */
+  requires?: string[];
   blurb: string;
   lessons: Lesson[];
 };
@@ -90,6 +95,25 @@ export const UNITS: Unit[] = [
         ],
       },
       {
+        id: "bestemt",
+        title: "Middag eller middagen?",
+        en: "When nouns take 'the' (-en)",
+        tip:
+          "Norwegian uses the 'the' form and the bare noun in different places than English. Bare noun, no ending: meals and activities in general (vi spiser middag, jeg spiller gitar), jobs and roles (hun er lærer, no 'en'), things you just have or don't (har du bil?), and things in general (jeg liker kaffe). The 'the' form (-en/-a/-et): one specific thing you both know about (middagen er klar = this dinner), things you use as routine (jeg tar bussen), and many big general ideas where English has no 'the' (livet, naturen, været).",
+        cards: [
+          { no: "Vi spiser middag klokka fem.", en: "We eat dinner at five.", alt: ["Vi spiser middag klokken fem."], note: "Middag as an activity: no ending." },
+          { no: "Middagen er klar!", en: "Dinner's ready!", note: "This particular dinner on the table: middagen." },
+          { no: "Hun er lærer.", en: "She's a teacher.", note: "No 'en' with jobs and roles: hun er lærer, han er student." },
+          { no: "Jeg liker kaffe.", en: "I like coffee (in general).", note: "Coffee in general: bare noun." },
+          { no: "Kaffen er kald.", en: "The coffee is cold.", note: "This cup of coffee: kaffen." },
+          { no: "Har du bil?", en: "Do you have a car?", note: "Having or not having something you'd normally have one of: no 'en'." },
+          { no: "Jeg tar bussen til jobb.", en: "I take the bus to work.", note: "Routine transport takes 'the': ta bussen, ta toget." },
+          { no: "Jeg spiller gitar.", en: "I play guitar." },
+          { no: "Livet er godt.", en: "Life is good.", note: "Big general ideas often take 'the' in Norwegian: livet, naturen, været." },
+          { no: "Naturen i Norge er fantastisk.", en: "Nature in Norway is amazing." },
+        ],
+      },
+      {
         id: "adjektiv",
         title: "Stor, stort, store",
         en: "Adjectives that agree",
@@ -106,6 +130,45 @@ export const UNITS: Unit[] = [
           { no: "små barn", en: "small children" },
           { no: "Maten er god.", en: "The food is good." },
           { no: "Det smaker godt.", en: "It tastes good.", note: "With a verb, 'good' takes -t (godt). Like English -ly." },
+        ],
+      },
+      {
+        id: "pekeord",
+        title: "Den, det, de – denne, dette, disse",
+        en: "It, they, this, that",
+        tip:
+          "'It' depends on the noun: den for en/ei-words (bilen → den), det for et-words (huset → det). Det is also the empty 'it' in 'det regner' and 'det er'. De means 'they' and is pronounced 'di'; the object form is dem ('them'). For 'this', use denne (en/ei), dette (et), disse (plural), with the noun in its 'the' form: denne bilen, dette huset, disse barna. For 'that', use den/det/de plus the 'the' form: den bilen. One shortcut: when you introduce something, it's always 'dette er' or 'det er', whatever the noun.",
+        cards: [
+          { no: "Hvor er boka? Den ligger på bordet.", en: "Where's the book? It's on the table.", alt: ["Hvor er boken? Den ligger på bordet.", "Hvor er boka? Den er på bordet.", "Hvor er boken? Den er på bordet."], note: "Boka is an en/ei-word, so 'it' is den." },
+          { no: "Hvor er huset? Det ligger ved sjøen.", en: "Where's the house? It's by the sea.", alt: ["Hvor er huset? Det er ved sjøen."], note: "Huset is an et-word, so 'it' is det." },
+          { no: "Det er kaldt i dag.", en: "It's cold today.", note: "The empty 'it' for weather, time and situations is always det." },
+          { no: "De bor i Bergen.", en: "They live in Bergen.", note: "De = they, pronounced 'di'. Don't confuse it with det ('deh')." },
+          { no: "Jeg kjenner dem godt.", en: "I know them well.", note: "Dem = them (the object form of de)." },
+          { no: "denne bilen", en: "this car", alt: ["den her bilen"], note: "denne + the 'the' form of an en/ei-word." },
+          { no: "dette huset", en: "this house", note: "dette + the 'the' form of an et-word." },
+          { no: "disse barna", en: "these kids", note: "disse for anything plural." },
+          { no: "Jeg liker den jakka.", en: "I like that jacket.", alt: ["Jeg liker den jakken.", "Jeg liker den jakka der.", "Jeg liker den jakken der."], note: "'That' = den/det/de + the 'the' form." },
+          { no: "Dette er mormor.", en: "This is grandma.", note: "Introducing someone or something: always 'dette er', whatever the gender." },
+          { no: "Det er broren min.", en: "That's my brother.", note: "'Det er' = 'that's / it's', for people too." },
+        ],
+      },
+      {
+        id: "et-endelser",
+        title: "Når får ordet -et?",
+        en: "When does a word end in -et?",
+        tip:
+          "-et shows up in two different places. On a noun, -et means 'the' for et-words: et hus → huset, et barn → barnet (et eple → eplet: words ending in -e just add -t). On a verb, -et is the past tense of many regular verbs: jobbe → jobbet, snakke → snakket, and the perfect har jobbet. Other verbs take -te instead: spise → spiste, lese → leste, kjøre → kjørte. A rough guide: most verbs whose stem ends in two different consonants (jobbe, snakke, vaske) take -et; most with one consonant (spise, lese, kjøre) take -te. Double m/n/l also take -te (glemte, kjente, spilte), and so do tenkte, sendte and ringte, so learn those. In Oslo speech -et is often -a: snakka, jobba, vaska. Both are correct Bokmål. Adjectives with et-words take just -t, never -et: et godt år, huset er rødt.",
+        cards: [
+          { no: "Barnet sover.", en: "The child is sleeping.", note: "et barn → barnet. Noun + et = 'the'." },
+          { no: "Vannet er kaldt.", en: "The water is cold.", note: "et vann → vannet. And kald + t, because vannet is an et-word." },
+          { no: "Eplet er søtt.", en: "The apple is sweet.", note: "et eple ends in -e, so it just adds -t: eplet." },
+          { no: "Huset er rødt.", en: "The house is red.", note: "Adjectives get -t (not -et) with et-words." },
+          { no: "Jeg snakket med mamma i går.", en: "I talked to mom yesterday.", alt: ["Jeg snakka med mamma i går."], note: "snakke → snakket. Verb + et = past tense." },
+          { no: "Vi har jobbet hele dagen.", en: "We've worked all day.", alt: ["Vi har jobba hele dagen."], note: "har + jobbet: the perfect uses the same -et form." },
+          { no: "Hun vasket bilen.", en: "She washed the car.", alt: ["Hun vaska bilen."], note: "vaske → vasket (two consonants before -e: -et)." },
+          { no: "Jeg leste en bok.", en: "I read (past tense) a book.", note: "lese → leste (one consonant before -e: -te, not -et)." },
+          { no: "Han kjørte hjem.", en: "He drove home.", note: "kjøre → kjørte." },
+          { no: "Det var et godt år.", en: "It was a good year.", note: "god + t with an et-word: godt. Never 'godet'." },
         ],
       },
       {
@@ -143,9 +206,11 @@ export const UNITS: Unit[] = [
         title: "Verbet på plass nummer to",
         en: "The verb comes second",
         tip:
-          "The biggest giveaway of an American accent isn't the R. It's word order. In a main clause the verb is always the second element. Start with anything except the subject (a time, a place, 'derfor') and the subject moves behind the verb: 'I dag skal jeg', never 'I dag jeg skal'.",
+          "The biggest giveaway of an American accent isn't the R. It's word order. Think of a Norwegian sentence as slots: the verb that carries the tense ALWAYS sits in slot 2. Slot 1 can hold anything: the subject (Jeg | jobber), a time (I dag | jobber | jeg), a place, even an object (Fisk | spiser | jeg ikke). If the subject isn't in slot 1, it moves to just after the verb. That's why it's 'I dag skal jeg jobbe' and never 'I dag jeg skal'. English used to work this way too ('Here comes the bus' is a leftover).",
         cards: [
-          { no: "I dag skal jeg jobbe.", en: "Today I'm working.", note: "Time first, verb second, subject third. 'I dag jeg skal' is the classic English-speaker slip." },
+          { no: "I dag skal jeg jobbe.", en: "Today I'll be working.", note: "Slot 1: I dag. Slot 2: skal (the verb with the tense). Then jeg, then the rest. 'I dag jeg jobbe' has two slips: jeg is in the verb's slot, and jobbe is missing its -r. Either 'I dag skal jeg jobbe' (with skal, jobbe stays as is) or 'I dag jobber jeg'." },
+          { no: "I dag jobber jeg hjemme.", en: "Today I'm working from home.", note: "No skal, so the main verb itself takes slot 2, with its present-tense -r: jobber." },
+          { no: "Fisk spiser jeg ikke.", en: "Fish, I don't eat.", note: "Even an object can go in slot 1 for emphasis. The verb still comes second." },
           { no: "I morgen drar vi på hytta.", en: "Tomorrow we're going to the cabin.", alt: ["I morgen drar vi på hytten."] },
           { no: "Nå må vi gå.", en: "Now we have to go." },
           { no: "Etter middagen går vi en tur.", en: "After dinner we'll go for a walk.", alt: ["Etter middag går vi en tur."], note: "Present tense is normal for plans. No 'will' needed." },
@@ -164,7 +229,7 @@ export const UNITS: Unit[] = [
           { no: "Jeg liker ikke kaffe.", en: "I don't like coffee.", note: "No 'do'. Verb, then ikke." },
           { no: "Jeg har ikke sett den.", en: "I haven't seen it.", alt: ["Jeg har ikke sett det."], note: "With two verbs, ikke goes after the first one." },
           { no: "Vi skal ikke dra ennå.", en: "We're not leaving yet.", alt: ["Vi skal ikke dra enda."] },
-          { no: "Jeg vet at han ikke kommer.", en: "I know that he isn't coming.", note: "After 'at', ikke goes BEFORE the verb: at han ikke kommer." },
+          { no: "Jeg vet at han ikke kommer.", en: "I know that he isn't coming.", alt: ["Jeg vet han ikke kommer."], note: "'At' is just English 'that': I know THAT he isn't coming. English usually drops it, and Norwegian can too in speech ('Jeg vet han ikke kommer'). What matters is the order inside: subject, then ikke, then the verb: at han ikke kommer." },
           { no: "Hvis du ikke vil, er det greit.", en: "If you don't want to, that's fine.", note: "Two lessons in one: ikke before 'vil' inside the hvis-clause, and the main clause flips to 'er det'." },
           { no: "Jo!", en: "Yes! (to a negative question)", note: "'Kommer du ikke?' 'Jo!' Answering 'ja' to a negative question sounds confused. 'Jo' means 'yes, contrary to what you said'." },
           { no: "Kommer du ikke?", en: "Aren't you coming?" },
@@ -207,6 +272,28 @@ export const UNITS: Unit[] = [
         ],
       },
       {
+        id: "preposisjoner",
+        title: "På, i, til – og hjemme, hjem",
+        en: "Little place & time words",
+        tip:
+          "Prepositions don't map one-to-one from English, so learn them in phrases. 'I' is for inside and for cities, countries and months: i Oslo, i USA, i juli. 'På' is for work, shops, events, islands, languages and weekdays: på jobb, på butikken, på kino, på norsk, på mandag. 'Til' is the direction you're heading: til Oslo, til butikken. But with places that take 'på', the 'på' often stays even when you're going there: jeg skal på jobb, på kino, på hytta (til hytta works too). 'Hjemme' is where you are (at home); 'hjem' is where you're going (home). For time: 'om' is in the future (om en time = in an hour), and 'for … siden' is 'ago'.",
+        cards: [
+          { no: "Jeg er hjemme.", en: "I'm at home.", note: "Hjemme = at home (where you are)." },
+          { no: "Jeg går hjem nå.", en: "I'm heading home now (leaving now).", note: "Hjem = home (where you're going). No 'til' needed." },
+          { no: "Hun er på jobb.", en: "She's at work.", alt: ["Hun er på jobben."], note: "At work = på jobb. ('I jobb' means 'employed'.)" },
+          { no: "Familien min bor i Norge.", en: "My family lives in Norway.", note: "I + country or city." },
+          { no: "Jeg er på butikken.", en: "I'm at the store.", note: "På for shops, work, school and events." },
+          { no: "Jeg skal til butikken.", en: "I'm going to the store.", alt: ["Jeg skal på butikken."], note: "Til = to, the direction. After skal/må/vil plus a direction, 'go' can be left out." },
+          { no: "Jeg er på vei hjem.", en: "I'm on my way home." },
+          { no: "Vi er på vei til hytta.", en: "We're on our way to the cabin.", alt: ["Vi er på vei til hytten."] },
+          { no: "Kan du si det på norsk?", en: "Can you say it in Norwegian?", note: "Languages take på: på norsk, på engelsk. Not 'i norsk'." },
+          { no: "Vi ses på mandag.", en: "See you on Monday.", alt: ["Vi ses mandag."] },
+          { no: "Vi skal på kino i kveld.", en: "We're going to the movies tonight.", note: "På kino; i kveld = tonight." },
+          { no: "Jeg kommer om en time.", en: "I'll be there in an hour.", note: "Om = in, for future time. 'I en time' would mean for an hour." },
+          { no: "Jeg kom for to dager siden.", en: "I arrived two days ago.", note: "Ago = for … siden." },
+        ],
+      },
+      {
         id: "eie",
         title: "Min, din, sin",
         en: "My, your & 'sin'",
@@ -229,7 +316,7 @@ export const UNITS: Unit[] = [
         title: "Fordi, hvis, når",
         en: "Linking ideas",
         tip:
-          "Words like fordi (because), hvis (if), når (when), at (that), om (whether), mens (while) and selv om (even though) start a sub-clause. Inside it, the word order is subject, then 'ikke', then the verb. And when the sub-clause comes first, it counts as the first element, so the main clause starts with its verb: Hvis det regner, blir vi hjemme.",
+          "Words like at (that), fordi (because), hvis (if), når (when), om (whether), mens (while) and selv om (even though) start a sub-clause. 'At' is the one English speakers trip on: it's simply 'that' in 'I know that…', 'she says that…'. English usually leaves 'that' out; Norwegian usually keeps 'at', though it can be dropped in speech. Inside it, the word order is subject, then 'ikke', then the verb. And when the sub-clause comes first, it counts as the first element, so the main clause starts with its verb: Hvis det regner, blir vi hjemme.",
         cards: [
           { no: "Jeg kommer ikke fordi jeg er syk.", en: "I'm not coming because I'm sick." },
           { no: "Hvis det regner, blir vi hjemme.", en: "If it rains, we'll stay home.", note: "Sub-clause first → the main clause starts with its verb: blir vi." },
@@ -238,7 +325,9 @@ export const UNITS: Unit[] = [
           { no: "Hun sier at hun er trøtt.", en: "She says she's tired.", alt: ["Hun sier hun er trøtt."] },
           { no: "Mens jeg lagde mat, ringte mamma.", en: "While I was cooking, mom called.", alt: ["Mens jeg laget mat, ringte mamma."] },
           { no: "Selv om det er kaldt, går vi på tur.", en: "Even though it's cold, we're going hiking." },
-          { no: "Jeg tror at du har rett.", en: "I think you're right.", alt: ["Jeg tror du har rett."] },
+          { no: "Jeg tror at du har rett.", en: "I think you're right.", alt: ["Jeg tror du har rett."], note: "'At' = 'that' (I think that you're right). Often dropped in speech, just like in English." },
+          { no: "Jeg håper at du kommer.", en: "I hope you'll come.", alt: ["Jeg håper du kommer."], note: "Håper at… = hope that…. With 'at', the verb stays in the present: kommer." },
+          { no: "Det er synd at du må dra.", en: "It's a shame you have to leave.", alt: ["Det er synd du må dra."] },
         ],
       },
     ],
@@ -721,11 +810,74 @@ export const UNITS: Unit[] = [
     ],
   },
   {
+    id: "nordnorsk",
+    emoji: "🌌",
+    title: "Nordnorsk",
+    en: "Northern Norwegian",
+    stage: "Stage 5 · Dialect",
+    requires: ["grunnmur", "setninger", "uttrykk"],
+    blurb:
+      "Understanding and talking like people in Tromsø, Bodø and Lofoten. Dialects change from town to town, so this teaches the features most northerners share. Each phrase shows the standard Bokmål too. Unlocks once you've finished the grammar and sayings stages.",
+    lessons: [
+      {
+        id: "nord-ord",
+        title: "Æ og dæ",
+        en: "Pronouns & question words",
+        tip:
+          "The first thing you'll hear up north is the pronouns: jeg → æ, meg → mæ, deg → dæ, seg → sæ, hun → ho, dere → dokker, de/dem → dæm. Question words start with k: hva → ka, hvor → kor, hvem → kem, hvordan → kordan. 'Er' is often just 'e'. There's no official spelling, so people write it the way they say it, and spellings vary. Northerners also often skip verb-second in questions: Ka du sa? Kor du bor?",
+        cards: [
+          { no: "Æ e trøtt.", en: "I'm tired.", std: "Jeg er trøtt." },
+          { no: "Ka sa du?", en: "What did you say?", alt: ["Ka du sa?"], std: "Hva sa du?" },
+          { no: "Kor e du fra?", en: "Where are you from?", std: "Hvor er du fra?" },
+          { no: "Kem e det?", en: "Who is it?", std: "Hvem er det?" },
+          { no: "Kordan går det med dæ?", en: "How are you doing?", alt: ["Koss går det med dæ?"], std: "Hvordan går det med deg?" },
+          { no: "Ho e fra Tromsø.", en: "She's from Tromsø.", std: "Hun er fra Tromsø." },
+          { no: "Kor bor dokker?", en: "Where do you (all) live?", alt: ["Kor bor dåkker?"], std: "Hvor bor dere?" },
+          { no: "Dæm kommer i mårra.", en: "They're coming tomorrow.", alt: ["Dæm kommer imårra.", "Dæm kommer i morra."], std: "De kommer i morgen." },
+          { no: "Æ veit ikkje.", en: "I don't know.", std: "Jeg vet ikke.", note: "'Ikke' varies up north: ikkje and ikke are both common. (Itj is from Trøndelag.)" },
+        ],
+      },
+      {
+        id: "nord-verb",
+        title: "Å snakk nordnorsk",
+        en: "Verbs & sounds",
+        tip:
+          "Northern verbs drop endings. The infinitive loses its -e (å snakk, å spis, å kjør), and the present tense often loses its -r (æ snakke, du kjøre). You'll also hear 'softened' (palatalized) ll, nn, tt and dd sounds, strongest in Nordland and Troms, so 'kald' sounds closer to 'kaillj'. You don't need to produce that to be understood, but knowing it makes northerners much easier to follow.",
+        cards: [
+          { no: "Ska vi gå og spis?", en: "Shall we go and eat?", std: "Skal vi gå og spise?", note: "Infinitive without -e: spis, not spise." },
+          { no: "Æ snakke litt nordnorsk.", en: "I speak a little Northern Norwegian.", std: "Jeg snakker litt nordnorsk.", note: "Present tense without -r." },
+          { no: "Det e kaldt ute i dag.", en: "It's cold out today.", std: "Det er kaldt ute i dag." },
+          { no: "Æ måtte jobb lenge.", en: "I had to work for a long time.", std: "Jeg måtte jobbe lenge." },
+          { no: "Ska vi ta en tur på fjellet?", en: "Shall we go for a hike in the mountains?", std: "Skal vi ta en tur på fjellet?" },
+          { no: "Æ har vært på jobb heile dagen.", en: "I've been at work all day.", std: "Jeg har vært på jobb hele dagen.", note: "Hele → heile: northern dialects keep the old diphthong." },
+          { no: "Ta dæ en kaffe!", en: "Have a coffee!", std: "Ta deg en kaffe!" },
+          { no: "Det e godt å vær heime.", en: "It's good to be home.", std: "Det er godt å være hjemme." },
+        ],
+      },
+      {
+        id: "nord-kultur",
+        title: "Nordlys og mørketid",
+        en: "Northern expressions & life",
+        tip:
+          "Northerners are known for being direct and warm, and for swearing casually: 'faen' is almost punctuation up north, though it's still not grandma-safe everywhere. Life is shaped by the light: mørketida (the polar night) in winter, and the midnight sun in summer.",
+        cards: [
+          { no: "Dæven døtte!", en: "Well I'll be! / Wow!", level: "safe", note: "A mild, old-fashioned exclamation of surprise, heard across Norway and very much up north." },
+          { no: "mørketida", en: "the polar night (dark season)", alt: ["mørketiden"] },
+          { no: "midnattssola", en: "the midnight sun", alt: ["midnattssolen"] },
+          { no: "nordlyset", en: "the northern lights" },
+          { no: "fjæra", en: "the shore at low tide", alt: ["fjæren"] },
+          { no: "Det e ikkje så nøye.", en: "It's not that important.", std: "Det er ikke så nøye." },
+          { no: "Ka faen?", en: "What the hell?", std: "Hva faen?", level: "strong" },
+        ],
+      },
+    ],
+  },
+  {
     id: "slang",
     emoji: "🗣️",
     title: "Slang og småord",
     en: "Slang conversation",
-    stage: "Stage 5 · Slang",
+    stage: "Stage 6 · Slang",
     blurb:
       "What your cousins actually say: everyday slang, the little filler words, a real back-and-forth, Oslo street talk, and swear words, each marked by whether it's safe at the table.",
     lessons: [
@@ -832,7 +984,7 @@ export const UNITS: Unit[] = [
     emoji: "💼",
     title: "Norsk på jobben",
     en: "Business Norwegian",
-    stage: "Stage 6 · Business",
+    stage: "Stage 7 · Business",
     blurb:
       "Meetings, sales conversations and work email, plus how Norwegian work culture differs: flat, direct, consensus-driven, and on vacation for most of July.",
     lessons: [

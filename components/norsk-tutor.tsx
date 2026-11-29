@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
 import * as E from "./norsk/engine";
+import { TutorChat } from "./norsk/tutor-chat";
 
 const STORE_KEY = "norsk:v1";
 const PREF_SPEAK = "norsk:speak";
@@ -479,6 +480,11 @@ function Session({
             </div>
             <PlayButton speech={speech} text={card.no} />
             <p className="text-lg mt-4">{card.en}</p>
+            {card.std && (
+              <p className="text-sm mt-1 text-[var(--color-muted)]">
+                Bokmål: <span lang="nb">{card.std}</span>
+              </p>
+            )}
             {card.level && (
               <div className="mt-3">
                 <LevelBadge level={card.level} />
@@ -692,6 +698,11 @@ function Session({
                 </span>{" "}
                 = {card.en}
               </p>
+              {card.std && (
+                <p className="text-sm mt-1 text-[var(--color-ink-soft)]">
+                  Bokmål: <span lang="nb">{card.std}</span>
+                </p>
+              )}
               {card.note && <p className="text-sm mt-1 text-[var(--color-ink-soft)]">💡 {card.note}</p>}
               {item.retry < E.MAX_RETRIES && <p className="text-xs mt-2 text-[var(--color-muted)]">This one will come back before the end.</p>}
             </>
@@ -811,6 +822,11 @@ function Phrasebook({ speech }: { speech: Speech }) {
                       <LevelBadge level={c.level} />
                     </div>
                     <p className="text-sm text-[var(--color-muted)]">{c.en}</p>
+                    {c.std && (
+                      <p className="text-xs text-[var(--color-muted)] mt-1">
+                        Bokmål: <span lang="nb">{c.std}</span>
+                      </p>
+                    )}
                     {c.cue && (
                       <p className="text-xs text-[var(--color-muted)] mt-1">
                         Reply to: <span lang="nb">“{c.cue}”</span>
@@ -836,7 +852,7 @@ type View =
   | { kind: "session"; key: number; title: string; steps: E.Step[]; lessonId?: string; again: () => void }
   | { kind: "results"; summary: Summary; again: () => void };
 
-type Tab = "course" | "review" | "phrasebook";
+type Tab = "course" | "review" | "talk" | "phrasebook";
 
 export function NorskTutor() {
   const speech = useSpeech();
@@ -929,7 +945,13 @@ export function NorskTutor() {
     [update],
   );
 
-  const nextLesson = ALL_LESSONS.find(({ lesson }) => !p.lessons[lesson.id]);
+  /** Highest course stage with a finished lesson, so the tutor can pitch its language. */
+  const stageReached = Math.max(
+    1,
+    ...ALL_LESSONS.filter(({ lesson }) => p.lessons[lesson.id]).map(({ unit }) => Number(unit.stage.match(/\d/)?.[0] ?? 1)),
+  );
+  const lockOf = (u: Unit) => E.unitLock(u, UNITS, p.lessons);
+  const nextLesson = ALL_LESSONS.find(({ unit, lesson }) => !p.lessons[lesson.id] && lockOf(unit).open);
   const reviewBatch = (keys: string[]) =>
     [...keys].sort((a, b) => p.cards[a].box - p.cards[b].box || p.cards[a].due - p.cards[b].due).slice(0, 12);
 
@@ -986,40 +1008,46 @@ export function NorskTutor() {
           </div>
 
           {/* tabs */}
-          <div className="flex gap-1 mb-8 border-b border-[var(--color-line-strong)]" role="tablist">
+          <div className="flex mb-8 border-b border-[var(--color-line-strong)]" role="tablist">
             {(
               [
-                ["course", "Kurs · Course"],
-                ["review", `Repetisjon · Review${due.length ? ` (${due.length})` : ""}`],
-                ["phrasebook", "Parlør · Phrasebook"],
-              ] as [Tab, string][]
-            ).map(([t, label]) => (
+                ["course", "Kurs", "Course"],
+                ["review", "Repetisjon", `Review${due.length ? ` (${due.length})` : ""}`],
+                ["talk", "Samtale", "Talk"],
+                ["phrasebook", "Parlør", "Phrasebook"],
+              ] as [Tab, string, string][]
+            ).map(([t, no, en]) => (
               <button
                 key={t}
                 type="button"
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={`px-4 py-3 text-sm -mb-px border-b-2 transition-colors ${tab === t ? "border-[var(--color-ink)] font-medium" : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)]"}`}
+                className={`flex-1 md:flex-none min-w-0 px-1.5 md:px-5 py-2.5 -mb-px border-b-2 text-center transition-colors ${tab === t ? "border-[var(--color-ink)]" : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)]"}`}
               >
-                {label}
+                <span className={`block text-[13px] md:text-sm truncate ${tab === t ? "font-medium" : ""}`} lang="nb">
+                  {no}
+                </span>
+                <span className="block text-[11px] text-[var(--color-muted)] truncate">{en}</span>
               </button>
             ))}
           </div>
 
+          {(tab === "course" || tab === "review") && (
           <div className="flex flex-wrap items-center gap-3 -mt-4 mb-8 text-sm" data-testid="speak-setting">
-            {speech.canListen ? (
-              <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" checked={speakPref} onChange={toggleSpeak} className="accent-[var(--color-accent)] w-4 h-4" data-testid="speak-toggle" />
-                🎙️ Speaking exercises
-                <span className="text-[var(--color-muted)]">· you say the phrase out loud and the tutor checks it</span>
-              </label>
-            ) : (
-              <span className="text-[var(--color-muted)]">
-                🎙️ Speaking exercises need a browser with speech recognition: Chrome, Edge or Safari (not Firefox).
-              </span>
-            )}
-          </div>
+              {speech.canListen ? (
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" checked={speakPref} onChange={toggleSpeak} className="accent-[var(--color-accent)] w-4 h-4" data-testid="speak-toggle" />
+                  🎙️ Speaking exercises
+                  <span className="text-[var(--color-muted)]">· you say the phrase out loud and the tutor checks it</span>
+                </label>
+              ) : (
+                <span className="text-[var(--color-muted)]">
+                  🎙️ Speaking exercises need a browser with speech recognition: Chrome, Edge or Safari (not Firefox).
+                </span>
+              )}
+            </div>
+          )}
 
           {tab === "course" && (
             <div>
@@ -1055,9 +1083,15 @@ export function NorskTutor() {
                         {unit.title}
                       </h2>
                       <p className="text-sm text-[var(--color-muted)] mt-2 max-w-2xl leading-relaxed">{unit.blurb}</p>
+                      {!lockOf(unit).open && (
+                        <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[var(--color-cream)] border border-[var(--color-line-strong)] px-3 py-2 text-sm" data-testid="locked">
+                          🔒 Unlocks after {lockOf(unit).names.join(", ")}: {lockOf(unit).done} of {lockOf(unit).total} lessons done
+                        </p>
+                      )}
                     </div>
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className={`grid md:grid-cols-2 gap-4 ${lockOf(unit).open ? "" : "opacity-60"}`}>
                       {unit.lessons.map((lesson, li) => {
+                        const locked = !lockOf(unit).open;
                         const done = p.lessons[lesson.id];
                         const isNext = nextLesson?.lesson.id === lesson.id;
                         return (
@@ -1083,10 +1117,11 @@ export function NorskTutor() {
                             <button
                               type="button"
                               onClick={() => startLesson(unit, lesson)}
+                              disabled={locked}
                               data-lesson={lesson.id}
-                              className={`self-start px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${isNext || !done ? "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" : "border border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"}`}
+                              className={`self-start px-5 py-2.5 rounded-full text-sm font-medium transition-colors disabled:cursor-not-allowed ${locked ? "border border-[var(--color-line-strong)] text-[var(--color-muted)]" : isNext || !done ? "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" : "border border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"}`}
                             >
-                              {done ? "Practice again" : "Start lesson"}
+                              {locked ? "🔒 Locked" : done ? "Practice again" : "Start lesson"}
                             </button>
                           </div>
                         );
@@ -1159,6 +1194,10 @@ export function NorskTutor() {
                 </div>
               )}
             </div>
+          )}
+
+          {tab === "talk" && (
+            <TutorChat speech={speech} stage={stageReached} isOpen={(id) => lockOf(UNITS.find((u) => u.id === id)!).open} />
           )}
 
           {tab === "phrasebook" && <Phrasebook speech={speech} />}

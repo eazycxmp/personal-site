@@ -2,7 +2,7 @@
  * Pure logic for the Norwegian tutor: answer checking, session building and spaced repetition.
  * No React and no browser APIs, so it can be tested in Node.
  */
-import type { Card, Lesson } from "./content";
+import type { Card, Lesson, Unit } from "./content";
 
 /* ---------- answer checking ---------- */
 
@@ -53,9 +53,17 @@ export type Verdict =
   | { kind: "typo"; matched: string }
   | { kind: "wrong"; matched: string };
 
-/** Every Norwegian answer accepted for a card. */
+/** Every Norwegian answer accepted for a card when typing. */
 export function accepted(card: Card): string[] {
   return [card.no, ...(card.alt ?? [])];
+}
+
+/**
+ * Answers accepted when speaking: for dialect cards also the standard Bokmål, because speech
+ * recognition writes what it hears in standard spelling ("æ e" comes back as "jeg er").
+ */
+export function spokenAccepted(card: Card): string[] {
+  return card.std ? [...accepted(card), card.std] : accepted(card);
 }
 
 export function checkTyped(input: string, card: Card): Verdict {
@@ -96,7 +104,7 @@ function normalizeSpoken(s: string): string {
 export function spokenScore(heard: string | string[], card: Card): number {
   const guesses = (Array.isArray(heard) ? heard : [heard]).map(normalizeSpoken);
   let best = 0;
-  for (const a of accepted(card)) {
+  for (const a of spokenAccepted(card)) {
     const n = normalizeSpoken(a);
     for (const h of guesses) {
       const len = Math.max(n.length, h.length) || 1;
@@ -113,7 +121,7 @@ export function spokenScore(heard: string | string[], card: Card): number {
 export function wordOrderSlip(heard: string | string[], card: Card): boolean {
   const bag = (s: string) => normalizeSpoken(s).split(" ").sort().join(" ");
   return (Array.isArray(heard) ? heard : [heard]).some((h) =>
-    accepted(card).some((a) => normalizeSpoken(h) !== normalizeSpoken(a) && bag(h) === bag(a)),
+    spokenAccepted(card).some((a) => normalizeSpoken(h) !== normalizeSpoken(a) && bag(h) === bag(a)),
   );
 }
 
@@ -368,4 +376,14 @@ export function parseProgress(raw: string | null): Progress {
   } catch {
     return emptyProgress();
   }
+}
+
+/* ---------- unlocking ---------- */
+
+/** Whether a unit is open, and how far along its prerequisites are. Units without `requires` are always open. */
+export function unitLock(unit: Unit, units: Unit[], lessonsDone: Record<string, unknown>): { open: boolean; done: number; total: number; names: string[] } {
+  const reqs = units.filter((u) => unit.requires?.includes(u.id));
+  const lessons = reqs.flatMap((u) => u.lessons);
+  const done = lessons.filter((l) => lessonsDone[l.id]).length;
+  return { open: done === lessons.length, done, total: lessons.length, names: reqs.map((u) => u.en) };
 }
