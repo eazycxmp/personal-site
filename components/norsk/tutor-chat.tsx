@@ -105,7 +105,7 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
   const send = async (textArg?: string) => {
     const text = (textArg ?? input).trim();
     if (!text || busy || !scenario || !pass) return;
-    if (text.length > MAX_CHARS) return setError(ERROR_TEXT.too_long);
+    if (text.length > (scenario.maxChars ?? MAX_CHARS)) return setError(`That message is too long (max ${scenario.maxChars ?? MAX_CHARS} characters).`);
     const userIdx = msgs.length;
     const next: Msg[] = [...msgs, { role: "user", text }];
     setMsgs(next);
@@ -400,15 +400,15 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
+            if (e.key === "Enter" && !e.shiftKey && !scenario.maxChars) {
               e.preventDefault();
               send();
             }
           }}
-          rows={2}
+          rows={scenario.maxChars ? 10 : 2}
           lang="nb"
-          maxLength={MAX_CHARS}
-          placeholder="Skriv på norsk… (or English if you're stuck)"
+          maxLength={scenario.maxChars ?? MAX_CHARS}
+          placeholder={scenario.maxChars ? "Skriv teksten din her…" : "Skriv på norsk… (or English if you're stuck)"}
           aria-label="Your message"
           className="w-full px-4 py-3 rounded-xl border-2 border-[var(--color-line-strong)] focus:border-[var(--color-ink)] outline-none bg-white resize-none"
         />

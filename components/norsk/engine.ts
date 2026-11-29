@@ -120,9 +120,11 @@ export function spokenScore(heard: string | string[], card: Card): number {
  */
 export function wordOrderSlip(heard: string | string[], card: Card): boolean {
   const bag = (s: string) => normalizeSpoken(s).split(" ").sort().join(" ");
-  return (Array.isArray(heard) ? heard : [heard]).some((h) =>
-    spokenAccepted(card).some((a) => normalizeSpoken(h) !== normalizeSpoken(a) && bag(h) === bag(a)),
-  );
+  const answers = spokenAccepted(card).map(normalizeSpoken);
+  const guesses = (Array.isArray(heard) ? heard : [heard]).map(normalizeSpoken);
+  // If any guess is an accepted answer (some cards accept two word orders), nothing is wrong.
+  if (guesses.some((h) => answers.includes(h))) return false;
+  return guesses.some((h) => answers.some((a) => bag(h) === bag(a)));
 }
 
 /** At or above this score a spoken answer counts as right. */
@@ -386,4 +388,40 @@ export function unitLock(unit: Unit, units: Unit[], lessonsDone: Record<string, 
   const lessons = reqs.flatMap((u) => u.lessons);
   const done = lessons.filter((l) => lessonsDone[l.id]).length;
   return { open: done === lessons.length, done, total: lessons.length, names: reqs.map((u) => u.en) };
+}
+
+/* ---------- sentence maps ---------- */
+
+export type MapRole = "S" | "V" | "N" | "C" | "K" | "X" | "R";
+export type MapChunk = { text: string; role: MapRole } | { sep: true };
+
+/** Parse "[S:Jeg] [V:vet] | [C:at] …" into chunks. Throws on anything malformed. */
+export function parseMap(map: string): MapChunk[] {
+  const out: MapChunk[] = [];
+  const re = /\s*(\||\[([SVNCKXR]):([^\]]+)\])/gy;
+  let m: RegExpExecArray | null;
+  let at = 0;
+  while ((m = re.exec(map))) {
+    out.push(m[1] === "|" ? { sep: true } : { text: m[3], role: m[2] as MapRole });
+    at = re.lastIndex;
+  }
+  if (map.slice(at).trim()) throw new Error(`bad sentence map near "${map.slice(at)}"`);
+  return out;
+}
+
+/* ---------- lesson briefing ---------- */
+
+/** Split a lesson tip into separate points, one sentence each, for the "before you start" screen. */
+export function tipPoints(tip: string): string[] {
+  return tip
+    .split(/(?<=[.!?])\s+(?=[A-ZÆØÅ'"(])/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+}
+
+/** Up to n example cards to show before a lesson: sentences with a structure map first, then the rest in order. */
+export function briefExamples(lesson: Lesson, n = 3): Card[] {
+  const mapped = lesson.cards.filter((c) => c.map);
+  const rest = lesson.cards.filter((c) => !c.map);
+  return [...mapped, ...rest].slice(0, n);
 }

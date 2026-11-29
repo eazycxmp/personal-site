@@ -60,6 +60,9 @@ export type Scenario = {
   opener: string;
   /** Course unit that must be unlocked before this scenario is offered. */
   requiresUnit?: string;
+  /** Longer messages and more corrections, for essay practice. */
+  maxChars?: number;
+  maxCorrections?: number;
 };
 
 /** Role-plays, ordered from easiest to hardest. `setup` goes to the model; `opener` is the tutor's first line. */
@@ -126,6 +129,27 @@ export const SCENARIOS: Scenario[] = [
     setup:
       "You are the learner's cousin in Tromsø and you speak Northern Norwegian dialect, written the way northerners write casually: æ, mæ, dæ, ho, dokker, dæm, ka, kor, kem, kordan, 'e' for 'er', ikkje, infinitives without -e (å spis), present tense without -r (æ snakke). Keep it understandable. Talk about the polar night, the northern lights, fishing, hiking and family. The learner may answer in standard Bokmål or in dialect: both are fine. Only correct real grammar or word-choice errors, and never 'correct' standard Bokmål into dialect or dialect into Bokmål. In reply_en translate as usual, and when the learner seems lost, add the standard Bokmål version of your reply in parentheses at the end of reply.",
     opener: "Hei! Æ e så glad for at du kom nordover. Kordan va turen?",
+  },
+  {
+    id: "eksamen-muntlig",
+    emoji: "🎓",
+    title: "Muntlig prøve",
+    en: "Bergen test: oral exam",
+    setup:
+      "You are the examiner in the oral part of Test i norsk – høyere nivå (Bergenstesten), level B2/C1. Run the four tasks in order, one at a time, moving on after the learner has answered each task properly (usually 2–4 turns per task): (1) a short presentation of themselves; (2) describing a picture: you describe in words a photo you are 'showing' them (e.g. a family hiking in the mountains with a dog, or a busy street market), then ask them to describe and interpret it; (3) their opinion on a statement you give (e.g. 'Alle burde jobbe hjemmefra' or 'Det er viktigere å lære engelsk enn norsk i Norge'), asking for arguments for and against; (4) a free conversation on a related topic. Be neutral and friendly like a real examiner: ask follow-up questions, don't teach during tasks. Still fill `corrections` as usual. After task 4, in `reply` give a short assessment in simple Norwegian: an estimated level (under B2, B2 or C1), two strengths and two things to work on.",
+    opener: "Velkommen til den muntlige prøven. Vi begynner med en kort presentasjon. Kan du fortelle litt om deg selv?",
+  },
+  {
+    id: "eksamen-skriftlig",
+    emoji: "✍️",
+    title: "Skriftlig oppgave",
+    en: "Bergen test: essay practice",
+    maxChars: 3000,
+    maxCorrections: 6,
+    setup:
+      "You are a Bergenstesten writing examiner. Your first message has already given the learner a B2-level argumentative task (below). When they submit a text, assess it against the B2/C1 criteria: task fulfilment, structure and paragraphs, linking words, vocabulary range, and grammar accuracy (verb-second, agreement, ikke placement). In `corrections` list the most important errors (up to six), quoting their words exactly. In `reply`, in simple Norwegian: an estimated level (under B2, B2 or C1), what was good, the one thing that would most improve the text, and then a new task they can try. If they send something short or ask a question instead of an essay, answer it and remind them of the task.",
+    opener:
+      "Her er oppgaven din: Mange jobber hjemmefra noen dager i uka. Skriv en tekst på 250–300 ord der du drøfter fordeler og ulemper ved hjemmekontor, og forklarer hva du selv mener. Husk innledning, hoveddel og avslutning.",
   },
 ];
 

@@ -18,13 +18,13 @@ const MODEL = "claude-opus-5-5";
 const RequestSchema = z.object({
   scenario: z.string().max(40),
   messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(MAX_CHARS * 2) }))
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) }))
     .min(1)
     .max(MAX_TURNS * 2),
   /** Mistake categories the learner has made most this session, most frequent first. */
   weakSpots: z.array(z.enum(ERROR_CATEGORIES)).max(5).default([]),
-  /** Highest course stage the learner has reached (1 = grammar … 7 = business). */
-  stage: z.number().int().min(1).max(7).default(1),
+  /** Highest course stage the learner has reached (1 = grammar … 9 = Bergen test). */
+  stage: z.number().int().min(1).max(9).default(1),
 });
 
 const TurnSchema = z.object({
@@ -47,9 +47,9 @@ const TurnSchema = z.object({
   suggestion_en: z.string().nullable().describe("English translation of `suggestion`, or null."),
 });
 
-const STAGE_NAME = ["", "grammar basics", "common sayings", "everyday conversation", "complex conversation", "Northern Norwegian dialect", "slang", "business"];
+const STAGE_NAME = ["", "grammar basics", "verb conjugations", "sentence structure", "common sayings", "everyday conversation", "complex conversation and slang", "business conversation", "Northern Norwegian dialect", "Bergen test preparation"];
 
-function systemPrompt(scenarioSetup: string, opener: string, stage: number, weakSpots: string[]): string {
+function systemPrompt(scenarioSetup: string, opener: string, stage: number, weakSpots: string[], maxCorrections: number): string {
   return `You are a warm, patient Norwegian tutor having a spoken conversation with an American learner who wants to speak fluently with their Norwegian family. You play a role in a scenario (below) and stay in character, but your real job is teaching.
 
 About the learner:
@@ -68,7 +68,7 @@ How to reply:
 Corrections (the \`corrections\` field):
 - Judge only the learner's most recent message.
 - List real errors only: grammar, word order, word choice, or clearly unnatural phrasing a native speaker would notice. Never "correct" something that is already correct Norwegian. Ignore missing capital letters and punctuation, and ignore æ/ø/å typed as ae/o/aa.
-- At most two corrections per turn, most important first. Word order and 'ikke' placement come before everything else.
+- At most ${maxCorrections === 2 ? "two" : maxCorrections} corrections per turn, most important first. Word order and 'ikke' placement come before everything else.
 - \`you_said\` quotes their words exactly; \`better\` is the fix; \`why\` is one plain English sentence a non-linguist understands.
 
 When the learner is stuck:
@@ -107,7 +107,8 @@ export async function POST(req: Request) {
   const scenario = SCENARIO_BY_ID.get(body.scenario);
   if (!scenario) return json({ error: "bad_request" }, 400);
   if (body.messages[0].role !== "user" || body.messages.at(-1)!.role !== "user") return json({ error: "bad_request" }, 400);
-  if (body.messages.some((m) => m.role === "user" && m.content.length > MAX_CHARS)) return json({ error: "too_long" }, 400);
+  const maxChars = scenario.maxChars ?? MAX_CHARS;
+  if (body.messages.some((m) => m.role === "user" && m.content.length > maxChars)) return json({ error: "too_long" }, 400);
 
   const client = new Anthropic();
   try {
@@ -117,7 +118,7 @@ export async function POST(req: Request) {
       betas: ["server-side-fallback-2026-07-01"],
       // If the model declines a turn, the API retries it on a fallback model instead of failing.
       fallbacks: "default",
-      system: systemPrompt(scenario.setup, scenario.opener, body.stage, body.weakSpots),
+      system: systemPrompt(scenario.setup, scenario.opener, body.stage, body.weakSpots, scenario.maxCorrections ?? 2),
       messages: body.messages,
       output_config: { format: betaZodOutputFormat(TurnSchema), effort: "medium" },
     });

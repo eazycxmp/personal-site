@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
+import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, wordCard, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
 import * as E from "./norsk/engine";
 import { TutorChat } from "./norsk/tutor-chat";
 
@@ -195,6 +195,81 @@ function LevelBadge({ level }: { level?: Level }) {
     <span className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${LEVEL_STYLE[level]}`}>
       {LEVEL_LABEL[level]}
     </span>
+  );
+}
+
+const ROLE: Record<E.MapRole, { label: string; cls: string }> = {
+  X: { label: "slot 1", cls: "bg-[#ddf3e8] text-[#11694d] border-[#9bd8bb]" },
+  S: { label: "subject", cls: "bg-[#dfe8ff] text-[#1d3f99] border-[#a9bff5]" },
+  V: { label: "verb", cls: "bg-[#ece6ff] text-[#4628B8] border-[#c4b5f5]" },
+  N: { label: "ikke", cls: "bg-[#fde2dc] text-[#9a2f12] border-[#f1b3a3]" },
+  C: { label: "linking word", cls: "bg-[#fbf1d9] text-[#7a5a10] border-[#e8cf8f]" },
+  K: { label: "joins · no slot", cls: "bg-white text-[#7a5a10] border-[#e8cf8f] border-dashed" },
+  R: { label: "rest", cls: "bg-[#f1efeb] text-[#555] border-[#ddd8cf]" },
+};
+
+/**
+ * A sentence broken into coloured, labelled chunks, so word order is something you can see.
+ * Main clauses get slot numbers (the first element is 1, the verb is 2); a sub-clause that opens
+ * the sentence is boxed as slot 1, since the whole clause fills it.
+ */
+export function SentenceMap({ map }: { map: string }) {
+  let chunks: E.MapChunk[];
+  try {
+    chunks = E.parseMap(map);
+  } catch {
+    return null;
+  }
+  // Split into clauses at the "|" separators.
+  const clauses: { text: string; role: E.MapRole }[][] = [[]];
+  for (const c of chunks) {
+    if ("sep" in c) clauses.push([]);
+    else clauses[clauses.length - 1].push(c);
+  }
+  const isSub = (cl: { role: E.MapRole }[]) => cl[0]?.role === "C";
+  const chip = (c: { text: string; role: E.MapRole }, label: string, k: number) => (
+    <span key={k} className="flex flex-col items-center gap-0.5">
+      <span className={`px-2 py-1 rounded-md border text-[15px] leading-tight ${ROLE[c.role].cls}`} lang="nb">
+        {c.text}
+      </span>
+      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--color-muted)] whitespace-nowrap">{label}</span>
+    </span>
+  );
+  return (
+    <div className="flex flex-wrap items-start gap-1.5 justify-center" data-testid="sentence-map" aria-label="Sentence structure">
+      {clauses.map((cl, ci) => {
+        const fronted = isSub(cl) && ci === 0 && clauses.length > 1 && !isSub(clauses[1]);
+        // In a main clause the first element is slot 1, and the finite verb is slot 2.
+        // After a fronted sub-clause, that sub-clause is slot 1, so the main clause opens on its verb.
+        const main = !isSub(cl);
+        const afterFronted = main && ci === 1 && isSub(clauses[0]);
+        // og/men/så at the start of a main clause sit outside the slots, so count from after them.
+        const lead = cl.findIndex((c) => c.role !== "K");
+        const labelled = cl.map((c, k) => {
+          let label = ROLE[c.role].label;
+          const pos = k - lead;
+          if (main && pos >= 0) {
+            if (afterFronted && pos === 0 && c.role === "V") label = "verb · 2";
+            else if (!afterFronted && pos === 0) label = `${label} · 1`;
+            else if (!afterFronted && pos === 1 && c.role === "V") label = "verb · 2";
+          }
+          return chip(c, label, k);
+        });
+        return (
+          <span key={ci} className="contents">
+            {ci > 0 && <span className="self-stretch w-px bg-[var(--color-line-strong)] mx-1.5" title="new clause" aria-label="new clause" />}
+            {fronted ? (
+              <span className="flex flex-col items-center gap-1 rounded-lg border border-dashed border-[#9bd8bb] px-1.5 pt-1.5 pb-1" data-testid="fronted">
+                <span className="flex flex-wrap gap-1.5 justify-center">{labelled}</span>
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[#11694d]">whole clause = slot 1</span>
+              </span>
+            ) : (
+              labelled
+            )}
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -479,6 +554,11 @@ function Session({
               </h2>
             </div>
             <PlayButton speech={speech} text={card.no} />
+            {card.map && (
+              <div className="mt-4">
+                <SentenceMap map={card.map} />
+              </div>
+            )}
             <p className="text-lg mt-4">{card.en}</p>
             {card.std && (
               <p className="text-sm mt-1 text-[var(--color-muted)]">
@@ -703,6 +783,11 @@ function Session({
                   Bokmål: <span lang="nb">{card.std}</span>
                 </p>
               )}
+              {card.map && (
+                <div className="mt-2 flex">
+                  <SentenceMap map={card.map} />
+                </div>
+              )}
               {card.note && <p className="text-sm mt-1 text-[var(--color-ink-soft)]">💡 {card.note}</p>}
               {item.retry < E.MAX_RETRIES && <p className="text-xs mt-2 text-[var(--color-muted)]">This one will come back before the end.</p>}
             </>
@@ -768,6 +853,149 @@ function Results({ s, speech, onHome, onAgain }: { s: Summary; speech: Speech; o
           Back to the course
         </button>
       </div>
+    </div>
+  );
+}
+
+/* ---------------- before a lesson: what's happening, examples, then exercises ---------------- */
+
+function Brief({ unit, lesson, speech, onStart, onBack }: { unit: Unit; lesson: Lesson; speech: Speech; onStart: () => void; onBack: () => void }) {
+  const points = E.tipPoints(lesson.tip);
+  const examples = E.briefExamples(lesson);
+  return (
+    <div className="max-w-2xl mx-auto" data-testid="brief">
+      <button type="button" onClick={onBack} className="text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] mb-5">
+        ← Back to the course
+      </button>
+      <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
+        {unit.stage} · {unit.en}
+      </p>
+      <h2 className="serif-display text-[32px] md:text-[40px] leading-tight mt-2">{lesson.en}</h2>
+      <p className="text-sm text-[var(--color-muted)] italic" lang="nb">
+        {lesson.title}
+      </p>
+
+      <div className="rounded-2xl border border-[var(--color-line-strong)] bg-white p-6 md:p-8 mt-6">
+        <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-4">What's happening</p>
+        <ol className="space-y-3" data-testid="brief-points">
+          {points.map((pt, k) => (
+            <li key={k} className="flex gap-3 text-[15px] leading-relaxed">
+              <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--color-cream)] text-xs font-mono flex items-center justify-center mt-0.5">{k + 1}</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mt-8 mb-4">Examples</p>
+        <ul className="space-y-3" data-testid="brief-examples">
+          {examples.map((c) => (
+            <li key={c.no} className="rounded-xl bg-[var(--color-cream)] px-4 py-3">
+              {c.cue && (
+                <p className="text-sm text-[var(--color-muted)] mb-1">
+                  They say: <span lang="nb">“{c.cue}”</span>
+                </p>
+              )}
+              <div className="flex items-center gap-3 flex-wrap">
+                <PlayButton speech={speech} text={c.no} />
+                <span lang="nb" className="font-medium">
+                  {c.no}
+                </span>
+                <span className="text-sm text-[var(--color-muted)]">{c.en}</span>
+              </div>
+              {c.map && (
+                <div className="mt-3 flex">
+                  <SentenceMap map={c.map} />
+                </div>
+              )}
+              {c.note && <p className="text-xs text-[var(--color-ink-soft)] mt-2">💡 {c.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-5 flex justify-end">
+        <button
+          type="button"
+          onClick={onStart}
+          data-testid="start-exercises"
+          className="px-7 py-3 rounded-full bg-[var(--color-ink)] text-white font-medium hover:bg-[var(--color-accent)]"
+        >
+          Start the exercises →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- primer: read this first ---------------- */
+
+function PrimerPanel({ unit, speech, onPractice }: { unit: Unit; speech: Speech; onPractice: () => void }) {
+  const pr = unit.primer!;
+  return (
+    <div className="rounded-xl border border-[var(--color-line-strong)] bg-white p-5 md:p-7 mb-5" data-testid="primer">
+      <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">{pr.intro}</p>
+      <div className="mt-6 space-y-6">
+        {pr.grammar.map((g) => (
+          <section key={g.title}>
+            <h4 className="font-medium mb-1.5">{g.title}</h4>
+            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">{g.body}</p>
+            {g.examples.length > 0 && (
+              <ul className="mt-3 space-y-3">
+                {g.examples.map((ex) => (
+                  <li key={ex.no} className="rounded-lg bg-[var(--color-cream)] px-4 py-3">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <PlayButton speech={speech} text={ex.no} />
+                      <span lang="nb" className="font-medium">
+                        {ex.no}
+                      </span>
+                      <span className="text-sm text-[var(--color-muted)]">{ex.en}</span>
+                    </div>
+                    {ex.map && (
+                      <div className="mt-3 flex">
+                        <SentenceMap map={ex.map} />
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+      <h4 className="font-medium mt-8 mb-2">Words for this unit</h4>
+      <ul className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]" data-testid="primer-words">
+        {pr.words.map((w) => (
+          <li key={w.no} className="py-2.5 flex items-start gap-3">
+            <div className="pt-0.5">
+              <PlayButton speech={speech} text={w.no} />
+            </div>
+            <div className="flex-1 min-w-0 grid sm:grid-cols-2 gap-x-4">
+              <span>
+                <span lang="nb" className="font-medium">
+                  {w.no}
+                </span>
+                {w.forms && (
+                  <span className="block text-xs text-[var(--color-muted)]" lang="nb">
+                    {w.forms}
+                  </span>
+                )}
+              </span>
+              <span className="text-sm text-[var(--color-ink-soft)]">
+                {w.en}
+                {w.note && <span className="block text-xs text-[var(--color-muted)]">{w.note}</span>}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={onPractice}
+        data-testid="practice-words"
+        className="mt-5 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]"
+      >
+        Practice these {pr.words.length} words
+      </button>
     </div>
   );
 }
@@ -849,6 +1077,7 @@ function Phrasebook({ speech }: { speech: Speech }) {
 
 type View =
   | { kind: "home" }
+  | { kind: "brief"; unit: Unit; lesson: Lesson; start: () => void }
   | { kind: "session"; key: number; title: string; steps: E.Step[]; lessonId?: string; again: () => void }
   | { kind: "results"; summary: Summary; again: () => void };
 
@@ -859,6 +1088,7 @@ export function NorskTutor() {
   const { p, update, loaded } = useProgress();
   const [view, setView] = useState<View>({ kind: "home" });
   const [tab, setTab] = useState<Tab>("course");
+  const [openPrimer, setOpenPrimer] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const top = useRef<HTMLDivElement>(null);
   const [speakPref, setSpeakPref] = useState(true);
@@ -897,6 +1127,22 @@ export function NorskTutor() {
     (unit: Unit, lesson: Lesson) => {
       const go = () => {
         const steps = E.lessonSteps(lesson, unitPools.get(unit.id)!, E.mulberry32((Math.random() * 2 ** 32) >>> 0), speakOn);
+        setView({ kind: "session", key: Date.now(), title: lesson.en, steps, lessonId: lesson.id, again: go });
+        scrollTop();
+      };
+      // Explain first, then the exercises. "Practice again" goes straight to the exercises.
+      setView({ kind: "brief", unit, lesson, start: go });
+      scrollTop();
+    },
+    [speakOn],
+  );
+
+  const startWords = useCallback(
+    (unit: Unit) => {
+      const cards = (unit.primer?.words ?? []).map(wordCard);
+      const lesson: Lesson = { id: `words-${unit.id}`, title: unit.title, en: `Words: ${unit.en}`, tip: "", cards };
+      const go = () => {
+        const steps = E.lessonSteps(lesson, E.poolsFrom(cards), E.mulberry32((Math.random() * 2 ** 32) >>> 0), speakOn);
         setView({ kind: "session", key: Date.now(), title: lesson.en, steps, lessonId: lesson.id, again: go });
         scrollTop();
       };
@@ -981,6 +1227,10 @@ export function NorskTutor() {
           onDone={(s) => onDone(s, view.again)}
           onQuit={() => setView({ kind: "home" })}
         />
+      )}
+
+      {view.kind === "brief" && (
+        <Brief unit={view.unit} lesson={view.lesson} speech={speech} onStart={view.start} onBack={() => setView({ kind: "home" })} />
       )}
 
       {view.kind === "results" && (
@@ -1089,6 +1339,21 @@ export function NorskTutor() {
                         </p>
                       )}
                     </div>
+                    {unit.primer && (
+                      <div className="mb-4">
+                        <button
+                          type="button"
+                          onClick={() => setOpenPrimer(openPrimer === unit.id ? null : unit.id)}
+                          aria-expanded={openPrimer === unit.id}
+                          data-primer={unit.id}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-line-strong)] bg-white text-sm hover:border-[var(--color-ink)]"
+                        >
+                          📖 {openPrimer === unit.id ? "Hide grammar & words" : "Read first: grammar & words"}
+                          {p.lessons[`words-${unit.id}`] && <span className="text-[var(--color-good)]">✓</span>}
+                        </button>
+                      </div>
+                    )}
+                    {openPrimer === unit.id && unit.primer && <PrimerPanel unit={unit} speech={speech} onPractice={() => startWords(unit)} />}
                     <div className={`grid md:grid-cols-2 gap-4 ${lockOf(unit).open ? "" : "opacity-60"}`}>
                       {unit.lessons.map((lesson, li) => {
                         const locked = !lockOf(unit).open;
@@ -1113,7 +1378,7 @@ export function NorskTutor() {
                             <p className="text-sm text-[var(--color-muted)] italic mb-3" lang="nb">
                               {lesson.title}
                             </p>
-                            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-5 flex-1">{lesson.tip}</p>
+                            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed mb-5 flex-1 line-clamp-3">{lesson.tip}</p>
                             <button
                               type="button"
                               onClick={() => startLesson(unit, lesson)}
