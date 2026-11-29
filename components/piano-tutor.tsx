@@ -10,6 +10,7 @@ import { noteName, parseMelody, parseNote, pcName, pitchClass, totalBeats, type 
 import { Staff } from "./piano/staff";
 import { KEYMAP, Keyboard, rangeFor } from "./piano/keyboard";
 import { SongMode } from "./piano/song-mode";
+import { JamMode } from "./piano/jam-mode";
 
 const STORE = "piano:v1";
 const AURORA =
@@ -317,7 +318,7 @@ export function PianoTutor() {
   const [p, setP] = useState<PE.PianoProgress>(PE.emptyPiano);
   const [loaded, setLoaded] = useState(false);
   const [view, setView] = useState<View>({ kind: "home" });
-  const [tab, setTab] = useState<"songs" | "course" | "free">("songs");
+  const [tab, setTab] = useState<"songs" | "jam" | "course" | "free">("songs");
   const [openUnit, setOpenUnit] = useState<string | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const listener = useRef<((p: Played) => void) | null>(null);
@@ -417,10 +418,11 @@ export function PianoTutor() {
           </div>
 
           {view.kind === "home" && (
-            <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-black/20 mb-6 max-w-xl" role="tablist">
+            <div className="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/20 mb-6 max-w-2xl" role="tablist">
               {(
                 [
                   ["songs", "🎮 Songs"],
+                  ["jam", "🎸 Jam"],
                   ["course", "🧭 Course"],
                   ["free", "🎶 Free play"],
                 ] as const
@@ -434,6 +436,7 @@ export function PianoTutor() {
 
           {/* ---------- songs: falling notes ---------- */}
           {view.kind === "home" && tab === "songs" && <SongMode input={input} mic={{ state: mic.state, hearing: mic.hearing, start: mic.start }} />}
+          {view.kind === "home" && tab === "jam" && <JamMode input={input} mic={{ state: mic.state, hearing: mic.hearing, start: mic.start }} />}
 
           {/* ---------- free play ---------- */}
           {view.kind === "home" && tab === "free" && (

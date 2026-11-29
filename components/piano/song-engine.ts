@@ -21,6 +21,8 @@ export type ChartNote = {
   bar: number;
   /** Chord label for left-hand notes. */
   chord?: string;
+  /** Written as a flat (B♭ rather than A♯): decides which finger a black key takes. */
+  flat?: boolean;
 };
 
 export type Chart = {
@@ -48,7 +50,9 @@ export function buildChart(song: Song, part: Part, section?: [number, number]): 
   const all: ChartNote[] = [];
   let beat = 0;
   for (const e of parseMelody(song.melody)) {
-    for (const midi of e.midis) all.push({ id: 0, midi, beat, beats: e.beats, hand: "R", bar: Math.floor(beat / bpb + 1e-9) + 1 });
+    e.midis.forEach((midi, j) =>
+      all.push({ id: 0, midi, beat, beats: e.beats, hand: "R", bar: Math.floor(beat / bpb + 1e-9) + 1, flat: /^[A-G](b|♭)/.test(e.spelled[j] ?? "") }),
+    );
     beat += e.beats;
   }
   const chords = parseChords(song.chords);
@@ -58,7 +62,9 @@ export function buildChart(song: Song, part: Part, section?: [number, number]): 
     const bar = Math.floor(c.beat / bpb + 1e-9) + 1;
     const midis = part === "bass" ? [c.info.midis[0]] : c.info.midis;
     // "bass" plays the root an octave below the chord voicing when that stays on the keyboard comfortably.
-    for (const midi of midis) lh.push({ id: 0, midi: part === "bass" && midi >= 48 ? midi - 12 : midi, beat: c.beat, beats: c.beats, hand: "L", bar, chord: c.info.label });
+    midis.forEach((midi, j) =>
+      lh.push({ id: 0, midi: part === "bass" && midi >= 48 ? midi - 12 : midi, beat: c.beat, beats: c.beats, hand: "L", bar, chord: c.info!.label, flat: c.info!.names[j].includes("♭") }),
+    );
   }
   const hands = partHands(part);
   const [from, to] = section ?? [1, Math.ceil(beat / bpb - 1e-9)];

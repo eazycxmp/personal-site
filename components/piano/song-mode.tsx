@@ -13,6 +13,7 @@ import * as SE from "./song-engine";
 import { isBlack, noteName, octaveOf, parseMelody, pcName, pitchClass, type Ev } from "./theory";
 import { parseChords } from "./songs";
 import { Staff } from "./staff";
+import { fingerChart, type Fingered } from "./fingering";
 
 export type SongInput = {
   subscribe: (fn: ((p: Played) => void) | null) => void;
@@ -219,6 +220,8 @@ type Run = {
   arrivedAt: number;
   popups: Popup[];
   fx: Map<number, number>;
+  /** Which finger plays each note (both your notes and the backing). */
+  fing: Map<number, Fingered>;
   missed: Set<number>;
   appNotes: { pc: number; from: number; to: number }[];
   pausedBeat: number;
@@ -245,6 +248,8 @@ type Hud = {
   abs: number;
   /** "R:beat" / "L:beat" → hit or missed, for colouring the sheet music. */
   marks: Record<string, "hit" | "miss">;
+  /** Where each hand sits now and which fingers are playing. */
+  hands: HandPose[];
 };
 
 function SongPlayer({
@@ -273,6 +278,7 @@ function SongPlayer({
   const [levelUp, setLevelUp] = useState<number | null>(null);
   const [memory, setMemory] = useState<SE.Memory>(firstStep.memory ?? "full");
   const [view3d, setView3d] = useState(true);
+  const [showHands, setShowHands] = useState(true);
   const [follow, setFollow] = useState(true);
   const [yourBpm, setYourBpm] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -303,8 +309,8 @@ function SongPlayer({
   phaseRef.current = phase;
   const stepDoneRef = useRef(stepDone);
   stepDoneRef.current = stepDone;
-  const opts = useRef({ metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow });
-  opts.current = { metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow };
+  const opts = useRef({ metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow, showHands });
+  opts.current = { metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow, showHands };
   const fullSong = section[0] === 1 && section[1] === bars;
 
   const doFlash = useCallback((m: number, kind: "ok" | "bad" | "on") => {
@@ -343,6 +349,7 @@ function SongPlayer({
         arrivedAt: 0,
         popups: [],
         fx: new Map(),
+        fing: fingerChart([...chart.notes, ...chart.backing]),
         missed: new Set(),
         appNotes: [],
         pausedBeat: 0,
@@ -671,7 +678,7 @@ function SongPlayer({
         r.beat = r.pausedBeat;
       }
 
-      draw(g, w, h, r, now, ph, { memory: r.mode === "watch" ? "full" : o.memory, three: o.view3d });
+      draw(g, w, h, r, now, ph, { memory: r.mode === "watch" ? "full" : o.memory, three: o.view3d, fingers: o.showHands });
 
       if (now - lastHud > 0.1) {
         lastHud = now;
@@ -694,6 +701,27 @@ function SongPlayer({
           hintsR: sounding.filter((n) => n.hand === "R").map((n) => n.midi),
           hintsL: sounding.filter((n) => n.hand === "L").map((n) => n.midi),
           abs: r.beat + (r.chart.firstBar - 1) * song.beatsPerBar,
+          hands: (() => {
+            const shown = r.mode === "watch" ? [...r.chart.notes, ...r.chart.backing] : r.chart.notes;
+            const out: HandPose[] = [];
+            for (const hand of ["L", "R"] as const) {
+              const ns = shown.filter((n) => n.hand === hand);
+              if (!ns.length) continue;
+              // the note sounding now, or the next one coming: the hand gets into place ahead of time
+              const cur = ns.find((n) => n.beat + n.beats > r.beat + 0.02) ?? ns[ns.length - 1];
+              const f = r.fing.get(cur.id);
+              if (!f) continue;
+              const playing = r.mode === "learn" ? pend.filter((n) => n.hand === hand) : ns.filter((n) => r.beat >= n.beat - 0.08 && r.beat < n.beat + n.beats - 0.05);
+              const nextUp = ns.filter((n) => Math.abs(n.beat - cur.beat) < 1e-9);
+              out.push({
+                hand,
+                at: f.at,
+                active: playing.map((n) => r.fing.get(n.id)?.finger ?? 0).filter(Boolean),
+                next: playing.length ? [] : nextUp.map((n) => r.fing.get(n.id)?.finger ?? 0).filter(Boolean),
+              });
+            }
+            return out;
+          })(),
           marks: (() => {
             const m: Record<string, "hit" | "miss"> = {};
             const off = (r.chart.firstBar - 1) * song.beatsPerBar;
@@ -867,6 +895,9 @@ function SongPlayer({
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={view3d} onChange={(e) => setView3d(e.target.checked)} className="accent-[#fb7185]" data-testid="view3d" /> 3D
           </label>
+          <label className="flex items-center gap-1.5" title="See-through hands over the keys: where each hand sits and which finger plays">
+            <input type="checkbox" checked={showHands} onChange={(e) => setShowHands(e.target.checked)} className="accent-[#fb7185]" data-testid="hands" /> Hands
+          </label>
           {mode === "learn" && (
             <label className="flex items-center gap-1.5" title="It listens to when you land each note and sets the tempo (and the metronome) to your pace">
               <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} className="accent-[#fb7185]" data-testid="follow" /> Metronome follows me
@@ -1030,7 +1061,10 @@ function SongPlayer({
             )}
           </div>
         )}
-        <Keyboard lo={lo} hi={hi} hints={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsR ?? [] : [])} alt={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsL ?? [] : [])} flash={flash} onTap={onTap} />
+        <div className="relative">
+          <Keyboard lo={lo} hi={hi} hints={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsR ?? [] : [])} alt={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsL ?? [] : [])} flash={flash} onTap={onTap} />
+          {showHands && (memory === "full" || memory === "names" || mode === "watch") && hud && <HandsOverlay lo={lo} hi={hi} poses={hud.hands} />}
+        </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
@@ -1091,6 +1125,86 @@ function SongPlayer({
           }}
         />
       )}
+    </div>
+  );
+}
+
+/* ================= see-through hands ================= */
+
+export type HandPose = { hand: "R" | "L"; at: number[]; active: number[]; next: number[] };
+
+/**
+ * Translucent hands over the keyboard: each finger sits over its key (fingertips on the keys,
+ * palm toward you), glides when the hand changes position, and lights up when it plays. The
+ * numbers are the piano finger numbers, 1 = thumb to 5 = pinky.
+ */
+function HandsOverlay({ lo, hi, poses }: { lo: number; hi: number; poses: HandPose[] }) {
+  const geom = useMemo(() => keyGeometry(lo, hi), [lo, hi]);
+  const whiteW = 1 / [...geom.values()].filter((k) => !k.black).length;
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" data-testid="hands-overlay" aria-hidden>
+      {poses.map((p) => {
+        const col = p.hand === "R" ? "251,113,133" : "56,189,248";
+        const xs = p.at.map((m) => {
+          const k = geom.get(m);
+          return k ? k.x + k.w / 2 : null;
+        });
+        const known = xs.filter((x): x is number => x != null);
+        if (!known.length) return null;
+        const left = Math.min(...known);
+        const right = Math.max(...known);
+        const fw = Math.max(whiteW * 0.58, 0.012);
+        return (
+          <div key={p.hand} data-hand={p.hand} data-fingers={p.at.join(",")}>
+            {/* palm, just below the fingers */}
+            <div
+              className="absolute rounded-[40%] transition-all duration-200 ease-out"
+              style={{
+                left: `${(left - fw * 0.9) * 100}%`,
+                width: `${(right - left + fw * 1.8) * 100}%`,
+                top: "84%",
+                height: "40%",
+                background: `rgba(${col},0.22)`,
+                border: `1.5px solid rgba(255,255,255,0.45)`,
+              }}
+            />
+            {p.at.map((m, k) => {
+              const x = xs[k];
+              if (x == null) return null;
+              const finger = k + 1;
+              const black = geom.get(m)?.black;
+              const on = p.active.includes(finger);
+              const soon = p.next.includes(finger);
+              const thumb = finger === 1;
+              const top = black ? (thumb ? 44 : 30) : thumb ? 66 : 52 + (finger === 5 ? 8 : finger === 3 ? -4 : 0);
+              return (
+                <div
+                  key={k}
+                  data-finger={finger}
+                  data-on={on ? "1" : "0"}
+                  className="absolute rounded-t-full rounded-b-[30%] transition-all duration-200 ease-out flex justify-center"
+                  style={{
+                    left: `${(x - fw / 2) * 100}%`,
+                    width: `${fw * 100}%`,
+                    top: `${top}%`,
+                    bottom: "-6%",
+                    background: on ? `rgba(${col},0.72)` : soon ? `rgba(${col},0.42)` : `rgba(${col},0.24)`,
+                    border: `1.5px solid rgba(255,255,255,${on ? 0.95 : 0.5})`,
+                    boxShadow: on ? `0 0 16px rgba(${col},0.9)` : "none",
+                  }}
+                >
+                  <span
+                    className="mt-1 rounded-full text-[10px] md:text-xs font-black leading-none flex items-center justify-center"
+                    style={{ width: 18, height: 18, background: on ? "#fff" : "rgba(26,11,36,0.75)", color: on ? "#1a0b24" : "#fff" }}
+                  >
+                    {finger}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -1288,7 +1402,7 @@ function quad(g: CanvasRenderingContext2D, pts: { x: number; y: number }[]) {
 
 const ZONE_HUES = [265, 200, 160, 45, 330, 220, 120]; // a hue per octave, so you can tell where you are on the keyboard
 
-function draw(g: CanvasRenderingContext2D, w: number, h: number, r: Run, now: number, phase: Phase, o: { memory: SE.Memory; three: boolean }) {
+function draw(g: CanvasRenderingContext2D, w: number, h: number, r: Run, now: number, phase: Phase, o: { memory: SE.Memory; three: boolean; fingers: boolean }) {
   if (!w || !h) return;
   const P = projector(w, h, o.three);
   const dOf = (beat: number) => ((beat - r.beat) * r.spb) / P.look;
@@ -1467,6 +1581,20 @@ function draw(g: CanvasRenderingContext2D, w: number, h: number, r: Run, now: nu
       g.fillStyle = missed ? "rgba(255,255,255,0.6)" : "#1a0b24";
       const name = pcName(n.midi);
       g.fillText(isBlack(n.midi) && nearW < 16 ? name.replace("♯", "#") : name, (c[0].x + c[1].x) / 2, c[0].y - 4);
+      // which finger: a small numbered dot above the letter
+      const fg = o.fingers ? r.fing.get(n.id) : undefined;
+      if (fg && len >= 30) {
+        const cx = (c[0].x + c[1].x) / 2;
+        const cy = c[0].y - 4 - fs - 7;
+        const rad = Math.max(6, fs * 0.62);
+        g.beginPath();
+        g.arc(cx, cy, rad, 0, Math.PI * 2);
+        g.fillStyle = "rgba(26,11,36,0.85)";
+        g.fill();
+        g.fillStyle = "#fff";
+        g.font = `800 ${Math.max(8, fs * 0.85)}px ui-sans-serif, system-ui, sans-serif`;
+        g.fillText(String(fg.finger), cx, cy + fs * 0.3);
+      }
     }
     g.restore();
   };

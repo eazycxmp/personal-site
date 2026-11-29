@@ -303,6 +303,126 @@ export const SONGS: Song[] = [
     tip: "The great chord-learning song: the right hand rolls each chord up and down (1 2 3 5 3 2), the left holds the root. Am C D F, Am C E E.",
   },
 
+  {
+    id: "susanna",
+    title: "Oh! Susanna",
+    by: "Stephen Foster, 1848",
+    level: 1,
+    key: "C major",
+    bpm: 108,
+    beatsPerBar: 4,
+    melody:
+      "R:3 C4:0.5 D4:0.5 E4 G4 G4:1.5 A4:0.5 G4 E4 C4:1.5 D4:0.5 E4 E4 D4 C4 D4:3 C4:0.5 D4:0.5 " +
+      "E4 G4 G4:1.5 A4:0.5 G4 E4 C4:1.5 D4:0.5 E4 E4 D4 D4 C4:4 " +
+      "F4 F4 A4:2 G4 G4 E4 C4 D4:3 C4:0.5 D4:0.5 E4 G4 G4:1.5 A4:0.5 G4 E4 C4:1.5 D4:0.5 E4 E4 D4 D4 C4:4",
+    chords: "-:4 C:4 C:4 C:4 G:4 C:4 C:4 G:4 C:4 F:4 C:4 G:4 C:4 C:4 G:4 C:4",
+    tip: "A banjo song that sits in one hand position: thumb on C. The chorus jumps up to F and A, so reach with fingers 4 and 5.",
+  },
+  {
+    id: "yankee",
+    title: "Yankee Doodle",
+    by: "Traditional American",
+    level: 1,
+    key: "C major",
+    bpm: 112,
+    beatsPerBar: 4,
+    melody: "C5 C5 D5 E5 C5 E5 D5 G4 C5 C5 D5 E5 C5:2 B4:2 C5 C5 D5 E5 F5 E5 D5 C5 B4 G4 A4 B4 C5:2 C5:2",
+    chords: "C:4 C:2 G:2 C:4 C:2 G:2 C:4 F:2 G:2 G:4 C:4",
+    tip: "Quick and bouncy, nearly all steps. Three chords: C, F and G, the I, IV and V of C major.",
+  },
+  {
+    id: "sailor",
+    title: "Drunken Sailor",
+    by: "Traditional sea shanty",
+    level: 1,
+    key: "D minor",
+    bpm: 112,
+    beatsPerBar: 4,
+    melody:
+      "A4 A4:0.5 A4:0.5 A4 A4:0.5 A4:0.5 A4 D4 F4 A4 G4 G4:0.5 G4:0.5 G4 G4:0.5 G4:0.5 G4 C4 E4 G4 " +
+      "A4 A4:0.5 A4:0.5 A4 A4:0.5 A4:0.5 A4 B4 C5 D5 C5 A4 G4 E4 D4:2 D4:2",
+    chords: "Dm:4 Dm:4 C:4 C:4 Dm:4 Dm:4 C:4 Dm:4",
+    tip: "Only two chords, Dm and C: the perfect first jam song. Stomp the beat; it's meant to be sung by a crowd.",
+  },
+  {
+    id: "camptown",
+    title: "Camptown Races",
+    by: "Stephen Foster, 1850",
+    level: 2,
+    key: "C major",
+    bpm: 116,
+    beatsPerBar: 4,
+    melody: "G4 G4 E4 G4 A4 G4 E4:2 E4:2 D4:2 E4:2 D4:2 G4 G4 E4 G4 A4 G4 E4:2 D4:2 E4 D4 C4:4",
+    chords: "C:4 C:4 C:2 G:2 C:2 G:2 C:4 C:4 G:4 C:4",
+    tip: "\"Doo-dah, doo-dah\": E to D and back. Keep the quarter notes even and bouncy.",
+  },
+  {
+    id: "silent-night",
+    title: "Silent Night",
+    by: "Franz Gruber, 1818",
+    level: 2,
+    key: "C major",
+    bpm: 132,
+    beatsPerBar: 6,
+    beatUnit: "eighth",
+    melody:
+      "G4:1.5 A4:0.5 G4 E4:3 G4:1.5 A4:0.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 " +
+      "A4:2 A4 C5:1.5 B4:0.5 A4 G4:1.5 A4:0.5 G4 E4:3 A4:2 A4 C5:1.5 B4:0.5 A4 G4:1.5 A4:0.5 G4 E4:3 " +
+      "D5:2 D5 F5:1.5 D5:0.5 B4 C5:3 E5:3 C5:1.5 G4:0.5 E4 G4:1.5 F4:0.5 D4 C4:6",
+    chords: "C:6 C:6 G7:6 C:6 F:6 C:6 F:6 C:6 G7:6 C:6 C:3 G7:3 C:6",
+    tip: "A gentle 6/8: feel two slow beats per bar, each split in three. Three chords: C, F and G7.",
+  },
+  {
+    id: "lullaby",
+    title: "Lullaby (Wiegenlied)",
+    by: "Johannes Brahms, 1868",
+    level: 2,
+    key: "C major",
+    bpm: 84,
+    beatsPerBar: 3,
+    melody: "R:2 E4:0.5 E4:0.5 G4:2 E4:0.5 E4:0.5 G4:2 E4:0.5 G4:0.5 C5 B4:1.5 A4:0.5 A4 G4 D4:0.5 E4:0.5 F4 D4 D4:0.5 E4:0.5 F4:2 D4:0.5 F4:0.5 B4:0.5 A4:0.5 G4 B4 C5:3",
+    chords: "-:3 C:3 C:3 F:3 C:2 G7:1 G7:3 G7:3 G7:3 C:3",
+    tip: "Soft and swaying in 3/4. The little two-note pickups (\"lul-la\") lead into each long note: let those ring.",
+  },
+  {
+    id: "mountain-king",
+    title: "In the Hall of the Mountain King",
+    by: "Edvard Grieg, 1875",
+    level: 3,
+    key: "A minor",
+    bpm: 112,
+    beatsPerBar: 4,
+    melody:
+      "A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5 D#5:0.5 B4:0.5 D#5 D5:0.5 Bb4:0.5 D5 " +
+      "A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:0.5 A5:0.5 G5:0.5 E5:0.5 C5:0.5 E5:0.5 G5:2 " +
+      "A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5 D#5:0.5 B4:0.5 D#5 D5:0.5 Bb4:0.5 D5 " +
+      "A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:0.5 A5:0.5 G5:0.5 E5:0.5 C5:0.5 E5:0.5 G5:2",
+    chords: "Am:4 B:2 Bb:2 Am:4 C:4 Am:4 B:2 Bb:2 Am:4 C:4",
+    tip: "Sneaky staccato eighth notes, climbing up the A minor scale. Then two surprise chords, B and B♭, slide down by a half step. Start slow and let the speed build, like Grieg does.",
+  },
+  {
+    id: "prelude-c",
+    title: "Prelude in C (opening)",
+    by: "J. S. Bach, Well-Tempered Clavier",
+    level: 3,
+    key: "C major",
+    bpm: 60,
+    beatsPerBar: 4,
+    melody: (() => {
+      // Each bar is one chord, broken: the left hand holds the low notes, the right hand rolls the top three, twice per half bar.
+      const tops = ["G4 C5 E5", "A4 D5 F5", "G4 D5 F5", "G4 C5 E5", "A4 E5 A5", "F#4 A4 D5", "G4 D5 G5", "E4 G4 C5"];
+      return tops
+        .map((t) => {
+          const [a, b, c] = t.split(" ");
+          const half = `R:0.5 ${a}:0.25 ${b}:0.25 ${c}:0.25 ${a}:0.25 ${b}:0.25 ${c}:0.25`;
+          return `${half} ${half}`;
+        })
+        .join(" ");
+    })(),
+    chords: "C:4 Dm7:4 G7:4 C:4 Am:4 D7:4 G:4 Cmaj7:4",
+    tip: "Every bar is just one chord, broken into a rolling pattern: the best chord study ever written. Hold the chord in your left hand, roll the top three notes with the right.",
+  },
+
   /* ---------- chord jams: famous progressions, original melodies made of chord tones ---------- */
   {
     id: "jam-four-chords",
