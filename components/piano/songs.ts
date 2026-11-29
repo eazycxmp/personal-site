@@ -22,6 +22,8 @@ export type Song = {
    * with an original melody built from the chord tones, so playing it teaches the chords.
    */
   jam?: string;
+  /** Goes on the "Fast & cool" shelf. */
+  fast?: boolean;
   melody: string;
   chords: string;
   /** A sentence of teaching for the song card and the report. */
@@ -386,6 +388,7 @@ export const SONGS: Song[] = [
   },
   {
     id: "mountain-king",
+    fast: true,
     title: "In the Hall of the Mountain King",
     by: "Edvard Grieg, 1875",
     level: 3,
@@ -421,6 +424,69 @@ export const SONGS: Song[] = [
     })(),
     chords: "C:4 Dm7:4 G7:4 C:4 Am:4 D7:4 G:4 Cmaj7:4",
     tip: "Every bar is just one chord, broken into a rolling pattern: the best chord study ever written. Hold the chord in your left hand, roll the top three notes with the right.",
+  },
+
+  /* ---------- fast & cool ---------- */
+  {
+    id: "korobeiniki",
+    title: "Korobeiniki (the Tetris tune)",
+    by: "Russian folk song, 1861",
+    fast: true,
+    level: 2,
+    key: "A minor",
+    bpm: 144,
+    beatsPerBar: 4,
+    melody:
+      "E5 B4:0.5 C5:0.5 D5 C5:0.5 B4:0.5 A4 A4:0.5 C5:0.5 E5 D5:0.5 C5:0.5 B4:1.5 C5:0.5 D5 E5 C5 A4 A4:2 " +
+      "D5:1.5 F5:0.5 A5 G5:0.5 F5:0.5 E5:1.5 C5:0.5 E5 D5:0.5 C5:0.5 B4 B4:0.5 C5:0.5 D5 E5 C5 A4 A4:2",
+    chords: "Am:4 Am:4 E:4 Am:4 Dm:4 C:4 E:4 Am:4",
+    tip: "Yes, the Tetris song: a 160-year-old Russian folk tune. It's all in one hand's reach around A4–A5. Start at 70% and let it build.",
+  },
+  {
+    id: "turkish-march",
+    title: "Turkish March (opening)",
+    by: "W. A. Mozart, Rondo alla Turca",
+    fast: true,
+    level: 3,
+    key: "E minor",
+    bpm: 112,
+    beatsPerBar: 2,
+    melody:
+      "R:1 F#4:0.25 E4:0.25 D#4:0.25 E4:0.25 G4 A4:0.25 G4:0.25 F#4:0.25 G4:0.25 B4 C5:0.25 B4:0.25 A#4:0.25 B4:0.25 " +
+      "F#5:0.25 E5:0.25 D#5:0.25 E5:0.25 F#5:0.25 E5:0.25 D#5:0.25 E5:0.25 G5:2 " +
+      "E5:0.5 G5:0.5 F#5:0.5 E5:0.5 D#5:0.5 E5:0.5 F#5:0.5 E5:0.5 D#5:0.5 E5:0.5 F#5:0.5 E5:0.5 D#5:0.5 C#5:0.5 B4 E5:2",
+    chords: "-:2 Em:2 Em:2 B7:2 Em:2 Em:2 B7:2 B7:2 B7:2 Em:2",
+    tip: "Mozart's famous one, moved to E minor so it fits the keyboard. Each little turn is four quick notes around one key (F♯ E D♯ E): fingers 3 2 1 2. Slow it right down first.",
+  },
+  {
+    id: "nachtmusik",
+    title: "Eine kleine Nachtmusik (opening)",
+    by: "W. A. Mozart",
+    fast: true,
+    level: 2,
+    key: "G major",
+    bpm: 132,
+    beatsPerBar: 4,
+    melody:
+      "G4 R:0.5 D4:0.5 G4 R:0.5 D4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:0.5 D5:2 C5 R:0.5 A4:0.5 C5 R:0.5 A4:0.5 C5:0.5 A4:0.5 F#4:0.5 A4:0.5 D4:2 " +
+      "G4 R:0.5 D4:0.5 G4 R:0.5 D4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:0.5 D5:2 C5 R:0.5 A4:0.5 C5 R:0.5 A4:0.5 C5:0.5 A4:0.5 F#4:0.5 A4:0.5 D4:2 G4:4",
+    chords: "G:4 G:4 D:4 D:4 G:4 G:4 D:4 D:4 G:4",
+    tip: "Short, punchy notes with little silences between: lift your finger off quickly. It's just a G chord, then a D chord, climbing up and down.",
+  },
+  {
+    id: "toccata",
+    title: "Toccata in D minor (opening)",
+    by: "J. S. Bach",
+    fast: true,
+    level: 3,
+    key: "D minor",
+    bpm: 60,
+    beatsPerBar: 4,
+    melody:
+      "A5:0.25 G5:0.25 A5:1.5 G5:0.25 F5:0.25 E5:0.25 D5:0.25 C#5 D5:2 R:2 " +
+      "A4:0.25 G4:0.25 A4:1.5 E4:0.5 F4:0.5 C#4 D4:2 R:2 D4+F4+A4:4",
+    chords: "Dm:2 A7:2 Dm:4 Dm:2 A7:2 Dm:4 Dm:4",
+    tip: "The most dramatic opening ever written. A quick flick (A G A), a pause, then a rush down to D. Play it big: hold every long note and let it ring.",
   },
 
   /* ---------- chord jams: famous progressions, original melodies made of chord tones ---------- */

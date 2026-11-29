@@ -56,15 +56,21 @@ const Stars = ({ n, size = "text-base" }: { n: number; size?: string }) => (
 export type MicCtl = { state: string; hearing: number | null; start: () => void };
 type Shelf = { key: string; title: string; blurb: string; songs: Song[] };
 const SHELVES: Shelf[] = [
-  { key: "l1", title: "Level 1 · First songs", blurb: "One hand position, mostly neighbouring keys, three or four chords.", songs: SONGS.filter((s) => s.level === 1 && !s.jam) },
+  { key: "l1", title: "Level 1 · First songs", blurb: "One hand position, mostly neighbouring keys, three or four chords.", songs: SONGS.filter((s) => s.level === 1 && !s.jam && !s.fast) },
+  {
+    key: "fast",
+    title: "⚡ Fast & cool",
+    blurb: "Quick runs and big drama: the Tetris tune, Mozart, Bach and Grieg. Learn them slowly, then crank the tempo past 100%.",
+    songs: SONGS.filter((s) => s.fast).sort((a, b) => a.level - b.level),
+  },
   {
     key: "jam",
     title: "Chord jams · the progressions behind the hits",
     blurb: "Each one is a famous chord progression with a melody made from the chords' own notes. Learn these and you can play along with thousands of songs, and jam over them.",
     songs: SONGS.filter((s) => s.jam).sort((a, b) => a.level - b.level),
   },
-  { key: "l2", title: "Level 2 · Moving around", blurb: "Pickups, minor keys, 3/4 and 6/8 time, broken chords and bigger jumps.", songs: SONGS.filter((s) => s.level === 2 && !s.jam) },
-  { key: "l3", title: "Level 3 · Real pieces", blurb: "Sharps, eighth-note runs and chord changes every two beats.", songs: SONGS.filter((s) => s.level === 3 && !s.jam) },
+  { key: "l2", title: "Level 2 · Moving around", blurb: "Pickups, minor keys, 3/4 and 6/8 time, broken chords and bigger jumps.", songs: SONGS.filter((s) => s.level === 2 && !s.jam && !s.fast) },
+  { key: "l3", title: "Level 3 · Real pieces", blurb: "Sharps, eighth-note runs and chord changes every two beats.", songs: SONGS.filter((s) => s.level === 3 && !s.jam && !s.fast) },
 ];
 /** The distinct chords in a song, in order of appearance: what you'll learn. */
 const chordList = (s: Song) => [...new Set(parseChords(s.chords).flatMap((c) => (c.info ? [c.info.label] : [])))];
@@ -517,7 +523,7 @@ function SongPlayer({
             if (opts.current.follow) {
               const est = SE.estimateTempo(r.clears.slice(-9));
               if (est) {
-                const target = Math.max(0.4, Math.min(1.2, 60 / (est * song.bpm)));
+                const target = Math.max(0.4, Math.min(1.5, 60 / (est * song.bpm)));
                 const cur = opts.current.speed;
                 setSpeed(Math.round((cur + (target - cur) * 0.5) * 100) / 100);
               }
@@ -578,7 +584,7 @@ function SongPlayer({
       }
       if (e.key === "Escape") return stop();
       if (e.key === "[") return setSpeed((v) => Math.max(0.4, Math.round((v - 0.05) * 100) / 100));
-      if (e.key === "]") return setSpeed((v) => Math.min(1.2, Math.round((v + 0.05) * 100) / 100));
+      if (e.key === "]") return setSpeed((v) => Math.min(1.5, Math.round((v + 0.05) * 100) / 100));
       if (e.key === "z") return setOctave((o) => Math.max(-3, o - 1));
       if (e.key === "x") return setOctave((o) => Math.min(2, o + 1));
       const m = KEYMAP[e.key.toLowerCase()];
@@ -873,8 +879,8 @@ function SongPlayer({
             <button type="button" aria-label="Slower" onClick={() => setSpeed((v) => Math.max(0.4, Math.round((v - 0.05) * 100) / 100))} className="w-7 h-7 rounded-full bg-white/15 font-bold" data-testid="slower">
               −
             </button>
-            <input type="range" min={40} max={120} step={5} value={Math.round(speed * 100)} onChange={(e) => setSpeed(Number(e.target.value) / 100)} className="w-24 accent-[#fb7185]" data-testid="speed" />
-            <button type="button" aria-label="Faster" onClick={() => setSpeed((v) => Math.min(1.2, Math.round((v + 0.05) * 100) / 100))} className="w-7 h-7 rounded-full bg-white/15 font-bold" data-testid="faster">
+            <input type="range" min={40} max={150} step={5} value={Math.round(speed * 100)} onChange={(e) => setSpeed(Number(e.target.value) / 100)} className="w-24 accent-[#fb7185]" data-testid="speed" />
+            <button type="button" aria-label="Faster" onClick={() => setSpeed((v) => Math.min(1.5, Math.round((v + 0.05) * 100) / 100))} className="w-7 h-7 rounded-full bg-white/15 font-bold" data-testid="faster">
               +
             </button>
             <span className="tabular-nums font-semibold" data-testid="tempo">
@@ -1735,7 +1741,7 @@ function ReportCard({
           </p>
           <button
             type="button"
-            onClick={() => onMode("play", undefined, Math.max(0.4, Math.min(1.2, Math.round((yourBpm / song.bpm) * 20) / 20)))}
+            onClick={() => onMode("play", undefined, Math.max(0.4, Math.min(1.5, Math.round((yourBpm / song.bpm) * 20) / 20)))}
             className="px-5 py-2.5 rounded-full text-white font-semibold shadow"
             style={{ background: "linear-gradient(135deg,#7c3aed,#f43f5e)" }}
             data-testid="play-at-my-tempo"
