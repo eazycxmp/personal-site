@@ -8,6 +8,13 @@ export const metadata = shareMetadata(SHARES["play"], "Play — Espen Campbell")
 /* Newest first. Release dates are when each game first shipped to /play (git history). */
 const GAMES = [
   {
+    slug: "piano",
+    title: "Piano",
+    tag: "Music · Tutor",
+    body: "A piano course from zero: find middle C, read music, keep rhythm, play both hands, scales, chords and real pieces. Turn on the mic and play a real piano: it hears every note and checks your timing against the metronome. Works with a MIDI keyboard or the on-screen keys too.",
+    released: "Nov 2026",
+  },
+  {
     slug: "norsk",
     title: "Norsk",
     tag: "Language · Tutor",

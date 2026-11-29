@@ -1428,7 +1428,7 @@ export function NorskTutor() {
                         <span className="text-lg md:text-xl font-semibold">{stage.split("·")[1]?.trim()}</span>
                         <span className="flex-1 h-px bg-white/20" />
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
                         {units.map((u) => {
                           const lock = lockOf(u);
                           const d = unitDone(u);
@@ -1535,7 +1535,7 @@ export function NorskTutor() {
                   )}
                   {openPrimer === shownUnit.id && shownUnit.primer && <PrimerPanel unit={shownUnit} speech={speech} onPractice={() => startWords(shownUnit)} />}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                     {shownUnit.lessons.map((lesson, li) => {
                       const locked = !lockOf(shownUnit).open;
                       const done = p.lessons[lesson.id];
