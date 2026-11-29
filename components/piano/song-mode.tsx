@@ -53,11 +53,20 @@ const Stars = ({ n, size = "text-base" }: { n: number; size?: string }) => (
 /* ================= library ================= */
 
 export type MicCtl = { state: string; hearing: number | null; start: () => void };
-const LEVELS: [1 | 2 | 3, string, string][] = [
-  [1, "Level 1 · First songs", "One hand position, mostly neighbouring keys, two or three chords."],
-  [2, "Level 2 · Moving around", "Pickups, rests, bigger jumps, a new key (G major) and 3/4 time."],
-  [3, "Level 3 · Real pieces", "Sharps, eighth-note runs and chord changes every two beats."],
+type Shelf = { key: string; title: string; blurb: string; songs: Song[] };
+const SHELVES: Shelf[] = [
+  { key: "l1", title: "Level 1 · First songs", blurb: "One hand position, mostly neighbouring keys, three or four chords.", songs: SONGS.filter((s) => s.level === 1 && !s.jam) },
+  {
+    key: "jam",
+    title: "Chord jams · the progressions behind the hits",
+    blurb: "Each one is a famous chord progression with a melody made from the chords' own notes. Learn these and you can play along with thousands of songs, and jam over them.",
+    songs: SONGS.filter((s) => s.jam).sort((a, b) => a.level - b.level),
+  },
+  { key: "l2", title: "Level 2 · Moving around", blurb: "Pickups, minor keys, 3/4 and 6/8 time, broken chords and bigger jumps.", songs: SONGS.filter((s) => s.level === 2 && !s.jam) },
+  { key: "l3", title: "Level 3 · Real pieces", blurb: "Sharps, eighth-note runs and chord changes every two beats.", songs: SONGS.filter((s) => s.level === 3 && !s.jam) },
 ];
+/** The distinct chords in a song, in order of appearance: what you'll learn. */
+const chordList = (s: Song) => [...new Set(parseChords(s.chords).flatMap((c) => (c.info ? [c.info.label] : [])))];
 
 function MicButton({ mic }: { mic: MicCtl }) {
   if (mic.state === "on")
@@ -115,17 +124,17 @@ export function SongMode({ input, mic }: { input: SongInput; mic: MicCtl }) {
       <div className="rounded-[24px] bg-white/10 border border-white/15 p-5 text-sm leading-relaxed mb-8 max-w-5xl flex flex-wrap gap-4 items-center">
         <p className="flex-1 min-w-[260px]">
           <strong>Guitar Hero for your piano.</strong> Notes fall toward the keyboard with their names on them, the sheet music scrolls above, and the
-          chord for each bar shows with its notes. Put your phone or laptop by the piano, turn on the mic, and just play: it hears every note. Each song
-          has five levels, from watching it to playing it with both hands.
+          chord for each bar shows with its notes. No cable needed: put your phone or laptop by the piano, turn on the mic, and just play. It hears
+          every note, and in Learn mode the metronome follows your pace. Each song has six levels, from watching it to playing it from memory.
         </p>
         <MicButton mic={mic} />
       </div>
-      {LEVELS.map(([lvl, title, blurb]) => (
-        <section key={lvl} className="mb-10">
+      {SHELVES.map(({ key: lvl, title, blurb, songs }) => (
+        <section key={lvl} className="mb-10" data-shelf={lvl}>
           <h3 className="text-xl md:text-2xl font-bold">{title}</h3>
           <p className="text-sm text-white/75 mb-4">{blurb}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
-            {SONGS.filter((x) => x.level === lvl).map((s) => {
+            {songs.map((s) => {
               const b = prog.best[s.id];
               const st = prog.steps[s.id] ?? 0;
               return (
@@ -144,17 +153,19 @@ export function SongMode({ input, mic }: { input: SongInput; mic: MicCtl }) {
                     </span>
                     <span className="block text-sm text-[#7a6b8a] mt-0.5">{s.by}</span>
                     <span className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                      {s.jam && <span className="rounded-full bg-[#ede9fe] text-[#5b21b6] px-2 py-0.5">{s.jam}</span>}
                       <span className="rounded-full bg-[#fef3c7] text-[#92400e] px-2 py-0.5">{s.key}</span>
                       <span className="rounded-full bg-[#e0f2fe] text-[#075985] px-2 py-0.5">
                         {s.beatsPerBar}/{s.beatUnit === "eighth" ? 8 : 4} · {s.bpm} bpm
                       </span>
                     </span>
+                    <span className="mt-2 block text-xs text-[#0369a1] font-semibold">Chords: {chordList(s).join(" · ")}</span>
                     <span className="mt-3 flex gap-1" aria-label={`${st} of ${SE.PATH.length} levels done`}>
                       {SE.PATH.map((p) => (
                         <span key={p.n} className="h-1.5 flex-1 rounded-full" style={{ background: p.n <= st ? "linear-gradient(90deg,#f43f5e,#f97316)" : "#efe6f5" }} />
                       ))}
                     </span>
-                    <span className="mt-1.5 block text-xs text-[#7a6b8a]">{st >= SE.PATH.length ? "All five levels done 🎉" : `Next: ${SE.PATH[st].title}`}</span>
+                    <span className="mt-1.5 block text-xs text-[#7a6b8a]">{st >= SE.PATH.length ? "All six levels done 🎉" : `Next: ${SE.PATH[st].title}`}</span>
                   </span>
                 </button>
               );
@@ -213,6 +224,8 @@ type Run = {
   pausedBeat: number;
   learnCombo: number;
   learnMax: number;
+  /** When you landed each Learn-mode step: for working out your tempo. */
+  clears: { beat: number; time: number }[];
 };
 
 type Hud = {
@@ -260,6 +273,8 @@ function SongPlayer({
   const [levelUp, setLevelUp] = useState<number | null>(null);
   const [memory, setMemory] = useState<SE.Memory>(firstStep.memory ?? "full");
   const [view3d, setView3d] = useState(true);
+  const [follow, setFollow] = useState(true);
+  const [yourBpm, setYourBpm] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     root.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -288,8 +303,8 @@ function SongPlayer({
   phaseRef.current = phase;
   const stepDoneRef = useRef(stepDone);
   stepDoneRef.current = stepDone;
-  const opts = useRef({ metronome, backing, loop, autoTempo, speed, section, memory, view3d });
-  opts.current = { metronome, backing, loop, autoTempo, speed, section, memory, view3d };
+  const opts = useRef({ metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow });
+  opts.current = { metronome, backing, loop, autoTempo, speed, section, memory, view3d, follow };
   const fullSong = section[0] === 1 && section[1] === bars;
 
   const doFlash = useCallback((m: number, kind: "ok" | "bad" | "on") => {
@@ -333,6 +348,7 @@ function SongPlayer({
         pausedBeat: 0,
         learnCombo: 0,
         learnMax: 0,
+        clears: [],
         ...keep,
       };
     },
@@ -376,6 +392,7 @@ function SongPlayer({
     r.popups = [];
     r.learnCombo = 0;
     r.learnMax = 0;
+    r.clears = [];
     r.arrivedStep = -1;
     r.beat = -bpb;
     if (r.mode === "learn") {
@@ -440,6 +457,8 @@ function SongPlayer({
     const o = opts.current;
     const rep = SE.makeReport(song, r.chart, { play: r.judge, learn: r.stepper, speed: o.speed, part: r.part });
     if (r.mode === "learn") rep.maxCombo = r.learnMax;
+    const est = r.mode === "learn" ? SE.estimateTempo(r.clears) : null;
+    setYourBpm(est ? Math.round(60 / est) : null);
     if (o.loop) {
       // Loop practice: go again straight away, nudging the tempo if asked.
       let sp = o.speed;
@@ -480,11 +499,22 @@ function SongPlayer({
       if (phaseRef.current !== "running") return void doFlash(p.midi, "on");
       if (r.mode === "learn" && r.stepper) {
         const idx = r.stepper.i;
+        const stepBeat = r.stepper.current()?.beat ?? 0;
         const res = r.stepper.press(p.midi, p.source, r.beat, p.source === "mic" ? input.chord.current : []);
         if (res === "hit" || res === "cleared") {
           doFlash(p.midi, "ok");
           r.chart.notes.forEach((n) => r.stepper!.hit.has(n.id) && !r.fx.has(n.id) && r.fx.set(n.id, ctx.currentTime));
           if (res === "cleared") {
+            r.clears.push({ beat: stepBeat, time: p.time });
+            // Follow me: the song (and its metronome) eases toward the pace you're actually playing at.
+            if (opts.current.follow) {
+              const est = SE.estimateTempo(r.clears.slice(-9));
+              if (est) {
+                const target = Math.max(0.4, Math.min(1.2, 60 / (est * song.bpm)));
+                const cur = opts.current.speed;
+                setSpeed(Math.round((cur + (target - cur) * 0.5) * 100) / 100);
+              }
+            }
             if (r.arrivedStep === idx) r.stepper.waited.set(idx, ctx.currentTime - r.arrivedAt);
             if (r.stepper.firstTry.get(idx)) {
               r.learnCombo++;
@@ -512,7 +542,7 @@ function SongPlayer({
         } else doFlash(p.midi, "on");
       } else doFlash(p.midi, "on");
     },
-    [doFlash, input.chord],
+    [doFlash, input.chord, song.bpm],
   );
   useEffect(() => {
     input.subscribe(handler);
@@ -720,7 +750,7 @@ function SongPlayer({
         </div>
       </div>
 
-      {/* the five levels */}
+      {/* the six levels */}
       <div className="mb-3" data-testid="path">
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
           {SE.PATH.map((st) => {
@@ -784,7 +814,7 @@ function SongPlayer({
                   {!fullSong && " (Practising a section: play the whole song to pass the level.)"}
                 </>
               ) : (
-                "Free practice: not one of the five levels."
+                "Free practice: not one of the six levels."
               )}
             </p>
           );
@@ -837,6 +867,11 @@ function SongPlayer({
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={view3d} onChange={(e) => setView3d(e.target.checked)} className="accent-[#fb7185]" data-testid="view3d" /> 3D
           </label>
+          {mode === "learn" && (
+            <label className="flex items-center gap-1.5" title="It listens to when you land each note and sets the tempo (and the metronome) to your pace">
+              <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} className="accent-[#fb7185]" data-testid="follow" /> Metronome follows me
+            </label>
+          )}
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={metronome} onChange={(e) => setMetronome(e.target.checked)} className="accent-[#fb7185]" /> Metronome
           </label>
@@ -1033,6 +1068,7 @@ function SongPlayer({
       {phase === "done" && report && (
         <ReportCard
           report={report}
+          yourBpm={yourBpm}
           song={song}
           speed={speed}
           part={part}
@@ -1498,6 +1534,7 @@ function draw(g: CanvasRenderingContext2D, w: number, h: number, r: Run, now: nu
 
 function ReportCard({
   report,
+  yourBpm,
   song,
   speed,
   part,
@@ -1506,6 +1543,7 @@ function ReportCard({
   onMode,
 }: {
   report: SE.Report;
+  yourBpm: number | null;
   song: Song;
   speed: number;
   part: SE.Part;
@@ -1560,6 +1598,24 @@ function ReportCard({
           )}
         </div>
       </div>
+
+      {yourBpm && (
+        <div className="mt-5 rounded-2xl bg-[#f3e8ff] px-4 py-3 flex flex-wrap items-center gap-3" data-testid="your-tempo">
+          <p className="flex-1 min-w-[200px] text-[15px]">
+            🎵 You played at about <strong>{yourBpm} bpm</strong> (the song is written at {song.bpm}). That&apos;s your tempo for now: play it in time
+            there, then nudge it up.
+          </p>
+          <button
+            type="button"
+            onClick={() => onMode("play", undefined, Math.max(0.4, Math.min(1.2, Math.round((yourBpm / song.bpm) * 20) / 20)))}
+            className="px-5 py-2.5 rounded-full text-white font-semibold shadow"
+            style={{ background: "linear-gradient(135deg,#7c3aed,#f43f5e)" }}
+            data-testid="play-at-my-tempo"
+          >
+            🎯 Play it at my tempo
+          </button>
+        </div>
+      )}
 
       {t && t.n >= 3 && (
         <div className="mt-5">

@@ -14,9 +14,14 @@ export type Song = {
   level: 1 | 2 | 3;
   key: string;
   bpm: number;
-  beatsPerBar: 2 | 3 | 4;
+  beatsPerBar: 2 | 3 | 4 | 6;
   /** One beat = this note value, for the subtitle ("quarter" unless the piece counts eighths). */
   beatUnit?: "eighth";
+  /**
+   * Chord jams: the progression in Roman numerals ("I–V–vi–IV"). These pair a famous progression
+   * with an original melody built from the chord tones, so playing it teaches the chords.
+   */
+  jam?: string;
   melody: string;
   chords: string;
   /** A sentence of teaching for the song card and the report. */
@@ -95,6 +100,34 @@ export function parseChords(src: string): ChordSpan[] {
 /* ---------- the library ---------- */
 
 export const SONGS: Song[] = [
+  {
+    id: "birthday",
+    title: "Happy Birthday",
+    by: "Mildred & Patty Hill (public domain)",
+    level: 1,
+    key: "C major",
+    bpm: 100,
+    beatsPerBar: 3,
+    melody:
+      "R:2 G4:0.75 G4:0.25 A4 G4 C5 B4:2 G4:0.75 G4:0.25 A4 G4 D5 C5:2 G4:0.75 G4:0.25 " +
+      "G5 E5 C5 B4 A4 F5:0.75 F5:0.25 E5 C5 D5 C5:3",
+    chords: "-:3 C:3 G:3 G:3 C:3 C7:3 F:3 C:2 G:1 C:3",
+    tip: "The one everyone asks for. Starts on a pickup, and the big jump up to high G is the fun part. C7 is C with a B♭ on top.",
+  },
+  {
+    id: "auld",
+    title: "Auld Lang Syne",
+    by: "Traditional Scottish",
+    level: 1,
+    key: "C major",
+    bpm: 84,
+    beatsPerBar: 4,
+    melody:
+      "R:3 G4 C5:1.5 C5:0.5 C5 E5 D5:1.5 C5:0.5 D5 E5 C5:1.5 C5:0.5 E5 G5 A5:3 A5 " +
+      "G5:1.5 E5:0.5 E5 C5 D5:1.5 C5:0.5 D5 E5 C5:1.5 A4:0.5 A4 G4 C5:4",
+    chords: "-:4 C:4 G:4 C:4 F:4 C:4 G:4 Am:2 F:2 C:4",
+    tip: "Long-short dotted rhythm all the way through. Four chords: C, G, F and Am, the same four as most pop songs.",
+  },
   {
     id: "mary",
     title: "Mary Had a Little Lamb",
@@ -232,5 +265,124 @@ export const SONGS: Song[] = [
       "A4:3",
     chords: "-:3 -:3 Am:3 E:3 Am:3 -:3 Am:3 E:3 Am:3",
     tip: "Rock between E and D♯ with fingers 5 and 4. The chords are Am and E: E major's G♯ is the black key.",
+  },
+  {
+    id: "greensleeves",
+    title: "Greensleeves",
+    by: "Traditional English, 16th century",
+    level: 2,
+    key: "A minor",
+    bpm: 96,
+    beatsPerBar: 3,
+    melody:
+      "R:2 A4 C5:2 D5 E5:1.5 F5:0.5 E5 D5:2 B4 G4:1.5 A4:0.5 B4 C5:2 A4 A4:1.5 G#4:0.5 A4 B4:2 G#4 E4:2 A4 " +
+      "C5:2 D5 E5:1.5 F5:0.5 E5 D5:2 B4 G4:1.5 A4:0.5 B4 C5:1.5 B4:0.5 A4 G#4:1.5 F#4:0.5 G#4 A4:3 A4:3",
+    chords: "-:3 Am:3 C:3 G:3 Em:3 F:3 E:3 E:3 E:3 Am:3 C:3 G:3 Em:3 F:3 E:3 Am:3 Am:3",
+    tip: "A minor-key classic in 3/4. Five chords: Am, C, G, Em, F, plus E major, whose G♯ gives it that haunting pull back home.",
+  },
+  {
+    id: "rising-sun",
+    title: "House of the Rising Sun (broken chords)",
+    by: "Traditional American folk song",
+    level: 2,
+    key: "A minor",
+    bpm: 150,
+    beatsPerBar: 6,
+    beatUnit: "eighth",
+    melody: (() => {
+      const arp: Record<string, string> = {
+        Am: "C4 E4 A4 C5 A4 E4",
+        C: "C4 E4 G4 C5 G4 E4",
+        D: "D4 F#4 A4 D5 A4 F#4",
+        F: "C4 F4 A4 C5 A4 F4",
+        E: "E4 G#4 B4 E5 B4 G#4",
+      };
+      return ["Am", "C", "D", "F", "Am", "C", "E", "E", "Am", "C", "D", "F", "Am", "E", "Am", "E"].map((c) => arp[c]).join(" ");
+    })(),
+    chords: "Am:6 C:6 D:6 F:6 Am:6 C:6 E:6 E:6 Am:6 C:6 D:6 F:6 Am:6 E:6 Am:6 E:6",
+    tip: "The great chord-learning song: the right hand rolls each chord up and down (1 2 3 5 3 2), the left holds the root. Am C D F, Am C E E.",
+  },
+
+  /* ---------- chord jams: famous progressions, original melodies made of chord tones ---------- */
+  {
+    id: "jam-four-chords",
+    title: "Four-Chord Pop",
+    by: "Chord jam · original melody",
+    jam: "I–V–vi–IV",
+    level: 1,
+    key: "C major",
+    bpm: 92,
+    beatsPerBar: 4,
+    melody: "E4 G4 C5:2 D5 B4 G4:2 C5 A4 E5:2 C5 A4 F4:2 E4 G4 C5 E5 D5:2 B4:2 C5 E5 A4:2 F4 A4 C5:2",
+    chords: "C:4 G:4 Am:4 F:4 C:4 G:4 Am:4 F:4",
+    tip: "C, G, Am, F: the progression behind \"Let It Be\", \"Don't Stop Believin'\" and \"With or Without You\" (in other keys). Every melody note is in the chord under it.",
+  },
+  {
+    id: "jam-doo-wop",
+    title: "50s Doo-Wop",
+    by: "Chord jam · original melody",
+    jam: "I–vi–IV–V",
+    level: 1,
+    key: "C major",
+    bpm: 76,
+    beatsPerBar: 4,
+    melody: "G4:2 E4:2 A4:2 C5:2 A4 F4 C5:2 B4 D5 G4:2 E5:2 C5:2 E5 C5 A4:2 F4 A4 C5 A4 B4 D5 C5:2",
+    chords: "C:4 Am:4 F:4 G:4 C:4 Am:4 F:4 G:2 C:2",
+    tip: "C, Am, F, G: the \"Stand By Me\" and \"Earth Angel\" sound. Am shares two notes with C, so your hand barely moves.",
+  },
+  {
+    id: "jam-sad-pop",
+    title: "Sad Pop",
+    by: "Chord jam · original melody",
+    jam: "vi–IV–I–V",
+    level: 1,
+    key: "A minor / C major",
+    bpm: 84,
+    beatsPerBar: 4,
+    melody: "E5 C5 A4:2 C5 A4 F4:2 G4 C5 E5:2 D5 B4 G4:2 A4 C5 E5 C5 F5:2 C5:2 E5 G5 C5:2 B4:2 D5:2",
+    chords: "Am:4 F:4 C:4 G:4 Am:4 F:4 C:4 G:4",
+    tip: "The same four chords as Four-Chord Pop, started on Am: suddenly it sounds moody. That's \"Zombie\" (in E minor) and a thousand ballads.",
+  },
+  {
+    id: "jam-blues",
+    title: "12-Bar Blues in C",
+    by: "Chord jam · original melody",
+    jam: "I7–IV7–V7",
+    level: 2,
+    key: "C (blues)",
+    bpm: 96,
+    beatsPerBar: 4,
+    melody:
+      "C4 E4 G4 Bb4 A4 G4 E4:2 C4 E4 G4 Bb4 C5 Bb4 G4:2 " +
+      "F4 A4 C5 Eb5 D5 C5 A4:2 C4 E4 G4 Bb4 A4 G4 E4:2 " +
+      "G4 B4 D5 F5 Eb5 C5 A4 F4 E4 G4 C5:2 B4 D5 G4:2",
+    chords: "C7:4 C7:4 C7:4 C7:4 F7:4 F7:4 C7:4 C7:4 G7:4 F7:4 C7:4 G7:4",
+    tip: "The form behind rock 'n' roll, blues and jams everywhere: 12 bars, three chords. The melody climbs each chord, 7th included: that flat 7th is the bluesy sound.",
+  },
+  {
+    id: "jam-andalusian",
+    title: "Andalusian Steps",
+    by: "Chord jam · original melody",
+    jam: "i–VII–VI–V",
+    level: 2,
+    key: "A minor",
+    bpm: 100,
+    beatsPerBar: 4,
+    melody: "E5 C5 A4:2 D5 B4 G4:2 C5 A4 F4:2 B4 G#4 E4:2 A4 C5 E5:2 G4 B4 D5:2 F4 A4 C5:2 E4 G#4 B4:2",
+    chords: "Am:4 G:4 F:4 E:4 Am:4 G:4 F:4 E:4",
+    tip: "Am, G, F, E: four chords stepping down, the sound of \"Hit the Road Jack\" and flamenco. Same shape each time, slide it down a key.",
+  },
+  {
+    id: "jam-two-five-one",
+    title: "Jazz ii–V–I",
+    by: "Chord jam · original melody",
+    jam: "ii7–V7–Imaj7",
+    level: 3,
+    key: "C major",
+    bpm: 84,
+    beatsPerBar: 4,
+    melody: "D4 F4 A4 C5 B4 G4 F4 D4 E4 G4 B4 C5 B4:4 A4 C5 F5 A4 G4 B4 D5 F5 E5 C5 G4 E4 C5:4",
+    chords: "Dm7:4 G7:4 Cmaj7:4 Cmaj7:4 Dm7:4 G7:4 Cmaj7:4 Cmaj7:4",
+    tip: "Four-note chords, the jazz way: Dm7, G7, Cmaj7. Each just adds a 7th on top of a triad you already know. That held B over Cmaj7 is the jazzy colour.",
   },
 ];

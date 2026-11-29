@@ -534,3 +534,29 @@ export function recordBest(p: SongProgress, songId: string, run: SongBest): Song
   const better = !prev || run.stars > prev.stars || (run.stars === prev.stars && (run.acc > prev.acc + 1e-9 || (Math.abs(run.acc - prev.acc) < 1e-9 && run.score > prev.score)));
   return better ? { ...p, best: { ...p.best, [songId]: run } } : p;
 }
+
+/* ---------- your tempo, from how you actually play ---------- */
+
+/**
+ * Seconds per beat you're playing at, from when you landed notes (`beat` = where the note sits in
+ * the song, `time` = when you played it). Each pair of neighbouring notes gives seconds ÷ beats;
+ * long hesitations (hunting for a key) and rushed grace-note slips are dropped as outliers, then
+ * the median is taken. Needs at least four gaps, otherwise null.
+ */
+export function estimateTempo(clears: { beat: number; time: number }[]): number | null {
+  const ratios: number[] = [];
+  for (let i = 1; i < clears.length; i++) {
+    const db = clears[i].beat - clears[i - 1].beat;
+    const dt = clears[i].time - clears[i - 1].time;
+    if (db > 1e-6 && dt > 0.04) ratios.push(dt / db);
+  }
+  if (ratios.length < 4) return null;
+  const median = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+  const med = median(ratios);
+  const kept = ratios.filter((x) => x < med * 1.8 && x > med / 1.8);
+  return kept.length >= 3 ? median(kept) : med;
+}
