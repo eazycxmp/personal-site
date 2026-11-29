@@ -178,8 +178,10 @@ export type Step =
   /** hear Norwegian, pick what was said (falls back to pickEn when there is no Norwegian voice) */
   | { kind: "listen"; card: Card; options: string[]; fallback: string[] }
   | { kind: "type"; card: Card }
-  /** see English, say the Norwegian out loud */
+  /** see English (or, for a dialogue card, hear what someone says), say the Norwegian out loud */
   | { kind: "speak"; card: Card }
+  /** dialogue: hear what someone says, pick the right reply */
+  | { kind: "respond"; card: Card; options: string[] }
   | { kind: "build"; card: Card; tiles: string[] };
 
 export function isQuestion(s: Step): boolean {
@@ -212,6 +214,7 @@ export function makeStep(kind: Step["kind"], card: Card, pools: Pools, rng: Rng)
     case "intro":
       return { kind, card };
     case "pickNo":
+    case "respond":
       return { kind, card, options: optionsFor(card.no, pools.no, 4, rng) };
     case "pickEn":
       return { kind, card, options: optionsFor(card.en, pools.en, 4, rng) };
@@ -247,6 +250,7 @@ function produce(card: Card): Step["kind"] {
  * A lesson, Babbel-style: introduce cards in groups of three and check recognition straight away,
  * then a mixed round at the end that asks you to produce every card yourself.
  * With `speak`, every other reading check in that round becomes "say it out loud".
+ * Dialogue cards (with a `cue`) are practised as replies to what the other person says.
  * `pools` supplies distractors; pass the whole unit so short lessons still get four options.
  */
 export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng, speak = false): Step[] {
@@ -260,7 +264,9 @@ export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng, speak = fals
   const final: Step[] = [];
   cards.forEach((c, i) => {
     final.push(makeStep(produce(c), c, pools, rng));
-    if (i % 2 === 0) final.push(makeStep("listen", c, pools, rng));
+    // Dialogue cards are practised as replies: answer out loud, or pick the right answer.
+    if (c.cue) final.push(makeStep(speak && i % 2 === 1 ? "speak" : "respond", c, pools, rng));
+    else if (i % 2 === 0) final.push(makeStep("listen", c, pools, rng));
     else final.push(makeStep(speak ? "speak" : "pickEn", c, pools, rng));
   });
   // Shuffle the final round, but never put two steps for the same card next to each other.
@@ -279,8 +285,9 @@ export function reviewSteps(cards: Card[], poolsFor: (c: Card) => Pools, rng: Rn
   const steps: Step[] = [];
   shuffle(cards, rng).forEach((c, i) => {
     steps.push(makeStep(produce(c), c, poolsFor(c), rng));
-    if (i % 3 === 2) steps.push(makeStep("listen", c, poolsFor(c), rng));
-    if (speak && i % 3 === 1) steps.push(makeStep("speak", c, poolsFor(c), rng));
+    if (c.cue && i % 2 === 0) steps.push(makeStep("respond", c, poolsFor(c), rng));
+    else if (i % 3 === 2) steps.push(makeStep("listen", c, poolsFor(c), rng));
+    else if (speak && i % 3 === 1) steps.push(makeStep("speak", c, poolsFor(c), rng));
   });
   return steps;
 }

@@ -197,6 +197,25 @@ function LevelBadge({ level }: { level?: Level }) {
   );
 }
 
+/** A dialogue card's prompt: what the other person says to you, with audio. */
+function CueLine({ speech, card }: { speech: Speech; card: Card }) {
+  if (!card.cue) return null;
+  return (
+    <div className="inline-flex flex-col items-center gap-2" data-testid="cue">
+      <div className="flex items-center gap-3 rounded-2xl rounded-bl-sm bg-[var(--color-cream)] px-5 py-3">
+        <span className="text-lg" aria-hidden>
+          💬
+        </span>
+        <span className="serif-display text-[24px] md:text-[28px] leading-tight text-left" lang="nb">
+          {card.cue}
+        </span>
+        <PlayButton speech={speech} text={card.cue} />
+      </div>
+      {card.cueEn && <span className="text-sm text-[var(--color-muted)]">{card.cueEn}</span>}
+    </div>
+  );
+}
+
 /** The recognizer alternative closest to the card, to show the learner what was heard. */
 function bestAlt(alts: string[], card: Card): string {
   return alts.reduce((b, a) => (E.spokenScore(a, card) > E.spokenScore(b, card) ? a : b), alts[0] ?? "");
@@ -292,6 +311,11 @@ function Session({
     stepId.current++;
     if (!step) return;
     const sp = speechRef.current;
+    if (step.card.cue && (step.kind === "respond" || step.kind === "speak")) {
+      const cue = step.card.cue;
+      const t = setTimeout(() => sp.speak(cue), 250);
+      return () => clearTimeout(t);
+    }
     if (step.kind === "intro" || step.kind === "pickEn" || (step.kind === "listen" && sp.hasVoice)) {
       const t = setTimeout(() => sp.speak(step.card.no), 250);
       return () => clearTimeout(t);
@@ -349,7 +373,7 @@ function Session({
 
   const options: string[] = !step
     ? []
-    : step.kind === "pickNo"
+    : step.kind === "pickNo" || step.kind === "respond"
       ? step.options
       : step.kind === "pickEn"
         ? step.options
@@ -411,7 +435,9 @@ function Session({
       case "build":
         return "Build the sentence";
       case "speak":
-        return "Say it out loud in Norwegian";
+        return card.cue ? "Reply out loud in Norwegian" : "Say it out loud in Norwegian";
+      case "respond":
+        return "How do you reply?";
     }
   })();
 
@@ -440,6 +466,12 @@ function Session({
 
         {step.kind === "intro" && (
           <div className="flex-1 flex flex-col items-center justify-center text-center">
+            {card.cue && (
+              <div className="mb-5">
+                <CueLine speech={speech} card={card} />
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted)] mt-4">You reply</p>
+              </div>
+            )}
             <div className="flex items-center gap-3 mb-3 flex-wrap justify-center">
               <h2 className="serif-display text-[34px] md:text-[44px] leading-tight" lang="nb">
                 {card.no}
@@ -457,9 +489,10 @@ function Session({
           </div>
         )}
 
-        {(step.kind === "pickNo" || step.kind === "pickEn" || step.kind === "listen") && (
+        {(step.kind === "pickNo" || step.kind === "pickEn" || step.kind === "listen" || step.kind === "respond") && (
           <div className="flex-1 flex flex-col">
             <div className="text-center mb-8">
+              {step.kind === "respond" && <CueLine speech={speech} card={card} />}
               {step.kind === "pickNo" && <h2 className="serif-display text-[28px] md:text-[34px] leading-tight">{card.en}</h2>}
               {(step.kind === "pickEn" || (step.kind === "listen" && !listenMode)) && (
                 <div className="flex flex-col items-center gap-3">
@@ -544,7 +577,14 @@ function Session({
 
         {step.kind === "speak" && (
           <div className="flex-1 flex flex-col items-center text-center" data-testid="speak">
-            <h2 className="serif-display text-[28px] md:text-[34px] leading-tight mb-8">{card.en}</h2>
+            {card.cue ? (
+              <div className="mb-8">
+                <CueLine speech={speech} card={card} />
+                <p className="text-sm text-[var(--color-muted)] mt-3">Hint: {card.en}</p>
+              </div>
+            ) : (
+              <h2 className="serif-display text-[28px] md:text-[34px] leading-tight mb-8">{card.en}</h2>
+            )}
             <button
               type="button"
               onClick={speakNow}
@@ -711,7 +751,7 @@ function Results({ s, speech, onHome, onAgain }: { s: Summary; speech: Speech; o
       )}
       <div className="flex gap-3 justify-center flex-wrap">
         <button type="button" onClick={onAgain} className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]">
-          Practise again
+          Practice again
         </button>
         <button type="button" onClick={onHome} className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" data-testid="home">
           Back to the course
@@ -771,6 +811,12 @@ function Phrasebook({ speech }: { speech: Speech }) {
                       <LevelBadge level={c.level} />
                     </div>
                     <p className="text-sm text-[var(--color-muted)]">{c.en}</p>
+                    {c.cue && (
+                      <p className="text-xs text-[var(--color-muted)] mt-1">
+                        Reply to: <span lang="nb">“{c.cue}”</span>
+                        {c.cueEn ? ` (${c.cueEn})` : ""}
+                      </p>
+                    )}
                     {c.note && <p className="text-xs text-[var(--color-ink-soft)] mt-1">💡 {c.note}</p>}
                   </div>
                 </li>
@@ -993,8 +1039,14 @@ export function NorskTutor() {
                 </button>
               )}
               <div className="space-y-12">
-                {UNITS.map((unit) => (
+                {UNITS.map((unit, ui) => (
                   <section key={unit.id}>
+                    {unit.stage !== UNITS[ui - 1]?.stage && (
+                      <div className="flex items-center gap-3 mb-6" data-testid="stage">
+                        <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] whitespace-nowrap">{unit.stage}</span>
+                        <span className="flex-1 h-px bg-[var(--color-line-strong)]" />
+                      </div>
+                    )}
                     <div className="mb-5">
                       <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
                         {unit.emoji} {unit.en}
@@ -1034,7 +1086,7 @@ export function NorskTutor() {
                               data-lesson={lesson.id}
                               className={`self-start px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${isNext || !done ? "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]" : "border border-[var(--color-line-strong)] hover:border-[var(--color-ink)]"}`}
                             >
-                              {done ? "Practise again" : "Start lesson"}
+                              {done ? "Practice again" : "Start lesson"}
                             </button>
                           </div>
                         );
@@ -1078,7 +1130,7 @@ export function NorskTutor() {
                     onClick={() => startReview(weakest, "Weak spots")}
                     className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]"
                   >
-                    Practise my weak spots anyway
+                    Practice my weak spots anyway
                   </button>
                 </div>
               )}
