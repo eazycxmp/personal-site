@@ -85,6 +85,42 @@ export const SCENARIOS: Scenario[] = [
     opener: "Nei, men så hyggelig at du kom! Sett deg, maten er straks klar. Er du sulten?",
   },
   {
+    id: "vaer",
+    emoji: "☀️",
+    title: "Værprat",
+    en: "Weather small talk",
+    setup:
+      "You are the learner's aunt in Norway, chatting on a video call. Start with the weather where you are, ask about the weather in California, and let it drift naturally into weekend plans. Keep sentences short and everyday.",
+    opener: "Hei! For et vær vi har hatt her i dag, altså. Hvordan er det hos deg?",
+  },
+  {
+    id: "tv",
+    emoji: "📺",
+    title: "Hva ser du på?",
+    en: "Talking about TV & films",
+    setup:
+      "You are the learner's cousin, who watches a lot of TV. Ask what they're watching, recommend a Norwegian series on NRK, ask for their opinions, and react to them (no spoilers!).",
+    opener: "Du, har du sett noe bra i det siste? Jeg trenger en ny serie.",
+  },
+  {
+    id: "hverdagen",
+    emoji: "🏠",
+    title: "Hvordan var dagen?",
+    en: "How was your day?",
+    setup:
+      "You are a family member the learner lives with, asking about their day in the evening. Ask about work, what they ate, plans for tonight and the weekend. Share a little about your own day too.",
+    opener: "Hei, der er du! Hvordan var dagen din?",
+  },
+  {
+    id: "folk",
+    emoji: "👥",
+    title: "Folk i livet ditt",
+    en: "People in your life",
+    setup:
+      "You are the learner's grandmother, curious about the people in their life: friends, partner, colleagues, how they met, what they're like. Ask follow-up questions warmly and share a little about relatives.",
+    opener: "Fortell meg litt om vennene dine der borte. Hvem er det du er mest sammen med?",
+  },
+  {
     id: "fetter",
     emoji: "🍻",
     title: "Ut med fetteren",

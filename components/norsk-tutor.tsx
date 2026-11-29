@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, wordCard, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
 import * as E from "./norsk/engine";
+import * as P from "./norsk/picture";
 import { TutorChat } from "./norsk/tutor-chat";
 
 const STORE_KEY = "norsk:v1";
@@ -13,11 +14,13 @@ const PREF_SPEAK = "norsk:speak";
 type SpeechRec = {
   lang: string;
   interimResults: boolean;
+  continuous: boolean;
   maxAlternatives: number;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
   onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
   abort: () => void;
 };
 
@@ -27,7 +30,14 @@ type Speech = {
   speak: (text: string, slow?: boolean) => void;
   canListen: boolean;
   listen: (onHeard: (r: Heard) => void) => void;
+  /** Finish listening now and grade what was heard so far. */
+  stopListening: () => void;
 };
+
+/** How long a pause after speaking ends the take, how long to wait for a first word, and the longest take. */
+export const PAUSE_MS = 2500;
+const FIRST_WORD_MS = 12_000;
+const MAX_TAKE_MS = 30_000;
 
 /** What the recognizer heard: every alternative it offered, or why it heard nothing. */
 type Heard = { alts: string[] } | { error: "denied" | "silence" | "failed" };
@@ -80,48 +90,88 @@ function useSpeech(): Speech {
     [voice],
   );
 
+  const stopRef = useRef<() => void>(() => {});
+  /**
+   * Listen to one take. It keeps listening through pauses mid-sentence: the take ends after
+   * PAUSE_MS of quiet once something was said, when stopListening() is called, or at MAX_TAKE_MS.
+   */
   const listen = useCallback((onHeard: (r: Heard) => void) => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Ctor) return onHeard({ error: "failed" });
     const r = new Ctor();
     r.lang = "nb-NO";
-    r.interimResults = false;
+    r.continuous = true;
+    r.interimResults = true;
     r.maxAlternatives = 5;
     let done = false;
-    // Some recognizers never report back (no mic, stalled network). Give up rather than listen forever.
-    const timer = setTimeout(() => {
-      finish({ error: "silence" });
+    // One entry per recognized segment, each with the recognizer's alternatives.
+    const segs: string[][] = [];
+    const heard = (): Heard => {
+      const parts = segs.filter((a) => a.length);
+      if (!parts.length) return { error: "silence" };
+      const n = Math.max(...parts.map((a) => a.length));
+      const alts: string[] = [];
+      for (let k = 0; k < n; k++) {
+        const t = parts.map((a) => (a[k] ?? a[0]).trim()).join(" ").trim();
+        if (t && !alts.includes(t)) alts.push(t);
+      }
+      return { alts };
+    };
+    let pause: ReturnType<typeof setTimeout> | undefined;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const finish = (h: Heard) => {
+      if (done) return;
+      done = true;
+      clearTimeout(pause);
+      timers.forEach(clearTimeout);
+      stopRef.current = () => {};
       try {
         r.abort();
       } catch {
         /* ignore */
       }
-    }, 10_000);
-    const finish = (h: Heard) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
       onHeard(h);
     };
-    r.onresult = (e) => {
-      const res = e.results[0];
-      const alts: string[] = [];
-      for (let k = 0; res && k < res.length; k++) if (res[k]?.transcript) alts.push(res[k].transcript);
-      finish(alts.length ? { alts } : { error: "silence" });
+    // Ask the recognizer to wrap up (it sends its last result, then ends); don't wait on it forever.
+    const wrapUp = () => {
+      if (done) return;
+      try {
+        r.stop();
+      } catch {
+        /* ignore */
+      }
+      timers.push(setTimeout(() => finish(heard()), 1500));
     };
-    r.onerror = (e) =>
-      finish({ error: e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "silence" : "failed" });
-    r.onend = () => finish({ error: "silence" });
+    stopRef.current = wrapUp;
+    timers.push(setTimeout(() => !segs.some((a) => a.length) && finish({ error: "silence" }), FIRST_WORD_MS));
+    timers.push(setTimeout(wrapUp, MAX_TAKE_MS));
+    r.onresult = (e) => {
+      for (let i = 0; i < e.results.length; i++) {
+        const res = e.results[i];
+        const alts: string[] = [];
+        for (let k = 0; res && k < res.length; k++) if (res[k]?.transcript?.trim()) alts.push(res[k].transcript);
+        segs[i] = alts;
+      }
+      clearTimeout(pause);
+      if (segs.some((a) => a.length)) pause = setTimeout(wrapUp, PAUSE_MS);
+    };
+    r.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") return finish({ error: "denied" });
+      if (e.error === "no-speech" || e.error === "aborted") return finish(heard());
+      finish(segs.some((a) => a.length) ? heard() : { error: "failed" });
+    };
+    r.onend = () => finish(heard());
     try {
       r.start();
     } catch {
       finish({ error: "failed" });
     }
   }, []);
+  const stopListening = useCallback(() => stopRef.current(), []);
 
   const hasVoice = voice === undefined ? null : !!voice;
-  return useMemo(() => ({ hasVoice, speak, canListen, listen }), [hasVoice, speak, canListen, listen]);
+  return useMemo(() => ({ hasVoice, speak, canListen, listen, stopListening }), [hasVoice, speak, canListen, listen, stopListening]);
 }
 
 /* ---------------- progress ---------------- */
@@ -208,6 +258,54 @@ const ROLE: Record<E.MapRole, { label: string; cls: string }> = {
   R: { label: "rest", cls: "bg-[#f1efeb] text-[#555] border-[#ddd8cf]" },
 };
 
+const KIND_STYLE: Record<P.Kind, string> = {
+  who: "bg-[#dfe8ff] border-[#a9bff5] text-[#1d3f99]",
+  doing: "bg-[#ece6ff] border-[#c4b5f5] text-[#4628B8]",
+  what: "bg-[#fbf1d9] border-[#e8cf8f] text-[#7a5a10]",
+  where: "bg-[#ddf3e8] border-[#9bd8bb] text-[#11694d]",
+  when: "bg-[#dff4f7] border-[#9fd6df] text-[#16606d]",
+  describe: "bg-[#fde7f1] border-[#f2b4cf] text-[#9b1f5a]",
+  not: "bg-[#fde2dc] border-[#f1b3a3] text-[#9a2f12]",
+  ask: "bg-[#fff1d6] border-[#f4c97a] text-[#8a5200]",
+  link: "bg-white border-[#ddd8cf] text-[#555]",
+};
+
+/**
+ * A sentence as a row of picture tiles: each word with an icon, its English meaning, and its job
+ * (who, doing, what…), so you can see who is in the sentence, what they're doing, and to what.
+ */
+export function PictureStrip({ text, size = "lg" }: { text: string; size?: "md" | "lg" }) {
+  const words = P.strip(text);
+  if (!words.some((w) => w.gloss)) return null;
+  const big = size === "lg";
+  return (
+    <div className="flex flex-wrap items-stretch justify-center gap-2 md:gap-3" data-testid="picture-strip" aria-label="Picture breakdown">
+      {words.map((w, k) => (
+        <span
+          key={k}
+          data-kind={w.gloss?.kind ?? "unknown"}
+          className={`flex flex-col items-center justify-start rounded-xl border px-2.5 py-2 ${big ? "min-w-[64px] md:min-w-[92px] xl:min-w-[110px] md:px-3.5 md:py-3" : "min-w-[56px] md:min-w-[76px]"} ${
+            w.gloss ? KIND_STYLE[w.gloss.kind] : "bg-white/60 border-dashed border-[#ddd8cf] text-[#777]"
+          }`}
+        >
+          <span aria-hidden className={big ? "text-[26px] md:text-[40px] xl:text-[48px] leading-none" : "text-[22px] md:text-[30px] leading-none"}>
+            {w.gloss?.icon ?? "·"}
+          </span>
+          <span lang="nb" className={`font-medium mt-1.5 ${big ? "text-[15px] md:text-xl xl:text-2xl" : "text-[14px] md:text-lg"}`}>
+            {w.text.replace(/[.,!?]+$/, "")}
+          </span>
+          {w.gloss && (
+            <>
+              <span className={`text-[var(--color-ink-soft)] leading-tight text-center ${big ? "text-[11px] md:text-sm" : "text-[11px] md:text-[13px]"}`}>{w.gloss.en}</span>
+              <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-wider mt-1 opacity-80">{P.KIND_LABEL[w.gloss.kind]}</span>
+            </>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /**
  * A sentence broken into coloured, labelled chunks, so word order is something you can see.
  * Main clauses get slot numbers (the first element is 1, the verb is 2); a sub-clause that opens
@@ -229,14 +327,14 @@ export function SentenceMap({ map }: { map: string }) {
   const isSub = (cl: { role: E.MapRole }[]) => cl[0]?.role === "C";
   const chip = (c: { text: string; role: E.MapRole }, label: string, k: number) => (
     <span key={k} className="flex flex-col items-center gap-0.5">
-      <span className={`px-2 py-1 rounded-md border text-[15px] leading-tight ${ROLE[c.role].cls}`} lang="nb">
+      <span className={`px-2 py-1 md:px-3 md:py-1.5 rounded-md border text-[15px] md:text-xl xl:text-2xl leading-tight ${ROLE[c.role].cls}`} lang="nb">
         {c.text}
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--color-muted)] whitespace-nowrap">{label}</span>
+      <span className="font-mono text-[9px] md:text-[11px] uppercase tracking-wider text-[var(--color-muted)] whitespace-nowrap">{label}</span>
     </span>
   );
   return (
-    <div className="flex flex-wrap items-start gap-1.5 justify-center" data-testid="sentence-map" aria-label="Sentence structure">
+    <div className="flex flex-wrap items-start gap-1.5 md:gap-2.5 justify-center" data-testid="sentence-map" aria-label="Sentence structure">
       {clauses.map((cl, ci) => {
         const fronted = isSub(cl) && ci === 0 && clauses.length > 1 && !isSub(clauses[1]);
         // In a main clause the first element is slot 1, and the finite verb is slot 2.
@@ -318,11 +416,10 @@ function SayIt({ speech, card }: { speech: Speech; card: Card }) {
     <div className="mt-5 flex flex-wrap items-center gap-3 justify-center">
       <button
         type="button"
-        onClick={go}
-        disabled={state === "listening"}
-        className="px-4 py-2 rounded-full border border-[var(--color-line-strong)] bg-white text-sm hover:border-[var(--color-ink)] disabled:opacity-60"
+        onClick={state === "listening" ? speech.stopListening : go}
+        className="px-4 py-2 rounded-full border border-[var(--color-line-strong)] bg-white text-sm hover:border-[var(--color-ink)]"
       >
-        {state === "listening" ? "🎙️ Listening…" : "🎙️ Say it"}
+        {state === "listening" ? "✋ Done" : "🎙️ Say it"}
       </button>
       {typeof state === "object" && "heard" in state && (
         <span className="text-sm">
@@ -482,7 +579,7 @@ function Session({
         if (fb || step.kind === "intro") return next();
         if (step.kind === "type") return checkTyped();
         if (step.kind === "build") return checkBuilt();
-        if (step.kind === "speak") return speakNow();
+        if (step.kind === "speak") return spk.listening ? speech.stopListening() : speakNow();
       }
       if (!fb && options.length && /^[1-4]$/.test(e.key) && document.activeElement?.tagName !== "INPUT") {
         const o = options[Number(e.key) - 1];
@@ -491,7 +588,7 @@ function Session({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, fb, next, checkTyped, checkBuilt, speakNow, options, pick]);
+  }, [step, fb, next, checkTyped, checkBuilt, speakNow, options, pick, spk.listening, speech]);
 
   if (!step) return null;
   const card = step.card;
@@ -518,7 +615,7 @@ function Session({
   })();
 
   return (
-    <div className="max-w-2xl mx-auto" data-testid="session" data-step={step.kind} data-card={card.no}>
+    <div className="max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto" data-testid="session" data-step={step.kind} data-card={card.no}>
       <div className="flex items-center gap-4 mb-6">
         <button type="button" onClick={onQuit} className="text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]" aria-label="Quit">
           ✕
@@ -549,17 +646,21 @@ function Session({
               </div>
             )}
             <div className="flex items-center gap-3 mb-3 flex-wrap justify-center">
-              <h2 className="serif-display text-[34px] md:text-[44px] leading-tight" lang="nb">
+              <h2 className="serif-display text-[34px] md:text-[44px] xl:text-[56px] leading-tight" lang="nb">
                 {card.no}
               </h2>
             </div>
             <PlayButton speech={speech} text={card.no} />
+            <p className="text-lg md:text-xl mt-4">{card.en}</p>
+            <div className="mt-5 w-full">
+              <PictureStrip text={card.no} />
+            </div>
             {card.map && (
-              <div className="mt-4">
+              <div className="mt-5">
+                <p className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-[var(--color-muted)] mb-2">Word order</p>
                 <SentenceMap map={card.map} />
               </div>
             )}
-            <p className="text-lg mt-4">{card.en}</p>
             {card.std && (
               <p className="text-sm mt-1 text-[var(--color-muted)]">
                 Bokmål: <span lang="nb">{card.std}</span>
@@ -570,7 +671,7 @@ function Session({
                 <LevelBadge level={card.level} />
               </div>
             )}
-            {card.note && <p className="mt-5 text-sm text-[var(--color-ink-soft)] max-w-md leading-relaxed bg-[var(--color-cream)] rounded-lg px-4 py-3">💡 {card.note}</p>}
+            {card.note && <p className="mt-5 text-sm md:text-base text-[var(--color-ink-soft)] max-w-md md:max-w-xl leading-relaxed bg-[var(--color-cream)] rounded-lg px-4 py-3">💡 {card.note}</p>}
             <SayIt speech={speech} card={card} />
           </div>
         )}
@@ -673,18 +774,18 @@ function Session({
             )}
             <button
               type="button"
-              onClick={speakNow}
-              disabled={!!fb || spk.listening}
-              aria-label="Tap and speak"
+              onClick={spk.listening ? speech.stopListening : speakNow}
+              disabled={!!fb}
+              aria-label={spk.listening ? "Done speaking" : "Tap and speak"}
               data-testid="mic"
               className={`w-20 h-20 rounded-full text-3xl inline-flex items-center justify-center transition-colors ${
                 spk.listening ? "bg-[var(--color-bad)] text-white animate-pulse" : "bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent)]"
               } disabled:cursor-default`}
             >
-              🎙️
+              {spk.listening ? "✋" : "🎙️"}
             </button>
             <p className="text-sm text-[var(--color-muted)] mt-3 min-h-[1.25rem]">
-              {spk.listening ? "Listening… speak now" : fb ? "" : spk.tries ? `Try ${spk.tries + 1} of ${E.SPEAK_TRIES}` : "Tap the mic (or press Enter) and say it"}
+              {spk.listening ? "Listening. Take your time; pauses are fine. Tap ✋ when you're done." : fb ? "" : spk.tries ? `Try ${spk.tries + 1} of ${E.SPEAK_TRIES}` : "Tap the mic (or press Enter) and say it"}
             </p>
             {!fb && spk.heard !== undefined && spk.score !== undefined && (
               <p className="text-sm mt-2" data-testid="heard">
@@ -863,14 +964,14 @@ function Brief({ unit, lesson, speech, onStart, onBack }: { unit: Unit; lesson: 
   const points = E.tipPoints(lesson.tip);
   const examples = E.briefExamples(lesson);
   return (
-    <div className="max-w-2xl mx-auto" data-testid="brief">
+    <div className="max-w-2xl lg:max-w-5xl mx-auto" data-testid="brief">
       <button type="button" onClick={onBack} className="text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] mb-5">
         ← Back to the course
       </button>
       <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
         {unit.stage} · {unit.en}
       </p>
-      <h2 className="serif-display text-[32px] md:text-[40px] leading-tight mt-2">{lesson.en}</h2>
+      <h2 className="serif-display text-[32px] md:text-[40px] xl:text-[52px] leading-tight mt-2">{lesson.en}</h2>
       <p className="text-sm text-[var(--color-muted)] italic" lang="nb">
         {lesson.title}
       </p>
@@ -879,8 +980,8 @@ function Brief({ unit, lesson, speech, onStart, onBack }: { unit: Unit; lesson: 
         <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mb-4">What's happening</p>
         <ol className="space-y-3" data-testid="brief-points">
           {points.map((pt, k) => (
-            <li key={k} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--color-cream)] text-xs font-mono flex items-center justify-center mt-0.5">{k + 1}</span>
+            <li key={k} className="flex gap-3 md:gap-4 text-[15px] md:text-lg xl:text-xl leading-relaxed">
+              <span className="shrink-0 w-6 h-6 md:w-8 md:h-8 rounded-full bg-[var(--color-cream)] text-xs md:text-sm font-mono flex items-center justify-center mt-0.5">{k + 1}</span>
               <span>{pt}</span>
             </li>
           ))}
@@ -889,25 +990,28 @@ function Brief({ unit, lesson, speech, onStart, onBack }: { unit: Unit; lesson: 
         <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)] mt-8 mb-4">Examples</p>
         <ul className="space-y-3" data-testid="brief-examples">
           {examples.map((c) => (
-            <li key={c.no} className="rounded-xl bg-[var(--color-cream)] px-4 py-3">
+            <li key={c.no} className="rounded-xl bg-[var(--color-cream)] px-4 py-3 md:px-6 md:py-5">
               {c.cue && (
-                <p className="text-sm text-[var(--color-muted)] mb-1">
+                <p className="text-sm md:text-base text-[var(--color-muted)] mb-1">
                   They say: <span lang="nb">“{c.cue}”</span>
                 </p>
               )}
               <div className="flex items-center gap-3 flex-wrap">
                 <PlayButton speech={speech} text={c.no} />
-                <span lang="nb" className="font-medium">
+                <span lang="nb" className="font-medium md:text-2xl">
                   {c.no}
                 </span>
-                <span className="text-sm text-[var(--color-muted)]">{c.en}</span>
+                <span className="text-sm md:text-lg text-[var(--color-muted)]">{c.en}</span>
+              </div>
+              <div className="mt-4">
+                <PictureStrip text={c.no} />
               </div>
               {c.map && (
-                <div className="mt-3 flex">
+                <div className="mt-4 flex justify-center">
                   <SentenceMap map={c.map} />
                 </div>
               )}
-              {c.note && <p className="text-xs text-[var(--color-ink-soft)] mt-2">💡 {c.note}</p>}
+              {c.note && <p className="text-xs md:text-base text-[var(--color-ink-soft)] mt-3">💡 {c.note}</p>}
             </li>
           ))}
         </ul>
@@ -937,18 +1041,21 @@ function PrimerPanel({ unit, speech, onPractice }: { unit: Unit; speech: Speech;
       <div className="mt-6 space-y-6">
         {pr.grammar.map((g) => (
           <section key={g.title}>
-            <h4 className="font-medium mb-1.5">{g.title}</h4>
-            <p className="text-sm text-[var(--color-ink-soft)] leading-relaxed">{g.body}</p>
+            <h4 className="font-medium mb-1.5 md:text-xl">{g.title}</h4>
+            <p className="text-sm md:text-base xl:text-lg text-[var(--color-ink-soft)] leading-relaxed">{g.body}</p>
             {g.examples.length > 0 && (
               <ul className="mt-3 space-y-3">
                 {g.examples.map((ex) => (
                   <li key={ex.no} className="rounded-lg bg-[var(--color-cream)] px-4 py-3">
                     <div className="flex items-center gap-3 flex-wrap">
                       <PlayButton speech={speech} text={ex.no} />
-                      <span lang="nb" className="font-medium">
+                      <span lang="nb" className="font-medium md:text-xl">
                         {ex.no}
                       </span>
-                      <span className="text-sm text-[var(--color-muted)]">{ex.en}</span>
+                      <span className="text-sm md:text-base text-[var(--color-muted)]">{ex.en}</span>
+                    </div>
+                    <div className="mt-3">
+                      <PictureStrip text={ex.no} size="md" />
                     </div>
                     {ex.map && (
                       <div className="mt-3 flex">

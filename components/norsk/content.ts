@@ -417,6 +417,27 @@ export const UNITS: Unit[] = [
         ],
       },
       {
+        id: "denne-disse",
+        title: "Denne, dette, disse – den der, de der",
+        en: "This, that, these, those",
+        tip:
+          "Norwegian has a little grid. This: denne for en- and ei-words, dette for et-words. These: disse for every plural. That: den or det. Those: de, pronounced 'di'. The noun after any of them takes its 'the' form: denne bilen, dette huset, disse skoene, de skoene. In speech people add der ('there') to point: den bilen der, de skoene der, and der borte for something far away. On their own they mean 'this one / that one / those ones': Jeg vil ha den der, Disse er mine. With an adjective there's no extra den: denne fine jakka, not denne den fine jakka. One trap: when you introduce or name something, it's always dette er, whatever the gender or number: Dette er kona mi, Dette er vennene mine.",
+        cards: [
+          { no: "denne stolen", en: "this chair", note: "En-word → denne, and the noun in its 'the' form (stolen, not stol)." },
+          { no: "denne jakka", alt: ["denne jakken"], en: "this jacket", note: "Ei-words also take denne. There's no special ei-form." },
+          { no: "dette bordet", en: "this table", note: "Et-word → dette." },
+          { no: "disse skoene", en: "these shoes", note: "Any plural → disse, the same for every gender." },
+          { no: "den bilen der", alt: ["den der bilen"], en: "that car", note: "That + en-word = den. The der points, as in English 'that one there'." },
+          { no: "det huset der borte", en: "that house over there", note: "That + et-word = det. Der borte = over there." },
+          { no: "de skoene der", alt: ["de der skoene"], en: "those shoes", note: "Those = de (say 'di'), noun in its plural 'the' form." },
+          { no: "Disse er mine.", en: "These are mine.", note: "On its own, disse = 'these ones'. Mine is plural because disse is." },
+          { no: "Jeg vil ha den der.", en: "I want that one.", note: "Den der = that one (an en- or ei-thing). For an et-thing: det der." },
+          { no: "Dette er vennene mine.", alt: ["Disse er vennene mine."], en: "These are my friends.", note: "Introducing → usually dette er, even for plurals. Disse er also happens, but dette er is the default." },
+          { no: "denne fine jakka", alt: ["denne fine jakken"], en: "this nice jacket", note: "Denne + adjective with -e + 'the' form. No extra den in between." },
+          { no: "De der, de svarte.", en: "Those ones, the black ones.", cue: "Hvilke sko vil du ha?", cueEn: "Which shoes do you want?", note: "De der = those ones. The second de is 'the' before an adjective." },
+        ],
+      },
+      {
         id: "liten-sma",
         title: "Liten, lita, lite, små, lille",
         en: "Små vs liten",
@@ -1225,6 +1246,221 @@ export const UNITS: Unit[] = [
     ],
   },
   {
+    id: "samtalekit",
+    emoji: "🗨️",
+    title: "Samtalen",
+    en: "Conversation kit",
+    stage: "Stage 5 · Conversation",
+    blurb:
+      "What people really say to keep a conversation alive: short reactions, follow-up questions, and asking back. Start here before any topic.",
+    primer: {
+      intro:
+        "Real conversations are mostly small reactions and questions back. Learn these first and every other topic gets easier.",
+      grammar: [
+        {
+          title: "Short reactions keep people talking",
+          body: "Norwegians react with tiny words: å ja, jaså, seriøst, herlig. 'Nei' often isn't 'no' at all. It's surprise or delight: 'Nei, så gøy!' means 'Oh, how fun!'",
+          examples: [
+            { no: "Å ja? Fortell!", en: "Oh yeah? Tell me!" },
+            { no: "Nei, så gøy!", en: "Oh, how fun!" },
+          ],
+        },
+        {
+          title: "Ask back: Enn du? Hva med deg?",
+          body: "After you answer, hand the question back. 'Enn du?' and 'Hva med deg?' both mean 'And you?'. A 'da' at the end makes a question softer and more curious: 'Hvordan var det, da?'",
+          examples: [
+            { no: "Bare bra, takk. Enn du?", en: "Fine, thanks. And you?" },
+            { no: "Hva gjorde du i helga, da?", en: "So what did you do over the weekend?" },
+          ],
+        },
+        {
+          title: "Follow-ups: what happened, how did it go",
+          body: "Two follow-ups carry most stories: 'Hva skjedde?' (what happened) and 'Hvordan gikk det?' (how did it go). Both use past tense because the story already happened.",
+          examples: [
+            { no: "Hva skjedde da?", en: "What happened then?" },
+            { no: "Hvordan gikk det med intervjuet?", en: "How did the interview go?" },
+          ],
+        },
+      ],
+      words: [
+        { no: "herlig", en: "lovely, great" },
+        { no: "seriøst", en: "seriously" },
+        { no: "akkurat", en: "exactly; just now" },
+        { no: "uansett", en: "anyway, regardless" },
+        { no: "forresten", en: "by the way" },
+        { no: "jaså", en: "oh really, is that so" },
+        { no: "stemmer", en: "that's right" },
+        { no: "leit", en: "sad, unfortunate", note: "Det var leit = that's too bad." },
+      ],
+    },
+    lessons: [
+      {
+        id: "samtale",
+        title: "Hold samtalen i gang",
+        en: "Keep the conversation going",
+        tip:
+          "Fluency is mostly knowing how to keep going when you're stuck. 'Hva heter ... på norsk?' is the most useful sentence in this course. Ask your family it all the time, and they'll teach you without noticing.",
+        cards: [
+          { no: "Hva heter det på norsk?", en: "What's that called in Norwegian?" },
+          { no: "Hva betyr det?", en: "What does that mean?" },
+          { no: "Kan du si det igjen?", en: "Can you say that again?" },
+          { no: "Kan du snakke litt saktere?", alt: ["Kan du snakke litt langsommere?"], en: "Could you speak a little slower?" },
+          { no: "Hva mener du?", en: "What do you mean?" },
+          { no: "Jeg skjønner.", en: "I get it.", alt: ["Jeg forstår."] },
+          { no: "Jeg er enig.", en: "I agree." },
+          { no: "Jeg er uenig.", en: "I disagree." },
+          { no: "Det kommer an på.", en: "It depends." },
+          { no: "Det spiller ingen rolle.", en: "It doesn't matter." },
+        ],
+      },
+      {
+        id: "reaksjoner",
+        title: "Reaksjoner",
+        en: "Reactions",
+        tip:
+          "Listening out loud is half of a Norwegian conversation. A quick 'å ja?' or 'seriøst?' tells the other person to keep going. And watch for 'nei' at the start: 'Nei, så gøy!' is pure delight, not a no.",
+        cards: [
+          { no: "Å ja?", en: "Oh yeah?", note: "Rising tone: 'go on, I'm listening'." },
+          { no: "Seriøst?", en: "Seriously?" },
+          { no: "Nei, så gøy!", en: "Oh, how fun!", note: "Nei here is surprise, not 'no'." },
+          { no: "Så kjedelig.", en: "What a bummer.", note: "Kjedelig = boring, but also 'too bad' about small letdowns." },
+          { no: "Det var leit å høre.", en: "Sorry to hear that.", alt: ["Så leit å høre."], note: "The kind response to bad news." },
+          { no: "Så bra for deg!", en: "Good for you!" },
+          { no: "Hva skjedde da?", en: "What happened then?" },
+          { no: "Fortell!", en: "Tell me!" },
+          { no: "Det skjønner jeg godt.", en: "I totally get that.", note: "Godt adds 'completely'." },
+          { no: "Stemmer.", en: "That's right." },
+          { no: "Akkurat.", en: "Exactly." },
+          { no: "Herlig!", en: "Lovely! / Great!" },
+          { no: "Så synd!", en: "What a shame!", note: "The everyday 'that's a pity'." },
+        ],
+      },
+      {
+        id: "sporre-tilbake",
+        title: "Svar og spør tilbake",
+        en: "Answer, then ask back",
+        tip:
+          "The rule for keeping any conversation going: answer in a full sentence, add one detail, and hand a question back. Each card here is something a relative says to you. Reply the way a Norwegian would.",
+        cards: [
+          { no: "Bare bra, takk! Hva med deg?", en: "Just fine, thanks! How about you?", cue: "Hvordan går det?", cueEn: "How's it going?" },
+          { no: "Ikke så mye. Jeg har jobbet hjemmefra. Enn du?", en: "Not much. I've been working from home. You?", cue: "Hva har du gjort i dag?", cueEn: "What have you done today?" },
+          { no: "Nei, så bra! Gratulerer!", en: "Oh, great! Congratulations!", cue: "Jeg har fått ny jobb!", cueEn: "I got a new job!" },
+          { no: "Så leit. Er du bedre nå?", en: "That's too bad. Are you better now?", cue: "Jeg har vært syk hele uka.", cueEn: "I've been sick all week." },
+          { no: "Så koselig! Hvordan var det?", en: "How nice! How was it?", cue: "Vi var på hytta i helga.", cueEn: "We were at the cabin over the weekend." },
+          { no: "Seriøst? Hva skjedde?", en: "Seriously? What happened?", cue: "Jeg mistet telefonen min i går.", cueEn: "I lost my phone yesterday." },
+          { no: "Å ja? Hvem så du?", en: "Oh yeah? Who did you see?", cue: "Jeg var på konsert i går.", cueEn: "I was at a concert yesterday." },
+          { no: "Helt fantastisk. Vi var i Italia i to uker.", en: "Absolutely fantastic. We were in Italy for two weeks.", cue: "Hvordan var ferien?", cueEn: "How was the holiday?" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "vaeret",
+    emoji: "☀️",
+    title: "Været",
+    en: "The weather",
+    stage: "Stage 5 · Conversation",
+    blurb:
+      "Norway's favorite small talk. Say what it's like, chat about the forecast, then compare winters and seasons in longer sentences.",
+    primer: {
+      intro: "Weather talk runs on 'det': det regner, det er kaldt, det blir sol. Learn the pattern once and you can talk weather all year.",
+      grammar: [
+        {
+          title: "'Det er' + adjective with -t",
+          body: "Weather and situations use 'det er' with the adjective in its -t form: det er kaldt, det er varmt, det er glatt.",
+          examples: [
+            { no: "Det er kaldt i dag.", en: "It's cold today." },
+            { no: "Det var varmt i går.", en: "It was warm yesterday." },
+          ],
+        },
+        {
+          title: "Weather verbs take 'det' as the subject",
+          body: "Like English 'it rains', the weather happens to 'det': det regner, det snør, det blåser (it's windy). Nobody is doing it, so det fills the subject slot.",
+          examples: [
+            { no: "Det blåser mye i dag.", en: "It's really windy today." },
+            { no: "Det har snødd hele natta.", en: "It's been snowing all night." },
+          ],
+        },
+        {
+          title: "Forecasts: det blir, det er meldt",
+          body: "'Det blir' = it's going to be. It's the everyday future of 'det er' (det er kaldt → det blir kaldt). 'Det skal bli' = it's supposed to be, according to the forecast. 'Det er meldt' = it's forecast.",
+          examples: [
+            { no: "Det blir sol i morgen.", en: "It'll be sunny tomorrow." },
+            { no: "Det er meldt regn i helga.", en: "Rain is forecast for the weekend." },
+          ],
+        },
+      ],
+      words: [
+        { no: "været", en: "the weather" },
+        { no: "regn", en: "rain" },
+        { no: "snø", en: "snow" },
+        { no: "vind", en: "wind" },
+        { no: "sola", en: "the sun", note: "Also solen." },
+        { no: "varm", en: "warm" },
+        { no: "kald", en: "cold" },
+        { no: "en værmelding", en: "a weather forecast" },
+        { no: "overskyet", en: "cloudy" },
+        { no: "tåke", en: "fog" },
+        { no: "minusgrader", en: "degrees below zero" },
+      ],
+    },
+    lessons: [
+      {
+        id: "vaer",
+        title: "Været",
+        en: "The weather",
+        tip:
+          "Weather is Norway's default small talk, the way sports are in the US. And the proverb everyone eventually says to you: there's no bad weather, only bad clothes.",
+        cards: [
+          { no: "For et vær!", en: "What weather!" },
+          { no: "Det regner.", en: "It's raining." },
+          { no: "Det snør.", en: "It's snowing." },
+          { no: "Det er pent vær i dag.", en: "The weather is nice today.", alt: ["Det er fint vær i dag."] },
+          { no: "Sola skinner.", en: "The sun is shining.", alt: ["Solen skinner."] },
+          { no: "Det er glatt ute.", en: "It's icy out.", note: "Glatt = slippery. Every winter warning." },
+          { no: "Det finnes ikke dårlig vær, bare dårlige klær.", en: "There's no bad weather, only bad clothes." },
+        ],
+      },
+      {
+        id: "vaer-prat",
+        title: "Værprat",
+        en: "Weather small talk",
+        tip:
+          "Weather is the safest opener in Norway: at the door, in the shop, on the phone with family. Answer with a fact and something you'll do about it. Norway uses Celsius: 20 degrees is about 68°F, minus 10 is about 14°F.",
+        cards: [
+          { no: "Ja, det har regnet hele dagen.", en: "Yeah, it's rained all day.", cue: "For et vær, hva?", cueEn: "What weather, huh?" },
+          { no: "Det er sol og tjue grader.", alt: ["Det er sol og 20 grader."], en: "It's sunny and twenty degrees.", cue: "Hvordan er været hos dere?", cueEn: "How's the weather where you are?" },
+          { no: "Ja, værmeldingen sier sol.", en: "Yes, the forecast says sun.", cue: "Skal det bli fint i helga?", cueEn: "Is it going to be nice this weekend?" },
+          { no: "Ja, det er minus ti. Ta på deg lue!", en: "Yes, it's minus ten. Put a hat on!", cue: "Er det kaldt ute?", cueEn: "Is it cold out?" },
+          { no: "Nei, ikke ennå. Det har bare vært grått og vått.", alt: ["Nei, ikke enda. Det har bare vært grått og vått."], en: "No, not yet. It's just been gray and wet.", cue: "Har dere fått snø ennå?", cueEn: "Have you had snow yet?" },
+          { no: "Ja, jeg holdt på å blåse bort!", en: "Yeah, I nearly blew away!", cue: "Det blåser noe voldsomt i dag.", cueEn: "It's blowing like crazy today.", note: "Holdt på å = nearly." },
+          { no: "Det er meldt regn i morgen.", en: "Rain is forecast for tomorrow." },
+          { no: "Det blir kaldere i kveld.", en: "It's going to get colder tonight." },
+          { no: "Det klarner opp.", en: "It's clearing up." },
+        ],
+      },
+      {
+        id: "vaer-mer",
+        title: "Mer om været",
+        en: "Weather, in longer sentences",
+        tip:
+          "Now link weather to your life: when you were little, what you'll do if it's nice, how California compares. Watch the verb: when a time, place or whole clause comes first, the verb comes next.",
+        cards: [
+          { no: "Da jeg var liten, hadde vi mye mer snø.", en: "When I was little, we had a lot more snow.", note: "Da-clause first → the verb (hadde) right after it." },
+          { no: "Hvis det er fint i morgen, går vi på tur.", en: "If it's nice tomorrow, we'll go hiking." },
+          { no: "Selv om det regnet, hadde vi det kjempegøy.", en: "Even though it rained, we had a great time." },
+          { no: "Det har vært en utrolig varm sommer i år.", en: "It's been an incredibly warm summer this year." },
+          { no: "I California regner det nesten aldri.", en: "In California it almost never rains.", note: "Place first → verb second: regner det." },
+          { no: "Jeg savner faktisk snøen.", en: "I actually miss the snow." },
+          { no: "Det er så mørkt om vinteren at man blir sliten.", en: "It's so dark in winter that you get tired.", note: "Man = 'you' in general. Så ... at = so ... that." },
+          { no: "Det er varmt og tørt nesten hele året.", en: "It's warm and dry almost all year.", cue: "Hvordan er været i California?", cueEn: "What's the weather like in California?" },
+          { no: "Ja, men det tar tid å venne seg til mørket.", en: "Yes, but it takes time to get used to the dark.", cue: "Liker du vinteren i Norge?", cueEn: "Do you like winter in Norway?" },
+          { no: "Klimaet har endret seg mye de siste årene.", en: "The climate has changed a lot in recent years." },
+        ],
+      },
+    ],
+  },
+  {
     id: "familie",
     emoji: "👨‍👩‍👧‍👦",
     title: "Familien",
@@ -1396,18 +1632,10 @@ export const UNITS: Unit[] = [
     en: "Everyday conversation",
     stage: "Stage 5 · Conversation",
     blurb:
-      "Keeping a conversation going, small talk, the weather, cabin trips and 'koselig', and climbing talk for when you go out with family.",
+      "Small talk, cabin trips and 'koselig', and climbing talk for when you go out with family.",
     primer: {
-      intro: "The words and patterns behind everyday small talk: weather, time and getting out into nature.",
+      intro: "The words and patterns behind small talk: time, plans and getting out into nature.",
       grammar: [
-        {
-          title: "'Det er' + adjective with -t",
-          body: "Weather and situations use 'det er' with the adjective in its -t form: det er kaldt, det er varmt, det er koselig.",
-          examples: [
-            { no: "Det er kaldt i dag.", en: "It's cold today." },
-            { no: "Det var veldig koselig.", en: "It was really nice." },
-          ],
-        },
         {
           title: "Telling time works from the half hour",
           body: "'Halv tre' is half TO three: 2:30. 'Kvart over' is quarter past, 'kvart på' quarter to.",
@@ -1423,40 +1651,17 @@ export const UNITS: Unit[] = [
         },
       ],
       words: [
-        { no: "været", en: "the weather" },
-        { no: "regn", en: "rain" },
-        { no: "snø", en: "snow" },
-        { no: "vind", en: "wind" },
-        { no: "sola", en: "the sun", note: "Also solen." },
         { no: "et fjell", en: "a mountain" },
         { no: "en skog", en: "a forest" },
         { no: "en sjø", en: "a lake; the sea" },
         { no: "en tur", en: "a trip, hike, walk" },
         { no: "helga", en: "the weekend", note: "Also helgen." },
-        { no: "varm", en: "warm" },
-        { no: "kald", en: "cold" },
+        { no: "ei hytte", en: "a cabin", note: "Also en hytte." },
+        { no: "en peis", en: "a fireplace" },
+        { no: "koselig", en: "cozy, nice" },
       ],
     },
     lessons: [
-      {
-        id: "samtale",
-        title: "Hold samtalen i gang",
-        en: "Keep the conversation going",
-        tip:
-          "Fluency is mostly knowing how to keep going when you're stuck. 'Hva heter ... på norsk?' is the most useful sentence in this course. Ask your family it all the time, and they'll teach you without noticing.",
-        cards: [
-          { no: "Hva heter det på norsk?", en: "What's that called in Norwegian?" },
-          { no: "Hva betyr det?", en: "What does that mean?" },
-          { no: "Kan du si det igjen?", en: "Can you say that again?" },
-          { no: "Kan du snakke litt saktere?", en: "Could you speak a little slower?" },
-          { no: "Hva mener du?", en: "What do you mean?" },
-          { no: "Jeg skjønner.", en: "I get it.", alt: ["Jeg forstår."] },
-          { no: "Jeg er enig.", en: "I agree." },
-          { no: "Jeg er uenig.", en: "I disagree." },
-          { no: "Det kommer an på.", en: "It depends." },
-          { no: "Det spiller ingen rolle.", en: "It doesn't matter." },
-        ],
-      },
       {
         id: "smaprat",
         title: "Småprat",
@@ -1471,22 +1676,6 @@ export const UNITS: Unit[] = [
           { no: "Nei, jeg rakk det ikke.", en: "No, I didn't have time.", cue: "Så du kampen i går?", cueEn: "Did you see the game yesterday?" },
           { no: "Den var kjempefin, takk!", en: "It was great, thanks!", cue: "Hvordan var helga?", cueEn: "How was the weekend?" },
           { no: "Jeg har lært litt hjemme, men jeg vil bli flinkere.", en: "I learned some at home, but I want to get better.", cue: "Hvor har du lært norsk?", cueEn: "Where did you learn Norwegian?" },
-        ],
-      },
-      {
-        id: "vaer",
-        title: "Været",
-        en: "The weather",
-        tip:
-          "Weather is Norway's default small talk, the way sports are in the US. And the proverb everyone eventually says to you: there's no bad weather, only bad clothes.",
-        cards: [
-          { no: "For et vær!", en: "What weather!" },
-          { no: "Det regner.", en: "It's raining." },
-          { no: "Det snør.", en: "It's snowing." },
-          { no: "Det er pent vær i dag.", en: "The weather is nice today.", alt: ["Det er fint vær i dag."] },
-          { no: "Sola skinner.", en: "The sun is shining.", alt: ["Solen skinner."] },
-          { no: "Det er glatt ute.", en: "It's icy out.", note: "Glatt = slippery. Every winter warning." },
-          { no: "Det finnes ikke dårlig vær, bare dårlige klær.", en: "There's no bad weather, only bad clothes." },
         ],
       },
       {
@@ -1525,6 +1714,323 @@ export const UNITS: Unit[] = [
           { no: "Det var tungt!", en: "That was tough!", note: "Tungt = heavy. Used for anything physically hard." },
           { no: "Jeg er sliten.", en: "I'm tired." },
           { no: "Pass på!", en: "Watch out!" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "dagen",
+    emoji: "🏠",
+    title: "Hverdagen",
+    en: "Everyday life",
+    stage: "Stage 5 · Conversation",
+    blurb:
+      "Your day, your routines, work and weekends: what you say when someone asks 'how was your day?', then longer answers with pleier å, mens and når.",
+    primer: {
+      intro: "The verbs and patterns for talking about an ordinary day: what you usually do, what you did today, and what's next.",
+      grammar: [
+        {
+          title: "Pleier å = usually",
+          body: "'Pleier å' + infinitive says what you usually do. It's the most natural way to talk about routines: Jeg pleier å trene om morgenen. In the past, 'pleide å' means 'used to'.",
+          examples: [
+            { no: "Jeg pleier å stå opp tidlig.", en: "I usually get up early." },
+            { no: "Vi pleide å spise middag sammen.", en: "We used to eat dinner together." },
+          ],
+        },
+        {
+          title: "Time first, then the verb",
+          body: "Etter jobb, om morgenen, i helga: when a time phrase starts the sentence, the verb comes next and the subject after it (the V2 rule).",
+          examples: [
+            { no: "Etter jobb trener jeg.", en: "After work I work out." },
+            { no: "I helga sover jeg lenge.", en: "Over the weekend I sleep in." },
+          ],
+        },
+        {
+          title: "Har jobbet (today) vs jobbet (yesterday)",
+          body: "For today or 'so far', use har + the past participle: Jeg har jobbet mye i dag. For a finished time, use the simple past: I går jobbet jeg sent.",
+          examples: [
+            { no: "Jeg har hatt en lang dag.", en: "I've had a long day." },
+            { no: "I går jobbet jeg til åtte.", en: "Yesterday I worked until eight." },
+          ],
+        },
+      ],
+      words: [
+        { no: "å stå opp", en: "to get up" },
+        { no: "å legge seg", en: "to go to bed" },
+        { no: "å trene", en: "to work out" },
+        { no: "å handle", en: "to shop (for groceries)" },
+        { no: "å rydde", en: "to tidy up" },
+        { no: "å pendle", en: "to commute" },
+        { no: "travel", en: "busy", note: "False friend: nothing to do with travelling." },
+        { no: "vanligvis", en: "usually" },
+        { no: "hjemmefra", en: "from home" },
+      ],
+    },
+    lessons: [
+      {
+        id: "dag-si",
+        title: "Dagen min",
+        en: "My day",
+        tip:
+          "Short, true sentences about your own day are the backbone of real conversation. Notice how often the time comes first, and the verb jumps in front of 'jeg'.",
+        cards: [
+          { no: "Jeg står opp klokka sju.", en: "I get up at seven.", alt: ["Jeg står opp klokken sju.", "Jeg står opp klokka syv.", "Jeg står opp klokken syv."] },
+          { no: "Jeg jobber hjemmefra i dag.", en: "I'm working from home today." },
+          { no: "Etter jobb trener jeg.", en: "After work I work out." },
+          { no: "Jeg må handle på vei hjem.", en: "I have to get groceries on the way home." },
+          { no: "Jeg pleier å legge meg rundt elleve.", en: "I usually go to bed around eleven." },
+          { no: "Jeg har hatt en lang dag.", en: "I've had a long day." },
+          { no: "Jeg er helt ferdig.", en: "I'm completely beat.", note: "Ferdig = finished; about yourself, exhausted." },
+          { no: "I helga sover jeg lenge.", en: "Over the weekend I sleep in.", alt: ["I helgen sover jeg lenge."] },
+          { no: "Vi bestilte pizza i går.", en: "We ordered pizza yesterday." },
+          { no: "Jeg har så mye å gjøre for tiden.", en: "I have so much to do these days." },
+        ],
+      },
+      {
+        id: "dag-prat",
+        title: "Hvordan var dagen?",
+        en: "How was your day?",
+        tip:
+          "The questions family asks every evening. Each card is what they say; answer like a person, not a textbook. A short answer plus one detail is perfect.",
+        cards: [
+          { no: "Lang, men bra. Jeg fikk gjort mye.", en: "Long, but good. I got a lot done.", cue: "Hvordan var dagen din?", cueEn: "How was your day?", note: "Få gjort = get done." },
+          { no: "Ingenting spesielt. Bare slappe av.", alt: ["Ikke noe spesielt. Bare slappe av."], en: "Nothing special. Just relaxing.", cue: "Hva skal du i kveld?", cueEn: "What are you up to tonight?" },
+          { no: "Ja, det er travelt for tiden.", en: "Yes, it's busy right now.", cue: "Har du mye å gjøre på jobb?", cueEn: "Do you have a lot on at work?" },
+          { no: "Jeg pleier å klatre og treffe venner.", en: "I usually climb and see friends.", cue: "Hva gjør du vanligvis i helgene?", cueEn: "What do you usually do at weekends?" },
+          { no: "Nei, ikke ennå. Jeg er skrubbsulten.", alt: ["Nei, ikke enda. Jeg er skrubbsulten."], en: "No, not yet. I'm starving.", cue: "Har du spist?", cueEn: "Have you eaten?" },
+          { no: "Rundt seks, tror jeg.", en: "Around six, I think.", cue: "Når kommer du hjem?", cueEn: "When are you coming home?" },
+          { no: "Nei, ikke så godt. Jeg våknet flere ganger.", en: "No, not great. I woke up several times.", cue: "Sov du godt?", cueEn: "Did you sleep well?" },
+          { no: "Gjerne! Hva har du lyst til?", alt: ["Gjerne! Hva har du lyst til å gjøre?"], en: "Sure! What do you feel like doing?", cue: "Skal vi gjøre noe i helga?", cueEn: "Shall we do something this weekend?" },
+        ],
+      },
+      {
+        id: "dag-mer",
+        title: "Mer om hverdagen",
+        en: "Everyday life, in longer sentences",
+        tip:
+          "Now join things up: mens (while), når (when), hvis (if), siden (since), så (so). A sub-clause can go first, and then it fills slot 1 on its own, so the verb comes straight after the comma.",
+        cards: [
+          { no: "Jeg pleier å lage middag mens jeg hører på en podkast.", en: "I usually make dinner while I listen to a podcast." },
+          { no: "Når jeg kommer hjem fra jobb, er jeg ofte for sliten til å trene.", en: "When I get home from work, I'm often too tired to work out." },
+          { no: "Hvis jeg ikke trener om morgenen, blir det ikke noe av.", en: "If I don't work out in the morning, it doesn't happen.", note: "Det blir ikke noe av = it comes to nothing." },
+          { no: "Jeg prøver å ikke se på telefonen før jeg legger meg.", en: "I try not to look at my phone before I go to bed.", note: "Ikke goes before the infinitive: å ikke se." },
+          { no: "Det er deilig å ha en rolig kveld hjemme.", en: "It's lovely to have a quiet evening at home." },
+          { no: "Jobben tar mye tid, så jeg har lite fritid.", en: "Work takes a lot of time, so I have little free time." },
+          { no: "Siden jeg begynte å jobbe hjemmefra, har jeg mer tid til å klatre.", en: "Since I started working from home, I have more time to climb." },
+          { no: "Jeg står opp tidlig, jobber til fem, og så trener jeg.", en: "I get up early, work until five, and then I work out.", cue: "Hvordan ser en vanlig dag ut for deg?", cueEn: "What does a normal day look like for you?", note: "Og så + verb + jeg: så takes slot 1." },
+          { no: "Nei, absolutt ikke. Jeg trenger kaffe før jeg kan snakke.", en: "No, absolutely not. I need coffee before I can talk.", cue: "Er du et morgenmenneske?", cueEn: "Are you a morning person?" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "tv",
+    emoji: "📺",
+    title: "TV, serier og film",
+    en: "TV, series & film",
+    stage: "Stage 5 · Conversation",
+    blurb:
+      "What you're watching, no spoilers, recommending shows, and real opinions: better than, worth it, overrated.",
+    primer: {
+      intro: "Shows and films are the easiest way into a longer conversation, and watching Norwegian TV is one of the best ways to learn.",
+      grammar: [
+        {
+          title: "Se på = watch",
+          body: "'Se på' is watching in progress: Hva ser du på? Jeg ser på TV. With a specific film or series, plain 'se' is normal: se en film, Har du sett den? = Have you seen (watched) it?",
+          examples: [
+            { no: "Hva ser du på?", en: "What are you watching?" },
+            { no: "Har du sett den nye filmen?", en: "Have you seen the new movie?" },
+          ],
+        },
+        {
+          title: "Opinions: synes, and syntes in the past",
+          body: "Use synes for your opinion of something you've watched. Its past tense is syntes (one letter different): Jeg syntes filmen var lang = I thought the movie was long.",
+          examples: [
+            { no: "Jeg synes den er kjempebra.", en: "I think it's really good." },
+            { no: "Jeg syntes slutten var rar.", en: "I thought the ending was weird." },
+          ],
+        },
+        {
+          title: "Series and films are 'den'",
+          body: "En serie, en film, en sesong are en-words, so 'it' is den: Den er sykt bra. Et program is an et-word, so it's det.",
+          examples: [
+            { no: "Filmen? Den var for lang.", en: "The movie? It was too long." },
+            { no: "Programmet? Det er morsomt.", en: "The show? It's funny." },
+          ],
+        },
+      ],
+      words: [
+        { no: "en serie", en: "a series" },
+        { no: "en sesong", en: "a season" },
+        { no: "en episode", en: "an episode" },
+        { no: "en skuespiller", en: "an actor" },
+        { no: "spennende", en: "exciting" },
+        { no: "å anbefale", en: "to recommend" },
+        { no: "undertekster", en: "subtitles", note: "Usually just 'tekst': med engelsk tekst." },
+        { no: "å strømme", en: "to stream" },
+        { no: "en krim", en: "a crime show or novel" },
+      ],
+    },
+    lessons: [
+      {
+        id: "tv-si",
+        title: "Hva ser du på?",
+        en: "What are you watching?",
+        tip:
+          "The basics of TV talk: what you're watching, where you are in it, and please, no spoilers. 'Sykt' is slang for 'really': sykt bra, sykt spennende.",
+        cards: [
+          { no: "Hva ser du på for tiden?", en: "What are you watching at the moment?" },
+          { no: "Jeg ser på en norsk serie.", en: "I'm watching a Norwegian series." },
+          { no: "Den er sykt spennende.", en: "It's super exciting.", note: "Sykt = 'sick': slang for really." },
+          { no: "Har du sett den?", en: "Have you seen it?" },
+          { no: "Jeg er på tredje sesong.", alt: ["Jeg er på sesong tre."], en: "I'm on the third season." },
+          { no: "Ikke si hva som skjer!", en: "Don't tell me what happens!", note: "Hva som skjer: som is needed because hva is the subject." },
+          { no: "Den er på norsk med engelsk tekst.", en: "It's in Norwegian with English subtitles." },
+          { no: "Skal vi se en film i kveld?", alt: ["Skal vi se film i kveld?"], en: "Shall we watch a movie tonight?" },
+          { no: "Jeg sovnet midt i filmen.", en: "I fell asleep in the middle of the movie." },
+          { no: "Den er verdt å se.", en: "It's worth watching." },
+        ],
+      },
+      {
+        id: "tv-prat",
+        title: "Snakk om serier",
+        en: "Chatting about shows",
+        tip:
+          "Each card is a question someone asks you about TV. NRK, the public broadcaster, streams most of its shows for free, so it's the first place a Norwegian will send you.",
+        cards: [
+          { no: "Ja, en norsk krimserie. Den er sykt spennende!", en: "Yes, a Norwegian crime series. It's super exciting!", cue: "Har du sett noe bra i det siste?", cueEn: "Have you seen anything good lately?" },
+          { no: "Den handler om en politimann i Bergen.", en: "It's about a police officer in Bergen.", cue: "Hva handler den om?", cueEn: "What's it about?" },
+          { no: "Den ligger på NRK. Den er gratis.", en: "It's on NRK. It's free.", cue: "Hvor kan jeg se den?", cueEn: "Where can I watch it?", note: "Ligger = 'is (available)' for things online." },
+          { no: "Den var grei, men litt for lang.", en: "It was okay, but a bit too long.", cue: "Hvordan var filmen?", cueEn: "How was the movie?" },
+          { no: "Ja! Jeg lærte mye norsk av den.", en: "Yes! I learned a lot of Norwegian from it.", cue: "Har du sett Skam?", cueEn: "Have you seen Skam?" },
+          { no: "Jeg liker dokumentarer og krim.", en: "I like documentaries and crime shows.", cue: "Hva slags serier liker du?", cueEn: "What kind of shows do you like?" },
+          { no: "Ja, bare én til!", en: "Yes, just one more!", cue: "Skal vi se neste episode?", cueEn: "Shall we watch the next episode?", note: "Én with an accent = the number one." },
+          { no: "Jeg husker ikke hva han heter.", en: "I don't remember his name.", cue: "Hvem spiller hovedrollen?", cueEn: "Who plays the lead?" },
+        ],
+      },
+      {
+        id: "tv-mer",
+        title: "Meninger om film og TV",
+        en: "Opinions on film & TV",
+        tip:
+          "Real opinions: better than, not as good as, one of the best, overrated. Comparisons use enn (than) and ikke like ... som (not as ... as).",
+        cards: [
+          { no: "Jeg syntes slutten var skuffende.", en: "I thought the ending was disappointing.", note: "Syntes = past of synes." },
+          { no: "Den første sesongen var bedre enn den andre.", alt: ["Første sesong var bedre enn andre."], en: "The first season was better than the second." },
+          { no: "Jeg skjønner ikke hvorfor alle elsker den serien.", en: "I don't get why everyone loves that series.", note: "After hvorfor, normal order: alle elsker." },
+          { no: "Hvis du liker krim, må du se den.", en: "If you like crime, you have to watch it." },
+          { no: "Det var en av de beste filmene jeg har sett.", en: "It was one of the best films I've seen." },
+          { no: "Boka var mye bedre enn filmen.", en: "The book was much better than the movie.", alt: ["Boken var mye bedre enn filmen."] },
+          { no: "Jeg ble helt hekta etter første episode.", en: "I got totally hooked after the first episode.", note: "Hekta = hooked (colloquial)." },
+          { no: "Den var morsom, men litt overvurdert.", en: "It was funny, but a bit overrated." },
+          { no: "Den er ikke like bra som før, synes jeg.", en: "It's not as good as before, I think.", cue: "Hva synes du om den nye sesongen?", cueEn: "What do you think of the new season?", note: "Ikke like ... som = not as ... as." },
+          { no: "Ja, men gi den noen episoder. Den tar seg opp.", en: "Yes, but give it a few episodes. It picks up.", cue: "Burde jeg se den?", cueEn: "Should I watch it?" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "folk",
+    emoji: "👥",
+    title: "Folk i livet mitt",
+    en: "People in my life",
+    stage: "Stage 5 · Conversation",
+    blurb:
+      "Friends, partners, neighbors and family: who they are, what they're like, how you met, and how they're doing.",
+    primer: {
+      intro: "Talking about people takes three tools: er + adjective for personality, har for looks, and his/her/their own (sin, si, sitt, sine).",
+      grammar: [
+        {
+          title: "Er for personality, har for looks",
+          body: "Personality uses er: Hun er snill. Looks use har: Han har mørkt hår. Adjectives take -e in the plural: De er hyggelige.",
+          examples: [
+            { no: "Hun er rolig og morsom.", en: "She's calm and funny." },
+            { no: "Han har blå øyne.", en: "He has blue eyes." },
+          ],
+        },
+        {
+          title: "Hverandre = each other",
+          body: "When two people do something to each other, use hverandre: Vi kjenner hverandre. Vi ringer hverandre hver uke.",
+          examples: [
+            { no: "Vi har kjent hverandre lenge.", en: "We've known each other a long time." },
+            { no: "De hjelper hverandre.", en: "They help each other." },
+          ],
+        },
+        {
+          title: "Hans or sin? His, or his own",
+          body: "When 'his/her' points back to the subject of the same clause, use sin/si/sitt/sine: Han ringer mora si (his own mother). Hans or hennes is someone else's: Han ringer mora hans (another man's mother). Sin can never be part of the subject itself: Kona hans er lærer (not kona si). It works for they too: De besøker foreldrene sine.",
+          examples: [
+            { no: "Hun bor med kjæresten sin.", en: "She lives with her (own) partner." },
+            { no: "Hun ringer broren hennes.", en: "She calls her (another woman's) brother." },
+          ],
+        },
+      ],
+      words: [
+        { no: "en kjæreste", en: "a boyfriend or girlfriend" },
+        { no: "en nabo", en: "a neighbor" },
+        { no: "ei venninne", en: "a (female) friend", note: "Also en venninne." },
+        { no: "en bestevenn", en: "a best friend" },
+        { no: "sta", en: "stubborn" },
+        { no: "sjenert", en: "shy" },
+        { no: "pratsom", en: "talkative" },
+        { no: "omtenksom", en: "thoughtful, caring" },
+        { no: "å møtes", en: "to meet (each other)" },
+      ],
+    },
+    lessons: [
+      {
+        id: "folk-si",
+        title: "Hvem er det?",
+        en: "Who's that?",
+        tip:
+          "Introduce and describe the people in your life. No 'a' before a job (Hun er lærer), and adjectives change with the noun: mørkt hår because hår is an et-word.",
+        cards: [
+          { no: "Dette er kjæresten min.", en: "This is my partner.", note: "Kjæreste = boyfriend or girlfriend, any gender." },
+          { no: "Hun er en god venn av meg.", alt: ["Hun er en god venninne av meg."], en: "She's a good friend of mine." },
+          { no: "Han er naboen vår.", en: "He's our neighbor." },
+          { no: "Hun er utrolig snill.", en: "She's incredibly kind." },
+          { no: "Han er morsom og litt sta.", en: "He's funny and a bit stubborn." },
+          { no: "De er så hyggelige.", en: "They're so nice.", note: "-e on the adjective in the plural." },
+          { no: "Han har mørkt hår og skjegg.", en: "He has dark hair and a beard.", note: "Hår is an et-word → mørkt." },
+          { no: "Hun jobber som lærer.", alt: ["Hun er lærer."], en: "She works as a teacher.", note: "No 'a' before a job." },
+          { no: "Vi har kjent hverandre i ti år.", en: "We've known each other for ten years." },
+          { no: "Han bor i Oslo med kona si.", en: "He lives in Oslo with his wife.", alt: ["Han bor i Oslo med konen sin."], note: "Si = his own." },
+        ],
+      },
+      {
+        id: "folk-prat",
+        title: "Snakk om folk",
+        en: "Chatting about people",
+        tip:
+          "The questions relatives ask about the people in your life. 'For ... siden' means '... ago': for fem år siden = five years ago.",
+        cards: [
+          { no: "Vi møttes på jobb for fem år siden.", en: "We met at work five years ago.", cue: "Hvordan møttes dere?", cueEn: "How did you meet?" },
+          { no: "Det er søsteren min og mannen hennes.", alt: ["Det er søstera mi og mannen hennes."], en: "That's my sister and her husband.", cue: "Hvem er det på bildet?", cueEn: "Who's that in the picture?", note: "Hennes, not sin: søsteren isn't the subject (det is), so sin can't be used." },
+          { no: "Han er rolig og veldig flink med barn.", en: "He's calm and really good with kids.", cue: "Hvordan er han?", cueEn: "What's he like?" },
+          { no: "Ja, vi gikk i samme klasse.", en: "Yes, we were in the same class.", cue: "Kjenner du henne godt?", cueEn: "Do you know her well?" },
+          { no: "Bra, takk. Hun har nettopp blitt pensjonist.", alt: ["Bra, takk. Hun har nettopp gått av med pensjon."], en: "Good, thanks. She just retired.", cue: "Hvordan går det med moren din?", cueEn: "How's your mother doing?" },
+          { no: "Nei, det er lenge siden. Jeg burde ringe ham.", alt: ["Nei, det er lenge siden. Jeg burde ringe han."], en: "No, it's been a long time. I should call him.", cue: "Har du snakket med Lars i det siste?", cueEn: "Have you talked to Lars lately?" },
+          { no: "Hun fyller seks i mai.", alt: ["Hun blir seks i mai."], en: "She turns six in May.", cue: "Hvor gammel er niesen din nå?", cueEn: "How old is your niece now?", note: "Fylle = turn (an age)." },
+          { no: "Ja, vi skal faktisk gifte oss til sommeren.", en: "Yes, we're actually getting married next summer.", cue: "Er dere fortsatt sammen?", cueEn: "Are you still together?" },
+        ],
+      },
+      {
+        id: "folk-mer",
+        title: "Mer om folk",
+        en: "People, in longer sentences",
+        tip:
+          "Describe people the way you really think about them: the kind of person they are, how you became friends, who they remind you of. Som links a description to a person: en person som alltid stiller opp.",
+        cards: [
+          { no: "Hun er den typen person som alltid stiller opp.", en: "She's the kind of person who's always there for you.", note: "Stille opp = show up for someone, help out." },
+          { no: "Vi ble venner fordi vi begge elsker å klatre.", en: "We became friends because we both love climbing." },
+          { no: "Han kan virke streng, men egentlig er han veldig snill.", en: "He can seem strict, but actually he's very kind.", note: "Egentlig first → verb next: er han." },
+          { no: "Jeg har ikke sett henne siden bryllupet.", en: "I haven't seen her since the wedding." },
+          { no: "Vi pleide å henge mye sammen da vi var yngre.", en: "We used to hang out a lot when we were younger.", note: "Pleide å = used to." },
+          { no: "Det er lenge siden vi snakket sammen.", alt: ["Det er lenge siden vi har snakket sammen."], en: "It's been a long time since we talked." },
+          { no: "Hun minner meg om mormor.", en: "She reminds me of Grandma.", note: "Mormor = mom's mom; farmor = dad's mom." },
+          { no: "Jeg skulle ønske vi bodde nærmere hverandre.", alt: ["Jeg skulle ønske at vi bodde nærmere hverandre."], en: "I wish we lived closer to each other." },
+          { no: "Det er koselig, men det kan bli litt kaotisk i jula.", en: "It's nice, but it can get a bit chaotic at Christmas.", cue: "Hvordan er det å ha en så stor familie?", cueEn: "What's it like having such a big family?", alt: ["Det er koselig, men det kan bli litt kaotisk i julen."] },
+          { no: "Fetteren min, tror jeg. Vi er like gamle.", en: "My cousin, I think. We're the same age.", cue: "Hvem står du nærmest i familien?", cueEn: "Who are you closest to in the family?", note: "Like gamle = the same age." },
         ],
       },
     ],

@@ -263,21 +263,44 @@ function produce(card: Card): Step["kind"] {
  * Dialogue cards (with a `cue`) are practised as replies to what the other person says.
  * `pools` supplies distractors; pass the whole unit so short lessons still get four options.
  */
+/** Most questions a lesson or review session asks (introductions don't count; retries come on top, at most one each). */
+export const MAX_QUESTIONS = 25;
+
 export function lessonSteps(lesson: Lesson, pools: Pools, rng: Rng, speak = false): Step[] {
-  const steps: Step[] = [];
   const cards = lesson.cards;
+  // Every card is produced once (type, build, or a spoken/picked reply for dialogue cards).
+  // Then, while the budget allows: the reply for dialogue cards, recognition right after the
+  // introduction, and a listening / speaking check.
+  const budget = Math.max(MAX_QUESTIONS, cards.length);
+  let left = budget - cards.length;
+  const reply = new Set<number>();
+  const recog = new Set<number>();
+  cards.forEach((c, i) => {
+    if (c.cue && left > 0) (reply.add(i), left--);
+  });
+  // Spread the optional slots across the lesson rather than front-loading them.
+  const order = shuffle(cards.map((_, i) => i), rng);
+  const plain = order.filter((i) => !cards[i].cue);
+  const extra = new Map<number, Step["kind"]>();
+  // Speaking is what conversation needs most, so when it's on, a third of the cards get a spoken check first.
+  if (speak) for (const i of plain.slice(0, Math.ceil(plain.length / 3))) if (left > 0) (extra.set(i, "speak"), left--);
+  for (const i of order) if (left > 0) (recog.add(i), left--);
+  plain.forEach((i, n) => {
+    if (left > 0 && !extra.has(i)) (extra.set(i, n % 2 === 0 ? "listen" : speak ? "speak" : "pickEn"), left--);
+  });
+
+  const steps: Step[] = [];
   for (let i = 0; i < cards.length; i += 3) {
-    const group = cards.slice(i, i + 3);
-    for (const c of group) steps.push(makeStep("intro", c, pools, rng));
-    for (const c of shuffle(group, rng)) steps.push(makeStep("pickNo", c, pools, rng));
+    const group = cards.slice(i, i + 3).map((c, k) => ({ c, k: i + k }));
+    for (const { c } of group) steps.push(makeStep("intro", c, pools, rng));
+    for (const { c, k } of shuffle(group, rng)) if (recog.has(k)) steps.push(makeStep("pickNo", c, pools, rng));
   }
   const final: Step[] = [];
   cards.forEach((c, i) => {
     final.push(makeStep(produce(c), c, pools, rng));
     // Dialogue cards are practised as replies: answer out loud, or pick the right answer.
-    if (c.cue) final.push(makeStep(speak && i % 2 === 1 ? "speak" : "respond", c, pools, rng));
-    else if (i % 2 === 0) final.push(makeStep("listen", c, pools, rng));
-    else final.push(makeStep(speak ? "speak" : "pickEn", c, pools, rng));
+    if (reply.has(i)) final.push(makeStep(speak && i % 2 === 1 ? "speak" : "respond", c, pools, rng));
+    else if (extra.has(i)) final.push(makeStep(extra.get(i)!, c, pools, rng));
   });
   // Shuffle the final round, but never put two steps for the same card next to each other.
   let mixed = shuffle(final, rng);
@@ -294,7 +317,9 @@ function hasAdjacentRepeat(steps: Step[]): boolean {
 export function reviewSteps(cards: Card[], poolsFor: (c: Card) => Pools, rng: Rng, speak = false): Step[] {
   const steps: Step[] = [];
   shuffle(cards, rng).forEach((c, i) => {
+    if (steps.length >= MAX_QUESTIONS) return;
     steps.push(makeStep(produce(c), c, poolsFor(c), rng));
+    if (steps.length >= MAX_QUESTIONS) return;
     if (c.cue && i % 2 === 0) steps.push(makeStep("respond", c, poolsFor(c), rng));
     else if (i % 3 === 2) steps.push(makeStep("listen", c, poolsFor(c), rng));
     else if (speak && i % 3 === 1) steps.push(makeStep("speak", c, poolsFor(c), rng));
@@ -303,7 +328,7 @@ export function reviewSteps(cards: Card[], poolsFor: (c: Card) => Pools, rng: Rn
 }
 
 /** A wrong answer comes back later in the session, but each step only up to this many extra times. */
-export const MAX_RETRIES = 2;
+export const MAX_RETRIES = 1;
 
 /* ---------- spaced repetition (Leitner boxes) ---------- */
 
