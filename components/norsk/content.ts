@@ -71,11 +71,19 @@ export const UNITS: Unit[] = [
     en: "The foundations",
     stage: "Stage 1 · Grammar",
     blurb:
-      "How Norwegian is built: nouns that carry 'the' on the end, when to use 'the' at all, adjectives that agree, den/det/de, when a sentence needs 'det', and the -et ending. Short sentences, drilled until they're automatic.",
+      "How Norwegian is built: who's who (jeg, du, vi, de), nouns that carry 'the' on the end, en or et, when to use 'the' at all, adjectives that agree, den/det/de, when a sentence needs 'det', and the -et ending. Short sentences, drilled until they're automatic.",
     primer: {
       intro:
         "Read this before the lessons. It's the map of how Norwegian is built. Each lesson then drills one piece until it's automatic.",
       grammar: [
+        {
+          title: "Who's who: the pronouns",
+          body: "Subject (does the action) → object (receives it): jeg → meg (I/me), du → deg (you, one person), han → ham or han (he/him), hun → henne (she/her), den/det (it), vi → oss (we/us), dere → dere (you, two or more), de → dem (they/them). My/your/our: min/mi/mitt/mine, din/di/ditt/dine, hans, hennes, vår/vårt/våre, deres (your, plural; also their).",
+          examples: [
+            { no: "Jeg ser henne, og hun ser meg.", en: "I see her, and she sees me." },
+            { no: "Vi ringer dem, og de ringer oss.", en: "We call them, and they call us." },
+          ],
+        },
         {
           title: "Verbs don't change for the person",
           body: "Jeg, du, hun, vi and de all take the same verb form. The present tense is almost always the infinitive plus -r: å snakke → snakker. There's no 'do' and no '-ing' form.",
@@ -94,6 +102,14 @@ export const UNITS: Unit[] = [
           ],
         },
         {
+          title: "Gender runs through the whole sentence",
+          body: "Verbs never change for gender. But the noun's gender picks the article (en/ei/et), the 'the' ending (-en/-a/-et), adjective endings (-t for et-words, except words like viktig, norsk, moderne), the word for 'it' (den/det), this/which/another (denne/dette, hvilken/hvilket, en annen/et annet) and possessives (min/mi/mitt). The main split is et-words versus the rest.",
+          examples: [
+            { no: "Jeg har en ny bil. Den er rød.", en: "I have a new car. It's red." },
+            { no: "Jeg har et nytt hus. Det er rødt.", en: "I have a new house. It's red." },
+          ],
+        },
+        {
           title: "Adjectives agree with the noun",
           body: "Add -t with et-words and -e in the plural. With 'the', put den/det/de in front and -e on the adjective.",
           examples: [
@@ -104,7 +120,7 @@ export const UNITS: Unit[] = [
         {
           title: "Pronouns have an object form",
           body: "jeg → meg, du → deg, han → ham (or han), hun → henne, vi → oss, dere → dere, de → dem. 'It' is den for en/ei-words and det for et-words.",
-          examples: [{ no: "Jeg ser henne, og hun ser meg.", en: "I see her, and she sees me." }],
+          examples: [{ no: "Han ser oss, men vi ser ikke ham.", en: "He sees us, but we don't see him." }],
         },
       ],
       words: [
@@ -127,6 +143,31 @@ export const UNITS: Unit[] = [
     },
     lessons: [
       {
+        id: "pronomen",
+        title: "Jeg, du, han, hun, vi, dere, de",
+        en: "Who's who: I, you, we, they",
+        tip:
+          "Start with the words for people. The subject form does the action: jeg (I), du (you, one person), han (he), hun (she), den or det (it), vi (we), dere (you, more than one) and de (they, said 'di'). The object form receives it: meg, deg, ham (or han), henne, den or det, oss, dere, dem. 'Du' is for one person, and you use it with everyone, the boss included; 'dere' is for two or more.",
+        cards: [
+          { no: "Vi ser dem.", map: "[S:Vi] [V:ser] [R:dem]", en: "We see them.", note: "Vi = we (subject). Dem = them (object)." },
+          { no: "De ser oss.", map: "[S:De] [V:ser] [R:oss]", en: "They see us.", note: "De = they. Oss = us." },
+          { no: "Hun liker ham.", map: "[S:Hun] [V:liker] [R:ham]", alt: ["Hun liker han."], en: "She likes him.", note: "Hun = she. Ham (or han) = him." },
+          { no: "jeg", en: "I" },
+          { no: "du", en: "you (one person, subject)" },
+          { no: "han", en: "he" },
+          { no: "hun", en: "she" },
+          { no: "vi", en: "we" },
+          { no: "dere", en: "you (two or more; subject and object)" },
+          { no: "de", en: "they", note: "Pronounced 'di'." },
+          { no: "meg", en: "me", note: "Pronounced 'mæi'." },
+          { no: "deg", en: "you (one person, object)", note: "Pronounced 'dæi'." },
+          { no: "ham", en: "him", alt: ["han"] },
+          { no: "henne", en: "her" },
+          { no: "oss", en: "us" },
+          { no: "dem", en: "them", note: "Pronounced 'dem'." },
+        ],
+      },
+      {
         id: "substantiv",
         title: "En bil, bilen",
         en: "Nouns: a, the & plurals",
@@ -142,6 +183,45 @@ export const UNITS: Unit[] = [
           { no: "Jeg liker maten.", en: "I like the food." },
           { no: "Hvor er nøkkelen?", en: "Where's the key?", note: "en nøkkel → nøkkelen." },
           { no: "Huset har tre soverom.", en: "The house has three bedrooms.", note: "Many one-syllable et-words don't change in the plural: et rom, to rom." },
+        ],
+      },
+      {
+        id: "kjonn",
+        title: "En, ei, et gjennom hele setningen",
+        en: "Gender through the whole sentence",
+        tip:
+          "Gender belongs to nouns only. Verbs never change for it (han spiser, hun spiser, huset står), and neither do they change for the person. (A past participle used as an adjective does agree: en stjålen bil, et stjålet hus.) But a noun's gender decides other words around it. The article: en bil, ei hytte, et hus. The 'the' ending: bilen, hytta, huset. Adjectives: an et-word adds -t (et nytt hus, huset er nytt), except adjectives ending in -ig, -sk or -e and a few others (et viktig møte, et norsk ord, et moderne hus). 'It': den for en- and ei-words, det for et-words. This, which and another: denne/dette, hvilken/hvilket, en annen/et annet. And possessives: min/mi/mitt. Masculine and feminine behave almost the same (Bokmål even lets you treat every ei-word as en), so the big split is et-words versus the rest. People are han and hun; things are den or det, never han or hun.",
+        cards: [
+          { no: "Jeg har en ny bil. Den er rød.", en: "I have a new car. It's red.", note: "En-word: en, ny, den, rød. No -t anywhere." },
+          { no: "Jeg har et nytt hus. Det er rødt.", en: "I have a new house. It's red.", note: "Et-word: et, nytt, det, rødt. The -t follows the noun through the sentence." },
+          { no: "Vi har ei ny hytte. Den er liten.", alt: ["Vi har en ny hytte. Den er liten.", "Vi har ei ny hytte. Den er lita."], en: "We have a new cabin. It's small.", note: "Ei-word: behaves like an en-word except the article (ei), 'the' (hytta), mi/di/si, and liten → lita." },
+          { no: "Bordet er nytt, men stolen er gammel.", en: "The table is new, but the chair is old.", note: "Et bord → nytt. En stol → gammel." },
+          { no: "Hvilket hus bor du i?", en: "Which house do you live in?", note: "Hvilket with et-words, hvilken with en/ei-words." },
+          { no: "Vi tar det en annen dag.", alt: ["Vi tar det en annen gang."], en: "Let's do it another day.", note: "En dag → en annen dag." },
+          { no: "Vi kan møtes et annet sted.", alt: ["Vi kan treffes et annet sted."], en: "We can meet somewhere else.", note: "Et sted → et annet sted." },
+          { no: "Dette huset er mitt.", en: "This house is mine.", note: "Et-word: dette, mitt." },
+          { no: "Denne boka er mi.", alt: ["Denne boken er min.", "Denne boka er min."], en: "This book is mine.", note: "Ei-word: denne, mi. With the en form: boken er min." },
+          { no: "Jeg vil ha ett eple, ikke to.", en: "I want one apple, not two.", note: "The number one is én or ett (stressed), matching the gender: én bil, ett eple." },
+        ],
+      },
+      {
+        id: "en-et",
+        title: "En eller et?",
+        en: "En or et? Good bets",
+        tip:
+          "There's no rule that covers every noun, but there are good bets. Roughly three in four nouns are en (or ei) words, so if you have to guess, guess en. Endings give strong hints: -sjon, -het, -dom, -ing, and -er for a person who does something, are en. (-er words that aren't people are often et: et nummer, et teater.) Words ending in -skap, -eri, -ment and -um are mostly et. Compound words take the gender of their last part: et hus → et sommerhus, en bil → en sportsbil. Many short everyday words are et (et hus, et barn, et år, et bord, et eple), so always learn a noun together with its en, ei or et.",
+        cards: [
+          { no: "en stasjon", en: "a station", note: "-sjon → en: en situasjon, en stasjon." },
+          { no: "en hemmelighet", en: "a secret", note: "-het → en: en mulighet, en hemmelighet." },
+          { no: "en sykdom", en: "an illness", note: "-dom → en: en ungdom, en sykdom." },
+          { no: "en regning", en: "a bill", alt: ["ei regning"], note: "-ing → en (or ei): en løsning, en regning." },
+          { no: "en baker", en: "a baker", note: "-er for a person who does something → en: en lærer, en baker." },
+          { no: "et vennskap", en: "a friendship", note: "-skap → mostly et: et selskap, et vennskap, et landskap. Common exceptions: en kunnskap, en egenskap, en vitenskap." },
+          { no: "et bakeri", en: "a bakery", note: "-eri → et: et bryggeri, et bakeri." },
+          { no: "et dokument", en: "a document", note: "-ment → et: et argument, et dokument." },
+          { no: "et museum", en: "a museum", note: "-um → et. Drop -um before endings: museet, museer." },
+          { no: "et sommerhus", en: "a summer house", note: "Compounds follow the last part: et hus → et sommerhus." },
+          { no: "en sportsbil", en: "a sports car", note: "En bil → en sportsbil." },
         ],
       },
       {
@@ -419,19 +499,19 @@ export const UNITS: Unit[] = [
         title: "Vil, skal eller blir?",
         en: "Vil vs skal vs blir",
         tip:
-          "English uses 'will' for all three; Norwegian doesn't. VIL means want: Jeg vil lære norsk (I want to learn Norwegian), Vil du ha kaffe? (would you like coffee?). It's only 'will' in formal writing and the news (Det vil bli vanskelig). SKAL is a plan, an arrangement or a promise, and where you're headed: Jeg skal på jobb, Hvor skal du? BLIR means become or get (Han ble sint), will be (Det blir fint), and stay (Jeg blir hjemme). Quick test: want → vil. Plan → skal. Becoming, will be, or staying → blir.",
+          "English uses 'will' for all three; Norwegian doesn't. VIL means want: Jeg vil lære norsk (I want to learn Norwegian), Vil du ha kaffe? (would you like coffee?). It's mainly 'will' in formal writing and the news (Det vil bli vanskelig), or when nobody is choosing anything (Det vil ta tid). SKAL is a plan, an arrangement or a promise, and where you're headed: Jeg skal på jobb, Hvor skal du? BLIR means become or get (Han ble sint), will be (Det blir fint), and stay (Jeg blir hjemme). Quick test: want → vil. Plan → skal. Becoming, will be, or staying → blir.",
         cards: [
           { no: "Jeg vil lære norsk.", en: "I want to learn Norwegian.", note: "Vil = want. Not 'will'." },
           { no: "Vil du ha mer kaffe?", en: "Would you like more coffee?", note: "Vil du…? is the polite 'would you like'." },
           { no: "Vil du bli med?", en: "Do you want to come along?", note: "Vil (want) + bli med (come along)." },
           { no: "Jeg skal på jobb nå.", en: "I'm heading to work now.", note: "Skal = where you're headed or what you've planned." },
-          { no: "Hvor skal du?", en: "Where are you going?" },
+          { no: "Hvor skal du?", alt: ["Hvor skal du hen?"], en: "Where are you going?" },
           { no: "Vi skal gifte oss i juni.", en: "We're getting married in June.", note: "An arrangement → skal." },
           { no: "Det blir kaldt i kveld.", en: "It's going to be cold tonight.", note: "Blir = will be." },
           { no: "Hun blir lege.", en: "She's going to be a doctor.", note: "Blir = become. No 'en' before jobs." },
           { no: "Han ble sint.", en: "He got angry.", note: "Ble is the past of bli: became, got." },
           { no: "Jeg blir hjemme i dag.", en: "I'm staying home today.", note: "Bli = stay." },
-          { no: "Det vil bli vanskelig.", en: "It will be difficult.", note: "Vil bli = will be, but mainly in writing and the news. In speech: Det blir vanskelig." },
+          { no: "Det vil bli vanskelig.", alt: ["Det blir vanskelig.", "Det kommer til å bli vanskelig."], en: "It will be difficult.", note: "Vil bli = will be, but mainly in writing and the news. In speech: Det blir vanskelig." },
         ],
       },
       {
@@ -490,6 +570,15 @@ export const UNITS: Unit[] = [
             { no: "Jeg vet at han ikke kommer.", en: "I know that he isn't coming.", map: "[S:Jeg] [V:vet] | [C:at] [S:han] [N:ikke] [V:kommer]" },
             { no: "Hvis du ikke vil, er det greit.", en: "If you don't want to, that's fine.", map: "[C:Hvis] [S:du] [N:ikke] [V:vil] | [V:er] [S:det] [R:greit]" },
             { no: "Jeg liker ikke kaffe.", en: "I don't like coffee.", map: "[S:Jeg] [V:liker] [N:ikke] [R:kaffe]" },
+          ],
+        },
+        {
+          title: "Min bil or bilen min?",
+          body: "Everyday Norwegian puts the possessive after the noun, and the noun takes 'the': bilen min, huset vårt. Putting it in front (min bil, with no 'the') is for contrast, set phrases (etter min mening) and formal writing. The possessive agrees: min (en), mi (ei), mitt (et), mine (plural). In front, ei-words take min: min bok, but boka mi. Hans, hennes and deres never change.",
+          examples: [
+            { no: "Bilen min er gammel.", en: "My car is old." },
+            { no: "Det er min bil, ikke din!", en: "It's MY car, not yours!" },
+            { no: "Huset mitt er lite, men barna mine er glade.", en: "My house is small, but my kids are happy." },
           ],
         },
         {
@@ -621,6 +710,26 @@ export const UNITS: Unit[] = [
         ],
       },
       {
+        id: "min-bil",
+        title: "Min bil eller bilen min?",
+        en: "My car: min bil or bilen min?",
+        tip:
+          "There are two ways to say 'my car', and they don't mean quite the same thing. The everyday way puts the possessive after the noun, and the noun takes 'the': bilen min. The other way puts it in front, and the noun has no 'the': min bil. That one is for contrast or emphasis (det er min bil, ikke din), for set phrases (etter min mening, vår tur), and for more formal writing. The possessive agrees with the noun: min for en-words, mi for ei-words, mitt for et-words, mine for plurals: bilen min, boka mi, huset mitt, barna mine. In front, ei-words take min: min bok, but boka mi. Hans, hennes and deres never change. With an adjective, use den + adjective + 'the' form + possessive: den nye bilen min.",
+        cards: [
+          { no: "Bilen min er gammel.", map: "[S:Bilen min] [V:er] [R:gammel]", en: "My car is old.", note: "The everyday way: noun with 'the', then min." },
+          { no: "Det er min bil, ikke din!", map: "[S:Det] [V:er] [R:min bil, ikke din]", en: "It's MY car, not yours!", note: "In front = contrast. The noun has no 'the': min bil, never 'min bilen'." },
+          { no: "Boka mi ligger på bordet.", alt: ["Boken min ligger på bordet.", "Boka min ligger på bordet."], en: "My book is on the table.", note: "Ei-word → mi: boka mi. (With the en form: boken min.)" },
+          { no: "Huset mitt er lite.", en: "My house is small.", note: "Et-word → mitt: huset mitt." },
+          { no: "Barna mine er på skolen.", en: "My kids are at school.", note: "Plural → mine: barna mine." },
+          { no: "Far min er fra Bergen.", alt: ["Faren min er fra Bergen."], en: "My dad is from Bergen.", note: "Some family words can skip 'the': far min, mor mi, bror min, søster mi. Faren min is just as common." },
+          { no: "Den nye jobben min er spennende.", alt: ["Min nye jobb er spennende."], en: "My new job is exciting.", note: "With an adjective: den + nye + jobben + min. 'Min nye jobb' also works." },
+          { no: "Er dette telefonen din?", alt: ["Er det telefonen din?", "Er dette mobilen din?"], en: "Is this your phone?" },
+          { no: "Takk for hjelpen din.", en: "Thanks for your help." },
+          { no: "Hennes bil er rød, men hans er blå.", alt: ["Bilen hennes er rød, men hans er blå."], en: "Her car is red, but his is blue.", note: "Contrast again, so the possessives go in front. Hans and hennes never change form." },
+          { no: "Det er vår tur nå.", alt: ["Nå er det vår tur."], en: "It's our turn now.", note: "Set phrases keep the possessive in front: vår tur, min mening, etter min mening." },
+        ],
+      },
+      {
         id: "leddsetning",
         title: "Fordi, hvis, når",
         en: "Linking ideas",
@@ -712,13 +821,13 @@ export const UNITS: Unit[] = [
           { no: "Snakker du norsk?", map: "[V:Snakker] [S:du] [R:norsk]", en: "Do you speak Norwegian?", note: "Verb first = a question. No 'do'." },
           { no: "Har du barn?", map: "[V:Har] [S:du] [R:barn]", en: "Do you have children?" },
           { no: "Hvor bor du?", map: "[X:Hvor] [V:bor] [S:du]", en: "Where do you live?", note: "Hv- is pronounced v: 'vor'." },
-          { no: "Hva gjør du i morgen?", en: "What are you doing tomorrow?" },
+          { no: "Hva gjør du i morgen?", alt: ["Hva skal du gjøre i morgen?"], en: "What are you doing tomorrow?" },
           { no: "Når kommer dere?", map: "[X:Når] [V:kommer] [S:dere]", en: "When are you (all) coming?" },
           { no: "Hvem er det?", en: "Who is it?" },
           { no: "Hvorfor er du trøtt?", en: "Why are you sleepy?" },
           { no: "Hvordan sier man det?", en: "How do you say that?", note: "'Man' is the general 'you/one'." },
           { no: "Hvilken bil er din?", en: "Which car is yours?" },
-          { no: "Hvor mye koster det?", en: "How much does it cost?" },
+          { no: "Hvor mye koster det?", en: "How much does that cost?" },
         ],
       },
       {
@@ -745,11 +854,11 @@ export const UNITS: Unit[] = [
         tip:
           "At work, Norwegians are direct but soften requests. 'Kunne du…?' (could you), 'Har du tid…?' (do you have time) and 'Hadde det vært mulig å…?' (would it be possible to) do the softening. The grammar is the same: verb first for yes/no, question word first otherwise.",
         cards: [
-          { no: "Har du tid et øyeblikk?", map: "[V:Har] [S:du] [R:tid et øyeblikk]", en: "Do you have a moment?" },
-          { no: "Kunne du se på dette?", map: "[V:Kunne] [S:du] [R:se på dette]", en: "Could you take a look at this?" },
+          { no: "Har du tid et øyeblikk?", alt: ["Har du et øyeblikk?", "Har du tid et lite øyeblikk?"], map: "[V:Har] [S:du] [R:tid et øyeblikk]", en: "Do you have a moment?" },
+          { no: "Kunne du se på dette?", alt: ["Kan du se på dette?", "Kunne du sett på dette?"], map: "[V:Kunne] [S:du] [R:se på dette]", en: "Could you take a look at this?" },
           { no: "Hva synes du om forslaget?", map: "[X:Hva] [V:synes] [S:du] [R:om forslaget]", en: "What do you think of the proposal?", alt: ["Hva syns du om forslaget?"] },
           { no: "Hvem er ansvarlig for dette?", en: "Who's responsible for this?" },
-          { no: "Er det greit om jeg tar fri på fredag?", map: "[V:Er] [S:det] [R:greit] | [C:om] [S:jeg] [V:tar] [R:fri på fredag]", en: "Is it OK if I take Friday off?" },
+          { no: "Er det greit om jeg tar fri på fredag?", alt: ["Er det greit at jeg tar fri på fredag?", "Er det greit hvis jeg tar fri på fredag?"], map: "[V:Er] [S:det] [R:greit] | [C:om] [S:jeg] [V:tar] [R:fri på fredag]", en: "Is it OK if I take Friday off?" },
           { no: "Har vi en frist på dette?", en: "Do we have a deadline for this?", alt: ["Har vi en frist for dette?"] },
           { no: "Hvordan vil du at vi skal gjøre det?", en: "How do you want us to do it?" },
           { no: "Hadde det vært mulig å flytte møtet?", en: "Would it be possible to move the meeting?", note: "The politest way to ask for a change." },
@@ -768,7 +877,7 @@ export const UNITS: Unit[] = [
           { no: "Vet du hva hun heter?", map: "[V:Vet] [S:du] | [C:hva] [S:hun] [V:heter]", en: "Do you know what her name is?" },
           { no: "Jeg vet ikke hvorfor han ikke kom.", map: "[S:Jeg] [V:vet] [N:ikke] | [C:hvorfor] [S:han] [N:ikke] [V:kom]", en: "I don't know why he didn't come.", note: "Two ikkes, two rules: after the verb in the main clause, before the verb inside." },
           { no: "Husker du hvor vi parkerte?", map: "[V:Husker] [S:du] | [C:hvor] [S:vi] [V:parkerte]", en: "Do you remember where we parked?" },
-          { no: "Hun spurte hvem som kom.", en: "She asked who came.", note: "When 'hvem' is the subject inside a sentence, add 'som': hvem som kom." },
+          { no: "Hun spurte hvem som kom.", en: "She asked who came.", note: "When hvem or hva is the subject of an indirect question, add 'som': hvem som kom, hva som skjedde." },
         ],
       },
       {
@@ -778,12 +887,12 @@ export const UNITS: Unit[] = [
         tip:
           "In shops, restaurants and on the street, open with 'Unnskyld' to get attention, then ask. 'Kan jeg få…?' is the standard way to ask for something. Indirect questions (Vet du hvor…?) are the polite way to ask strangers for directions.",
         cards: [
-          { no: "Unnskyld, vet du hvor stasjonen er?", en: "Excuse me, do you know where the station is?" },
+          { no: "Unnskyld, vet du hvor stasjonen er?", alt: ["Unnskyld, vet du hvor stasjonen ligger?"], en: "Excuse me, do you know where the station is?" },
           { no: "Kan jeg betale med kort?", map: "[V:Kan] [S:jeg] [R:betale med kort]", en: "Can I pay by card?" },
-          { no: "Er denne plassen ledig?", en: "Is this seat free?" },
+          { no: "Er denne plassen ledig?", alt: ["Er det ledig her?", "Er denne ledig?"], en: "Is this seat free?" },
           { no: "Kan jeg få regningen?", en: "Could I have the check?" },
           { no: "Har dere denne i en større størrelse?", en: "Do you have this in a bigger size?" },
-          { no: "Hvor er nærmeste butikk?", en: "Where's the nearest store?" },
+          { no: "Hvor er nærmeste butikk?", alt: ["Hvor er den nærmeste butikken?"], en: "Where's the nearest store?" },
           { no: "Hvor mye koster denne?", en: "How much is this one?" },
           { no: "Går denne bussen til sentrum?", en: "Does this bus go downtown?" },
         ],
@@ -798,7 +907,7 @@ export const UNITS: Unit[] = [
           { no: "Du kommer, ikke sant?", en: "You're coming, right?" },
           { no: "Skal vi gå, eller?", en: "Shall we go, or what?" },
           { no: "Er det ikke fint her?", map: "[V:Er] [S:det] [N:ikke] [R:fint her]", en: "Isn't it nice here?", note: "Agree with 'Jo!', not 'Ja!'." },
-          { no: "Det var gøy, var det ikke?", en: "That was fun, wasn't it?" },
+          { no: "Det var gøy, var det ikke?", alt: ["Det var gøy, ikke sant?"], en: "That was fun, wasn't it?", note: "In speech, 'ikke sant?' is more common than 'var det ikke?'." },
           { no: "Har du ikke hørt det?", en: "Haven't you heard?", note: "Answer: Jo (I have) or Nei (I haven't)." },
           { no: "Er du ikke sulten?", en: "Aren't you hungry?", note: "If you are: Jo!" },
         ],
@@ -928,14 +1037,14 @@ export const UNITS: Unit[] = [
         tip:
           "English says 'I think' and 'I want' for things Norwegian keeps apart. SYNES is what you think of something you've experienced: an opinion, a taste, a feeling (Jeg synes kaken er god, because you've tasted it). TROR is what you guess or believe is true (Jeg tror kaken er god, but you haven't tried it). HA LYST is what you want or feel like: lyst på + a thing (lyst på kaffe), lyst til å + an activity (lyst til å bade). It's softer and more common than 'vil'. Quick test: experienced it? synes. Guessing? tror. Wanting it? har lyst.",
         cards: [
-          { no: "Jeg synes kaken er god.", alt: ["Jeg syns kaken er god.", "Jeg synes kaka er god."], en: "I think the cake is good (I've tasted it).", note: "You've tried it → synes." },
+          { no: "Jeg synes kaken er god.", alt: ["Jeg syns kaken er god.", "Jeg synes kaka er god.", "Jeg syns kaka er god."], en: "I think the cake is good (I've tasted it).", note: "You've tried it → synes." },
           { no: "Jeg tror kaken er god.", alt: ["Jeg tror kaka er god."], en: "I think the cake is good (I'm guessing).", note: "You haven't tried it → tror." },
-          { no: "Jeg har lyst på kake.", alt: ["Jeg har lyst på kaka.", "Jeg har lyst på en kake."], en: "I feel like (having) cake.", note: "Wanting a thing → lyst på." },
-          { no: "Jeg har lyst til å smake.", en: "I'd like to taste it.", note: "Wanting to do something → lyst til å." },
-          { no: "Har du lyst på kaffe?", en: "Do you feel like coffee?" },
+          { no: "Jeg har lyst på kake.", alt: ["Jeg har lyst på et stykke kake.", "Jeg har lyst på en kake."], en: "I feel like (having) cake.", note: "Wanting a thing → lyst på." },
+          { no: "Jeg har lyst til å smake.", alt: ["Jeg vil gjerne smake."], en: "I'd like to taste it.", note: "Wanting to do something → lyst til å." },
+          { no: "Har du lyst på kaffe?", en: "Do you feel like some coffee?" },
           { no: "Har du lyst til å bli med?", en: "Would you like to come along?" },
           { no: "Jeg har ikke lyst.", en: "I don't feel like it." },
-          { no: "Jeg har mer lyst til å bli hjemme.", en: "I'd rather stay home." },
+          { no: "Jeg har mer lyst til å bli hjemme.", alt: ["Jeg vil heller bli hjemme.", "Jeg har heller lyst til å bli hjemme."], en: "I'd rather stay home." },
           { no: "Synes du det er kaldt?", alt: ["Syns du det er kaldt?"], en: "Do you find it cold?", note: "Asking how something feels to them → synes." },
           { no: "Tror du det blir sol i morgen?", en: "Do you think it'll be sunny tomorrow?", note: "Asking for a guess → tror." },
           { no: "Jeg tror jeg har lyst på pizza.", en: "I think I feel like pizza.", note: "Both at once: a guess (tror) about a want (lyst på)." },
@@ -1290,7 +1399,7 @@ export const UNITS: Unit[] = [
           title: "Building a long sentence, clause by clause",
           body: "Each clause keeps its own rules. Sub-clauses (hvis, fordi, når, selv om, at) are subject → verb inside. A sub-clause at the start is slot 1, so the next main clause opens with its verb. Og, men and så ('so') just glue two main clauses together and take no slot.",
           examples: [
-            { no: "Hvis det blir fint vær, drar vi på fjellet, og så kan vi bade etterpå.", en: "If the weather's nice, we'll go to the mountains, and then we can swim afterwards.", map: "[C:Hvis] [S:det] [V:blir] [R:fint vær] | [V:drar] [S:vi] [R:på fjellet] | [K:og] [X:så] [V:kan] [S:vi] [R:bade etterpå]" },
+            { no: "Hvis det blir fint vær, drar vi på fjellet, og så kan vi bade.", en: "If the weather's nice, we'll go to the mountains, and then we can go swimming.", map: "[C:Hvis] [S:det] [V:blir] [R:fint vær] | [V:drar] [S:vi] [R:på fjellet] | [K:og] [X:så] [V:kan] [S:vi] [R:bade]" },
           ],
         },
         {
@@ -1348,12 +1457,12 @@ export const UNITS: Unit[] = [
         cards: [
           { no: "Hvis det regner, klatrer vi inne.", map: "[C:Hvis] [S:det] [V:regner] | [V:klatrer] [S:vi] [R:inne]", en: "If it rains, we'll climb indoors." },
           { no: "Hvis det regner i morgen, blir vi hjemme og spiller kort.", map: "[C:Hvis] [S:det] [V:regner] [R:i morgen] | [V:blir] [S:vi] [R:hjemme og spiller kort]", en: "If it rains tomorrow, we'll stay home and play cards." },
-          { no: "Vi kan kanskje dra på hytta, fordi været blir bedre på søndag.", map: "[S:Vi] [V:kan] [R:kanskje dra på hytta] | [C:fordi] [S:været] [V:blir] [R:bedre på søndag]", en: "We might go to the cabin, because the weather gets better on Sunday." },
-          { no: "Hvis vi rekker toget, kommer vi fram før middag.", map: "[C:Hvis] [S:vi] [V:rekker] [R:toget] | [V:kommer] [S:vi] [R:fram før middag]", en: "If we catch the train, we'll get there before dinner." },
+          { no: "Vi kan kanskje dra på hytta fordi været skal bli bedre på søndag.", map: "[S:Vi] [V:kan] [R:kanskje dra på hytta] | [C:fordi] [S:været] [V:skal] [R:bli bedre på søndag]", en: "We might go to the cabin because the weather is supposed to get better on Sunday.", alt: ["Vi kan kanskje dra på hytten fordi været skal bli bedre på søndag."], note: "No comma before a fordi-clause that comes after the main clause." },
+          { no: "Hvis vi rekker toget, kommer vi fram før middag.", alt: ["Hvis vi rekker toget, kommer vi frem før middag."], map: "[C:Hvis] [S:vi] [V:rekker] [R:toget] | [V:kommer] [S:vi] [R:fram før middag]", en: "If we catch the train, we'll get there before dinner." },
           { no: "Jeg tror at vi rekker det hvis vi går nå.", map: "[S:Jeg] [V:tror] | [C:at] [S:vi] [V:rekker] [R:det] | [C:hvis] [S:vi] [V:går] [R:nå]", en: "I think we'll make it if we leave now.", alt: ["Jeg tror vi rekker det hvis vi går nå."] },
-          { no: "Selv om det er kaldt, vil jeg gå på tur, fordi jeg trenger frisk luft.", map: "[C:Selv om] [S:det] [V:er] [R:kaldt] | [V:vil] [S:jeg] [R:gå på tur] | [C:fordi] [S:jeg] [V:trenger] [R:frisk luft]", en: "Even though it's cold, I want to go hiking, because I need fresh air." },
-          { no: "Hvis det blir fint vær, drar vi på fjellet, og så kan vi bade etterpå.", map: "[C:Hvis] [S:det] [V:blir] [R:fint vær] | [V:drar] [S:vi] [R:på fjellet] | [K:og] [X:så] [V:kan] [S:vi] [R:bade etterpå]", en: "If the weather's nice, we'll go to the mountains, and then we can swim afterwards.", note: "'Og' takes no slot; 'så' (then) is slot 1, so 'kan vi'." },
-          { no: "Da vi kom hjem, var alle sultne, så vi lagde middag med en gang.", map: "[C:Da] [S:vi] [V:kom] [R:hjem] | [V:var] [S:alle] [R:sultne] | [K:så] [S:vi] [V:lagde] [R:middag med en gang]", en: "When we got home, everyone was hungry, so we made dinner right away.", note: "Here 'så' means 'so' and takes no slot: så vi lagde. Da = when, for one event in the past." },
+          { no: "Selv om det er kaldt, vil jeg gå på tur fordi jeg trenger frisk luft.", map: "[C:Selv om] [S:det] [V:er] [R:kaldt] | [V:vil] [S:jeg] [R:gå på tur] | [C:fordi] [S:jeg] [V:trenger] [R:frisk luft]", en: "Even though it's cold, I want to go hiking because I need fresh air." },
+          { no: "Hvis det blir fint vær, drar vi på fjellet, og så kan vi bade.", map: "[C:Hvis] [S:det] [V:blir] [R:fint vær] | [V:drar] [S:vi] [R:på fjellet] | [K:og] [X:så] [V:kan] [S:vi] [R:bade]", en: "If the weather's nice, we'll go to the mountains, and then we can go swimming.", note: "'Og' takes no slot; 'så' (then) is slot 1, so 'kan vi'." },
+          { no: "Da vi kom hjem, var alle sultne, så vi lagde middag med en gang.", alt: ["Da vi kom hjem, var alle sultne, så vi laget middag med en gang.", "Da vi kom hjem, var alle sultne, så lagde vi middag med en gang."], map: "[C:Da] [S:vi] [V:kom] [R:hjem] | [V:var] [S:alle] [R:sultne] | [K:så] [S:vi] [V:lagde] [R:middag med en gang]", en: "When we got home, everyone was hungry, so we made dinner right away.", note: "Here 'så' means 'so' and takes no slot: så vi lagde. ('Så lagde vi', with så as 'then', is also very common in speech.) Da = when, for one event in the past." },
           { no: "Når jeg er i Norge, snakker jeg bare norsk, men det er ikke alltid lett.", map: "[C:Når] [S:jeg] [V:er] [R:i Norge] | [V:snakker] [S:jeg] [R:bare norsk] | [K:men] [S:det] [V:er] [N:ikke] [R:alltid lett]", en: "When I'm in Norway, I only speak Norwegian, but it's not always easy.", note: "Når = whenever, or in the future. 'Men' takes no slot." },
         ],
       },
