@@ -1,0 +1,855 @@
+[
+ {
+  "id": "prep-place-001",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg er ___ mormor.",
+  "en": "I'm at grandma's.",
+  "options": [
+   "hos",
+   "til",
+   "på"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:person",
+    "person_move:going"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "til": "You're already there, not going → hos.",
+   "på": "Mormor is a person, not a place. Use hos, never 'på mormors hus'."
+  },
+  "notes": {
+   "what": "mormor is a person"
+  }
+ },
+ {
+  "id": "prep-place-002",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Vi drar ___ mormor i morgen.",
+  "en": "We're going to grandma's tomorrow.",
+  "options": [
+   "til",
+   "hos",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:person",
+   "person_move:going"
+  ],
+  "wrong_paths": {
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "hos": "Drar = going there → til. Hos is for when you've arrived.",
+   "på": "Mormor is a person → til or hos, not på."
+  },
+  "notes": {
+   "person_move": "drar = going"
+  }
+ },
+ {
+  "id": "prep-place-003",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg bor fortsatt ___ foreldrene mine.",
+  "en": "I still live with my parents.",
+  "options": [
+   "hos",
+   "til",
+   "i"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:person",
+    "person_move:going"
+   ],
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Bo = staying put → hos. 'Bo hos' = live with.",
+   "i": "Foreldrene are people, not a place → hos."
+  }
+ },
+ {
+  "id": "prep-place-004",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg er ___ i kveld.",
+  "en": "I'm at home tonight.",
+  "options": [
+   "hjemme",
+   "hjem",
+   "hos"
+  ],
+  "answer": "hjemme",
+  "tree_path": [
+   "what:home",
+   "home_move:there"
+  ],
+  "wrong_paths": {
+   "hjem": [
+    "what:home",
+    "home_move:going"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "hjem": "Hjem is for going home. Already there → hjemme.",
+   "hos": "Hos needs a person after it (hos meg). Your own home alone → hjemme."
+  }
+ },
+ {
+  "id": "prep-place-005",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg går ___ nå.",
+  "en": "I'm going home now.",
+  "options": [
+   "hjem",
+   "hjemme",
+   "til"
+  ],
+  "answer": "hjem",
+  "tree_path": [
+   "what:home",
+   "home_move:going"
+  ],
+  "wrong_paths": {
+   "hjemme": [
+    "what:home",
+    "home_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "hjemme": "Går = moving → hjem. Hjemme is for being at home.",
+   "til": "'Til hjem' isn't Norwegian. Going home is just hjem."
+  }
+ },
+ {
+  "id": "prep-place-006",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Hun er ___ jobb.",
+  "en": "She's at work.",
+  "options": [
+   "på",
+   "i",
+   "hos"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Jobb is a på-place: på jobb.",
+   "hos": "Jobb is a place, not a person → på."
+  }
+ },
+ {
+  "id": "prep-place-007",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg skal ___ jobb.",
+  "en": "I'm going to work.",
+  "options": [
+   "på",
+   "til",
+   "i"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:place",
+    "pa_list:no",
+    "place_move:going"
+   ],
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Jobb is a på-place, so it stays på even when you're going: Jeg skal på jobb.",
+   "i": "Jobb is a på-place → på."
+  }
+ },
+ {
+  "id": "prep-place-008",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Vi bor ___ Oakland.",
+  "en": "We live in Oakland.",
+  "options": [
+   "i",
+   "på",
+   "til"
+  ],
+  "answer": "i",
+  "tree_path": [
+   "what:place",
+   "pa_list:no",
+   "place_move:there"
+  ],
+  "wrong_paths": {
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ],
+   "til": [
+    "what:place",
+    "pa_list:no",
+    "place_move:going"
+   ]
+  },
+  "wrong_notes": {
+   "på": "Cities aren't på-places → i.",
+   "til": "Bo = you're there, not going → i."
+  }
+ },
+ {
+  "id": "prep-place-009",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Vi flytter ___ Norge.",
+  "en": "We're moving to Norway.",
+  "options": [
+   "til",
+   "i",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:place",
+   "pa_list:no",
+   "place_move:going"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Flytte = going there → til.",
+   "på": "Countries aren't på-places → til or i."
+  }
+ },
+ {
+  "id": "prep-place-010",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Vi drar ___ hytta i helga.",
+  "en": "We're going to the cabin this weekend.",
+  "options": [
+   "på",
+   "i",
+   "hos"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Hytta is a på-place: på hytta.",
+   "hos": "Hytta is a place, not a person → på."
+  }
+ },
+ {
+  "id": "prep-place-011",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg var ___ legen i går.",
+  "en": "I was at the doctor's yesterday.",
+  "options": [
+   "hos",
+   "på",
+   "til"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ],
+   "til": [
+    "what:person",
+    "person_move:going"
+   ]
+  },
+  "wrong_notes": {
+   "på": "Legen is a person → hos. (The building would be på legekontoret.)",
+   "til": "Var = you were there, not going → hos."
+  }
+ },
+ {
+  "id": "prep-place-012",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg skal ___ frisøren.",
+  "en": "I'm going to the hairdresser.",
+  "options": [
+   "til",
+   "hos",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:person",
+   "person_move:going"
+  ],
+  "wrong_paths": {
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "hos": "Skal = going → til. Once you're in the chair: hos frisøren.",
+   "på": "Frisøren is a person → til or hos."
+  }
+ },
+ {
+  "id": "prep-place-013",
+  "rule_ids": [
+   "prep-place",
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Kom ___ meg etter jobb!",
+  "en": "Come over to my place after work!",
+  "options": [
+   "til",
+   "hos",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:person",
+   "person_move:going"
+  ],
+  "wrong_paths": {
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "hos": "Kom = coming over → til.",
+   "på": "Meg is a person → til."
+  }
+ },
+ {
+  "id": "prep-place-014",
+  "rule_ids": [
+   "prep-place",
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Vil du sove ___ oss?",
+  "en": "Do you want to sleep at our place?",
+  "options": [
+   "hos",
+   "til",
+   "på"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:person",
+    "person_move:going"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Sove = staying there → hos.",
+   "på": "Oss is people → hos."
+  }
+ },
+ {
+  "id": "prep-place-015",
+  "rule_ids": [
+   "prep-place",
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Vi spiser middag ___ dem.",
+  "en": "We're having dinner at their place.",
+  "options": [
+   "hos",
+   "til",
+   "i"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:person",
+    "person_move:going"
+   ],
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Spiser = you're there → hos.",
+   "i": "Dem is people → hos. (And note: dem, the object form.)"
+  }
+ },
+ {
+  "id": "prep-place-016",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Han er ___ kino.",
+  "en": "He's at the movies.",
+  "options": [
+   "på",
+   "i",
+   "hos"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Kino is a på-place: på kino.",
+   "hos": "Kino is a place → på."
+  }
+ },
+ {
+  "id": "prep-place-017",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Hun bor ___ Bergen.",
+  "en": "She lives in Bergen.",
+  "options": [
+   "i",
+   "på",
+   "til"
+  ],
+  "answer": "i",
+  "tree_path": [
+   "what:place",
+   "pa_list:no",
+   "place_move:there"
+  ],
+  "wrong_paths": {
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ],
+   "til": [
+    "what:place",
+    "pa_list:no",
+    "place_move:going"
+   ]
+  },
+  "wrong_notes": {
+   "på": "Cities → i.",
+   "til": "Bor = there → i."
+  }
+ },
+ {
+  "id": "prep-place-018",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Barna er ___ skolen.",
+  "en": "The kids are at school.",
+  "options": [
+   "på",
+   "i",
+   "hos"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Skolen is a på-place: på skolen.",
+   "hos": "Skolen is a place → på."
+  }
+ },
+ {
+  "id": "prep-place-019",
+  "rule_ids": [
+   "prep-place",
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Velkommen ___ oss!",
+  "en": "Welcome to our place!",
+  "options": [
+   "til",
+   "hos",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:person",
+   "person_move:going"
+  ],
+  "wrong_paths": {
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "hos": "Velkommen is about arriving → til.",
+   "på": "Oss is people → til."
+  }
+ },
+ {
+  "id": "prep-place-020",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Kommer du ___ til middag?",
+  "en": "Are you coming home for dinner?",
+  "options": [
+   "hjem",
+   "hjemme",
+   "hos"
+  ],
+  "answer": "hjem",
+  "tree_path": [
+   "what:home",
+   "home_move:going"
+  ],
+  "wrong_paths": {
+   "hjemme": [
+    "what:home",
+    "home_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "hjemme": "Kommer = moving → hjem.",
+   "hos": "Hos needs a person after it. Coming home → hjem."
+  }
+ },
+ {
+  "id": "prep-place-021",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Vi var ___ ferie i Spania.",
+  "en": "We were on vacation in Spain.",
+  "options": [
+   "på",
+   "i",
+   "til"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "til": [
+    "what:place",
+    "pa_list:no",
+    "place_move:going"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Ferie works like a på-place: på ferie.",
+   "til": "Var = you were there. And ferie takes på."
+  }
+ },
+ {
+  "id": "prep-place-022",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Hun reiser ___ Tromsø.",
+  "en": "She's traveling to Tromsø.",
+  "options": [
+   "til",
+   "i",
+   "på"
+  ],
+  "answer": "til",
+  "tree_path": [
+   "what:place",
+   "pa_list:no",
+   "place_move:going"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Reiser = going → til.",
+   "på": "Cities → til or i."
+  }
+ },
+ {
+  "id": "prep-place-023",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Han har vært ___ sykehuset.",
+  "en": "He's been at the hospital.",
+  "options": [
+   "på",
+   "i",
+   "hos"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ],
+   "hos": [
+    "what:person",
+    "person_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "i": "Sykehuset is a på-place: på sykehuset.",
+   "hos": "Sykehuset is a place → på."
+  }
+ },
+ {
+  "id": "prep-place-024",
+  "rule_ids": [
+   "prep-place",
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Skal vi være ___ deg eller meg i kveld?",
+  "en": "Shall we be at your place or mine tonight?",
+  "options": [
+   "hos",
+   "til",
+   "på"
+  ],
+  "answer": "hos",
+  "tree_path": [
+   "what:person",
+   "person_move:there"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:person",
+    "person_move:going"
+   ],
+   "på": [
+    "what:place",
+    "pa_list:yes"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Være = being there → hos.",
+   "på": "Deg and meg are people → hos."
+  }
+ },
+ {
+  "id": "prep-place-025",
+  "rule_ids": [
+   "prep-place"
+  ],
+  "tier": 1,
+  "prompt": "Jeg skal ___ trening etter jobb.",
+  "en": "I'm going to the gym after work.",
+  "options": [
+   "på",
+   "til",
+   "i"
+  ],
+  "answer": "på",
+  "tree_path": [
+   "what:place",
+   "pa_list:yes"
+  ],
+  "wrong_paths": {
+   "til": [
+    "what:place",
+    "pa_list:no",
+    "place_move:going"
+   ],
+   "i": [
+    "what:place",
+    "pa_list:no",
+    "place_move:there"
+   ]
+  },
+  "wrong_notes": {
+   "til": "Trening is a på-place: på trening, even when you're going.",
+   "i": "Trening is a på-place → på."
+  }
+ }
+]

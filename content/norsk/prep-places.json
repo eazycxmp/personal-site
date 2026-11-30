@@ -1,0 +1,42 @@
+{
+  "note": "Rooms are mixed (på kjøkkenet but i stua). Learn them as chunks.",
+  "pa": [
+    { "no": "på jobb", "en": "at work" },
+    { "no": "på kontoret", "en": "at the office" },
+    { "no": "på skolen", "en": "at school" },
+    { "no": "på universitetet", "en": "at university" },
+    { "no": "på hytta", "en": "at the cabin" },
+    { "no": "på kino", "en": "at the movies" },
+    { "no": "på restaurant", "en": "at a restaurant" },
+    { "no": "på kafé", "en": "at a café" },
+    { "no": "på fest", "en": "at a party" },
+    { "no": "på ferie", "en": "on vacation" },
+    { "no": "på tur", "en": "on a trip / walk" },
+    { "no": "på trening", "en": "at practice / the gym" },
+    { "no": "på møte", "en": "in a meeting" },
+    { "no": "på sykehuset", "en": "at the hospital" },
+    { "no": "på biblioteket", "en": "at the library" },
+    { "no": "på stasjonen", "en": "at the station" },
+    { "no": "på flyplassen", "en": "at the airport" },
+    { "no": "på kjøkkenet", "en": "in the kitchen" },
+    { "no": "på badet", "en": "in the bathroom" },
+    { "no": "på soverommet", "en": "in the bedroom" },
+    { "no": "på landet", "en": "in the countryside" },
+    { "no": "på fjellet", "en": "in the mountains" },
+    { "no": "på stranda", "en": "at the beach" },
+    { "no": "på Lofoten / på Hawaii", "en": "in Lofoten / in Hawaii (islands)" },
+    { "no": "på byen", "en": "out on the town (bars)" }
+  ],
+  "i": [
+    { "no": "i Norge", "en": "in Norway" },
+    { "no": "i Oslo", "en": "in Oslo" },
+    { "no": "i USA", "en": "in the US" },
+    { "no": "i byen", "en": "in town" },
+    { "no": "i stua", "en": "in the living room" },
+    { "no": "i bilen", "en": "in the car" },
+    { "no": "i huset", "en": "in the house" },
+    { "no": "i parken", "en": "in the park" },
+    { "no": "i skogen", "en": "in the forest" },
+    { "no": "i butikken", "en": "inside the store (på butikken = at / to the store)" }
+  ]
+}

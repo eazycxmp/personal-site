@@ -8,9 +8,47 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { mulberry32 } from "./engine";
 import * as R from "./rules";
 import { DRILLS, RULES, RULE_BY_ID, loadRuleProgress, saveRuleProgress } from "./rule-data";
+import prepPlaces from "@/content/norsk/prep-places.json";
+
+type RefList = { note?: string; pa: { no: string; en: string }[]; i: { no: string; en: string }[] };
+const REFS: Record<string, RefList> = { "prep-places": prepPlaces as RefList };
+
+/** A reference list attached to a tree question (e.g. which places take på), behind a "See the list" link. */
+function RefLink({ refId }: { refId?: string }) {
+  const [open, setOpen] = useState(false);
+  const list = refId ? REFS[refId] : undefined;
+  if (!list) return null;
+  return (
+    <div className="mt-1.5 ml-1">
+      <button type="button" data-testid="ref-toggle" onClick={() => setOpen(!open)} className="text-xs md:text-sm underline text-[#4628B8] hover:text-[var(--color-ink)]">
+        {open ? "Hide the list" : "See the list: på-places and i-places"}
+      </button>
+      {open && (
+        <div data-testid="ref-list" className="mt-2 rounded-xl border border-[var(--color-line-strong)] bg-white p-3 md:p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          {(["pa", "i"] as const).map((k) => (
+            <div key={k} className="min-w-0">
+              <p className="font-semibold mb-1.5">{k === "pa" ? "på …" : "i …"}</p>
+              <ul className="space-y-1">
+                {list[k].map((x) => (
+                  <li key={x.no} className="flex flex-wrap gap-x-2">
+                    <span lang="nb" className="font-medium">
+                      {x.no}
+                    </span>
+                    <span className="text-[var(--color-muted)]">{x.en}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {list.note && <p className="sm:col-span-2 text-xs text-[var(--color-ink-soft)]">💡 {list.note}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
 
 type Voice = { hasVoice: boolean | null; speak: (text: string) => void };
-type View = { kind: "home" } | { kind: "rule"; id: string } | { kind: "drill"; title: string; drills: R.Drill[]; key: number; back: View };
+type View = { kind: "home" } | { kind: "rule"; id: string } | { kind: "drill"; title: string; drills: R.Drill[]; key: number; back: View; /** Set for a one-rule session: every answer counts for this rule. */ ruleId?: string };
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -25,11 +63,12 @@ export function RuleGym({ voice }: { voice: Voice }) {
   const due = R.dueRules(RULES, p, now);
   const rng = () => mulberry32((Math.random() * 2 ** 32) >>> 0);
 
-  const finish = useCallback((answers: { drill: R.Drill; right: boolean }[]) => {
+  const finish = useCallback((answers: { drill: R.Drill; right: boolean }[], ruleId?: string) => {
     let next = loadRuleProgress();
     const byRule = new Map<string, boolean[]>();
     for (const a of answers) {
-      const id = a.drill.rule_ids[0];
+      // In a one-rule session a drill borrowed from another rule (tagged with both) counts for the rule being practised.
+      const id = ruleId && a.drill.rule_ids.includes(ruleId) ? ruleId : a.drill.rule_ids[0];
       byRule.set(id, [...(byRule.get(id) ?? []), a.right]);
     }
     for (const [id, ans] of byRule) next = R.recordSession(next, id, ans, Date.now());
@@ -38,7 +77,7 @@ export function RuleGym({ voice }: { voice: Voice }) {
   }, []);
 
   if (view.kind === "drill")
-    return <RuleDrill key={view.key} title={view.title} drills={view.drills} voice={voice} progress={p} onFinish={finish} onBack={() => setView(view.back)} onAgain={() => setView({ ...view, key: Date.now(), drills: view.drills })} />;
+    return <RuleDrill key={view.key} title={view.title} drills={view.drills} voice={voice} progress={p} ruleId={view.ruleId} onFinish={(a) => finish(a, view.ruleId)} onBack={() => setView(view.back)} onAgain={() => setView({ ...view, key: Date.now(), drills: view.drills })} />;
   if (view.kind === "rule") {
     const rule = RULE_BY_ID.get(view.id)!;
     return (
@@ -46,7 +85,7 @@ export function RuleGym({ voice }: { voice: Voice }) {
         rule={rule}
         state={p.rules[rule.id]}
         onBack={() => setView({ kind: "home" })}
-        onPractice={() => setView({ kind: "drill", title: rule.title, drills: R.ruleSession(DRILLS, rule.id, rng()), key: Date.now(), back: view })}
+        onPractice={() => setView({ kind: "drill", title: rule.title, drills: R.ruleSession(DRILLS, rule.id, rng()), key: Date.now(), back: view, ruleId: rule.id })}
       />
     );
   }
@@ -126,6 +165,7 @@ function Tree({ rule, at, highlight }: { rule: R.Rule; at: string; highlight?: S
     <div className="min-w-0">
       <div className="rounded-xl bg-[#ece6ff] text-[#2b1a7a] px-4 py-3 font-semibold md:text-lg">❓ {n.q}</div>
       {n.note && <p className="text-xs md:text-sm text-[var(--color-ink-soft)] mt-1.5 ml-1">💡 {n.note}</p>}
+      <RefLink refId={n.ref} />
       <div className="mt-2 ml-3 md:ml-6 pl-3 md:pl-5 border-l-2 border-[var(--color-line-strong)] space-y-3">
         {n.branches.map((b) => {
           const hot = highlight?.has(`${at}:${b.value}`);
@@ -224,6 +264,7 @@ function Walkthrough({ rule, drills }: { rule: R.Rule; drills: R.Drill[] }) {
       {!done && (
         <div className="mt-4">
           <p className="font-semibold md:text-lg">{steps[step].q}</p>
+          <RefLink refId={rule.nodes[steps[step].node].ref} />
           <div className="mt-3 flex flex-wrap gap-2">
             {rule.nodes[steps[step].node].branches.map((b) => (
               <button
@@ -310,6 +351,7 @@ function RuleDrill({
   drills,
   voice,
   progress,
+  ruleId,
   onFinish,
   onBack,
   onAgain,
@@ -318,6 +360,7 @@ function RuleDrill({
   drills: R.Drill[];
   voice: Voice;
   progress: R.RuleProgress;
+  ruleId?: string;
   onFinish: (a: { drill: R.Drill; right: boolean }[]) => void;
   onBack: () => void;
   onAgain: () => void;
@@ -370,7 +413,7 @@ function RuleDrill({
 
   if (done) {
     const firstRight = answers.filter((a) => a.right).length;
-    const ruleIds = [...new Set(answers.map((a) => a.drill.rule_ids[0]))];
+    const ruleIds = [...new Set(answers.map((a) => (ruleId && a.drill.rule_ids.includes(ruleId) ? ruleId : a.drill.rule_ids[0])))];
     const fresh = loadRuleProgressSafe(progress);
     return (
       <div className="max-w-2xl mx-auto rounded-2xl border border-[var(--color-line-strong)] bg-white p-8 md:p-10 text-center" data-testid="rule-results">

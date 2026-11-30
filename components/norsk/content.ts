@@ -15,6 +15,8 @@ export type Level = "safe" | "mild" | "strong";
 export type Card = {
   no: string;
   en: string;
+  /** Grammar rules this card exercises (ids from content/norsk/rules.json). A miss counts against them. */
+  rule_ids?: string[];
   note?: string;
   alt?: string[];
   level?: Level;
@@ -852,7 +854,7 @@ export const UNITS: Unit[] = [
           "Prepositions don't map one-to-one from English, so learn them in phrases. 'I' is for inside and for cities, countries and months: i Oslo, i USA, i juli. 'På' is for work, shops, events, islands, languages and weekdays: på jobb, på butikken, på kino, på norsk, på mandag. 'Til' is the direction you're heading: til Oslo, til butikken. But with places that take 'på', the 'på' often stays even when you're going there: jeg skal på jobb, på kino, på hytta (til hytta works too). 'Hjemme' is where you are (at home); 'hjem' is where you're going (home). For time: 'om' is in the future (om en time = in an hour), and 'for … siden' is 'ago'.",
         cards: [
           { no: "Jeg er hjemme.", en: "I'm at home.", note: "Hjemme = at home (where you are)." },
-          { no: "Jeg går hjem nå.", en: "I'm heading home now (leaving now).", note: "Hjem = home (where you're going). No 'til' needed." },
+          { no: "Jeg går hjem nå.", en: "I'm heading home now (leaving now).", note: "Hjem = home (where you're going). No 'til' needed.", rule_ids: ["prep-place"] },
           { no: "Hun er på jobb.", en: "She's at work.", alt: ["Hun er på jobben."], note: "At work = på jobb. ('I jobb' means 'employed'.)" },
           { no: "Familien min bor i Norge.", en: "My family lives in Norway.", note: "I + country or city." },
           { no: "Jeg er på butikken.", en: "I'm at the store.", note: "På for shops, work, school and events." },
@@ -864,6 +866,26 @@ export const UNITS: Unit[] = [
           { no: "Vi skal på kino i kveld.", en: "We're going to the movies tonight.", note: "På kino; i kveld = tonight." },
           { no: "Jeg kommer om en time.", en: "I'll be there in an hour.", note: "Om = in, for future time. 'I en time' would mean for an hour." },
           { no: "Jeg kom for to dager siden.", en: "I arrived two days ago.", note: "Ago = for … siden." },
+        ],
+      },
+      {
+        id: "hos-til-hjemme",
+        title: "Hos, til & hjemme",
+        en: "At someone's place, going there, and home",
+        tip: "Person: hos (there) / til (going). Home: hjemme (there) / hjem (going). Never 'på mormors hus'.",
+        cards: [
+          { no: "Jeg er hos mormor.", en: "I'm at grandma's.", note: "hos = at someone's place", rule_ids: ["prep-place"] },
+          { no: "Vi drar til mormor i morgen.", en: "We're going to grandma's tomorrow.", note: "til = going to someone", rule_ids: ["prep-place"] },
+          { no: "Jeg bor hos foreldrene mine.", en: "I live with my parents.", note: "bo hos = live with", rule_ids: ["prep-place"] },
+          { no: "Kom til meg etter jobb!", en: "Come over to my place after work!", rule_ids: ["prep-place"] },
+          { no: "Vil du sove hos oss?", en: "Do you want to sleep at our place?", note: "object pronoun after hos: oss", rule_ids: ["prep-place"] },
+          { no: "Jeg var hos legen i går.", en: "I was at the doctor's yesterday.", note: "hos + a professional", rule_ids: ["prep-place"] },
+          { no: "Jeg er hjemme i kveld.", en: "I'm at home tonight.", rule_ids: ["prep-place"] },
+          { no: "Nå går jeg hjem.", en: "Now I'm going home.", note: "hjem = going home. Nå takes slot 1, so the verb comes next.", rule_ids: ["prep-place", "v2"] },
+          { no: "Vi er hjemme hos mormor.", en: "We're at grandma's house.", note: "hjemme hos = at someone's house", rule_ids: ["prep-place"] },
+          { no: "Hos oss spiser vi middag klokka fem.", en: "At our place we eat dinner at five.", alt: ["Hos oss spiser vi middag klokken fem."], note: "hos oss also = in our family. Note the V2 flip.", rule_ids: ["prep-place"] },
+          { no: "Velkommen til oss!", en: "Welcome to our place!", cue: "Hei! Så hyggelig å se dere!", cueEn: "Hi! So nice to see you!", rule_ids: ["prep-place"] },
+          { no: "Skal vi være hos deg eller meg?", en: "Shall we be at your place or mine?", rule_ids: ["prep-place"] },
         ],
       },
       {

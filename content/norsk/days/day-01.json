@@ -642,6 +642,25 @@
    "en": "Thanks for the meal!",
    "answer": "Takk for maten!",
    "rule_ids": []
+  },
+  {
+   "id": "d01-16",
+   "type": "pick",
+   "prompt": "Vi spiser middag ___ mormor.",
+   "en": "We're having dinner at grandma's.",
+   "options": [
+    "hos",
+    "til",
+    "på"
+   ],
+   "answer": "hos",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "You're already there → hos.",
+    "på": "Mormor is a person → hos, never 'på mormors hus'."
+   }
   }
  ],
  "talk": {

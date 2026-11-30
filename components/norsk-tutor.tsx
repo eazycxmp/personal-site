@@ -6,6 +6,7 @@ import * as E from "./norsk/engine";
 import * as P from "./norsk/picture";
 import { VerbGym } from "./norsk/verb-gym";
 import { RuleGym } from "./norsk/rule-gym";
+import { noteTutorMiss } from "./norsk/rule-data";
 import { Today } from "./norsk/today";
 import { DAYS } from "./norsk/day-data";
 import { dayCards } from "./norsk/days";
@@ -525,6 +526,8 @@ function Session({
         if (item.retry < E.MAX_RETRIES) setQueue((q) => [...q, { step: item.step, retry: item.retry + 1 }]);
       }
       onAnswer(step.card, right);
+      // A first-try miss on a card tagged with grammar rules counts against those rules, like a tutor correction.
+      if (!right && item.retry === 0) for (const r of step.card.rule_ids ?? []) noteTutorMiss(r);
       if (right) speech.speak(step.card.no);
     },
     [step, fb, item, onAnswer, speech],

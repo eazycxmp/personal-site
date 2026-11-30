@@ -10,10 +10,11 @@ import adjAgree from "@/content/norsk/drills/adj-agree.json";
 import doubleDef from "@/content/norsk/drills/double-def.json";
 import adjAdv from "@/content/norsk/drills/adj-vs-adv.json";
 import nounForms from "@/content/norsk/drills/noun-forms.json";
+import prepPlace from "@/content/norsk/drills/prep-place.json";
 import * as R from "./rules";
 
 export const RULES: R.Rule[] = (rulesJson.rules as unknown as R.Rule[]).slice().sort((a, b) => a.tier - b.tier || a.order - b.order);
-export const DRILLS: R.Drill[] = ([pronouns, v2, ikke, adjAgree, doubleDef, adjAdv, nounForms] as unknown as R.Drill[][]).flat();
+export const DRILLS: R.Drill[] = ([pronouns, v2, ikke, adjAgree, doubleDef, adjAdv, nounForms, prepPlace] as unknown as R.Drill[][]).flat();
 export const RULE_IDS = RULES.map((r) => r.id) as [string, ...string[]];
 export const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
 

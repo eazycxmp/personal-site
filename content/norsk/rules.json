@@ -451,9 +451,131 @@
    }
   },
   {
-   "id": "noun-forms",
+   "id": "prep-place",
    "tier": 1,
    "order": 7,
+   "title": "hos, til, hjemme, på or i? Where you are and where you're going",
+   "en": "Place prepositions",
+   "decide": "Person: there → hos, going → til. Your home: there → hjemme, going → hjem. På-place (jobb, skole, hytta, kino...): på for both. Other places: there → i, going → til.",
+   "start": "what",
+   "nodes": {
+    "what": {
+     "q": "What comes after the little word: a person, your own home, or a place?",
+     "branches": [
+      {
+       "label": "A person (mormor, legen, meg, oss)",
+       "value": "person",
+       "to": "person_move"
+      },
+      {
+       "label": "My own home",
+       "value": "home",
+       "to": "home_move"
+      },
+      {
+       "label": "A place",
+       "value": "place",
+       "to": "pa_list"
+      }
+     ]
+    },
+    "person_move": {
+     "q": "Is someone going to them, or already there?",
+     "branches": [
+      {
+       "label": "Going there",
+       "value": "going",
+       "to": "leaf:til_person"
+      },
+      {
+       "label": "Already there",
+       "value": "there",
+       "to": "leaf:hos"
+      }
+     ]
+    },
+    "home_move": {
+     "q": "Is someone going home, or already at home?",
+     "branches": [
+      {
+       "label": "Going home",
+       "value": "going",
+       "to": "leaf:hjem"
+      },
+      {
+       "label": "Already at home",
+       "value": "there",
+       "to": "leaf:hjemme"
+      }
+     ]
+    },
+    "pa_list": {
+     "q": "Is it a på-place? (jobb, skole, universitetet, kontoret, hytta, kino, fest, ferie, tur, trening, sykehuset, møte, an island...)",
+     "ref": "prep-places",
+     "branches": [
+      {
+       "label": "Yes, it's a på-place",
+       "value": "yes",
+       "to": "leaf:pa"
+      },
+      {
+       "label": "No (a city, country, room or inside something)",
+       "value": "no",
+       "to": "place_move"
+      }
+     ]
+    },
+    "place_move": {
+     "q": "Is someone going there, or already there?",
+     "branches": [
+      {
+       "label": "Going there",
+       "value": "going",
+       "to": "leaf:til_place"
+      },
+      {
+       "label": "Already there",
+       "value": "there",
+       "to": "leaf:i"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "til_person": {
+     "label": "Going to a person → til",
+     "example": "Vi drar til mormor i morgen."
+    },
+    "hos": {
+     "label": "At a person's place → hos",
+     "example": "Jeg er hos mormor."
+    },
+    "hjem": {
+     "label": "Going home → hjem",
+     "example": "Jeg går hjem nå."
+    },
+    "hjemme": {
+     "label": "At home → hjemme",
+     "example": "Jeg er hjemme i kveld."
+    },
+    "pa": {
+     "label": "På-place → på (whether you're there or going)",
+     "example": "Jeg er på jobb. / Jeg går på jobb."
+    },
+    "til_place": {
+     "label": "Going to a place → til",
+     "example": "Vi flytter til Norge."
+    },
+    "i": {
+     "label": "In a place → i",
+     "example": "Hun bor i Bergen."
+    }
+   }
+  },
+  {
+   "id": "noun-forms",
+   "tier": 1,
+   "order": 8,
    "title": "Noun forms: bil, bilen, biler, bilene",
    "en": "Noun forms",
    "decide": "'The …'? → add the ending (bilen, kaka, huset; plural -ene). More than one, no 'the' → -er (biler), but one-syllable et-words and their compounds take nothing (tre hus, to soverom). Gender (en/ei/et) is learned with each word.",

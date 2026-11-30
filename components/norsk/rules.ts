@@ -9,7 +9,8 @@
  */
 
 export type Branch = { label: string; value: string; to: string };
-export type RuleNode = { q: string; branches: Branch[]; note?: string };
+/** `ref` names a reference list shown with the question (e.g. "prep-places" for the på/i list). */
+export type RuleNode = { q: string; branches: Branch[]; note?: string; ref?: string };
 export type Leaf = { label: string; example: string };
 export type Rule = {
   id: string;

@@ -76,6 +76,7 @@ Corrections (the \`corrections\` field):
 - \`you_said\` quotes their words exactly; \`better\` is the fix; \`why\` is one plain English sentence a non-linguist understands.
 - Tag each correction with \`rule_id\`: the rule it breaks, from this list, or "none". The learner's app sends tagged mistakes back to that rule's drills, so tag precisely, and only when the rule really is the cause:
 ${RULES.map((r) => `  - ${r.id}: ${r.en}. ${r.decide}`).join("\n")}
+- Watch for place-preposition mistakes and tag them prep-place: "på mormors hus" or "til mormor" when the person is already there (→ hos mormor); "hjem" vs "hjemme" mixed up; "i jobb" / "til jobb" (→ på jobb); "på Oslo" (→ i Oslo). Recast naturally, e.g. "Å, du var hos mormor! Hva gjorde dere?"
 
 When the learner is stuck:
 - If they write in English, say they don't understand ("hæ?", "jeg skjønner ikke"), or their message is very confused, slow down. Simplify your Norwegian, and in \`suggestion\` give them one short sentence they could say next. You may add a brief English explanation in parentheses at the end of \`reply\` when it truly helps.

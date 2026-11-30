@@ -134,10 +134,10 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 
 ## 6. Known gaps and open questions
 
-1. **Course cards are not tagged with rules yet.** Rule drills, daily-lesson drills and tutor corrections carry `rule_ids`; course lessons don't, so a mistake there doesn't yet count toward a rule's mastery. `noun-forms` misses are tracked, but have no decision tree or drills of their own yet.
+1. **Course cards are only starting to be tagged with rules.** `Card.rule_ids` exists, and a first-try miss on a tagged card counts against its rules (like a tutor correction). So far only the "Hos, til & hjemme" lesson and one card in "Little place & time words" are tagged (`prep-place`); the other ~870 course cards still need tags.
 2. **Rule drills are recognition only** (pick among options). There is no typed or spoken production per rule yet.
 0. **Weeks 3–16 are outlined, not written.** Each needs seven day files (and a native speaker's check), written to the same standard as weeks 1–2.
-3. **Only Tier 1 (seven rules, including noun forms) is built as decision trees.** Candidates for more trees:
+3. **Only Tier 1 (eight rules, including place prepositions and noun forms) is built as decision trees.** The place-preposition rule (`prep-place`: hos/til, hjemme/hjem, på, i/til) has a reference list of på- and i-places (`content/norsk/prep-places.json`) shown from its på-place question. Candidates for more trees:
    - *en/ei/et* gender;
    - *de/det/dette*, *den/det*;
    - *min bil* / *bilen min*;
@@ -162,7 +162,7 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 
 ## 7. Inventory (generated from the content)
 
-Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73 with a sentence map); 105 verbs in 8 groups; 7 grammar rules with 177 drills; 13 tutor scenarios.
+Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73 with a sentence map); 105 verbs in 8 groups; 8 grammar rules with 202 drills; 13 tutor scenarios.
 
 **Stage 1 · Grammar**
 
@@ -173,7 +173,7 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 - 🔁 **Verbbøying** (Verb conjugations): Pronouns & verbs (11); Present tense & commands (9); Regular verbs: four groups (9); Irregular verbs (11); Talking about the past (9); Talking about the future (8); Vil vs skal vs blir (11); Can, want, shall, must (9)
 **Stage 3 · Sentence structure**
 
-- 🏗️ **Setningsbygging** (Building sentences): Sentence ladder 1: simple sentences (9); The verb comes second (9); Where 'not' goes (7); Little place & time words (13); My, your & 'sin' (9); My car: min bil or bilen min? (11); Linking ideas (10)
+- 🏗️ **Setningsbygging** (Building sentences): Sentence ladder 1: simple sentences (9); The verb comes second (9); Where 'not' goes (7); Little place & time words (13); At someone's place, going there, and home (12); My, your & 'sin' (9); My car: min bil or bilen min? (11); Linking ideas (10)
 - ❓ **Å stille spørsmål** (Asking questions): Asking questions (10); Asking family (8); Asking at work (8); Questions inside sentences (7); Asking out and about (8); Tag questions (6)
 **Stage 4 · Sayings**
 
@@ -215,12 +215,13 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 
 **Grammar rules (Tier 1, in unlock order)**
 
-- `pron-subj-obj` Jeg or meg? Subject vs object pronouns: 26 drills. Decides: Doing the action → jeg, du, han, hun, vi, de. Receiving it, or after a preposition → meg, deg, ham, henne, oss, dem.
+- `pron-subj-obj` Jeg or meg? Subject vs object pronouns: 31 drills. Decides: Doing the action → jeg, du, han, hun, vi, de. Receiving it, or after a preposition → meg, deg, ham, henne, oss, dem.
 - `v2` Verb in slot 2: 28 drills. Decides: In a main clause, the verb is always the second element. If something other than the subject comes first, the subject moves behind the verb: I dag går jeg, not I dag jeg går.
 - `ikke` Where ikke goes: 22 drills. Decides: Main clause → ikke after the verb (Jeg kommer ikke). Sub-clause → ikke before the verb (…fordi jeg ikke kommer).
 - `adj-agree` Adjective endings: ny, nytt or nye?: 30 drills. Decides: After den/det/de, denne/dette/disse, a possessive (min, din, hans, vår…) or a genitive (Espens) → always -e. Otherwise match the noun: en/ei → no ending, et → -t (except -ig, -sk, -t: et viktig møte), plural → -e.
 - `double-def` Double definiteness: den nye bilen: 22 drills. Decides: Adjective + 'the' → put den/det/de in front, and keep the 'the' ending on the noun: den nye bilen.
 - `adj-vs-adv` god or godt? Adjective vs adverb: 28 drills. Decides: er/blir/se ut/virke/føle seg → match the noun (Kaffen er god, Huset ser nytt ut). smake/lukte + godt/vondt, and action verbs (går, synger) → -t (Kaffen smaker godt).
+- `prep-place` hos, til, hjemme, på or i? Where you are and where you're going: 25 drills. Decides: Person: there → hos, going → til. Your home: there → hjemme, going → hjem. På-place (jobb, skole, hytta, kino...): på for both. Other places: there → i, going → til.
 - `noun-forms` Noun forms: bil, bilen, biler, bilene: 21 drills. Decides: 'The …'? → add the ending (bilen, kaka, huset; plural -ene). More than one, no 'the' → -er (biler), but one-syllable et-words and their compounds take nothing (tre hus, to soverom). Gender (en/ei/et) is learned with each word.
 
 **Tutor scenarios**
@@ -241,7 +242,7 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 
 **Daily lessons (written)**
 
-- Day 1 (week 1): Middag hos mormor (Dinner at grandma's): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 1 (week 1): Middag hos mormor (Dinner at grandma's): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
 - Day 2 (week 1): Hos familien (At the family's house): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
 - Day 3 (week 1): Været (The weather): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
 - Day 4 (week 1): Dagen min (My day): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
