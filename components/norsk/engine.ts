@@ -417,13 +417,13 @@ export function unitLock(unit: Unit, units: Unit[], lessonsDone: Record<string, 
 
 /* ---------- sentence maps ---------- */
 
-export type MapRole = "S" | "V" | "N" | "C" | "K" | "X" | "R";
+export type MapRole = "S" | "V" | "N" | "C" | "K" | "X" | "R" | "O" | "M";
 export type MapChunk = { text: string; role: MapRole } | { sep: true };
 
 /** Parse "[S:Jeg] [V:vet] | [C:at] …" into chunks. Throws on anything malformed. */
 export function parseMap(map: string): MapChunk[] {
   const out: MapChunk[] = [];
-  const re = /\s*(\||\[([SVNCKXR]):([^\]]+)\])/gy;
+  const re = /\s*(\||\[([SVNCKXROM]):([^\]]+)\])/gy;
   let m: RegExpExecArray | null;
   let at = 0;
   while ((m = re.exec(map))) {

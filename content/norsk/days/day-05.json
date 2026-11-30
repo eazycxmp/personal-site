@@ -1,0 +1,615 @@
+{
+ "id": "day-05",
+ "day": 5,
+ "week": 1,
+ "title": "Hva ser du på?",
+ "en": "What are you watching?",
+ "scenario": {
+  "setting": "Your cousin asks what you've been watching.",
+  "lines": [
+   {
+    "who": "Kusine",
+    "no": "Har du sett noe bra i det siste?",
+    "en": "Have you seen anything good lately?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg ser på en norsk serie. Den er veldig spennende.",
+    "en": "Yes, I'm watching a Norwegian series. It's really exciting."
+   },
+   {
+    "who": "Kusine",
+    "no": "Hva handler den om?",
+    "en": "What's it about?"
+   },
+   {
+    "who": "Du",
+    "no": "Den handler om en familie i Bergen.",
+    "en": "It's about a family in Bergen."
+   },
+   {
+    "who": "Kusine",
+    "no": "Hvem spiller hovedrollen?",
+    "en": "Who plays the lead?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg husker ikke hva hun heter, men hun er kjempeflink.",
+    "en": "I don't remember her name, but she's really good."
+   },
+   {
+    "who": "Kusine",
+    "no": "Da må jeg se den! Kan du anbefale flere?",
+    "en": "Then I have to watch it! Can you recommend more?"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Opinion with synes",
+   "pattern": "[S] [V:synes] [noun] [er] [adj]",
+   "map": "[S:Jeg] [V:synes] [R:serien er spennende]",
+   "example": {
+    "no": "Jeg synes serien er spennende.",
+    "en": "I think the series is exciting."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Have you seen …?",
+   "pattern": "[V:Har] [S] [R:sett …]?",
+   "map": "[V:Har] [S:du] [R:sett filmen]",
+   "example": {
+    "no": "Har du sett filmen?",
+    "en": "Have you seen the movie?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "It's about …",
+   "pattern": "[S] [V:handler] [R:om …]",
+   "map": "[S:Den] [V:handler] [R:om en familie]",
+   "example": {
+    "no": "Den handler om en familie.",
+    "en": "It's about a family."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "I don't remember what …",
+   "pattern": "[S] [V] [N:ikke] | [C:hva] [S] [V]",
+   "map": "[S:Jeg] [V:husker] [N:ikke] | [C:hva] [S:hun] [V:heter]",
+   "example": {
+    "no": "Jeg husker ikke hva hun heter.",
+    "en": "I don't remember her name."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "se",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Har du sett den nye serien?",
+    "en": "Have you seen the new series?"
+   }
+  },
+  {
+   "inf": "anbefale",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg kan anbefale den.",
+    "en": "I can recommend it."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg liker krim.",
+    "en": "I like crime shows."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes den er morsom.",
+    "en": "I think it's funny."
+   }
+  },
+  {
+   "inf": "handle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Den handler om to søstre.",
+    "en": "It's about two sisters."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvem spiller hovedrollen?",
+    "en": "Who plays the lead?"
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Når begynner filmen?",
+    "en": "When does the movie start?"
+   }
+  },
+  {
+   "inf": "slutte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Filmen slutter klokka ti.",
+    "en": "The movie ends at ten."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "series",
+   "gender": "en",
+   "indef": "serie",
+   "def": "serien",
+   "plural": "serier",
+   "plural_def": "seriene",
+   "good": "Serien er spennende."
+  },
+  {
+   "en": "movie",
+   "gender": "en",
+   "indef": "film",
+   "def": "filmen",
+   "plural": "filmer",
+   "plural_def": "filmene",
+   "good": "Filmen var lang."
+  },
+  {
+   "en": "episode",
+   "gender": "en",
+   "indef": "episode",
+   "def": "episoden",
+   "plural": "episoder",
+   "plural_def": "episodene",
+   "good": "Episoden var god."
+  },
+  {
+   "en": "season",
+   "gender": "en",
+   "indef": "sesong",
+   "def": "sesongen",
+   "plural": "sesonger",
+   "plural_def": "sesongene",
+   "good": "Sesongen var god."
+  },
+  {
+   "en": "actor",
+   "gender": "en",
+   "indef": "skuespiller",
+   "def": "skuespilleren",
+   "plural": "skuespillere",
+   "plural_def": "skuespillerne",
+   "good": "Skuespilleren er flink."
+  },
+  {
+   "en": "lead role",
+   "gender": "en",
+   "indef": "hovedrolle",
+   "def": "hovedrollen",
+   "plural": "hovedroller",
+   "plural_def": "hovedrollene",
+   "good": null
+  },
+  {
+   "en": "ending",
+   "gender": "en",
+   "indef": "slutt",
+   "def": "slutten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Slutten var trist."
+  },
+  {
+   "en": "beginning",
+   "gender": "en",
+   "indef": "begynnelse",
+   "def": "begynnelsen",
+   "plural": "begynnelser",
+   "plural_def": "begynnelsene",
+   "good": null
+  },
+  {
+   "en": "crime show",
+   "gender": "en",
+   "indef": "krim",
+   "def": "krimmen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "documentary",
+   "gender": "en",
+   "indef": "dokumentar",
+   "def": "dokumentaren",
+   "plural": "dokumentarer",
+   "plural_def": "dokumentarene",
+   "good": null
+  },
+  {
+   "en": "cinema",
+   "gender": "en",
+   "indef": "kino",
+   "def": "kinoen",
+   "plural": "kinoer",
+   "plural_def": "kinoene",
+   "good": null
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": null
+  },
+  {
+   "en": "subtitles; text",
+   "gender": "en",
+   "indef": "tekst",
+   "def": "teksten",
+   "plural": "tekster",
+   "plural_def": "tekstene",
+   "good": null
+  },
+  {
+   "en": "channel",
+   "gender": "en",
+   "indef": "kanal",
+   "def": "kanalen",
+   "plural": "kanaler",
+   "plural_def": "kanalene",
+   "good": null
+  },
+  {
+   "en": "show, program",
+   "gender": "et",
+   "indef": "program",
+   "def": "programmet",
+   "plural": "programmer",
+   "plural_def": "programmene",
+   "good": "Programmet er morsomt."
+  },
+  {
+   "en": "comedy",
+   "gender": "en",
+   "indef": "komedie",
+   "def": "komedien",
+   "plural": "komedier",
+   "plural_def": "komediene",
+   "good": "Komedien var morsom."
+  },
+  {
+   "en": "scene",
+   "gender": "en",
+   "indef": "scene",
+   "def": "scenen",
+   "plural": "scener",
+   "plural_def": "scenene",
+   "good": null
+  },
+  {
+   "en": "director",
+   "gender": "en",
+   "indef": "regissør",
+   "def": "regissøren",
+   "plural": "regissører",
+   "plural_def": "regissørene",
+   "good": null
+  },
+  {
+   "en": "popcorn",
+   "gender": "et",
+   "indef": "popkorn",
+   "def": "popkornet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Popkornet er godt."
+  },
+  {
+   "en": "remote control",
+   "gender": "en",
+   "indef": "fjernkontroll",
+   "def": "fjernkontrollen",
+   "plural": "fjernkontroller",
+   "plural_def": "fjernkontrollene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d05-01",
+   "type": "build",
+   "en": "I think the series is exciting.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "serien",
+    "er",
+    "spennende",
+    "tenker"
+   ],
+   "answer": "Jeg synes serien er spennende.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:synes] [R:serien er spennende]"
+  },
+  {
+   "id": "d05-02",
+   "type": "build",
+   "en": "Have you seen the movie?",
+   "tiles": [
+    "Har",
+    "du",
+    "sett",
+    "filmen",
+    "se"
+   ],
+   "answer": "Har du sett filmen?",
+   "rule_ids": [],
+   "map": "[V:Har] [S:du] [R:sett filmen]"
+  },
+  {
+   "id": "d05-03",
+   "type": "build",
+   "en": "I don't remember what she's called.",
+   "tiles": [
+    "Jeg",
+    "husker",
+    "ikke",
+    "hva",
+    "hun",
+    "heter",
+    "heter hun"
+   ],
+   "answer": "Jeg husker ikke hva hun heter.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:husker] [N:ikke] | [C:hva] [S:hun] [V:heter]"
+  },
+  {
+   "id": "d05-04",
+   "type": "build",
+   "en": "What's it about?",
+   "tiles": [
+    "Hva",
+    "handler",
+    "den",
+    "om",
+    "er"
+   ],
+   "answer": "Hva handler den om?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d05-05",
+   "type": "pick",
+   "prompt": "Filmen var ___.",
+   "en": "The movie was funny.",
+   "options": [
+    "morsom",
+    "morsomt",
+    "morsomme"
+   ],
+   "answer": "morsom",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "morsomt": "Film is an en-word, so no -t.",
+    "morsomme": "One movie, not a plural."
+   }
+  },
+  {
+   "id": "d05-06",
+   "type": "pick",
+   "prompt": "Programmet er ___.",
+   "en": "The show is funny.",
+   "options": [
+    "morsom",
+    "morsomt",
+    "morsomme"
+   ],
+   "answer": "morsomt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "morsom": "Program is an et-word, so add -t: morsomt.",
+    "morsomme": "One show, not a plural."
+   }
+  },
+  {
+   "id": "d05-07",
+   "type": "pick",
+   "prompt": "Skuespillerne er ___.",
+   "en": "The actors are good.",
+   "options": [
+    "flink",
+    "flinkt",
+    "flinke"
+   ],
+   "answer": "flinke",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "flink": "Skuespillerne is plural, so add -e.",
+    "flinkt": "Plural takes -e, not -t."
+   }
+  },
+  {
+   "id": "d05-08",
+   "type": "pick",
+   "prompt": "I går ___ jeg en film.",
+   "en": "Yesterday I watched a movie.",
+   "options": [
+    "så",
+    "ser",
+    "sett"
+   ],
+   "answer": "så",
+   "rule_ids": [],
+   "wrong_notes": {
+    "ser": "I går = yesterday → past: så.",
+    "sett": "Sett is the perfect, used after har: har sett."
+   }
+  },
+  {
+   "id": "d05-09",
+   "type": "pick",
+   "prompt": "___ program",
+   "en": "a show",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Program is an et-word: et program, programmet.",
+    "ei": "Program is an et-word: et program, programmet."
+   }
+  },
+  {
+   "id": "d05-10",
+   "type": "pick",
+   "prompt": "Jeg har sett tre ___.",
+   "en": "I've watched three episodes.",
+   "options": [
+    "episode",
+    "episoder",
+    "episodene"
+   ],
+   "answer": "episoder",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "episode": "After a number, use the plural: episoder.",
+    "episodene": "That's 'the episodes'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d05-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't know when the movie starts.",
+   "options": [
+    "Jeg vet ikke når filmen begynner.",
+    "Jeg vet ikke når begynner filmen."
+   ],
+   "answer": "Jeg vet ikke når filmen begynner.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg vet ikke når begynner filmen.": "After når in the middle of a sentence, the subject comes before the verb: når filmen begynner."
+   }
+  },
+  {
+   "id": "d05-12",
+   "type": "type",
+   "en": "What are you watching?",
+   "answer": "Hva ser du på?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d05-13",
+   "type": "type",
+   "en": "Yes, a Norwegian crime series.",
+   "answer": "Ja, en norsk krimserie.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, en norsk krim.",
+    "Ja, en norsk krimserie!"
+   ],
+   "cue": "Kan du anbefale noe?",
+   "cueEn": "Can you recommend something?"
+  },
+  {
+   "id": "d05-14",
+   "type": "type",
+   "en": "I thought the ending was sad.",
+   "answer": "Jeg syntes slutten var trist.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes slutten var trist.",
+    "Jeg syns slutten var trist."
+   ]
+  },
+  {
+   "id": "d05-15",
+   "type": "type",
+   "en": "When does the movie start?",
+   "answer": "Når begynner filmen?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Når starter filmen?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hva ser du på?",
+  "role": "You are the learner's cousin, who watches a lot of TV. Ask what they're watching, ask follow-up questions, and share your own opinions. Speaks simple everyday Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Du, har du sett noe bra i det siste? Jeg trenger en ny serie.",
+  "goals": [
+   "Say what you're watching and what it's about (frame C)",
+   "Give an opinion with synes (frame A)",
+   "Ask if they've seen something (frame B)",
+   "Recommend something"
+  ]
+ },
+ "reviewed": false
+}

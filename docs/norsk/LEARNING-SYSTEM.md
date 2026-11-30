@@ -13,7 +13,8 @@ This document describes the Norwegian tutor at `/play/norsk`, so that a reviewer
 
 | Tab | What it does | Main files |
 |---|---|---|
-| **Regler · Rules** (opens first) | Grammar as decision trees. Six Tier 1 rules, each a short set of yes/no questions, a guided walk through an example, and 20–30 drills. A wrong pick shows the exact step in the tree where the learner went off. Mastery tracked per rule; the next rule opens at 85% across two different days. | `content/norsk/rules.json`, `content/norsk/drills/*.json`, `components/norsk/rules.ts`, `components/norsk/rule-gym.tsx` |
+| **I dag · Today** (opens first) | One daily lesson (~15 min) built around a real family situation, in steps: a short **scene** (dialogue) → 3–5 sentence **frames** (drawn with the sentence-map slots, including O = object and M = modal) → 8–10 **verbs** with all forms → 20 **nouns** with gender and all four forms → 15 **build** drills (pick / build from tiles / type) → **talk** (an AI role-play limited to the day's words and frames) → done. Each drill is tagged with rule IDs; a miss counts against that rule and makes it due in Rules review. A finished day adds its lines, frame examples and nouns to Review and unlocks the next day. Days 1–7 exist (week 1); all are marked "not yet reviewed by a native speaker". | `content/norsk/days/day-NN.json`, `components/norsk/days.ts`, `components/norsk/day-data.ts`, `components/norsk/today.tsx` |
+| **Regler · Rules** | Grammar as decision trees. Six Tier 1 rules, each a short set of yes/no questions, a guided walk through an example, and 20–30 drills. A wrong pick shows the exact step in the tree where the learner went off. Mastery tracked per rule; the next rule opens at 85% across two different days. | `content/norsk/rules.json`, `content/norsk/drills/*.json`, `components/norsk/rules.ts`, `components/norsk/rule-gym.tsx` |
 | **Kurs · Course** | 9 stages of units and lessons (grammar → conjugations → sentence structure → sayings → conversation → complex conversation & slang → business → Northern Norwegian → Bergen test). Each unit has a "read first" primer (grammar notes + word list); each lesson opens with a briefing (2–3+ points and examples) before the exercises. | `components/norsk/content.ts`, `components/norsk/engine.ts`, `components/norsk-tutor.tsx` |
 | **Verb · Verbs** | Every verb written out by conjugation group (‑et, ‑te, ‑de, ‑dde, two sets of irregulars, modals), the rule for each group, a forms drill, and a "goes with" section: the nouns each verb usually takes and phrases you hear. | `components/norsk/verbs.ts`, `components/norsk/verb-gym.tsx` |
 | **Repetisjon · Review** | Spaced repetition of every phrase card the learner has met in the course. | `engine.ts` (Leitner boxes) |
@@ -32,7 +33,7 @@ Each rule is a tree. Nodes ask a question; branches lead to another node or to a
 {
   "id": "adj-vs-adv", "tier": 1, "order": 6,
   "title": "god or godt? Adjective vs adverb",
-  "decide": "er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).",
+  "decide": "er/blir/se ut/virke/føle seg → match the noun (Kaffen er god, Huset ser nytt ut). smake/lukte + godt/vondt, and action verbs (går, synger) → -t (Kaffen smaker godt).",
   "start": "er_blir",
   "nodes": {
     "er_blir": { "q": "Is the verb er or blir (var, ble, har vært), or a linking verb like se ut, virke, føle seg?",
@@ -62,6 +63,10 @@ Every drill is tagged with the rule(s) it tests and stores the path to the right
 ```
 
 Comparing `tree_path` with the wrong option's path gives the first step that differs. That step is highlighted in the walk-back ("✗ You went: Yes. ✓ No, another verb (smaker isn't er or blir)"). A validator (`validate()` in `rules.ts`) checks that every path is a real walk through its tree, every wrong option is explained, and every answer is one of the options. Drills can be generated in bulk without touching app logic, as long as they pass the validator.
+
+### Daily lessons (`content/norsk/days/day-NN.json`)
+
+One file per day: `scenario` (setting + 6–8 dialogue lines), `frames` (id, name, pattern, sentence `map`, example, `rule_ids`), `verbs` (infinitive + frames + example; the forms come from `verbs.ts`, never duplicated), `nouns` (gender en/ei/et; ei-words also carry `alt_gender: "en"` and `def_alt`; indef, def, plural, plural_def, and a `good` sentence showing adjective agreement), `drills` (`pick` with `wrong_notes` for every wrong option; `build` with tiles, answer and accepted `alt` orders; `type` with `alt` answers and an optional `cue`), `talk` (role, opening line, goals) and `reviewed`. `validateDay()` checks all of this, including that every build answer can be made from its tiles, every verb exists in `verbs.ts`, every rule ID exists (or is `noun-forms`, tracked without a tree), and every frame map parses. The tutor's role-play for a day is built on the server from the day file (`dayScenario()`), so the browser only sends the day's ID.
 
 ### Course content (`components/norsk/content.ts`)
 
@@ -125,7 +130,7 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 
 ## 6. Known gaps and open questions
 
-1. **Course cards are not tagged with rules yet.** Only rule drills and tutor corrections carry `rule_ids`, so a mistake in a course lesson doesn't yet count toward a rule's mastery.
+1. **Course cards are not tagged with rules yet.** Rule drills, daily-lesson drills and tutor corrections carry `rule_ids`; course lessons don't, so a mistake there doesn't yet count toward a rule's mastery. `noun-forms` misses are tracked, but have no decision tree or drills of their own yet.
 2. **Rule drills are recognition only** (pick among options). There is no typed or spoken production per rule yet.
 3. **Only Tier 1 (six rules) is built as decision trees.** Candidates for more trees:
    - *en/ei/et* gender;

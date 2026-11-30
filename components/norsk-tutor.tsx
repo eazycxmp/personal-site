@@ -6,6 +6,9 @@ import * as E from "./norsk/engine";
 import * as P from "./norsk/picture";
 import { VerbGym } from "./norsk/verb-gym";
 import { RuleGym } from "./norsk/rule-gym";
+import { Today } from "./norsk/today";
+import { DAYS } from "./norsk/day-data";
+import { dayCards } from "./norsk/days";
 import { TutorChat } from "./norsk/tutor-chat";
 
 const STORE_KEY = "norsk:v1";
@@ -205,7 +208,16 @@ function useProgress() {
 
 const unitOf = new Map<string, Unit>(ALL_LESSONS.flatMap(({ unit, lesson }) => lesson.cards.map((c) => [c.no, unit] as const)));
 const unitPools = new Map<string, E.Pools>(UNITS.map((u) => [u.id, E.poolsFrom(u.lessons.flatMap((l) => l.cards))]));
-const poolsForCard = (c: Card) => unitPools.get(unitOf.get(c.no)!.id)!;
+/** Cards from the daily lessons, so finished days show up in review like course phrases. */
+const DAY_CARD_POOLS = new Map<string, E.Pools>();
+const DAY_CARD_BY_NO = new Map<string, Card>();
+for (const d of DAYS) {
+  const cs = dayCards(d);
+  const pools = E.poolsFrom(cs);
+  for (const c of cs) if (!CARD_BY_NO.has(c.no) && !DAY_CARD_BY_NO.has(c.no)) (DAY_CARD_BY_NO.set(c.no, c), DAY_CARD_POOLS.set(c.no, pools));
+}
+const REVIEW_CARD = new Map<string, Card>([...CARD_BY_NO, ...DAY_CARD_BY_NO]);
+const poolsForCard = (c: Card) => DAY_CARD_POOLS.get(c.no) ?? unitPools.get(unitOf.get(c.no)!.id)!;
 
 /* ---------------- small UI bits ---------------- */
 
@@ -258,6 +270,8 @@ const ROLE: Record<E.MapRole, { label: string; cls: string }> = {
   C: { label: "linking word", cls: "bg-[#fbf1d9] text-[#7a5a10] border-[#e8cf8f]" },
   K: { label: "joins · no slot", cls: "bg-white text-[#7a5a10] border-[#e8cf8f] border-dashed" },
   R: { label: "rest", cls: "bg-[#f1efeb] text-[#555] border-[#ddd8cf]" },
+  O: { label: "object", cls: "bg-[#fff1d6] text-[#8a5200] border-[#f4c97a]" },
+  M: { label: "modal", cls: "bg-[#f3e8ff] text-[#6b21a8] border-[#d8b4fe]" },
 };
 
 const KIND_STYLE: Record<P.Kind, string> = {
@@ -349,9 +363,9 @@ export function SentenceMap({ map }: { map: string }) {
           let label = ROLE[c.role].label;
           const pos = k - lead;
           if (main && pos >= 0) {
-            if (afterFronted && pos === 0 && c.role === "V") label = "verb · 2";
+            if (afterFronted && pos === 0 && (c.role === "V" || c.role === "M")) label = `${ROLE[c.role].label} · 2`;
             else if (!afterFronted && pos === 0) label = `${label} · 1`;
-            else if (!afterFronted && pos === 1 && c.role === "V") label = "verb · 2";
+            else if (!afterFronted && pos === 1 && (c.role === "V" || c.role === "M")) label = `${ROLE[c.role].label} · 2`;
           }
           return chip(c, label, k);
         });
@@ -1190,7 +1204,7 @@ type View =
   | { kind: "session"; key: number; title: string; steps: E.Step[]; lessonId?: string; again: () => void }
   | { kind: "results"; summary: Summary; again: () => void };
 
-type Tab = "rules" | "course" | "verbs" | "review" | "talk" | "phrasebook";
+type Tab = "today" | "rules" | "course" | "verbs" | "review" | "talk" | "phrasebook";
 
 /* ---------------- theme ---------------- */
 
@@ -1221,7 +1235,7 @@ export function NorskTutor() {
   const speech = useSpeech();
   const { p, update, loaded } = useProgress();
   const [view, setView] = useState<View>({ kind: "home" });
-  const [tab, setTab] = useState<Tab>("rules");
+  const [tab, setTab] = useState<Tab>("today");
   const [openPrimer, setOpenPrimer] = useState<string | null>(null);
   const [openUnit, setOpenUnit] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -1251,7 +1265,7 @@ export function NorskTutor() {
     return () => clearInterval(t);
   }, []);
 
-  const learned = useMemo(() => Object.keys(p.cards).filter((k) => CARD_BY_NO.has(k)), [p.cards]);
+  const learned = useMemo(() => Object.keys(p.cards).filter((k) => REVIEW_CARD.has(k)), [p.cards]);
   const due = useMemo(() => learned.filter((k) => E.isDue(p.cards[k], now)), [learned, p.cards, now]);
   const nextDue = useMemo(() => Math.min(...learned.map((k) => p.cards[k].due).filter((d) => d > now)), [learned, p.cards, now]);
   const mastered = learned.filter((k) => p.cards[k].box >= 4).length;
@@ -1289,7 +1303,7 @@ export function NorskTutor() {
   const startReview = useCallback(
     (keys: string[], title: string) => {
       const go = () => {
-        const cards = keys.map((k) => CARD_BY_NO.get(k)!).filter(Boolean);
+        const cards = keys.map((k) => REVIEW_CARD.get(k)!).filter(Boolean);
         const steps = E.reviewSteps(cards, poolsForCard, E.mulberry32((Math.random() * 2 ** 32) >>> 0), speakOn);
         setView({ kind: "session", key: Date.now(), title, steps, again: go });
         scrollTop();
@@ -1366,7 +1380,7 @@ export function NorskTutor() {
         <div className="relative">
           {/* ---------- top bar ---------- */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("rules"); }} className="flex items-center gap-3 text-left">
+            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); }} className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🇳🇴</span>
               <span>
                 <span className="block text-lg font-semibold leading-tight">Norsk</span>
@@ -1429,9 +1443,10 @@ export function NorskTutor() {
           {view.kind === "home" && (
             <>
               {/* ---------- tabs ---------- */}
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-1 md:gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
+              <div className="grid grid-cols-4 md:grid-cols-7 gap-1 md:gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
                 {(
                   [
+                    ["today", "📅", "I dag", "Today"],
                     ["rules", "🧩", "Regler", "Rules"],
                     ["course", "🧭", "Kurs", "Course"],
                     ["verbs", "💪", "Verb", "Verbs"],
@@ -1758,6 +1773,25 @@ export function NorskTutor() {
                       </div>
                     )}
                   </div>
+                </Panel>
+              )}
+
+              {tab === "today" && (
+                <Panel>
+                  <Today
+                    voice={speech}
+                    stage={stageReached}
+                    renderMap={(m) => <SentenceMap map={m} />}
+                    onCards={(cs) => {
+                      const t = Date.now();
+                      // New cards start in review tomorrow; cards already in review keep their schedule.
+                      update((cur) => {
+                        const cards = { ...cur.cards };
+                        for (const c of cs) if (!cards[c.no]) cards[c.no] = E.grade(undefined, true, t);
+                        return { ...cur, cards };
+                      });
+                    }}
+                  />
                 </Panel>
               )}
 

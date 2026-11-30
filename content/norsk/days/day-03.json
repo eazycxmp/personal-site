@@ -1,0 +1,630 @@
+{
+ "id": "day-03",
+ "day": 3,
+ "week": 1,
+ "title": "Været",
+ "en": "The weather",
+ "scenario": {
+  "setting": "Small talk about the weather with your uncle.",
+  "lines": [
+   {
+    "who": "Onkel",
+    "no": "For et vær! Det har regnet hele dagen.",
+    "en": "What weather! It's rained all day."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, og det blåser mye også.",
+    "en": "Yes, and it's really windy too."
+   },
+   {
+    "who": "Onkel",
+    "no": "I morgen blir det kaldere. Det er meldt snø.",
+    "en": "Tomorrow it'll get colder. Snow is forecast."
+   },
+   {
+    "who": "Du",
+    "no": "Snø? Da må jeg kjøpe en lue.",
+    "en": "Snow? Then I'll have to buy a hat."
+   },
+   {
+    "who": "Onkel",
+    "no": "Du kan låne skjerfet mitt. Kle deg godt!",
+    "en": "You can borrow my scarf. Dress warmly!"
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Skal vi gå en tur hvis det blir fint?",
+    "en": "Thanks! Shall we go for a walk if it gets nice?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Gjerne. Det finnes ikke dårlig vær, bare dårlige klær!",
+    "en": "Sure. There's no bad weather, only bad clothes!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Weather with det",
+   "pattern": "[S:Det] [V] [rest]",
+   "map": "[S:Det] [V:regner]",
+   "example": {
+    "no": "Det regner.",
+    "en": "It's raining."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "det blir + adjective",
+   "pattern": "[S:Det] [V:blir] [adj-t]",
+   "map": "[S:Det] [V:blir] [R:kaldt]",
+   "example": {
+    "no": "Det blir kaldt.",
+    "en": "It's going to be cold."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Time first (V2)",
+   "pattern": "[X:time] [V] [S:det] [rest]",
+   "map": "[X:I morgen] [V:blir] [S:det] [R:kaldere]",
+   "example": {
+    "no": "I morgen blir det kaldere.",
+    "en": "Tomorrow it'll get colder."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "If …, then …",
+   "pattern": "[C:Hvis] … , [V] [S] …",
+   "map": "[C:Hvis] [S:det] [V:blir] [R:fint] | [V:går] [S:vi] [R:en tur]",
+   "example": {
+    "no": "Hvis det blir fint, går vi en tur.",
+    "en": "If it gets nice, we'll go for a walk."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "regne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det regner hele dagen.",
+    "en": "It's raining all day."
+   }
+  },
+  {
+   "inf": "snø",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det snør i fjellet.",
+    "en": "It's snowing in the mountains."
+   }
+  },
+  {
+   "inf": "skinne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Sola skinner i dag.",
+    "en": "The sun is shining today."
+   }
+  },
+  {
+   "inf": "blåse",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det blåser kaldt.",
+    "en": "There's a cold wind."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Det blir kaldt i kveld.",
+    "en": "It'll be cold tonight."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det er glatt ute.",
+    "en": "It's icy out."
+   }
+  },
+  {
+   "inf": "kle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kle deg godt!",
+    "en": "Dress warmly!"
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Skal vi gå en tur?",
+    "en": "Shall we go for a walk?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været er fint."
+  },
+  {
+   "en": "rain",
+   "gender": "et",
+   "indef": "regn",
+   "def": "regnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "snow",
+   "gender": "en",
+   "indef": "snø",
+   "def": "snøen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Snøen er hvit."
+  },
+  {
+   "en": "sun",
+   "gender": "ei",
+   "indef": "sol",
+   "def": "sola",
+   "alt_gender": "en",
+   "def_alt": "solen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Sola er varm."
+  },
+  {
+   "en": "wind",
+   "gender": "en",
+   "indef": "vind",
+   "def": "vinden",
+   "plural": "vinder",
+   "plural_def": "vindene",
+   "good": "Vinden er kald."
+  },
+  {
+   "en": "fog",
+   "gender": "ei",
+   "indef": "tåke",
+   "def": "tåka",
+   "alt_gender": "en",
+   "def_alt": "tåken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "hat (beanie)",
+   "gender": "ei",
+   "indef": "lue",
+   "def": "lua",
+   "alt_gender": "en",
+   "def_alt": "luen",
+   "plural": "luer",
+   "plural_def": "luene",
+   "good": "Lua er varm."
+  },
+  {
+   "en": "scarf",
+   "gender": "et",
+   "indef": "skjerf",
+   "def": "skjerfet",
+   "plural": "skjerf",
+   "plural_def": "skjerfene",
+   "good": "Skjerfet er varmt."
+  },
+  {
+   "en": "mitten",
+   "gender": "en",
+   "indef": "vott",
+   "def": "votten",
+   "plural": "votter",
+   "plural_def": "vottene",
+   "good": null
+  },
+  {
+   "en": "sweater",
+   "gender": "en",
+   "indef": "genser",
+   "def": "genseren",
+   "plural": "gensere",
+   "plural_def": "genserne",
+   "good": "Genseren er varm."
+  },
+  {
+   "en": "boot",
+   "gender": "en",
+   "indef": "støvel",
+   "def": "støvelen",
+   "plural": "støvler",
+   "plural_def": "støvlene",
+   "good": null
+  },
+  {
+   "en": "umbrella",
+   "gender": "en",
+   "indef": "paraply",
+   "def": "paraplyen",
+   "plural": "paraplyer",
+   "plural_def": "paraplyene",
+   "good": null
+  },
+  {
+   "en": "rain jacket",
+   "gender": "ei",
+   "indef": "regnjakke",
+   "def": "regnjakka",
+   "alt_gender": "en",
+   "def_alt": "regnjakken",
+   "plural": "regnjakker",
+   "plural_def": "regnjakkene",
+   "good": null
+  },
+  {
+   "en": "degree",
+   "gender": "en",
+   "indef": "grad",
+   "def": "graden",
+   "plural": "grader",
+   "plural_def": "gradene",
+   "good": null
+  },
+  {
+   "en": "sky",
+   "gender": "en",
+   "indef": "himmel",
+   "def": "himmelen",
+   "plural": "himler",
+   "plural_def": "himlene",
+   "good": "Himmelen er blå."
+  },
+  {
+   "en": "thunder",
+   "gender": "en",
+   "indef": "torden",
+   "def": "tordenen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "storm",
+   "gender": "en",
+   "indef": "storm",
+   "def": "stormen",
+   "plural": "stormer",
+   "plural_def": "stormene",
+   "good": null
+  },
+  {
+   "en": "ice",
+   "gender": "en",
+   "indef": "is",
+   "def": "isen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Isen er glatt."
+  },
+  {
+   "en": "winter",
+   "gender": "en",
+   "indef": "vinter",
+   "def": "vinteren",
+   "plural": "vintrer",
+   "plural_def": "vintrene",
+   "good": "Vinteren er lang."
+  },
+  {
+   "en": "summer",
+   "gender": "en",
+   "indef": "sommer",
+   "def": "sommeren",
+   "plural": "somrer",
+   "plural_def": "somrene",
+   "good": "Sommeren er kort."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d03-01",
+   "type": "build",
+   "en": "It's raining.",
+   "tiles": [
+    "Det",
+    "regner",
+    "er"
+   ],
+   "answer": "Det regner.",
+   "rule_ids": [],
+   "map": "[S:Det] [V:regner]"
+  },
+  {
+   "id": "d03-02",
+   "type": "build",
+   "en": "Tomorrow it'll be cold.",
+   "tiles": [
+    "I morgen",
+    "blir",
+    "det",
+    "kaldt",
+    "kald"
+   ],
+   "answer": "I morgen blir det kaldt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I morgen] [V:blir] [S:det] [R:kaldt]",
+   "alt": [
+    "Det blir kaldt i morgen."
+   ]
+  },
+  {
+   "id": "d03-03",
+   "type": "build",
+   "en": "If it gets nice, we'll go for a walk.",
+   "tiles": [
+    "Hvis",
+    "det",
+    "blir",
+    "fint,",
+    "går",
+    "vi",
+    "en tur",
+    "jeg"
+   ],
+   "answer": "Hvis det blir fint, går vi en tur.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:det] [V:blir] [R:fint] | [V:går] [S:vi] [R:en tur]"
+  },
+  {
+   "id": "d03-04",
+   "type": "pick",
+   "prompt": "Det er ___ ute.",
+   "en": "It's cold out.",
+   "options": [
+    "kald",
+    "kaldt",
+    "kalde"
+   ],
+   "answer": "kaldt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "kald": "Det takes -t: Det er kaldt.",
+    "kalde": "No plural here."
+   }
+  },
+  {
+   "id": "d03-05",
+   "type": "pick",
+   "prompt": "Skjerfet er ___.",
+   "en": "The scarf is warm.",
+   "options": [
+    "varm",
+    "varmt",
+    "varme"
+   ],
+   "answer": "varmt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "varm": "Skjerf is an et-word, so add -t.",
+    "varme": "One scarf, not a plural."
+   }
+  },
+  {
+   "id": "d03-06",
+   "type": "pick",
+   "prompt": "Lua er ___.",
+   "en": "The hat is warm.",
+   "options": [
+    "varm",
+    "varmt",
+    "varme"
+   ],
+   "answer": "varm",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "varmt": "Lue is an ei/en-word, so no -t.",
+    "varme": "One hat, not a plural."
+   }
+  },
+  {
+   "id": "d03-07",
+   "type": "pick",
+   "prompt": "I morgen ___ det kaldere.",
+   "en": "Tomorrow it'll get colder.",
+   "options": [
+    "blir",
+    "bli",
+    "blitt"
+   ],
+   "answer": "blir",
+   "rule_ids": [],
+   "wrong_notes": {
+    "bli": "Bli is the infinitive. Here you need the present: blir.",
+    "blitt": "Blitt is the perfect, used after har: har blitt."
+   }
+  },
+  {
+   "id": "d03-08",
+   "type": "pick",
+   "prompt": "___ paraply",
+   "en": "an umbrella",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "en",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "ei": "Paraply is an en-word: en paraply, paraplyen.",
+    "et": "Paraply is an en-word: en paraply, paraplyen."
+   }
+  },
+  {
+   "id": "d03-09",
+   "type": "pick",
+   "prompt": "Jeg har to ___.",
+   "en": "I have two mittens.",
+   "options": [
+    "vott",
+    "votter",
+    "vottene"
+   ],
+   "answer": "votter",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "vott": "After a number, use the plural: votter.",
+    "vottene": "That's 'the mittens'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d03-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Today the sun is shining.",
+   "options": [
+    "I dag skinner sola.",
+    "I dag sola skinner."
+   ],
+   "answer": "I dag skinner sola.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "I dag sola skinner.": "I dag takes slot 1, so the verb comes next: I dag skinner sola."
+   }
+  },
+  {
+   "id": "d03-11",
+   "type": "pick",
+   "prompt": "Det blåser ___.",
+   "en": "There's a cold wind.",
+   "options": [
+    "kald",
+    "kaldt",
+    "kalde"
+   ],
+   "answer": "kaldt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "kald": "Blåser isn't er or blir: it describes how it blows → -t.",
+    "kalde": "No plural here, and blåser takes -t."
+   }
+  },
+  {
+   "id": "d03-12",
+   "type": "type",
+   "en": "It's snowing.",
+   "answer": "Det snør.",
+   "rule_ids": []
+  },
+  {
+   "id": "d03-13",
+   "type": "type",
+   "en": "Dress warmly!",
+   "answer": "Kle deg godt!",
+   "rule_ids": [],
+   "alt": [
+    "Kle deg varmt!",
+    "Kle på deg godt!",
+    "Kle på deg varmt!"
+   ]
+  },
+  {
+   "id": "d03-14",
+   "type": "type",
+   "en": "It's raining, and it's cold.",
+   "answer": "Det regner, og det er kaldt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det regner og det er kaldt."
+   ],
+   "cue": "Hvordan er været hos dere?",
+   "cueEn": "How's the weather where you are?"
+  },
+  {
+   "id": "d03-15",
+   "type": "type",
+   "en": "There's no bad weather, only bad clothes.",
+   "answer": "Det finnes ikke dårlig vær, bare dårlige klær.",
+   "rule_ids": [],
+   "alt": [
+    "Det fins ikke dårlig vær, bare dårlige klær."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Været",
+  "role": "You are the learner's uncle in Norway, chatting about the weather on a video call. Friendly, a bit of a joker, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! For et vær vi har i dag, altså. Hvordan er været hos deg?",
+  "goals": [
+   "Describe today's weather with det (frame A)",
+   "Say what the weather will be like tomorrow (frames B and C)",
+   "Make a plan that depends on the weather (frame D)",
+   "Say what you'll wear"
+  ]
+ },
+ "reviewed": false
+}

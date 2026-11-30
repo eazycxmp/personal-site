@@ -1,0 +1,659 @@
+{
+ "id": "day-01",
+ "day": 1,
+ "week": 1,
+ "title": "Middag hos mormor",
+ "en": "Dinner at grandma's",
+ "scenario": {
+  "setting": "You arrive at your grandmother's for dinner.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Velkommen! Sett deg, maten er snart klar.",
+    "en": "Welcome! Sit down, the food is almost ready."
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Det lukter godt.",
+    "en": "Thanks! It smells good."
+   },
+   {
+    "who": "Mormor",
+    "no": "I dag har jeg laget fisk og poteter.",
+    "en": "Today I've made fish and potatoes."
+   },
+   {
+    "who": "Du",
+    "no": "Så godt! Kan du sende meg sausen?",
+    "en": "How nice! Can you pass me the sauce?"
+   },
+   {
+    "who": "Mormor",
+    "no": "Vil du ha mer?",
+    "en": "Would you like more?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk, jeg tar litt mer. Fisken er veldig god.",
+    "en": "Yes please, I'll have a bit more. The fish is really good."
+   },
+   {
+    "who": "Du",
+    "no": "Takk for maten! Skal jeg hjelpe med oppvasken?",
+    "en": "Thanks for the meal! Shall I help with the dishes?"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Statement",
+   "pattern": "[S] [V] [O]",
+   "map": "[S:Jeg] [V:liker] [O:fisken]",
+   "example": {
+    "no": "Jeg liker fisken.",
+    "en": "I like the fish."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Time first (V2)",
+   "pattern": "[X] [V] [S] [rest]",
+   "map": "[X:I dag] [V:har] [S:jeg] [R:laget fisk]",
+   "example": {
+    "no": "I dag har jeg laget fisk.",
+    "en": "Today I've made fish."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Polite request",
+   "pattern": "[M] [S] [V] [O]?",
+   "map": "[M:Kan] [S:du] [V:sende] [O:meg saltet]",
+   "example": {
+    "no": "Kan du sende meg saltet?",
+    "en": "Can you pass me the salt?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Offer",
+   "pattern": "[M] [S] [V] [rest]?",
+   "map": "[M:Skal] [S:jeg] [V:hjelpe] [R:med oppvasken]",
+   "example": {
+    "no": "Skal jeg hjelpe med oppvasken?",
+    "en": "Shall I help with the dishes?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Opinion",
+   "pattern": "[S] [V:synes] [N] [er] [adj]",
+   "map": "[S:Jeg] [V:synes] [R:maten er god]",
+   "example": {
+    "no": "Jeg synes maten er god.",
+    "en": "I think the food is good."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "spise",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Vi spiser middag klokka fem.",
+    "en": "We eat dinner at five."
+   }
+  },
+  {
+   "inf": "drikke",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Jeg drikker vann.",
+    "en": "I'm drinking water."
+   }
+  },
+  {
+   "inf": "lage",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "I dag har jeg laget suppe.",
+    "en": "Today I've made soup."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tar litt mer.",
+    "en": "I'll have a bit more."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Vil du ha mer kaffe?",
+    "en": "Would you like more coffee?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan du sende meg brødet?",
+    "en": "Can you pass me the bread?"
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Skal jeg hjelpe deg?",
+    "en": "Shall I help you?"
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg liker kaka.",
+    "en": "I like the cake."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg synes suppa er god.",
+    "en": "I think the soup is good."
+   }
+  },
+  {
+   "inf": "smake",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det smaker godt.",
+    "en": "It tastes good."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "food",
+   "gender": "en",
+   "indef": "mat",
+   "def": "maten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Maten er god."
+  },
+  {
+   "en": "dinner",
+   "gender": "en",
+   "indef": "middag",
+   "def": "middagen",
+   "plural": "middager",
+   "plural_def": "middagene",
+   "good": "Middagen er god."
+  },
+  {
+   "en": "table",
+   "gender": "et",
+   "indef": "bord",
+   "def": "bordet",
+   "plural": "bord",
+   "plural_def": "bordene",
+   "good": null
+  },
+  {
+   "en": "chair",
+   "gender": "en",
+   "indef": "stol",
+   "def": "stolen",
+   "plural": "stoler",
+   "plural_def": "stolene",
+   "good": null
+  },
+  {
+   "en": "plate",
+   "gender": "en",
+   "indef": "tallerken",
+   "def": "tallerkenen",
+   "plural": "tallerkener",
+   "plural_def": "tallerkenene",
+   "good": null
+  },
+  {
+   "en": "glass",
+   "gender": "et",
+   "indef": "glass",
+   "def": "glasset",
+   "plural": "glass",
+   "plural_def": "glassene",
+   "good": null
+  },
+  {
+   "en": "knife",
+   "gender": "en",
+   "indef": "kniv",
+   "def": "kniven",
+   "plural": "kniver",
+   "plural_def": "knivene",
+   "good": null
+  },
+  {
+   "en": "fork",
+   "gender": "en",
+   "indef": "gaffel",
+   "def": "gaffelen",
+   "plural": "gafler",
+   "plural_def": "gaflene",
+   "good": null
+  },
+  {
+   "en": "spoon",
+   "gender": "ei",
+   "alt_gender": "en",
+   "indef": "skje",
+   "def": "skjea",
+   "def_alt": "skjeen",
+   "plural": "skjeer",
+   "plural_def": "skjeene",
+   "good": null
+  },
+  {
+   "en": "cup",
+   "gender": "en",
+   "indef": "kopp",
+   "def": "koppen",
+   "plural": "kopper",
+   "plural_def": "koppene",
+   "good": null
+  },
+  {
+   "en": "water",
+   "gender": "et",
+   "indef": "vann",
+   "def": "vannet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Vannet er godt."
+  },
+  {
+   "en": "bread",
+   "gender": "et",
+   "indef": "brød",
+   "def": "brødet",
+   "plural": "brød",
+   "plural_def": "brødene",
+   "good": "Brødet er godt."
+  },
+  {
+   "en": "potato",
+   "gender": "en",
+   "indef": "potet",
+   "def": "poteten",
+   "plural": "poteter",
+   "plural_def": "potetene",
+   "good": "Potetene er gode."
+  },
+  {
+   "en": "fish",
+   "gender": "en",
+   "indef": "fisk",
+   "def": "fisken",
+   "plural": "fisk",
+   "plural_def": "fiskene",
+   "good": "Fisken er god."
+  },
+  {
+   "en": "meat",
+   "gender": "et",
+   "indef": "kjøtt",
+   "def": "kjøttet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kjøttet er godt."
+  },
+  {
+   "en": "sauce",
+   "gender": "en",
+   "indef": "saus",
+   "def": "sausen",
+   "plural": "sauser",
+   "plural_def": "sausene",
+   "good": "Sausen er god."
+  },
+  {
+   "en": "salt",
+   "gender": "et",
+   "indef": "salt",
+   "def": "saltet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "soup",
+   "gender": "ei",
+   "alt_gender": "en",
+   "indef": "suppe",
+   "def": "suppa",
+   "def_alt": "suppen",
+   "plural": "supper",
+   "plural_def": "suppene",
+   "good": "Suppa er god."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "alt_gender": "en",
+   "indef": "kake",
+   "def": "kaka",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka er god."
+  },
+  {
+   "en": "the dishes (washing up)",
+   "gender": "en",
+   "indef": "oppvask",
+   "def": "oppvasken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d01-01",
+   "type": "build",
+   "en": "Can you pass me the salt?",
+   "tiles": [
+    "Kan",
+    "du",
+    "sende",
+    "meg",
+    "saltet",
+    "jeg"
+   ],
+   "answer": "Kan du sende meg saltet?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[M:Kan] [S:du] [V:sende] [O:meg saltet]"
+  },
+  {
+   "id": "d01-02",
+   "type": "build",
+   "en": "Today I've made fish.",
+   "tiles": [
+    "I dag",
+    "har",
+    "jeg",
+    "laget",
+    "fisk"
+   ],
+   "answer": "I dag har jeg laget fisk.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I dag] [V:har] [S:jeg] [R:laget fisk]"
+  },
+  {
+   "id": "d01-03",
+   "type": "build",
+   "en": "I don't like fish.",
+   "tiles": [
+    "Jeg",
+    "liker",
+    "ikke",
+    "fisk"
+   ],
+   "answer": "Jeg liker ikke fisk.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d01-04",
+   "type": "build",
+   "en": "Shall I help with the dishes?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "hjelpe",
+    "med",
+    "oppvasken"
+   ],
+   "answer": "Skal jeg hjelpe med oppvasken?",
+   "rule_ids": []
+  },
+  {
+   "id": "d01-05",
+   "type": "pick",
+   "prompt": "Fisken er ___.",
+   "en": "The fish is good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "god",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "Fisk is an en-word, so no -t.",
+    "gode": "There's only one fish here, not a plural."
+   }
+  },
+  {
+   "id": "d01-06",
+   "type": "pick",
+   "prompt": "Brødet er ___.",
+   "en": "The bread is good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Brød is an et-word, so add -t.",
+    "gode": "One loaf, not a plural."
+   }
+  },
+  {
+   "id": "d01-07",
+   "type": "pick",
+   "prompt": "Potetene er ___.",
+   "en": "The potatoes are good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Potetene is plural, so add -e.",
+    "godt": "Plural takes -e, not -t."
+   }
+  },
+  {
+   "id": "d01-08",
+   "type": "pick",
+   "prompt": "Suppa smaker ___.",
+   "en": "The soup tastes good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "Smaker isn't er/blir; 'smaker godt' always takes -t.",
+    "gode": "No plural here, and smaker takes -t."
+   }
+  },
+  {
+   "id": "d01-09",
+   "type": "pick",
+   "prompt": "Kan du sende ___ sausen?",
+   "en": "Can you pass me the sauce?",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're receiving the sauce, so use the object form meg."
+   }
+  },
+  {
+   "id": "d01-10",
+   "type": "pick",
+   "prompt": "___ bord",
+   "en": "a table",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Bord is an et-word: et bord, bordet.",
+    "ei": "Bord is an et-word: et bord, bordet."
+   }
+  },
+  {
+   "id": "d01-11",
+   "type": "pick",
+   "prompt": "Vi trenger tre ___.",
+   "en": "We need three glasses.",
+   "options": [
+    "glass",
+    "glasser",
+    "glassene"
+   ],
+   "answer": "glass",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "glasser": "One-syllable et-words usually take no plural ending: ett glass, tre glass.",
+    "glassene": "That's 'the glasses'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d01-12",
+   "type": "type",
+   "en": "Can you pass me the water?",
+   "answer": "Kan du sende meg vannet?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Kan du sende vannet?"
+   ]
+  },
+  {
+   "id": "d01-13",
+   "type": "type",
+   "en": "I think the cake is good.",
+   "answer": "Jeg synes kaka er god.",
+   "alt": [
+    "Jeg synes kaken er god.",
+    "Jeg syns kaka er god.",
+    "Jeg syns kaken er god."
+   ],
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d01-14",
+   "type": "type",
+   "cue": "Vil du ha mer?",
+   "cueEn": "Would you like more?",
+   "en": "Yes please, I'll have a bit more.",
+   "answer": "Ja takk, jeg tar litt mer.",
+   "alt": [
+    "Ja takk, gjerne."
+   ],
+   "rule_ids": []
+  },
+  {
+   "id": "d01-15",
+   "type": "type",
+   "en": "Thanks for the meal!",
+   "answer": "Takk for maten!",
+   "rule_ids": []
+  }
+ ],
+ "talk": {
+  "title": "Middag hos mormor",
+  "role": "You are the learner's Norwegian grandmother at dinner. Warm, chatty, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei, vennen! Sett deg. Er du sulten?",
+  "goals": [
+   "Ask for something to be passed (frame C)",
+   "Give an opinion about the food (frame E)",
+   "Offer to help (frame D)",
+   "Say takk for maten"
+  ]
+ },
+ "reviewed": false
+}

@@ -193,11 +193,11 @@
    "order": 4,
    "title": "Adjective endings: ny, nytt or nye?",
    "en": "Adjective agreement",
-   "decide": "In front of a 'the'-noun → always -e. Otherwise match the noun: en/ei → no ending, et → -t, plural → -e.",
-   "start": "front_def",
+   "decide": "After den/det/de, denne/dette/disse, a possessive (min, din, hans, vår…) or a genitive (Espens) → always -e. Otherwise match the noun: en/ei → no ending, et → -t (except -ig, -sk, -t: et viktig møte), plural → -e.",
+   "start": "det_poss",
    "nodes": {
-    "front_def": {
-     "q": "Is the adjective in front of a 'the'-noun (den/det/de…, min/din…, denne/dette…)?",
+    "det_poss": {
+     "q": "Is there a determiner or possessive in front (den/det/de, denne/dette/disse, min/mitt/mine, din, hans, hennes, sin, vår, or a genitive like Espens)?",
      "branches": [
       {
        "label": "Yes",
@@ -210,7 +210,7 @@
        "to": "plural"
       }
      ],
-     "note": "After er or blir it's never in front of the noun, so the answer is no: Bilen er ny."
+     "note": "After er or blir the adjective isn't in front of the noun, so the answer is no: Bilen er ny."
     },
     "plural": {
      "q": "Is the noun plural?",
@@ -238,16 +238,31 @@
       {
        "label": "et",
        "value": "et",
+       "to": "et_exception"
+      }
+     ]
+    },
+    "et_exception": {
+     "q": "Does the adjective end in -ig, -sk or -t, or is it liten?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:et-same"
+      },
+      {
+       "label": "No",
+       "value": "no",
        "to": "leaf:et-t"
       }
      ],
-     "note": "Some adjectives never take -t: ones ending in -ig, -isk or -t, and glad, fremmed (et glad barn, et svart hus). Some have their own forms: liten/lite/små, annen/annet."
+     "note": "These don't add -t: et viktig møte, et norsk ord, et svart hus. Liten has its own forms: et lite hus, den lille gutten, små barn."
     }
    },
    "leaves": {
     "def-e": {
-     "label": "In front of a 'the'-noun → always -e",
-     "example": "den nye bilen, min nye jakke"
+     "label": "After a determiner or possessive → always -e",
+     "example": "den nye bilen, min store bil, Espens nye hus"
     },
     "pl-e": {
      "label": "Plural → -e",
@@ -260,6 +275,10 @@
     "et-t": {
      "label": "et-word → add -t",
      "example": "et nytt hus · Huset er nytt."
+    },
+    "et-same": {
+     "label": "et-word, but -ig, -sk and -t adjectives don't add -t (and liten → lite)",
+     "example": "et viktig møte · et norsk ord · et lite hus"
     }
    }
   },
@@ -352,7 +371,7 @@
    "order": 6,
    "title": "god or godt? Adjective vs adverb",
    "en": "Adjective vs adverb",
-   "decide": "er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).",
+   "decide": "er/blir/se ut/virke/føle seg → match the noun (Kaffen er god, Huset ser nytt ut). smake/lukte + godt/vondt, and action verbs (går, synger) → -t (Kaffen smaker godt).",
    "start": "er_blir",
    "nodes": {
     "er_blir": {

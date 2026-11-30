@@ -790,5 +790,94 @@
   "wrong_notes": {
    "sterke": "There's no plural noun here, and smaker isn't er or blir → -t."
   }
+ },
+ {
+  "id": "adj-vs-adv-026",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Huset ser ___ ut.",
+  "en": "The house looks new.",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "nytt",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "ny": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "nye": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "se ut works like er: it describes the noun",
+   "noun": "hus is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-027",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Barna virker ___.",
+  "en": "The kids seem tired.",
+  "options": [
+   "trøtt",
+   "trøtte"
+  ],
+  "answer": "trøtte",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:pl"
+  ],
+  "wrong_paths": {
+   "trøtt": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "virke works like er: it describes the noun",
+   "noun": "barna is plural"
+  }
+ },
+ {
+  "id": "adj-vs-adv-028",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Gjestene virker ___.",
+  "en": "The guests seem happy.",
+  "options": [
+   "fornøyd",
+   "fornøyde"
+  ],
+  "answer": "fornøyde",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:pl"
+  ],
+  "wrong_paths": {
+   "fornøyd": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "virke works like er: it describes the noun",
+   "noun": "gjestene is plural"
+  }
  }
 ]

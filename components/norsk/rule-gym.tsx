@@ -57,7 +57,7 @@ export function RuleGym({ voice }: { voice: Voice }) {
       <h2 className="text-2xl md:text-3xl font-bold mt-1">Regler · The rules</h2>
       <p className="text-sm md:text-lg text-[var(--color-ink-soft)] leading-relaxed max-w-3xl mt-2">
         Each rule is a short set of yes/no questions. Work through them and the right form falls out. Get one wrong and you&apos;ll see the exact step where
-        you went off. A rule counts as mastered at 85% across two different days, and that opens the next one. Mistakes the Talk tutor catches come back here.
+        you went off. A rule counts as mastered at 85% across two different days, and that opens the next one. Mistakes the Talk tutor catches, and misses in the daily lessons, come back here.
       </p>
 
       <div className="mt-6 rounded-2xl p-5 md:p-6 bg-[var(--color-cream)] flex flex-wrap items-center gap-4" data-testid="rule-review">
@@ -79,6 +79,11 @@ export function RuleGym({ voice }: { voice: Voice }) {
         )}
       </div>
 
+      {p.rules["noun-forms"]?.tutorMisses ? (
+        <p className="mt-4 text-sm text-[var(--color-ink-soft)]" data-testid="noun-forms-misses">
+          ⚑ Noun forms (gender and plurals, no decision tree yet): {p.rules["noun-forms"].tutorMisses} missed in the daily lessons. They come back in Review.
+        </p>
+      ) : null}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {RULES.map((r, k) => {
           const s = p.rules[r.id];
@@ -98,7 +103,7 @@ export function RuleGym({ voice }: { voice: Voice }) {
               <span className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-[var(--color-ink)] text-white text-sm font-bold inline-flex items-center justify-center">{k + 1}</span>
                 <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-muted)]">{done ? "✅ mastered" : open ? (s?.seen ? "in progress" : "open") : "🔒 locked"}</span>
-                {s?.tutorMisses ? <span className="ml-auto text-xs rounded-full bg-[#fde2dc] text-[#9a2f12] px-2 py-0.5">💬 {s.tutorMisses} from Talk</span> : null}
+                {s?.tutorMisses ? <span className="ml-auto text-xs rounded-full bg-[#fde2dc] text-[#9a2f12] px-2 py-0.5">⚑ {s.tutorMisses} flagged</span> : null}
               </span>
               <span className="block text-lg md:text-xl font-bold mt-3" lang="nb">
                 {r.title}

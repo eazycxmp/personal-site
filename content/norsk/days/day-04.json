@@ -1,0 +1,630 @@
+{
+ "id": "day-04",
+ "day": 4,
+ "week": 1,
+ "title": "Dagen min",
+ "en": "My day",
+ "scenario": {
+  "setting": "You tell your cousin about your day.",
+  "lines": [
+   {
+    "who": "Fetter",
+    "no": "Hei! Hva har du gjort i dag?",
+    "en": "Hi! What have you done today?"
+   },
+   {
+    "who": "Du",
+    "no": "Først våknet jeg altfor sent.",
+    "en": "First I woke up way too late."
+   },
+   {
+    "who": "Du",
+    "no": "Så dusjet jeg fort og kjørte til jobben.",
+    "en": "Then I showered quickly and drove to work."
+   },
+   {
+    "who": "Fetter",
+    "no": "Rakk du møtet?",
+    "en": "Did you make the meeting?"
+   },
+   {
+    "who": "Du",
+    "no": "Nesten! Etterpå jobbet jeg hele dagen.",
+    "en": "Almost! Afterwards I worked all day."
+   },
+   {
+    "who": "Fetter",
+    "no": "Når kom du hjem?",
+    "en": "When did you get home?"
+   },
+   {
+    "who": "Du",
+    "no": "Klokka seks. Nå er jeg helt ferdig.",
+    "en": "At six. Now I'm completely beat."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Past, time first (V2)",
+   "pattern": "[X:time] [V:past] [S] [rest]",
+   "map": "[X:I går] [V:jobbet] [S:jeg] [R:sent]",
+   "example": {
+    "no": "I går jobbet jeg sent.",
+    "en": "Yesterday I worked late."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "First …, then …",
+   "pattern": "[X:Først] [V] [S], [X:så] [V] [S]",
+   "map": "[X:Først] [V:våknet] [S:jeg] | [X:så] [V:dusjet] [S:jeg]",
+   "example": {
+    "no": "Først våknet jeg, så dusjet jeg.",
+    "en": "First I woke up, then I showered."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "When did you …?",
+   "pattern": "[X:Når] [V:past] [S] [rest]?",
+   "map": "[X:Når] [V:kom] [S:du] [R:hjem]",
+   "example": {
+    "no": "Når kom du hjem?",
+    "en": "When did you get home?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "What have you done?",
+   "pattern": "[X:Hva] [V:har] [S] [R:gjort …]?",
+   "map": "[X:Hva] [V:har] [S:du] [R:gjort i dag]",
+   "example": {
+    "no": "Hva har du gjort i dag?",
+    "en": "What have you done today?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "I går jobbet jeg til sju.",
+    "en": "Yesterday I worked until seven."
+   }
+  },
+  {
+   "inf": "våkne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg våknet klokka seks.",
+    "en": "I woke up at six."
+   }
+  },
+  {
+   "inf": "stå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg står opp tidlig.",
+    "en": "I get up early."
+   }
+  },
+  {
+   "inf": "dusje",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Så dusjet jeg.",
+    "en": "Then I showered."
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Etterpå spiste jeg frokost.",
+    "en": "Afterwards I had breakfast."
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg kjørte til jobben.",
+    "en": "I drove to work."
+   }
+  },
+  {
+   "inf": "møte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg møtte en venn i byen.",
+    "en": "I met a friend in town."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Når kom du hjem?",
+    "en": "When did you get home?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": "Jobben er fin."
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var langt."
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": null
+  },
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget var fullt."
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": "Bilen er ny."
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": null
+  },
+  {
+   "en": "phone",
+   "gender": "en",
+   "indef": "telefon",
+   "def": "telefonen",
+   "plural": "telefoner",
+   "plural_def": "telefonene",
+   "good": null
+  },
+  {
+   "en": "morning",
+   "gender": "en",
+   "indef": "morgen",
+   "def": "morgenen",
+   "plural": "morgener",
+   "plural_def": "morgenene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": "Kvelden var rolig."
+  },
+  {
+   "en": "breakfast",
+   "gender": "en",
+   "indef": "frokost",
+   "def": "frokosten",
+   "plural": "frokoster",
+   "plural_def": "frokostene",
+   "good": null
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  },
+  {
+   "en": "shower",
+   "gender": "en",
+   "indef": "dusj",
+   "def": "dusjen",
+   "plural": "dusjer",
+   "plural_def": "dusjene",
+   "good": "Dusjen er kald."
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": "Kontoret er stort."
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  },
+  {
+   "en": "break",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": null
+  },
+  {
+   "en": "hour; appointment",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "alarm clock",
+   "gender": "ei",
+   "indef": "vekkerklokke",
+   "def": "vekkerklokka",
+   "alt_gender": "en",
+   "def_alt": "vekkerklokken",
+   "plural": "vekkerklokker",
+   "plural_def": "vekkerklokkene",
+   "good": null
+  },
+  {
+   "en": "wallet",
+   "gender": "ei",
+   "indef": "lommebok",
+   "def": "lommeboka",
+   "alt_gender": "en",
+   "def_alt": "lommeboken",
+   "plural": "lommebøker",
+   "plural_def": "lommebøkene",
+   "good": null
+  },
+  {
+   "en": "shop",
+   "gender": "en",
+   "indef": "butikk",
+   "def": "butikken",
+   "plural": "butikker",
+   "plural_def": "butikkene",
+   "good": null
+  },
+  {
+   "en": "day",
+   "gender": "en",
+   "indef": "dag",
+   "def": "dagen",
+   "plural": "dager",
+   "plural_def": "dagene",
+   "good": "Dagen var lang."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d04-01",
+   "type": "build",
+   "en": "Yesterday I worked late.",
+   "tiles": [
+    "I går",
+    "jobbet",
+    "jeg",
+    "sent",
+    "jobber"
+   ],
+   "answer": "I går jobbet jeg sent.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I går] [V:jobbet] [S:jeg] [R:sent]",
+   "alt": [
+    "Jeg jobbet sent i går."
+   ]
+  },
+  {
+   "id": "d04-02",
+   "type": "build",
+   "en": "First I woke up, then I showered.",
+   "tiles": [
+    "Først",
+    "våknet",
+    "jeg,",
+    "så",
+    "dusjet",
+    "jeg"
+   ],
+   "answer": "Først våknet jeg, så dusjet jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [V:våknet] [S:jeg] | [X:så] [V:dusjet] [S:jeg]"
+  },
+  {
+   "id": "d04-03",
+   "type": "build",
+   "en": "When did you get home?",
+   "tiles": [
+    "Når",
+    "kom",
+    "du",
+    "hjem",
+    "kommer"
+   ],
+   "answer": "Når kom du hjem?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Når] [V:kom] [S:du] [R:hjem]"
+  },
+  {
+   "id": "d04-04",
+   "type": "build",
+   "en": "I didn't make the bus.",
+   "tiles": [
+    "Jeg",
+    "rakk",
+    "ikke",
+    "bussen"
+   ],
+   "answer": "Jeg rakk ikke bussen.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d04-05",
+   "type": "pick",
+   "prompt": "I går ___ jeg klokka seks.",
+   "en": "Yesterday I woke up at six.",
+   "options": [
+    "våknet",
+    "våkner",
+    "våkne"
+   ],
+   "answer": "våknet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "våkner": "I går = yesterday → past: våknet.",
+    "våkne": "Våkne is the infinitive. After i går you need the past: våknet."
+   }
+  },
+  {
+   "id": "d04-06",
+   "type": "pick",
+   "prompt": "Jeg har ___ hele dagen.",
+   "en": "I've worked all day.",
+   "options": [
+    "jobbet",
+    "jobber",
+    "jobbe"
+   ],
+   "answer": "jobbet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jobber": "After har you need the perfect form: har jobbet.",
+    "jobbe": "After har you need the perfect form: har jobbet."
+   }
+  },
+  {
+   "id": "d04-07",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Afterwards I had lunch.",
+   "options": [
+    "Etterpå spiste jeg lunsj.",
+    "Etterpå jeg spiste lunsj."
+   ],
+   "answer": "Etterpå spiste jeg lunsj.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Etterpå jeg spiste lunsj.": "Etterpå takes slot 1, so the verb comes next: Etterpå spiste jeg."
+   }
+  },
+  {
+   "id": "d04-08",
+   "type": "pick",
+   "prompt": "I går ___ jeg en venn.",
+   "en": "Yesterday I met a friend.",
+   "options": [
+    "møtte",
+    "møter",
+    "møtt"
+   ],
+   "answer": "møtte",
+   "rule_ids": [],
+   "wrong_notes": {
+    "møter": "I går = yesterday → past: møtte.",
+    "møtt": "Møtt is the perfect, used after har: har møtt."
+   }
+  },
+  {
+   "id": "d04-09",
+   "type": "pick",
+   "prompt": "Møtet var ___.",
+   "en": "The meeting was long.",
+   "options": [
+    "lang",
+    "langt",
+    "lange"
+   ],
+   "answer": "langt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "lang": "Møte is an et-word, so add -t: langt.",
+    "lange": "One meeting, not a plural."
+   }
+  },
+  {
+   "id": "d04-10",
+   "type": "pick",
+   "prompt": "___ møte",
+   "en": "a meeting",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Møte is an et-word: et møte, møtet.",
+    "ei": "Møte is an et-word: et møte, møtet."
+   }
+  },
+  {
+   "id": "d04-11",
+   "type": "pick",
+   "prompt": "Jeg tok to ___.",
+   "en": "I took two buses.",
+   "options": [
+    "buss",
+    "busser",
+    "bussene"
+   ],
+   "answer": "busser",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "buss": "After a number, use the plural: busser.",
+    "bussene": "That's 'the buses'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d04-12",
+   "type": "type",
+   "en": "Then I drove to work.",
+   "answer": "Så kjørte jeg til jobben.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Så kjørte jeg på jobb.",
+    "Så kjørte jeg til jobb."
+   ]
+  },
+  {
+   "id": "d04-13",
+   "type": "type",
+   "en": "I've worked all day.",
+   "answer": "Jeg har jobbet hele dagen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har jobba hele dagen."
+   ],
+   "cue": "Hva har du gjort i dag?",
+   "cueEn": "What have you done today?"
+  },
+  {
+   "id": "d04-14",
+   "type": "type",
+   "en": "I get up at seven.",
+   "answer": "Jeg står opp klokka sju.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg står opp klokken sju.",
+    "Jeg står opp klokka syv.",
+    "Jeg står opp klokken syv."
+   ]
+  },
+  {
+   "id": "d04-15",
+   "type": "type",
+   "en": "Now I'm completely beat.",
+   "answer": "Nå er jeg helt ferdig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Nå er jeg helt utslitt.",
+    "Nå er jeg helt sliten."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Dagen min",
+  "role": "You are the learner's cousin, about the same age, asking how their day went. Casual and curious, speaks simple everyday Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Heisann! Hva har du gjort i dag, da?",
+  "goals": [
+   "Tell your day in order with først, så, etterpå (frame B)",
+   "Use the past with a time word first (frame A)",
+   "Ask your cousin about their day (frames C and D)"
+  ]
+ },
+ "reviewed": false
+}

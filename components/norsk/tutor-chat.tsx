@@ -65,7 +65,7 @@ export function toApiMessages(msgs: Msg[]): ChatMessage[] {
   return trimmed;
 }
 
-export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage: number; isOpen: (unitId: string) => boolean }) {
+export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech; stage: number; isOpen: (unitId: string) => boolean; fixed?: Scenario }) {
   const [pass, setPass] = useState<string | null>(null);
   const [passInput, setPassInput] = useState("");
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -102,6 +102,12 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
     if (autoplay) speech.speak(s.opener);
     setTimeout(() => inputRef.current?.focus(), 50);
   };
+
+  // A fixed scenario (a daily lesson's role-play) starts straight away, with no picker.
+  useEffect(() => {
+    if (fixed && pass && !scenario) start(fixed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fixed, pass, scenario]);
 
   const send = async (textArg?: string) => {
     const text = (textArg ?? input).trim();
@@ -276,9 +282,11 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
               Read replies aloud
             </label>
           )}
-          <button type="button" onClick={() => setScenario(null)} className="underline text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-            New conversation
-          </button>
+          {!fixed && (
+            <button type="button" onClick={() => setScenario(null)} className="underline text-[var(--color-muted)] hover:text-[var(--color-ink)]">
+              New conversation
+            </button>
+          )}
         </div>
       </div>
 

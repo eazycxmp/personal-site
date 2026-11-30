@@ -30,8 +30,9 @@ export function saveRuleProgress(p: R.RuleProgress) {
     /* private mode */
   }
 }
-/** Called when the conversation tutor corrects a mistake tagged with a rule. */
+/** Called when the conversation tutor corrects a mistake tagged with a rule, or a daily lesson drill tagged with a rule is missed. */
 export function noteTutorMiss(ruleId: string) {
-  if (!RULE_BY_ID.has(ruleId)) return;
+  // noun-forms has no decision tree yet, but its misses are tracked the same way.
+  if (!RULE_BY_ID.has(ruleId) && ruleId !== "noun-forms") return;
   saveRuleProgress(R.recordTutorMiss(loadRuleProgress(), ruleId, Date.now()));
 }

@@ -3,7 +3,9 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { RULES, RULE_IDS } from "@/components/norsk/rule-data";
-import { CATEGORY_LABEL, ERROR_CATEGORIES, MAX_CHARS, MAX_TURNS, SCENARIO_BY_ID, type TutorTurn } from "@/components/norsk/tutor-shared";
+import { DAY_BY_ID } from "@/components/norsk/day-data";
+import { dayScenario } from "@/components/norsk/days";
+import { CATEGORY_LABEL, ERROR_CATEGORIES, MAX_CHARS, MAX_TURNS, SCENARIO_BY_ID, type Scenario, type TutorTurn } from "@/components/norsk/tutor-shared";
 
 export const runtime = "nodejs";
 
@@ -108,7 +110,9 @@ export async function POST(req: Request) {
   } catch {
     return json({ error: "bad_request" }, 400);
   }
-  const scenario = SCENARIO_BY_ID.get(body.scenario);
+  // A daily lesson's role-play is built here from the day file, so only known days are accepted.
+  const day = DAY_BY_ID.get(body.scenario);
+  const scenario: Scenario | undefined = SCENARIO_BY_ID.get(body.scenario) ?? (day ? dayScenario(day) : undefined);
   if (!scenario) return json({ error: "bad_request" }, 400);
   if (body.messages[0].role !== "user" || body.messages.at(-1)!.role !== "user") return json({ error: "bad_request" }, 400);
   const maxChars = scenario.maxChars ?? MAX_CHARS;

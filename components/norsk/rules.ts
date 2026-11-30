@@ -140,7 +140,7 @@ export type RuleState = {
   recent: boolean[];
   /** Days (YYYY-MM-DD) on which a session for this rule scored at least MASTERY. */
   passDays: string[];
-  /** Misses reported from conversation with the tutor, since the last session on this rule. */
+  /** Misses flagged outside the rule drills (Talk corrections, daily lesson drills), since the last session on this rule. */
   tutorMisses: number;
   seen: number;
 };
@@ -216,7 +216,8 @@ export function isOpen(rules: Rule[], p: RuleProgress, id: string): boolean {
 export function dueRules(rules: Rule[], p: RuleProgress, now: number): Rule[] {
   return rules.filter((r) => {
     const s = p.rules[r.id];
-    return s && isOpen(rules, p, r.id) && (s.tutorMisses > 0 || (s.seen > 0 && s.due <= now));
+    // A mistake flagged in Talk or Today brings the rule back even before it's unlocked: you're using it already.
+    return s && (s.tutorMisses > 0 || (isOpen(rules, p, r.id) && s.seen > 0 && s.due <= now));
   });
 }
 

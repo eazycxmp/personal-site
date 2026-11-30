@@ -1,0 +1,636 @@
+{
+ "id": "day-02",
+ "day": 2,
+ "week": 1,
+ "title": "Hos familien",
+ "en": "At the family's house",
+ "scenario": {
+  "setting": "You arrive at your aunt and uncle's house for the weekend.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Hei! Så hyggelig at du kom! Kom inn, kom inn.",
+    "en": "Hi! So nice that you came! Come in, come in."
+   },
+   {
+    "who": "Du",
+    "no": "Hei! Takk for at jeg får komme.",
+    "en": "Hi! Thanks for having me."
+   },
+   {
+    "who": "Tante",
+    "no": "Hvordan har du det? Var turen lang?",
+    "en": "How are you? Was the trip long?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har det bra, takk. Turen gikk fint.",
+    "en": "I'm fine, thanks. The trip went well."
+   },
+   {
+    "who": "Onkel",
+    "no": "Du kan henge jakka i gangen og ta av deg skoene.",
+    "en": "You can hang your jacket in the hall and take off your shoes."
+   },
+   {
+    "who": "Tante",
+    "no": "Her bor vi. Kom, så skal jeg vise deg huset.",
+    "en": "This is where we live. Come, I'll show you the house."
+   },
+   {
+    "who": "Du",
+    "no": "For et fint hus! Stua er så koselig.",
+    "en": "What a nice house! The living room is so cozy."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "How are you?",
+   "pattern": "[X:question word] [V] [S] [rest]?",
+   "map": "[X:Hvordan] [V:har] [S:du] [R:det]",
+   "example": {
+    "no": "Hvordan har du det?",
+    "en": "How are you?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Place first (V2)",
+   "pattern": "[X:place] [V] [S]",
+   "map": "[X:Her] [V:bor] [S:vi]",
+   "example": {
+    "no": "Her bor vi.",
+    "en": "This is where we live."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "You can …",
+   "pattern": "[S] [M:kan] [V] [O] [rest]",
+   "map": "[S:Du] [M:kan] [V:henge] [O:jakka] [R:i gangen]",
+   "example": {
+    "no": "Du kan henge jakka i gangen.",
+    "en": "You can hang your jacket in the hall."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Describing a room",
+   "pattern": "[S] [V:er] [adj]",
+   "map": "[S:Stua] [V:er] [R:så koselig]",
+   "example": {
+    "no": "Stua er så koselig.",
+    "en": "The living room is so cozy."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "komme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kom inn!",
+    "en": "Come in!"
+   }
+  },
+  {
+   "inf": "hilse",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kom og hils på onkel!",
+    "en": "Come and say hello to your uncle!"
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvordan har du det?",
+    "en": "How are you?"
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Her bor vi.",
+    "en": "This is where we live."
+   }
+  },
+  {
+   "inf": "sitte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Du kan sitte her.",
+    "en": "You can sit here."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg skal vise deg rommet ditt.",
+    "en": "I'll show you your room."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Du kan ta av deg skoene.",
+    "en": "You can take off your shoes."
+   }
+  },
+  {
+   "inf": "henge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jakka kan henge i gangen.",
+    "en": "The jacket can hang in the hall."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "house",
+   "gender": "et",
+   "indef": "hus",
+   "def": "huset",
+   "plural": "hus",
+   "plural_def": "husene",
+   "good": "Huset er stort."
+  },
+  {
+   "en": "living room",
+   "gender": "ei",
+   "indef": "stue",
+   "def": "stua",
+   "alt_gender": "en",
+   "def_alt": "stuen",
+   "plural": "stuer",
+   "plural_def": "stuene",
+   "good": "Stua er koselig."
+  },
+  {
+   "en": "kitchen",
+   "gender": "et",
+   "indef": "kjøkken",
+   "def": "kjøkkenet",
+   "plural": "kjøkken",
+   "plural_def": "kjøkkenene",
+   "good": "Kjøkkenet er nytt."
+  },
+  {
+   "en": "hall, hallway",
+   "gender": "en",
+   "indef": "gang",
+   "def": "gangen",
+   "plural": "ganger",
+   "plural_def": "gangene",
+   "good": null
+  },
+  {
+   "en": "jacket",
+   "gender": "ei",
+   "indef": "jakke",
+   "def": "jakka",
+   "alt_gender": "en",
+   "def_alt": "jakken",
+   "plural": "jakker",
+   "plural_def": "jakkene",
+   "good": "Jakka er varm."
+  },
+  {
+   "en": "shoe",
+   "gender": "en",
+   "indef": "sko",
+   "def": "skoen",
+   "plural": "sko",
+   "plural_def": "skoene",
+   "good": null
+  },
+  {
+   "en": "door",
+   "gender": "ei",
+   "indef": "dør",
+   "def": "døra",
+   "alt_gender": "en",
+   "def_alt": "døren",
+   "plural": "dører",
+   "plural_def": "dørene",
+   "good": null
+  },
+  {
+   "en": "room",
+   "gender": "et",
+   "indef": "rom",
+   "def": "rommet",
+   "plural": "rom",
+   "plural_def": "rommene",
+   "good": "Rommet er lite."
+  },
+  {
+   "en": "bedroom",
+   "gender": "et",
+   "indef": "soverom",
+   "def": "soverommet",
+   "plural": "soverom",
+   "plural_def": "soverommene",
+   "good": null
+  },
+  {
+   "en": "bathroom",
+   "gender": "et",
+   "indef": "bad",
+   "def": "badet",
+   "plural": "bad",
+   "plural_def": "badene",
+   "good": null
+  },
+  {
+   "en": "sofa",
+   "gender": "en",
+   "indef": "sofa",
+   "def": "sofaen",
+   "plural": "sofaer",
+   "plural_def": "sofaene",
+   "good": "Sofaen er myk."
+  },
+  {
+   "en": "window",
+   "gender": "et",
+   "indef": "vindu",
+   "def": "vinduet",
+   "plural": "vinduer",
+   "plural_def": "vinduene",
+   "good": null
+  },
+  {
+   "en": "stairs",
+   "gender": "ei",
+   "indef": "trapp",
+   "def": "trappa",
+   "alt_gender": "en",
+   "def_alt": "trappen",
+   "plural": "trapper",
+   "plural_def": "trappene",
+   "good": null
+  },
+  {
+   "en": "bed",
+   "gender": "ei",
+   "indef": "seng",
+   "def": "senga",
+   "alt_gender": "en",
+   "def_alt": "sengen",
+   "plural": "senger",
+   "plural_def": "sengene",
+   "good": "Senga er myk."
+  },
+  {
+   "en": "lamp",
+   "gender": "ei",
+   "indef": "lampe",
+   "def": "lampa",
+   "alt_gender": "en",
+   "def_alt": "lampen",
+   "plural": "lamper",
+   "plural_def": "lampene",
+   "good": null
+  },
+  {
+   "en": "garden",
+   "gender": "en",
+   "indef": "hage",
+   "def": "hagen",
+   "plural": "hager",
+   "plural_def": "hagene",
+   "good": "Hagen er fin."
+  },
+  {
+   "en": "key",
+   "gender": "en",
+   "indef": "nøkkel",
+   "def": "nøkkelen",
+   "plural": "nøkler",
+   "plural_def": "nøklene",
+   "good": null
+  },
+  {
+   "en": "guest",
+   "gender": "en",
+   "indef": "gjest",
+   "def": "gjesten",
+   "plural": "gjester",
+   "plural_def": "gjestene",
+   "good": null
+  },
+  {
+   "en": "uncle",
+   "gender": "en",
+   "indef": "onkel",
+   "def": "onkelen",
+   "plural": "onkler",
+   "plural_def": "onklene",
+   "good": null
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": "Familien er stor."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d02-01",
+   "type": "build",
+   "en": "How are you?",
+   "tiles": [
+    "Hvordan",
+    "har",
+    "du",
+    "det",
+    "er"
+   ],
+   "answer": "Hvordan har du det?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvordan] [V:har] [S:du] [R:det]"
+  },
+  {
+   "id": "d02-02",
+   "type": "build",
+   "en": "This is where we live.",
+   "tiles": [
+    "Her",
+    "bor",
+    "vi",
+    "er"
+   ],
+   "answer": "Her bor vi.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Her] [V:bor] [S:vi]",
+   "alt": [
+    "Vi bor her."
+   ]
+  },
+  {
+   "id": "d02-03",
+   "type": "build",
+   "en": "You can hang your jacket in the hall.",
+   "tiles": [
+    "Du",
+    "kan",
+    "henge",
+    "jakka",
+    "i",
+    "gangen",
+    "å"
+   ],
+   "answer": "Du kan henge jakka i gangen.",
+   "rule_ids": [],
+   "map": "[S:Du] [M:kan] [V:henge] [O:jakka] [R:i gangen]",
+   "alt": [
+    "I gangen kan du henge jakka."
+   ]
+  },
+  {
+   "id": "d02-04",
+   "type": "build",
+   "en": "I'm fine, thanks.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "det",
+    "bra,",
+    "takk",
+    "er"
+   ],
+   "answer": "Jeg har det bra, takk.",
+   "rule_ids": []
+  },
+  {
+   "id": "d02-05",
+   "type": "pick",
+   "prompt": "Stua er ___.",
+   "en": "The living room is cozy.",
+   "options": [
+    "koselig",
+    "koselige"
+   ],
+   "answer": "koselig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "koselige": "Stua is one room, not a plural."
+   }
+  },
+  {
+   "id": "d02-06",
+   "type": "pick",
+   "prompt": "Kjøkkenet er ___.",
+   "en": "The kitchen is new.",
+   "options": [
+    "ny",
+    "nytt",
+    "nye"
+   ],
+   "answer": "nytt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ny": "Kjøkken is an et-word, so add -t: nytt.",
+    "nye": "One kitchen, not a plural."
+   }
+  },
+  {
+   "id": "d02-07",
+   "type": "pick",
+   "prompt": "Rommet er ___.",
+   "en": "The room is small.",
+   "options": [
+    "liten",
+    "lite",
+    "små"
+   ],
+   "answer": "lite",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "liten": "Rom is an et-word: liten becomes lite.",
+    "små": "Små is the plural."
+   }
+  },
+  {
+   "id": "d02-08",
+   "type": "pick",
+   "prompt": "___ hus",
+   "en": "a house",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Hus is an et-word: et hus, huset.",
+    "ei": "Hus is an et-word: et hus, huset."
+   }
+  },
+  {
+   "id": "d02-09",
+   "type": "pick",
+   "prompt": "Vi har tre ___.",
+   "en": "We have three bedrooms.",
+   "options": [
+    "soverom",
+    "soverommer",
+    "soverommene"
+   ],
+   "answer": "soverom",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "soverommer": "Rom and soverom take no plural ending: tre rom, tre soverom.",
+    "soverommene": "That's 'the bedrooms'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d02-10",
+   "type": "pick",
+   "prompt": "Hun viste ___ huset.",
+   "en": "She showed me the house.",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're the one being shown, so use the object form meg."
+   }
+  },
+  {
+   "id": "d02-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "This is where we live.",
+   "options": [
+    "Her bor vi.",
+    "Her vi bor."
+   ],
+   "answer": "Her bor vi.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Her vi bor.": "Her takes slot 1, so the verb comes next: Her bor vi."
+   }
+  },
+  {
+   "id": "d02-12",
+   "type": "type",
+   "en": "Come in!",
+   "answer": "Kom inn!",
+   "rule_ids": []
+  },
+  {
+   "id": "d02-13",
+   "type": "type",
+   "en": "I'm fine, thanks. And you?",
+   "answer": "Jeg har det bra, takk. Og du?",
+   "rule_ids": [],
+   "alt": [
+    "Bare bra, takk. Og du?",
+    "Jeg har det bra, takk. Enn du?",
+    "Jeg har det bra, takk. Hva med deg?",
+    "Bra, takk. Og du?",
+    "Jeg har det fint, takk. Og du?"
+   ],
+   "cue": "Hvordan har du det?",
+   "cueEn": "How are you?"
+  },
+  {
+   "id": "d02-14",
+   "type": "type",
+   "en": "Where can I hang my jacket?",
+   "answer": "Hvor kan jeg henge jakka?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvor kan jeg henge jakken?",
+    "Hvor kan jeg henge jakka mi?",
+    "Hvor kan jeg henge jakken min?"
+   ]
+  },
+  {
+   "id": "d02-15",
+   "type": "type",
+   "en": "The living room is so cozy.",
+   "answer": "Stua er så koselig.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Stuen er så koselig."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hos familien",
+  "role": "You are the learner's aunt welcoming them into your home in Norway for the weekend. Warm and curious, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Så hyggelig at du kom! Kom inn. Hvordan har du det?",
+  "goals": [
+   "Say how you are and ask back (frame A)",
+   "Ask where to put your jacket or shoes (frame C)",
+   "Say something nice about the house (frame D)",
+   "Ask where a room is (Hvor er badet?)"
+  ]
+ },
+ "reviewed": false
+}

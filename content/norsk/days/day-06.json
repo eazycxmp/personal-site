@@ -1,0 +1,616 @@
+{
+ "id": "day-06",
+ "day": 6,
+ "week": 1,
+ "title": "Folk i livet mitt",
+ "en": "People in my life",
+ "scenario": {
+  "setting": "You show your grandmother photos and tell her about the people in your life.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Fortell! Hvem er det på bildet?",
+    "en": "Tell me! Who's that in the picture?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er broren min. Han heter Erik.",
+    "en": "That's my brother. His name is Erik."
+   },
+   {
+    "who": "Mormor",
+    "no": "Hvor bor han nå?",
+    "en": "Where does he live now?"
+   },
+   {
+    "who": "Du",
+    "no": "Han bor i Seattle og jobber som lærer.",
+    "en": "He lives in Seattle and works as a teacher."
+   },
+   {
+    "who": "Mormor",
+    "no": "Er han gift?",
+    "en": "Is he married?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, han giftet seg i fjor. Kona hans studerer jus.",
+    "en": "Yes, he got married last year. His wife is studying law."
+   },
+   {
+    "who": "Mormor",
+    "no": "Så fint! Han ligner på faren din.",
+    "en": "How nice! He looks like your dad."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Name",
+   "pattern": "[S] [V:heter] [name]",
+   "map": "[S:Han] [V:heter] [R:Erik]",
+   "example": {
+    "no": "Han heter Erik.",
+    "en": "His name is Erik."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Where someone lives",
+   "pattern": "[S] [V:bor] [R:i …]",
+   "map": "[S:Hun] [V:bor] [R:i Oslo]",
+   "example": {
+    "no": "Hun bor i Oslo.",
+    "en": "She lives in Oslo."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Job (no 'a')",
+   "pattern": "[S] [V:jobber] [R:som …]",
+   "map": "[S:De] [V:jobber] [R:som lærere]",
+   "example": {
+    "no": "De jobber som lærere.",
+    "en": "They work as teachers."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "My …: broren min",
+   "pattern": "[S:noun + min] [V] [rest]",
+   "map": "[S:Broren min] [V:bor] [R:i Seattle]",
+   "example": {
+    "no": "Broren min bor i Seattle.",
+    "en": "My brother lives in Seattle."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "hete",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Han heter Erik.",
+    "en": "His name is Erik."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hun bor i Bergen.",
+    "en": "She lives in Bergen."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Han jobber som lærer.",
+    "en": "He works as a teacher."
+   }
+  },
+  {
+   "inf": "gifte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "De giftet seg i fjor.",
+    "en": "They got married last year."
+   }
+  },
+  {
+   "inf": "studere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hun studerer jus.",
+    "en": "She's studying law."
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "De flyttet til Oslo.",
+    "en": "They moved to Oslo."
+   }
+  },
+  {
+   "inf": "ligne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du ligner på faren din.",
+    "en": "You look like your dad."
+   }
+  },
+  {
+   "inf": "kjenne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kjenner du henne?",
+    "en": "Do you know her?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "brother",
+   "gender": "en",
+   "indef": "bror",
+   "def": "broren",
+   "plural": "brødre",
+   "plural_def": "brødrene",
+   "good": null
+  },
+  {
+   "en": "sister",
+   "gender": "ei",
+   "indef": "søster",
+   "def": "søstera",
+   "alt_gender": "en",
+   "def_alt": "søsteren",
+   "plural": "søstre",
+   "plural_def": "søstrene",
+   "good": null
+  },
+  {
+   "en": "cousin (m)",
+   "gender": "en",
+   "indef": "fetter",
+   "def": "fetteren",
+   "plural": "fettere",
+   "plural_def": "fetterne",
+   "good": null
+  },
+  {
+   "en": "cousin (f)",
+   "gender": "ei",
+   "indef": "kusine",
+   "def": "kusina",
+   "alt_gender": "en",
+   "def_alt": "kusinen",
+   "plural": "kusiner",
+   "plural_def": "kusinene",
+   "good": null
+  },
+  {
+   "en": "boyfriend, girlfriend",
+   "gender": "en",
+   "indef": "kjæreste",
+   "def": "kjæresten",
+   "plural": "kjærester",
+   "plural_def": "kjærestene",
+   "good": "Kjæresten er snill."
+  },
+  {
+   "en": "friend",
+   "gender": "en",
+   "indef": "venn",
+   "def": "vennen",
+   "plural": "venner",
+   "plural_def": "vennene",
+   "good": "Vennen min er morsom."
+  },
+  {
+   "en": "mother",
+   "gender": "ei",
+   "indef": "mor",
+   "def": "mora",
+   "alt_gender": "en",
+   "def_alt": "moren",
+   "plural": "mødre",
+   "plural_def": "mødrene",
+   "good": null
+  },
+  {
+   "en": "father",
+   "gender": "en",
+   "indef": "far",
+   "def": "faren",
+   "plural": "fedre",
+   "plural_def": "fedrene",
+   "good": null
+  },
+  {
+   "en": "grandmother",
+   "gender": "ei",
+   "indef": "bestemor",
+   "def": "bestemora",
+   "alt_gender": "en",
+   "def_alt": "bestemoren",
+   "plural": "bestemødre",
+   "plural_def": "bestemødrene",
+   "good": null
+  },
+  {
+   "en": "grandfather",
+   "gender": "en",
+   "indef": "bestefar",
+   "def": "bestefaren",
+   "plural": "bestefedre",
+   "plural_def": "bestefedrene",
+   "good": null
+  },
+  {
+   "en": "aunt",
+   "gender": "ei",
+   "indef": "tante",
+   "def": "tanta",
+   "alt_gender": "en",
+   "def_alt": "tanten",
+   "plural": "tanter",
+   "plural_def": "tantene",
+   "good": null
+  },
+  {
+   "en": "child",
+   "gender": "et",
+   "indef": "barn",
+   "def": "barnet",
+   "plural": "barn",
+   "plural_def": "barna",
+   "good": "Barnet er lite."
+  },
+  {
+   "en": "son",
+   "gender": "en",
+   "indef": "sønn",
+   "def": "sønnen",
+   "plural": "sønner",
+   "plural_def": "sønnene",
+   "good": null
+  },
+  {
+   "en": "daughter",
+   "gender": "ei",
+   "indef": "datter",
+   "def": "dattera",
+   "alt_gender": "en",
+   "def_alt": "datteren",
+   "plural": "døtre",
+   "plural_def": "døtrene",
+   "good": null
+  },
+  {
+   "en": "neighbor",
+   "gender": "en",
+   "indef": "nabo",
+   "def": "naboen",
+   "plural": "naboer",
+   "plural_def": "naboene",
+   "good": "Naboen er hyggelig."
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": "Sjefen er streng."
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": null
+  },
+  {
+   "en": "wife",
+   "gender": "ei",
+   "indef": "kone",
+   "def": "kona",
+   "alt_gender": "en",
+   "def_alt": "konen",
+   "plural": "koner",
+   "plural_def": "konene",
+   "good": null
+  },
+  {
+   "en": "man; husband",
+   "gender": "en",
+   "indef": "mann",
+   "def": "mannen",
+   "plural": "menn",
+   "plural_def": "mennene",
+   "good": "Mannen er høy."
+  },
+  {
+   "en": "brother-in-law",
+   "gender": "en",
+   "indef": "svoger",
+   "def": "svogeren",
+   "plural": "svogere",
+   "plural_def": "svogerne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d06-01",
+   "type": "build",
+   "en": "My brother is called Erik.",
+   "tiles": [
+    "Broren",
+    "min",
+    "heter",
+    "Erik",
+    "mitt"
+   ],
+   "answer": "Broren min heter Erik.",
+   "rule_ids": [],
+   "map": "[S:Broren min] [V:heter] [R:Erik]"
+  },
+  {
+   "id": "d06-02",
+   "type": "build",
+   "en": "She works as a teacher.",
+   "tiles": [
+    "Hun",
+    "jobber",
+    "som",
+    "lærer",
+    "en"
+   ],
+   "answer": "Hun jobber som lærer.",
+   "rule_ids": [],
+   "map": "[S:Hun] [V:jobber] [R:som lærer]"
+  },
+  {
+   "id": "d06-03",
+   "type": "build",
+   "en": "They got married last year.",
+   "tiles": [
+    "De",
+    "giftet",
+    "seg",
+    "i fjor",
+    "dem"
+   ],
+   "answer": "De giftet seg i fjor.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "I fjor giftet de seg."
+   ]
+  },
+  {
+   "id": "d06-04",
+   "type": "build",
+   "en": "Do you know her?",
+   "tiles": [
+    "Kjenner",
+    "du",
+    "henne",
+    "hun"
+   ],
+   "answer": "Kjenner du henne?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d06-05",
+   "type": "pick",
+   "prompt": "Jeg kjenner ___ godt.",
+   "en": "I know her well.",
+   "options": [
+    "hun",
+    "henne"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "She's receiving the action (being known), so use the object form henne."
+   }
+  },
+  {
+   "id": "d06-06",
+   "type": "pick",
+   "prompt": "Han ligner på ___.",
+   "en": "He looks like me.",
+   "options": [
+    "jeg",
+    "meg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "After a preposition (på), use the object form meg."
+   }
+  },
+  {
+   "id": "d06-07",
+   "type": "pick",
+   "prompt": "Kona ___ studerer jus.",
+   "en": "His wife is studying law.",
+   "options": [
+    "hans",
+    "si"
+   ],
+   "answer": "hans",
+   "rule_ids": [],
+   "wrong_notes": {
+    "si": "Kona is the subject here, so si can't be used: kona hans."
+   }
+  },
+  {
+   "id": "d06-08",
+   "type": "pick",
+   "prompt": "Han bor i Oslo med kona ___.",
+   "en": "He lives in Oslo with his (own) wife.",
+   "options": [
+    "si",
+    "hans"
+   ],
+   "answer": "si",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hans": "Kona hans would mean another man's wife. His own wife → kona si."
+   }
+  },
+  {
+   "id": "d06-09",
+   "type": "pick",
+   "prompt": "___ barn",
+   "en": "a child",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Barn is an et-word: et barn, barnet.",
+    "ei": "Barn is an et-word: et barn, barnet."
+   }
+  },
+  {
+   "id": "d06-10",
+   "type": "pick",
+   "prompt": "Hun har to ___.",
+   "en": "She has two sisters.",
+   "options": [
+    "søster",
+    "søstre",
+    "søstrene"
+   ],
+   "answer": "søstre",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "søster": "After a number, use the plural: søstre.",
+    "søstrene": "That's 'the sisters'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d06-11",
+   "type": "pick",
+   "prompt": "Barnet er ___.",
+   "en": "The child is small.",
+   "options": [
+    "liten",
+    "lite",
+    "små"
+   ],
+   "answer": "lite",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "liten": "Barn is an et-word: liten becomes lite.",
+    "små": "Små is the plural."
+   }
+  },
+  {
+   "id": "d06-12",
+   "type": "type",
+   "en": "Where does she live?",
+   "answer": "Hvor bor hun?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d06-13",
+   "type": "type",
+   "en": "That's my sister.",
+   "answer": "Det er søstera mi.",
+   "rule_ids": [],
+   "alt": [
+    "Det er søsteren min.",
+    "Det er min søster."
+   ],
+   "cue": "Hvem er det på bildet?",
+   "cueEn": "Who's that in the picture?"
+  },
+  {
+   "id": "d06-14",
+   "type": "type",
+   "en": "He looks like his dad.",
+   "answer": "Han ligner på faren sin.",
+   "rule_ids": [],
+   "alt": [
+    "Han ligner på pappaen sin.",
+    "Han ligner faren sin.",
+    "Han likner på faren sin."
+   ]
+  },
+  {
+   "id": "d06-15",
+   "type": "type",
+   "en": "They moved to Oslo.",
+   "answer": "De flyttet til Oslo.",
+   "rule_ids": [],
+   "alt": [
+    "De flytta til Oslo."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Folk i livet mitt",
+  "role": "You are the learner's grandmother, curious about the people in their life: siblings, cousins, friends, partner. Ask warm follow-up questions. Speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Fortell meg litt om familien din der borte. Hvem er det på bildet her?",
+  "goals": [
+   "Say what someone is called and where they live (frames A and B)",
+   "Say what someone works as (frame C)",
+   "Use min/mi/mitt after the noun (frame D)",
+   "Describe someone with an adjective"
+  ]
+ },
+ "reviewed": false
+}

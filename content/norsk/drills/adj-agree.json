@@ -14,18 +14,19 @@
   ],
   "answer": "ny",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
    "gender:en"
   ],
   "wrong_paths": {
    "nytt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ],
    "nye": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -48,18 +49,19 @@
   ],
   "answer": "stort",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "stor": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "store": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -82,19 +84,20 @@
   ],
   "answer": "nye",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:yes"
   ],
   "wrong_paths": {
    "ny": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "nytt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
@@ -113,18 +116,19 @@
   ],
   "answer": "nye",
   "tree_path": [
-   "front_def:yes"
+   "det_poss:yes"
   ],
   "wrong_paths": {
    "ny": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "nytt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
@@ -143,18 +147,19 @@
   ],
   "answer": "ny",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
    "gender:en"
   ],
   "wrong_paths": {
    "nytt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ],
    "nye": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -177,18 +182,19 @@
   ],
   "answer": "stort",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "stor": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "store": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -211,19 +217,20 @@
   ],
   "answer": "store",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:yes"
   ],
   "wrong_paths": {
    "stor": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "stort": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
@@ -242,18 +249,19 @@
   ],
   "answer": "rødt",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "rød": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "røde": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -267,40 +275,6 @@
    "adj-agree"
   ],
   "tier": 1,
-  "prompt": "ei ___ hytte",
-  "en": "a red cabin",
-  "options": [
-   "rød",
-   "rødt",
-   "røde"
-  ],
-  "answer": "rød",
-  "tree_path": [
-   "front_def:no",
-   "plural:no",
-   "gender:en"
-  ],
-  "wrong_paths": {
-   "rødt": [
-    "front_def:no",
-    "plural:no",
-    "gender:et"
-   ],
-   "røde": [
-    "front_def:no",
-    "plural:yes"
-   ]
-  },
-  "notes": {
-   "gender": "hytte is an ei-word"
-  }
- },
- {
-  "id": "adj-agree-010",
-  "rule_ids": [
-   "adj-agree"
-  ],
-  "tier": 1,
   "prompt": "en ___ kopp",
   "en": "a warm cup",
   "options": [
@@ -310,18 +284,19 @@
   ],
   "answer": "varm",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
    "gender:en"
   ],
   "wrong_paths": {
    "varmt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ],
    "varme": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -330,66 +305,7 @@
   }
  },
  {
-  "id": "adj-agree-011",
-  "rule_ids": [
-   "adj-agree"
-  ],
-  "tier": 1,
-  "prompt": "et ___ glass",
-  "en": "a warm glass",
-  "options": [
-   "varm",
-   "varmt",
-   "varme"
-  ],
-  "answer": "varmt",
-  "tree_path": [
-   "front_def:no",
-   "plural:no",
-   "gender:et"
-  ],
-  "wrong_paths": {
-   "varm": [
-    "front_def:no",
-    "plural:no",
-    "gender:en"
-   ],
-   "varme": [
-    "front_def:no",
-    "plural:yes"
-   ]
-  },
-  "notes": {
-   "gender": "glass is an et-word"
-  }
- },
- {
-  "id": "adj-agree-012",
-  "rule_ids": [
-   "adj-agree"
-  ],
-  "tier": 1,
-  "prompt": "to ___ sko",
-  "en": "two black shoes",
-  "options": [
-   "svart",
-   "svarte"
-  ],
-  "answer": "svarte",
-  "tree_path": [
-   "front_def:no",
-   "plural:yes"
-  ],
-  "wrong_paths": {
-   "svart": [
-    "front_def:no",
-    "plural:no",
-    "gender:en"
-   ]
-  }
- },
- {
-  "id": "adj-agree-013",
+  "id": "adj-agree-010",
   "rule_ids": [
    "adj-agree"
   ],
@@ -403,23 +319,24 @@
   ],
   "answer": "gode",
   "tree_path": [
-   "front_def:yes"
+   "det_poss:yes"
   ],
   "wrong_paths": {
    "god": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "godt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
  {
-  "id": "adj-agree-014",
+  "id": "adj-agree-011",
   "rule_ids": [
    "adj-agree"
   ],
@@ -433,23 +350,24 @@
   ],
   "answer": "lange",
   "tree_path": [
-   "front_def:yes"
+   "det_poss:yes"
   ],
   "wrong_paths": {
    "lang": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "langt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
  {
-  "id": "adj-agree-015",
+  "id": "adj-agree-012",
   "rule_ids": [
    "adj-agree"
   ],
@@ -463,18 +381,19 @@
   ],
   "answer": "fint",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "fin": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "fine": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -483,7 +402,7 @@
   }
  },
  {
-  "id": "adj-agree-016",
+  "id": "adj-agree-013",
   "rule_ids": [
    "adj-agree"
   ],
@@ -497,18 +416,19 @@
   ],
   "answer": "syk",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
    "gender:en"
   ],
   "wrong_paths": {
    "sykt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ],
    "syke": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -517,7 +437,7 @@
   }
  },
  {
-  "id": "adj-agree-017",
+  "id": "adj-agree-014",
   "rule_ids": [
    "adj-agree"
   ],
@@ -531,24 +451,25 @@
   ],
   "answer": "syke",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:yes"
   ],
   "wrong_paths": {
    "syk": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "sykt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
  {
-  "id": "adj-agree-018",
+  "id": "adj-agree-015",
   "rule_ids": [
    "adj-agree"
   ],
@@ -562,18 +483,19 @@
   ],
   "answer": "kaldt",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "kald": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "kalde": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -582,75 +504,7 @@
   }
  },
  {
-  "id": "adj-agree-019",
-  "rule_ids": [
-   "adj-agree"
-  ],
-  "tier": 1,
-  "prompt": "en ___ dag",
-  "en": "a long day",
-  "options": [
-   "lang",
-   "langt",
-   "lange"
-  ],
-  "answer": "lang",
-  "tree_path": [
-   "front_def:no",
-   "plural:no",
-   "gender:en"
-  ],
-  "wrong_paths": {
-   "langt": [
-    "front_def:no",
-    "plural:no",
-    "gender:et"
-   ],
-   "lange": [
-    "front_def:no",
-    "plural:yes"
-   ]
-  },
-  "notes": {
-   "gender": "dag is an en-word"
-  }
- },
- {
-  "id": "adj-agree-020",
-  "rule_ids": [
-   "adj-agree"
-  ],
-  "tier": 1,
-  "prompt": "Rommet er ___.",
-  "en": "The room is cold.",
-  "options": [
-   "kald",
-   "kaldt",
-   "kalde"
-  ],
-  "answer": "kaldt",
-  "tree_path": [
-   "front_def:no",
-   "plural:no",
-   "gender:et"
-  ],
-  "wrong_paths": {
-   "kald": [
-    "front_def:no",
-    "plural:no",
-    "gender:en"
-   ],
-   "kalde": [
-    "front_def:no",
-    "plural:yes"
-   ]
-  },
-  "notes": {
-   "gender": "rom is an et-word"
-  }
- },
- {
-  "id": "adj-agree-021",
+  "id": "adj-agree-016",
   "rule_ids": [
    "adj-agree"
   ],
@@ -664,18 +518,19 @@
   ],
   "answer": "godt",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "god": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "gode": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -684,7 +539,7 @@
   }
  },
  {
-  "id": "adj-agree-022",
+  "id": "adj-agree-017",
   "rule_ids": [
    "adj-agree"
   ],
@@ -698,23 +553,24 @@
   ],
   "answer": "gule",
   "tree_path": [
-   "front_def:yes"
+   "det_poss:yes"
   ],
   "wrong_paths": {
    "gul": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "gult": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
  {
-  "id": "adj-agree-023",
+  "id": "adj-agree-018",
   "rule_ids": [
    "adj-agree"
   ],
@@ -728,23 +584,24 @@
   ],
   "answer": "snille",
   "tree_path": [
-   "front_def:yes"
+   "det_poss:yes"
   ],
   "wrong_paths": {
    "snill": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "snilt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ]
   }
  },
  {
-  "id": "adj-agree-024",
+  "id": "adj-agree-019",
   "rule_ids": [
    "adj-agree"
   ],
@@ -758,18 +615,19 @@
   ],
   "answer": "god",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
    "gender:en"
   ],
   "wrong_paths": {
    "godt": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
-    "gender:et"
+    "gender:et",
+    "et_exception:no"
    ],
    "gode": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
@@ -778,7 +636,7 @@
   }
  },
  {
-  "id": "adj-agree-025",
+  "id": "adj-agree-020",
   "rule_ids": [
    "adj-agree"
   ],
@@ -792,23 +650,354 @@
   ],
   "answer": "godt",
   "tree_path": [
-   "front_def:no",
+   "det_poss:no",
    "plural:no",
-   "gender:et"
+   "gender:et",
+   "et_exception:no"
   ],
   "wrong_paths": {
    "god": [
-    "front_def:no",
+    "det_poss:no",
     "plural:no",
     "gender:en"
    ],
    "gode": [
-    "front_def:no",
+    "det_poss:no",
     "plural:yes"
    ]
   },
   "notes": {
    "gender": "øl is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-021",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "min ___ bil",
+  "en": "my big car",
+  "options": [
+   "stor",
+   "stort",
+   "store"
+  ],
+  "answer": "store",
+  "tree_path": [
+   "det_poss:yes"
+  ],
+  "wrong_paths": {
+   "stor": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "stort": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-022",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Espens ___ hus",
+  "en": "Espen's new house",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "nye",
+  "tree_path": [
+   "det_poss:yes"
+  ],
+  "wrong_paths": {
+   "ny": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "nytt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-023",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "vår ___ hytte",
+  "en": "our red cabin",
+  "options": [
+   "rød",
+   "rødt",
+   "røde"
+  ],
+  "answer": "røde",
+  "tree_path": [
+   "det_poss:yes"
+  ],
+  "wrong_paths": {
+   "rød": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "rødt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-024",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "hans ___ jakke",
+  "en": "his warm jacket",
+  "options": [
+   "varm",
+   "varmt",
+   "varme"
+  ],
+  "answer": "varme",
+  "tree_path": [
+   "det_poss:yes"
+  ],
+  "wrong_paths": {
+   "varm": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "varmt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-025",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ møte",
+  "en": "an important meeting",
+  "options": [
+   "viktig",
+   "viktigt",
+   "viktige"
+  ],
+  "answer": "viktig",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "viktigt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ],
+   "viktige": [
+    "det_poss:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "viktig ends in -ig"
+  }
+ },
+ {
+  "id": "adj-agree-026",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ ord",
+  "en": "a Norwegian word",
+  "options": [
+   "norsk",
+   "norskt",
+   "norske"
+  ],
+  "answer": "norsk",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "norskt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ],
+   "norske": [
+    "det_poss:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "norsk ends in -sk"
+  }
+ },
+ {
+  "id": "adj-agree-027",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ hus",
+  "en": "a black house",
+  "options": [
+   "svart",
+   "svarte"
+  ],
+  "answer": "svart",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "svarte": [
+    "det_poss:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "svart already ends in -t"
+  }
+ },
+ {
+  "id": "adj-agree-028",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ hus",
+  "en": "a small house",
+  "options": [
+   "lite",
+   "liten",
+   "lille"
+  ],
+  "answer": "lite",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "liten": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "lille": [
+    "det_poss:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "liten has its own form for et-words: lite"
+  }
+ },
+ {
+  "id": "adj-agree-029",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Barnet er ___.",
+  "en": "The child is small.",
+  "options": [
+   "lite",
+   "liten",
+   "små"
+  ],
+  "answer": "lite",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "liten": [
+    "det_poss:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "små": [
+    "det_poss:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "liten has its own form for et-words: lite"
+  }
+ },
+ {
+  "id": "adj-agree-030",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ rom",
+  "en": "a cozy room",
+  "options": [
+   "koselig",
+   "koseligt",
+   "koselige"
+  ],
+  "answer": "koselig",
+  "tree_path": [
+   "det_poss:no",
+   "plural:no",
+   "gender:et",
+   "et_exception:yes"
+  ],
+  "wrong_paths": {
+   "koseligt": [
+    "det_poss:no",
+    "plural:no",
+    "gender:et",
+    "et_exception:no"
+   ],
+   "koselige": [
+    "det_poss:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "et_exception": "koselig ends in -ig"
   }
  }
 ]

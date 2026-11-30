@@ -28,6 +28,8 @@ export type Verb = {
   state?: boolean;
   /** Which forms the gap sentences ask for (modals have no natural perfect or infinitive frame). */
   frames?: Tense[];
+  /** Subject for gap sentences when it can't be "jeg" (det for weather, sola for skinne). */
+  subj?: string;
 };
 
 export type VerbGroup = {
@@ -96,6 +98,27 @@ export const VERB_GROUPS: VerbGroup[] = [
       { inf: "hente", pres: "henter", past: "hentet", perf: "hentet", en: "pick up, fetch", alt: a("hentet"),
         with: [{ no: "barna", en: "pick up the kids" }, { no: "en pakke", en: "pick up a package" }, { no: "deg på stasjonen", en: "pick you up at the station" }],
         heard: [{ no: "Kan du hente meg?", en: "Can you pick me up?" }] },
+      { inf: "regne", pres: "regner", past: "regnet", perf: "regnet", en: "rain", alt: a("regnet"), subj: "det",
+        with: [{ no: "hele dagen", en: "rain all day" }, { no: "mye", en: "rain a lot" }],
+        heard: [{ no: "Det regner igjen.", en: "It's raining again." }] },
+      { inf: "våkne", pres: "våkner", past: "våknet", perf: "våknet", en: "wake up", alt: a("våknet"),
+        with: [{ no: "tidlig", en: "wake up early" }, { no: "av vekkerklokka", en: "wake up to the alarm" }],
+        heard: [{ no: "Er du våken?", en: "Are you awake?" }] },
+      { inf: "dusje", pres: "dusjer", past: "dusjet", perf: "dusjet", en: "shower", alt: a("dusjet"),
+        with: [{ no: "om morgenen", en: "shower in the morning" }, { no: "etter trening", en: "shower after working out" }],
+        heard: [{ no: "Jeg må bare dusje først.", en: "I just have to shower first." }] },
+      { inf: "slutte", pres: "slutter", past: "sluttet", perf: "sluttet", en: "stop, end, quit", alt: a("sluttet"),
+        with: [{ no: "klokka fire", en: "finish at four" }, { no: "å røyke", en: "quit smoking" }, { no: "i jobben", en: "quit the job" }],
+        heard: [{ no: "Når slutter du i dag?", en: "When do you finish today?" }] },
+      { inf: "gifte", pres: "gifter", past: "giftet", perf: "giftet", en: "marry (gifte seg = get married)", alt: a("giftet"),
+        with: [{ no: "seg", en: "get married" }, { no: "seg i sommer", en: "get married this summer" }],
+        heard: [{ no: "De giftet seg i fjor.", en: "They got married last year." }] },
+      { inf: "flytte", pres: "flytter", past: "flyttet", perf: "flyttet", en: "move (house)", alt: a("flyttet"),
+        with: [{ no: "til Oslo", en: "move to Oslo" }, { no: "hjemmefra", en: "move out (of your parents' home)" }],
+        heard: [{ no: "Når flyttet dere hit?", en: "When did you move here?" }] },
+      { inf: "ligne", pres: "ligner", past: "lignet", perf: "lignet", en: "look like (ligne på)", alt: a("lignet"), state: true,
+        with: [{ no: "på pappa", en: "look like dad" }, { no: "på deg", en: "look like you" }, { no: "på faren sin", en: "look like his/her dad" }],
+        heard: [{ no: "Du ligner på mora di!", en: "You look like your mom!" }] },
     ],
   },
   {
@@ -153,6 +176,36 @@ export const VERB_GROUPS: VerbGroup[] = [
       { inf: "kjenne", pres: "kjenner", past: "kjente", perf: "kjent", en: "know (a person or place)", state: true,
         with: [{ no: "henne", en: "know her" }, { no: "byen godt", en: "know the town well" }, { no: "noen her", en: "know someone here" }],
         heard: [{ no: "Kjenner du ham?", en: "Do you know him?" }] },
+      { inf: "sende", pres: "sender", past: "sendte", perf: "sendt", en: "send, pass",
+        with: [{ no: "en melding", en: "send a message" }, { no: "meg saltet", en: "pass me the salt" }, { no: "et bilde", en: "send a picture" }],
+        heard: [{ no: "Kan du sende meg brødet?", en: "Can you pass me the bread?" }] },
+      { inf: "like", pres: "liker", past: "likte", perf: "likt", en: "like", state: true,
+        with: [{ no: "fisk", en: "like fish" }, { no: "å lage mat", en: "like cooking" }, { no: "deg", en: "like you" }],
+        heard: [{ no: "Liker du det?", en: "Do you like it?" }] },
+      { inf: "smake", pres: "smaker", past: "smakte", perf: "smakt", en: "taste",
+        with: [{ no: "på suppa", en: "taste the soup" }, { no: "godt", en: "taste good" }],
+        heard: [{ no: "Det smaker godt!", en: "It tastes good!" }] },
+      { inf: "hilse", pres: "hilser", past: "hilste", perf: "hilst", en: "greet, say hello",
+        with: [{ no: "på mormor", en: "say hello to grandma" }, { no: "på alle", en: "say hello to everyone" }],
+        heard: [{ no: "Hils fra meg!", en: "Say hi from me!" }] },
+      { inf: "vise", pres: "viser", past: "viste", perf: "vist", en: "show",
+        with: [{ no: "deg huset", en: "show you the house" }, { no: "bildene", en: "show the pictures" }],
+        heard: [{ no: "Kom, så skal jeg vise deg rommet ditt.", en: "Come, I'll show you your room." }] },
+      { inf: "blåse", pres: "blåser", past: "blåste", perf: "blåst", en: "blow (wind)", subj: "det",
+        with: [{ no: "kaldt", en: "blow cold" }, { no: "hele natta", en: "blow all night" }],
+        heard: [{ no: "Det blåser noe voldsomt!", en: "It's blowing like crazy!" }] },
+      { inf: "skinne", pres: "skinner", past: "skinte", perf: "skint", en: "shine", alt: { past: ["skein"] }, subj: "sola",
+        with: [{ no: "hele dagen", en: "shine all day" }, { no: "i dag", en: "shine today" }],
+        heard: [{ no: "Sola skinner!", en: "The sun is shining!" }] },
+      { inf: "møte", pres: "møter", past: "møtte", perf: "møtt", en: "meet",
+        with: [{ no: "en venn", en: "meet a friend" }, { no: "kollegene", en: "meet my colleagues" }],
+        heard: [{ no: "Hvor møttes dere?", en: "Where did you meet?" }] },
+      { inf: "anbefale", pres: "anbefaler", past: "anbefalte", perf: "anbefalt", en: "recommend",
+        with: [{ no: "en serie", en: "recommend a series" }, { no: "en bok", en: "recommend a book" }],
+        heard: [{ no: "Kan du anbefale noe?", en: "Can you recommend something?" }] },
+      { inf: "studere", pres: "studerer", past: "studerte", perf: "studert", en: "study (at university)", state: true,
+        with: [{ no: "jus", en: "study law" }, { no: "i Bergen", en: "study in Bergen" }],
+        heard: [{ no: "Hva studerer du?", en: "What are you studying?" }] },
     ],
   },
   {
@@ -211,6 +264,12 @@ export const VERB_GROUPS: VerbGroup[] = [
       { inf: "sy", pres: "syr", past: "sydde", perf: "sydd", en: "sew",
         with: [{ no: "i en knapp", en: "sew on a button" }, { no: "klær", en: "sew clothes" }],
         heard: [{ no: "Kan du sy på en knapp?", en: "Can you sew on a button?" }] },
+      { inf: "snø", pres: "snør", past: "snødde", perf: "snødd", en: "snow", subj: "det",
+        with: [{ no: "mye", en: "snow a lot" }, { no: "hele natta", en: "snow all night" }],
+        heard: [{ no: "Det snør!", en: "It's snowing!" }] },
+      { inf: "kle", pres: "kler", past: "kledde", perf: "kledd", en: "dress (kle seg = get dressed)",
+        with: [{ no: "seg godt", en: "dress warmly" }, { no: "på seg", en: "get dressed" }],
+        heard: [{ no: "Kle deg godt, det er kaldt!", en: "Dress warmly, it's cold!" }] },
     ],
   },
   {
@@ -266,8 +325,8 @@ export const VERB_GROUPS: VerbGroup[] = [
   {
     id: "sterke-2",
     emoji: "🌟",
-    title: "Sterke verb: 13 til",
-    en: "13 more irregular verbs",
+    title: "Sterke verb: flere",
+    en: "More irregular verbs",
     pattern: "drikke → drikker → drakk → har drukket",
     rule: [
       "More verbs that change the vowel: drikke → drakk → drukket, skrive → skrev → skrevet, finne → fant → funnet.",
@@ -314,6 +373,18 @@ export const VERB_GROUPS: VerbGroup[] = [
       { inf: "treffe", pres: "treffer", past: "traff", perf: "truffet", en: "meet",
         with: [{ no: "venner", en: "meet friends" }, { no: "familien", en: "see my family" }, { no: "noen nye", en: "meet someone new" }],
         heard: [{ no: "Hyggelig å treffe deg!", en: "Nice to meet you!" }] },
+      { inf: "hjelpe", pres: "hjelper", past: "hjalp", perf: "hjulpet", en: "help",
+        with: [{ no: "med oppvasken", en: "help with the dishes" }, { no: "deg", en: "help you" }],
+        heard: [{ no: "Skal jeg hjelpe deg?", en: "Shall I help you?" }] },
+      { inf: "synes", pres: "synes", past: "syntes", perf: "syntes", en: "think (opinion)", state: true, frames: ["pres"],
+        with: [{ no: "det er gøy", en: "think it's fun" }, { no: "maten er god", en: "think the food is good" }],
+        heard: [{ no: "Hva synes du?", en: "What do you think?" }] },
+      { inf: "henge", pres: "henger", past: "hang", perf: "hengt", en: "hang", alt: { past: ["hengte"] },
+        with: [{ no: "jakka i gangen", en: "hang the jacket in the hall" }, { no: "med venner", en: "hang out with friends" }],
+        heard: [{ no: "Du kan henge jakka der.", en: "You can hang your jacket there." }] },
+      { inf: "hete", pres: "heter", past: "het", perf: "hett", en: "be called", state: true, frames: ["pres"],
+        with: [{ no: "Espen", en: "be called Espen" }, { no: "noe annet", en: "be called something else" }],
+        heard: [{ no: "Hva heter du?", en: "What's your name?" }] },
     ],
   },
   {
@@ -366,18 +437,21 @@ export function ending(inf: string, form: string): { stem: string; end: string }
 
 /** A gap sentence that needs a given form, with the time word that signals it. */
 export function frame(v: Verb, t: Tense): { before: string; after: string; cue: string } {
-  const rest = v.with[0].no;
+  const S = v.subj ?? "jeg";
+  const Cap = S[0].toUpperCase() + S.slice(1);
+  // Reflexives agree with the subject: gifte seg → jeg gifter meg.
+  const rest = S === "jeg" ? v.with[0].no.replace(/\bseg\b/g, "meg") : v.with[0].no;
   const tail = rest ? ` ${rest}.` : ".";
   if (v.state) {
-    if (t === "pres") return { before: "Nå", after: `jeg${tail}`, cue: "nå = now → present" };
-    if (t === "past") return { before: "Før", after: `jeg${tail}`, cue: "før = before, back then → past" };
-    if (t === "perf") return { before: "Jeg har", after: `${rest} lenge.`.trim(), cue: "har → perfect" };
-    return { before: "Jeg vil", after: tail.slice(1), cue: "after vil → infinitive" };
+    if (t === "pres") return { before: "Nå", after: `${S}${tail}`, cue: "nå = now → present" };
+    if (t === "past") return { before: "Før", after: `${S}${tail}`, cue: "før = before, back then → past" };
+    if (t === "perf") return { before: `${Cap} har`, after: `${rest} lenge.`.trim(), cue: "har → perfect" };
+    return { before: `${Cap} vil`, after: tail.slice(1), cue: "after vil → infinitive" };
   }
-  if (t === "pres") return { before: "I dag", after: `jeg${tail}`, cue: "i dag = today → present" };
-  if (t === "past") return { before: "I går", after: `jeg${tail}`, cue: "i går = yesterday → past" };
-  if (t === "perf") return { before: "Jeg har", after: tail.slice(1), cue: "har → perfect" };
-  return { before: "Jeg skal", after: tail.slice(1), cue: "after skal → infinitive" };
+  if (t === "pres") return { before: "I dag", after: `${S}${tail}`, cue: "i dag = today → present" };
+  if (t === "past") return { before: "I går", after: `${S}${tail}`, cue: "i går = yesterday → past" };
+  if (t === "perf") return { before: `${Cap} har`, after: tail.slice(1), cue: "har → perfect" };
+  return { before: `${Cap} skal`, after: tail.slice(1), cue: "after skal → infinitive" };
 }
 
 export function framesFor(v: Verb): Tense[] {

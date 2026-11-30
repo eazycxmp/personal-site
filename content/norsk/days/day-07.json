@@ -1,0 +1,667 @@
+{
+ "id": "day-07",
+ "day": 7,
+ "week": 1,
+ "title": "Repetisjon",
+ "en": "Review: a full family visit",
+ "scenario": {
+  "setting": "A whole visit at grandma's: arriving, small talk, dinner and catching up.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Velkommen! Hvordan har du det?",
+    "en": "Welcome! How are you?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare bra, takk! Det regner ute, men her er det så koselig.",
+    "en": "Just fine, thanks! It's raining outside, but it's so cozy in here."
+   },
+   {
+    "who": "Mormor",
+    "no": "Heng jakka i gangen og sett deg. Maten er snart klar.",
+    "en": "Hang your jacket in the hall and sit down. The food is almost ready."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har jobbet hele dagen, så jeg er skrubbsulten.",
+    "en": "I've worked all day, so I'm starving."
+   },
+   {
+    "who": "Mormor",
+    "no": "Hvordan går det med broren din?",
+    "en": "How's your brother doing?"
+   },
+   {
+    "who": "Du",
+    "no": "Bra! Han bor i Seattle og jobber som lærer.",
+    "en": "Good! He lives in Seattle and works as a teacher."
+   },
+   {
+    "who": "Du",
+    "no": "Takk for maten! Fisken var veldig god.",
+    "en": "Thanks for the meal! The fish was really good."
+   },
+   {
+    "who": "Mormor",
+    "no": "Vil du se en film med meg etterpå?",
+    "en": "Do you want to watch a movie with me afterwards?"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Time first (V2) (day 1)",
+   "pattern": "[X] [V] [S] [rest]",
+   "map": "[X:I dag] [V:har] [S:jeg] [R:laget fisk]",
+   "example": {
+    "no": "I dag har jeg laget fisk.",
+    "en": "Today I've made fish."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Polite request (day 1)",
+   "pattern": "[M] [S] [V] [O]?",
+   "map": "[M:Kan] [S:du] [V:sende] [O:meg saltet]",
+   "example": {
+    "no": "Kan du sende meg saltet?",
+    "en": "Can you pass me the salt?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "How are you? (day 2)",
+   "pattern": "[X:question word] [V] [S] [rest]?",
+   "map": "[X:Hvordan] [V:har] [S:du] [R:det]",
+   "example": {
+    "no": "Hvordan har du det?",
+    "en": "How are you?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Weather with det (day 3)",
+   "pattern": "[S:Det] [V] [rest]",
+   "map": "[S:Det] [V:regner]",
+   "example": {
+    "no": "Det regner.",
+    "en": "It's raining."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Job (no 'a') (day 6)",
+   "pattern": "[S] [V:jobber] [R:som …]",
+   "map": "[S:De] [V:jobber] [R:som lærere]",
+   "example": {
+    "no": "De jobber som lærere.",
+    "en": "They work as teachers."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "spise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi spiser klokka fem.",
+    "en": "We eat at five."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvordan har du det?",
+    "en": "How are you?"
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Han bor i Seattle.",
+    "en": "He lives in Seattle."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A",
+    "E"
+   ],
+   "example": {
+    "no": "Jeg har jobbet hele dagen.",
+    "en": "I've worked all day."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Når kommer du?",
+    "en": "When are you coming?"
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du se en film?",
+    "en": "Do you want to watch a movie?"
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes fisken er god.",
+    "en": "I think the fish is good."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Skal jeg hjelpe deg?",
+    "en": "Shall I help you?"
+   }
+  },
+  {
+   "inf": "henge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Heng jakka i gangen.",
+    "en": "Hang your jacket in the hall."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det regner ute.",
+    "en": "It's raining outside."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "food",
+   "gender": "en",
+   "indef": "mat",
+   "def": "maten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Maten er god."
+  },
+  {
+   "en": "fish",
+   "gender": "en",
+   "indef": "fisk",
+   "def": "fisken",
+   "plural": "fisk",
+   "plural_def": "fiskene",
+   "good": "Fisken er god."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "alt_gender": "en",
+   "indef": "kake",
+   "def": "kaka",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka er god."
+  },
+  {
+   "en": "bread",
+   "gender": "et",
+   "indef": "brød",
+   "def": "brødet",
+   "plural": "brød",
+   "plural_def": "brødene",
+   "good": "Brødet er godt."
+  },
+  {
+   "en": "house",
+   "gender": "et",
+   "indef": "hus",
+   "def": "huset",
+   "plural": "hus",
+   "plural_def": "husene",
+   "good": "Huset er stort."
+  },
+  {
+   "en": "living room",
+   "gender": "ei",
+   "indef": "stue",
+   "def": "stua",
+   "alt_gender": "en",
+   "def_alt": "stuen",
+   "plural": "stuer",
+   "plural_def": "stuene",
+   "good": "Stua er koselig."
+  },
+  {
+   "en": "jacket",
+   "gender": "ei",
+   "indef": "jakke",
+   "def": "jakka",
+   "alt_gender": "en",
+   "def_alt": "jakken",
+   "plural": "jakker",
+   "plural_def": "jakkene",
+   "good": "Jakka er varm."
+  },
+  {
+   "en": "room",
+   "gender": "et",
+   "indef": "rom",
+   "def": "rommet",
+   "plural": "rom",
+   "plural_def": "rommene",
+   "good": "Rommet er lite."
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været er fint."
+  },
+  {
+   "en": "hat (beanie)",
+   "gender": "ei",
+   "indef": "lue",
+   "def": "lua",
+   "alt_gender": "en",
+   "def_alt": "luen",
+   "plural": "luer",
+   "plural_def": "luene",
+   "good": "Lua er varm."
+  },
+  {
+   "en": "scarf",
+   "gender": "et",
+   "indef": "skjerf",
+   "def": "skjerfet",
+   "plural": "skjerf",
+   "plural_def": "skjerfene",
+   "good": "Skjerfet er varmt."
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var langt."
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": null
+  },
+  {
+   "en": "series",
+   "gender": "en",
+   "indef": "serie",
+   "def": "serien",
+   "plural": "serier",
+   "plural_def": "seriene",
+   "good": "Serien er spennende."
+  },
+  {
+   "en": "movie",
+   "gender": "en",
+   "indef": "film",
+   "def": "filmen",
+   "plural": "filmer",
+   "plural_def": "filmene",
+   "good": "Filmen var lang."
+  },
+  {
+   "en": "brother",
+   "gender": "en",
+   "indef": "bror",
+   "def": "broren",
+   "plural": "brødre",
+   "plural_def": "brødrene",
+   "good": null
+  },
+  {
+   "en": "sister",
+   "gender": "ei",
+   "indef": "søster",
+   "def": "søstera",
+   "alt_gender": "en",
+   "def_alt": "søsteren",
+   "plural": "søstre",
+   "plural_def": "søstrene",
+   "good": null
+  },
+  {
+   "en": "child",
+   "gender": "et",
+   "indef": "barn",
+   "def": "barnet",
+   "plural": "barn",
+   "plural_def": "barna",
+   "good": "Barnet er lite."
+  },
+  {
+   "en": "boyfriend, girlfriend",
+   "gender": "en",
+   "indef": "kjæreste",
+   "def": "kjæresten",
+   "plural": "kjærester",
+   "plural_def": "kjærestene",
+   "good": "Kjæresten er snill."
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": "Familien er stor."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d07-01",
+   "type": "build",
+   "en": "Today I worked late.",
+   "tiles": [
+    "I dag",
+    "har",
+    "jeg",
+    "jobbet",
+    "lenge",
+    "jobber"
+   ],
+   "answer": "I dag har jeg jobbet lenge.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I dag] [V:har] [S:jeg] [R:jobbet lenge]"
+  },
+  {
+   "id": "d07-02",
+   "type": "build",
+   "en": "Can you pass me the bread?",
+   "tiles": [
+    "Kan",
+    "du",
+    "sende",
+    "meg",
+    "brødet",
+    "jeg"
+   ],
+   "answer": "Kan du sende meg brødet?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[M:Kan] [S:du] [V:sende] [O:meg brødet]"
+  },
+  {
+   "id": "d07-03",
+   "type": "build",
+   "en": "It's raining outside.",
+   "tiles": [
+    "Det",
+    "regner",
+    "ute",
+    "er"
+   ],
+   "answer": "Det regner ute.",
+   "rule_ids": [],
+   "alt": [
+    "Ute regner det."
+   ]
+  },
+  {
+   "id": "d07-04",
+   "type": "build",
+   "en": "I don't know what he's called.",
+   "tiles": [
+    "Jeg",
+    "vet",
+    "ikke",
+    "hva",
+    "han",
+    "heter",
+    "heter han"
+   ],
+   "answer": "Jeg vet ikke hva han heter.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:vet] [N:ikke] | [C:hva] [S:han] [V:heter]"
+  },
+  {
+   "id": "d07-05",
+   "type": "pick",
+   "prompt": "Kaka er ___.",
+   "en": "The cake is good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "god",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "Kake is an ei/en-word, so no -t.",
+    "gode": "One cake, not a plural."
+   }
+  },
+  {
+   "id": "d07-06",
+   "type": "pick",
+   "prompt": "Huset er ___.",
+   "en": "The house is big.",
+   "options": [
+    "stor",
+    "stort",
+    "store"
+   ],
+   "answer": "stort",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "stor": "Hus is an et-word, so add -t: stort.",
+    "store": "One house, not a plural."
+   }
+  },
+  {
+   "id": "d07-07",
+   "type": "pick",
+   "prompt": "Suppa smaker ___.",
+   "en": "The soup tastes good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "Smaker isn't er or blir: smaker godt always takes -t.",
+    "gode": "No plural here, and smaker takes -t."
+   }
+  },
+  {
+   "id": "d07-08",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Yesterday we watched a movie.",
+   "options": [
+    "I går så vi en film.",
+    "I går vi så en film."
+   ],
+   "answer": "I går så vi en film.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "I går vi så en film.": "I går takes slot 1, so the verb comes next: I går så vi."
+   }
+  },
+  {
+   "id": "d07-09",
+   "type": "pick",
+   "prompt": "___ skjerf",
+   "en": "a scarf",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Skjerf is an et-word: et skjerf, skjerfet.",
+    "ei": "Skjerf is an et-word: et skjerf, skjerfet."
+   }
+  },
+  {
+   "id": "d07-10",
+   "type": "pick",
+   "prompt": "Han ringte ___ i går.",
+   "en": "He called me yesterday.",
+   "options": [
+    "jeg",
+    "meg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're receiving the call, so use the object form meg."
+   }
+  },
+  {
+   "id": "d07-11",
+   "type": "pick",
+   "prompt": "Hun har tre ___.",
+   "en": "She has three children.",
+   "options": [
+    "barn",
+    "barner",
+    "barna"
+   ],
+   "answer": "barn",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "barner": "Barn takes no plural ending: ett barn, tre barn.",
+    "barna": "That's 'the children'. After a number, use the indefinite plural."
+   }
+  },
+  {
+   "id": "d07-12",
+   "type": "type",
+   "en": "Yes please, I'll have a bit more.",
+   "answer": "Ja takk, jeg tar litt mer.",
+   "rule_ids": [],
+   "alt": [
+    "Ja takk, gjerne."
+   ],
+   "cue": "Vil du ha mer?",
+   "cueEn": "Would you like more?"
+  },
+  {
+   "id": "d07-13",
+   "type": "type",
+   "en": "Thanks for the meal! The fish was really good.",
+   "answer": "Takk for maten! Fisken var veldig god.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d07-14",
+   "type": "type",
+   "en": "Where does your brother live?",
+   "answer": "Hvor bor broren din?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvor bor din bror?"
+   ]
+  },
+  {
+   "id": "d07-15",
+   "type": "type",
+   "en": "Shall I help with the dishes?",
+   "answer": "Skal jeg hjelpe med oppvasken?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg hjelpe til med oppvasken?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Et helt besøk hos mormor",
+  "role": "You are the learner's grandmother during a whole visit: greet them, chat about the weather, serve dinner, and ask about their day and the people in their life. Speaks simple Bokmål. Use only words, verbs and frames from this week (dinner, the house, weather, the day, TV, family) where possible.",
+  "opening": "Nei, så hyggelig! Kom inn, kom inn. Hvordan har du det?",
+  "goals": [
+   "Greet and answer how you are",
+   "Talk about the weather",
+   "Ask for something at dinner and say takk for maten",
+   "Tell grandma about your day and a person in your life"
+  ]
+ },
+ "reviewed": false
+}
