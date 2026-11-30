@@ -6,7 +6,11 @@ import type { Exercise, PianoLesson, PianoUnit } from "./piano/types";
 import { audioCtx, click, playNote, useMic, useMidi, type Played } from "./piano/audio";
 import * as PE from "./piano/engine";
 import { chordMatches } from "./piano/pitch";
-import { accidentalOf, isBlack, noteName, parseMelody, parseNote, pcName, pitchClass, staffPos, totalBeats, type Clef, type Ev } from "./piano/theory";
+import { noteName, parseMelody, parseNote, pcName, pitchClass, totalBeats, type Ev } from "./piano/theory";
+import { Staff } from "./piano/staff";
+import { KEYMAP, Keyboard, rangeFor } from "./piano/keyboard";
+import { SongMode } from "./piano/song-mode";
+import { JamMode } from "./piano/jam-mode";
 
 const STORE = "piano:v1";
 const AURORA =
@@ -29,213 +33,6 @@ const ALL = PIANO_UNITS.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, 
 
 function Panel({ children }: { children: React.ReactNode }) {
   return <div className="rounded-[28px] bg-[#fffaf5] text-[var(--color-ink)] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.5)] p-4 sm:p-6 md:p-8">{children}</div>;
-}
-
-/* ================= staff ================= */
-
-const LINE = 10; // px between staff lines
-
-function Staff({
-  events,
-  clef,
-  current = -1,
-  marks = {},
-  beatsPerBar,
-  playheadBeat,
-  hidden = false,
-}: {
-  events: Ev[];
-  clef: Clef;
-  current?: number;
-  marks?: Record<number, string>;
-  beatsPerBar?: number;
-  playheadBeat?: number | null;
-  hidden?: boolean;
-}) {
-  const perLine = 8;
-  const lines: { evs: Ev[]; offset: number; beat0: number }[] = [];
-  let beat = 0;
-  for (let i = 0; i < events.length; i += perLine) {
-    const evs = events.slice(i, i + perLine);
-    lines.push({ evs, offset: i, beat0: beat });
-    beat += totalBeats(evs);
-  }
-  const W = 560;
-  const left = 64;
-  const step = (W - left - 16) / perLine;
-  const top = 44;
-  const H = top + LINE * 4 + 48;
-  return (
-    <div className="space-y-2" data-testid="staff">
-      {lines.map(({ evs, offset, beat0 }, li) => {
-        const lineBeats = totalBeats(evs);
-        let b = beat0;
-        const xs = evs.map((e) => {
-          const x = left + 18 + (((b - beat0) / Math.max(lineBeats, 1)) * (step * evs.length - 20) || 0);
-          b += e.beats;
-          return x;
-        });
-        const y = (pos: number) => top + LINE * 4 - (pos * LINE) / 2;
-        const ph = playheadBeat != null && playheadBeat >= beat0 && playheadBeat < beat0 + lineBeats ? left + 18 + ((playheadBeat - beat0) / lineBeats) * (step * evs.length - 20) : null;
-        return (
-          <svg key={li} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Sheet music">
-            {[0, 1, 2, 3, 4].map((k) => (
-              <line key={k} x1={8} x2={W - 8} y1={top + k * LINE} y2={top + k * LINE} stroke="#3b2f4a" strokeWidth={1} />
-            ))}
-            <text x={12} y={clef === "treble" ? top + LINE * 3.6 : top + LINE * 2.4} fontSize={clef === "treble" ? 52 : 34} fill="#3b2f4a" fontFamily="'Noto Music','Bravura','Segoe UI Symbol','Apple Symbols',serif">
-              {clef === "treble" ? "𝄞" : "𝄢"}
-            </text>
-            {beatsPerBar &&
-              (() => {
-                const bars: number[] = [];
-                for (let bb = Math.ceil(beat0 / beatsPerBar) * beatsPerBar; bb <= beat0 + lineBeats; bb += beatsPerBar) if (bb > beat0) bars.push(bb);
-                return bars.map((bb) => {
-                  const x = left + 8 + ((bb - beat0) / lineBeats) * (step * evs.length - 20);
-                  return <line key={bb} x1={x} x2={x} y1={top} y2={top + LINE * 4} stroke="#3b2f4a" strokeWidth={1.2} />;
-                });
-              })()}
-            {ph != null && <rect x={ph - 2} y={top - 18} width={4} height={LINE * 4 + 36} rx={2} fill="#f43f5e" opacity={0.75} />}
-            {evs.map((e, k) => {
-              const idx = offset + k;
-              const x = xs[k];
-              const color = marks[idx] ?? (idx === current ? "#7c3aed" : "#231b2e");
-              if (!e.midis.length) {
-                return (
-                  <g key={k}>
-                    <rect x={x - 6} y={y(4) - 3} width={12} height={6} rx={1} fill={color} opacity={0.7} />
-                    <text x={x} y={top + LINE * 4 + 30} fontSize={9} textAnchor="middle" fill="#8b7f99">
-                      rest
-                    </text>
-                  </g>
-                );
-              }
-              if (hidden) return <circle key={k} cx={x} cy={y(4)} r={5} fill={marks[idx] ?? "#c9bfd6"} />;
-              const hollow = e.beats >= 2;
-              const positions = e.spelled.map((s) => staffPos(s, clef));
-              const hi = Math.max(...positions);
-              const lo = Math.min(...positions);
-              const stemUp = (hi + lo) / 2 < 4;
-              return (
-                <g key={k}>
-                  {e.spelled.map((s, j) => {
-                    const pos = positions[j];
-                    const ledgers: number[] = [];
-                    for (let l = -2; l >= pos; l -= 2) ledgers.push(l);
-                    for (let l = 10; l <= pos; l += 2) ledgers.push(l);
-                    const acc = accidentalOf(s);
-                    return (
-                      <g key={j}>
-                        {ledgers.map((l) => (
-                          <line key={l} x1={x - 11} x2={x + 11} y1={y(l)} y2={y(l)} stroke="#3b2f4a" strokeWidth={1} />
-                        ))}
-                        {acc && (
-                          <text x={x - 16} y={y(pos) + 5} fontSize={15} textAnchor="middle" fill={color}>
-                            {acc}
-                          </text>
-                        )}
-                        <ellipse cx={x} cy={y(pos)} rx={6.4} ry={4.6} transform={`rotate(-18 ${x} ${y(pos)})`} fill={hollow ? "#fffaf5" : color} stroke={color} strokeWidth={hollow ? 2 : 1} />
-                      </g>
-                    );
-                  })}
-                  {e.beats < 4 && <line x1={stemUp ? x + 6 : x - 6} x2={stemUp ? x + 6 : x - 6} y1={stemUp ? y(lo) : y(hi)} y2={stemUp ? y(hi) - 30 : y(lo) + 30} stroke={color} strokeWidth={1.4} />}
-                  {e.beats <= 0.75 && <path d={stemUp ? `M${x + 6} ${y(hi) - 30} q 10 8 8 20` : `M${x - 6} ${y(lo) + 30} q 10 -8 8 -20`} stroke={color} strokeWidth={1.6} fill="none" />}
-                  {[1.5, 3, 0.75].includes(e.beats) && <circle cx={x + 11} cy={y(lo) - 2} r={1.8} fill={color} />}
-                </g>
-              );
-            })}
-          </svg>
-        );
-      })}
-    </div>
-  );
-}
-
-/* ================= keyboard ================= */
-
-const KEYMAP: Record<string, number> = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72, o: 73, l: 74, p: 75, ";": 76 };
-
-function Keyboard({
-  lo,
-  hi,
-  hints,
-  flash,
-  onTap,
-}: {
-  lo: number;
-  hi: number;
-  hints: Set<number>;
-  flash: Map<number, "ok" | "bad" | "on">;
-  onTap: (midi: number) => void;
-}) {
-  const whites: number[] = [];
-  for (let m = lo; m <= hi; m++) if (!isBlack(m)) whites.push(m);
-  const wPct = 100 / whites.length;
-  return (
-    <div className="relative w-full select-none touch-manipulation" style={{ height: "clamp(110px, 22vw, 190px)" }} data-testid="keyboard">
-      {whites.map((m, i) => {
-        const f = flash.get(m);
-        return (
-          <button
-            key={m}
-            type="button"
-            data-key={m}
-            aria-label={noteName(m)}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              onTap(m);
-            }}
-            className="absolute top-0 bottom-0 rounded-b-xl border border-[#d9cfe6] flex items-end justify-center pb-2 transition-colors"
-            style={{
-              left: `${i * wPct}%`,
-              width: `${wPct}%`,
-              background: f === "ok" ? "#86efac" : f === "bad" ? "#fca5a5" : f === "on" ? "#e9d5ff" : hints.has(m) ? "#fef3c7" : "#fff",
-              boxShadow: "inset 0 -6px 0 rgba(0,0,0,0.06)",
-            }}
-          >
-            <span className={`text-[10px] md:text-xs ${pitchClass(m) === 0 ? "font-bold text-[#7c3aed]" : "text-[#a99bb8]"}`}>{pitchClass(m) === 0 ? noteName(m) : hints.has(m) ? pcName(m) : ""}</span>
-          </button>
-        );
-      })}
-      {Array.from({ length: hi - lo + 1 }, (_, k) => lo + k)
-        .filter(isBlack)
-        .map((m) => {
-          const whiteIdx = whites.filter((w) => w < m).length;
-          const f = flash.get(m);
-          return (
-            <button
-              key={m}
-              type="button"
-              data-key={m}
-              aria-label={noteName(m)}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                onTap(m);
-              }}
-              className="absolute top-0 rounded-b-lg z-10 flex items-end justify-center pb-1"
-              style={{
-                left: `calc(${whiteIdx * wPct}% - ${wPct * 0.31}%)`,
-                width: `${wPct * 0.62}%`,
-                height: "62%",
-                background: f === "ok" ? "#22c55e" : f === "bad" ? "#ef4444" : f === "on" ? "#a855f7" : hints.has(m) ? "#d97706" : "linear-gradient(#2b2233,#0f0a14)",
-              }}
-            >
-              {hints.has(m) && <span className="text-[9px] text-white">{pcName(m)}</span>}
-            </button>
-          );
-        })}
-    </div>
-  );
-}
-
-/** Keyboard range: whole octaves covering the notes, at least two, defaulting to C4–B5. */
-function rangeFor(notes: number[]): [number, number] {
-  const lo0 = notes.length ? Math.min(...notes) : 60;
-  const hi0 = notes.length ? Math.max(...notes) : 83;
-  let lo = Math.floor(lo0 / 12) * 12;
-  let hi = Math.floor(hi0 / 12) * 12 + 11;
-  if (hi - lo < 23) hi = lo + 23;
-  if (hi - lo > 47) lo = hi - 47;
-  return [lo, hi];
 }
 
 /* ================= exercise runner ================= */
@@ -521,7 +318,7 @@ export function PianoTutor() {
   const [p, setP] = useState<PE.PianoProgress>(PE.emptyPiano);
   const [loaded, setLoaded] = useState(false);
   const [view, setView] = useState<View>({ kind: "home" });
-  const [tab, setTab] = useState<"course" | "free">("course");
+  const [tab, setTab] = useState<"songs" | "jam" | "course" | "free">("songs");
   const [openUnit, setOpenUnit] = useState<string | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const listener = useRef<((p: Played) => void) | null>(null);
@@ -621,9 +418,11 @@ export function PianoTutor() {
           </div>
 
           {view.kind === "home" && (
-            <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-black/20 mb-6 max-w-md" role="tablist">
+            <div className="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/20 mb-6 max-w-2xl" role="tablist">
               {(
                 [
+                  ["songs", "🎮 Songs"],
+                  ["jam", "🎸 Jam"],
                   ["course", "🧭 Course"],
                   ["free", "🎶 Free play"],
                 ] as const
@@ -634,6 +433,10 @@ export function PianoTutor() {
               ))}
             </div>
           )}
+
+          {/* ---------- songs: falling notes ---------- */}
+          {view.kind === "home" && tab === "songs" && <SongMode input={input} mic={{ state: mic.state, hearing: mic.hearing, start: mic.start }} />}
+          {view.kind === "home" && tab === "jam" && <JamMode input={input} mic={{ state: mic.state, hearing: mic.hearing, start: mic.start }} />}
 
           {/* ---------- free play ---------- */}
           {view.kind === "home" && tab === "free" && (

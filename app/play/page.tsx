@@ -11,7 +11,7 @@ const GAMES = [
     slug: "piano",
     title: "Piano",
     tag: "Music · Tutor",
-    body: "A piano course from zero: find middle C, read music, keep rhythm, play both hands, scales, chords and real pieces. Turn on the mic and play a real piano: it hears every note and checks your timing against the metronome. Works with a MIDI keyboard or the on-screen keys too.",
+    body: "Guitar Hero for a real piano: notes fly down a 3D highway onto the keys, with the sheet music and chords on screen. Turn on the mic and play your piano; it hears every note and scores your timing. Six levels per song, from watching it to playing it from memory, plus a full course from finding middle C. Works with MIDI or the on-screen keys too.",
     released: "Nov 2026",
   },
   {
