@@ -1,0 +1,668 @@
+[
+ {
+  "id": "v2-001",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Today I'm going to work.",
+  "options": [
+   "I dag går jeg på jobb.",
+   "I dag jeg går på jobb."
+  ],
+  "answer": "I dag går jeg på jobb.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "I dag jeg går på jobb.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-002",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Tomorrow we're going to the cabin.",
+  "options": [
+   "I morgen skal vi på hytta.",
+   "I morgen vi skal på hytta."
+  ],
+  "answer": "I morgen skal vi på hytta.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "I morgen vi skal på hytta.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-003",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "After work I work out.",
+  "options": [
+   "Etter jobb trener jeg.",
+   "Etter jobb jeg trener."
+  ],
+  "answer": "Etter jobb trener jeg.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Etter jobb jeg trener.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-004",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Now she lives in Oslo.",
+  "options": [
+   "Nå bor hun i Oslo.",
+   "Nå hun bor i Oslo."
+  ],
+  "answer": "Nå bor hun i Oslo.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Nå hun bor i Oslo.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-005",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "At seven I get up.",
+  "options": [
+   "Klokka sju står jeg opp.",
+   "Klokka sju jeg står opp."
+  ],
+  "answer": "Klokka sju står jeg opp.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Klokka sju jeg står opp.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-006",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "In summer we swim in the sea.",
+  "options": [
+   "Om sommeren bader vi i sjøen.",
+   "Om sommeren vi bader i sjøen."
+  ],
+  "answer": "Om sommeren bader vi i sjøen.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Om sommeren vi bader i sjøen.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-007",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Coffee, I don't drink.",
+  "options": [
+   "Kaffe drikker jeg ikke.",
+   "Kaffe jeg drikker ikke."
+  ],
+  "answer": "Kaffe drikker jeg ikke.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Kaffe jeg drikker ikke.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-008",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Why aren't you coming?",
+  "options": [
+   "Hvorfor kommer du ikke?",
+   "Hvorfor du kommer ikke?"
+  ],
+  "answer": "Hvorfor kommer du ikke?",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Hvorfor du kommer ikke?": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-009",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "What are you doing this weekend?",
+  "options": [
+   "Hva gjør du i helga?",
+   "Hva du gjør i helga?"
+  ],
+  "answer": "Hva gjør du i helga?",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Hva du gjør i helga?": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-010",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Where do you guys live?",
+  "options": [
+   "Hvor bor dere?",
+   "Hvor dere bor?"
+  ],
+  "answer": "Hvor bor dere?",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Hvor dere bor?": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-011",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "When I get home, I make dinner.",
+  "options": [
+   "Når jeg kommer hjem, lager jeg middag.",
+   "Når jeg kommer hjem, jeg lager middag."
+  ],
+  "answer": "Når jeg kommer hjem, lager jeg middag.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Når jeg kommer hjem, jeg lager middag.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-012",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "If it rains, we'll stay home.",
+  "options": [
+   "Hvis det regner, blir vi hjemme.",
+   "Hvis det regner, vi blir hjemme."
+  ],
+  "answer": "Hvis det regner, blir vi hjemme.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Hvis det regner, vi blir hjemme.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-013",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "When I was little, we lived in Bergen.",
+  "options": [
+   "Da jeg var liten, bodde vi i Bergen.",
+   "Da jeg var liten, vi bodde i Bergen."
+  ],
+  "answer": "Da jeg var liten, bodde vi i Bergen.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Da jeg var liten, vi bodde i Bergen.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-014",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "That's why I'm tired.",
+  "options": [
+   "Derfor er jeg sliten.",
+   "Derfor jeg er sliten."
+  ],
+  "answer": "Derfor er jeg sliten.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Derfor jeg er sliten.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-015",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Luckily we had an umbrella.",
+  "options": [
+   "Heldigvis hadde vi paraply.",
+   "Heldigvis vi hadde paraply."
+  ],
+  "answer": "Heldigvis hadde vi paraply.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Heldigvis vi hadde paraply.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-016",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Actually I don't like coffee.",
+  "options": [
+   "Egentlig liker jeg ikke kaffe.",
+   "Egentlig jeg liker ikke kaffe."
+  ],
+  "answer": "Egentlig liker jeg ikke kaffe.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Egentlig jeg liker ikke kaffe.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-017",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Yesterday we watched a movie.",
+  "options": [
+   "I går så vi en film.",
+   "I går vi så en film."
+  ],
+  "answer": "I går så vi en film.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "I går vi så en film.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-018",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "At home we speak English.",
+  "options": [
+   "Hjemme snakker vi engelsk.",
+   "Hjemme vi snakker engelsk."
+  ],
+  "answer": "Hjemme snakker vi engelsk.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Hjemme vi snakker engelsk.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-019",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "For Christmas we're going to Norway.",
+  "options": [
+   "Til jul skal vi til Norge.",
+   "Til jul vi skal til Norge."
+  ],
+  "answer": "Til jul skal vi til Norge.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Til jul vi skal til Norge.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-020",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Him, I know well.",
+  "options": [
+   "Ham kjenner jeg godt.",
+   "Ham jeg kjenner godt."
+  ],
+  "answer": "Ham kjenner jeg godt.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Ham jeg kjenner godt.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-021",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "After dinner we went for a walk.",
+  "options": [
+   "Etter middagen gikk vi en tur.",
+   "Etter middagen vi gikk en tur."
+  ],
+  "answer": "Etter middagen gikk vi en tur.",
+  "tree_path": [
+   "link:no",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Etter middagen vi gikk en tur.": [
+    "link:no",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-022",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I'm going to work today.",
+  "options": [
+   "Jeg går på jobb i dag.",
+   "Jeg på jobb går i dag."
+  ],
+  "answer": "Jeg går på jobb i dag.",
+  "tree_path": [
+   "link:no",
+   "slot1:subject"
+  ],
+  "wrong_notes": {
+   "Jeg på jobb går i dag.": "The verb has to be second. Here slot 1 is the subject, so the verb comes straight after it."
+  }
+ },
+ {
+  "id": "v2-023",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Grandma lives in Bergen.",
+  "options": [
+   "Mormor bor i Bergen.",
+   "Mormor i Bergen bor."
+  ],
+  "answer": "Mormor bor i Bergen.",
+  "tree_path": [
+   "link:no",
+   "slot1:subject"
+  ],
+  "wrong_notes": {
+   "Mormor i Bergen bor.": "The verb has to be second. Here slot 1 is the subject, so the verb comes straight after it."
+  }
+ },
+ {
+  "id": "v2-024",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I was tired, but I went to work.",
+  "options": [
+   "Jeg var sliten, men jeg gikk på jobb.",
+   "Jeg var sliten, men gikk jeg på jobb."
+  ],
+  "answer": "Jeg var sliten, men jeg gikk på jobb.",
+  "tree_path": [
+   "link:yes",
+   "slot1_after_link:subject"
+  ],
+  "wrong_paths": {
+   "Jeg var sliten, men gikk jeg på jobb.": [
+    "link:no",
+    "slot1:other"
+   ]
+  }
+ },
+ {
+  "id": "v2-025",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "We ate, and then we went for a walk.",
+  "options": [
+   "Vi spiste, og så gikk vi en tur.",
+   "Vi spiste, og så vi gikk en tur."
+  ],
+  "answer": "Vi spiste, og så gikk vi en tur.",
+  "tree_path": [
+   "link:yes",
+   "slot1_after_link:other"
+  ],
+  "wrong_paths": {
+   "Vi spiste, og så vi gikk en tur.": [
+    "link:yes",
+    "slot1_after_link:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-026",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "She's Norwegian, and he's American.",
+  "options": [
+   "Hun er norsk, og han er amerikansk.",
+   "Hun er norsk, og er han amerikansk."
+  ],
+  "answer": "Hun er norsk, og han er amerikansk.",
+  "tree_path": [
+   "link:yes",
+   "slot1_after_link:subject"
+  ],
+  "wrong_paths": {
+   "Hun er norsk, og er han amerikansk.": [
+    "link:no",
+    "slot1:other"
+   ]
+  }
+ },
+ {
+  "id": "v2-027",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "It rained, but now the sun is shining.",
+  "options": [
+   "Det regnet, men nå skinner sola.",
+   "Det regnet, men nå sola skinner."
+  ],
+  "answer": "Det regnet, men nå skinner sola.",
+  "tree_path": [
+   "link:yes",
+   "slot1_after_link:other"
+  ],
+  "wrong_paths": {
+   "Det regnet, men nå sola skinner.": [
+    "link:yes",
+    "slot1_after_link:subject"
+   ]
+  }
+ },
+ {
+  "id": "v2-028",
+  "rule_ids": [
+   "v2"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "We can walk, or we can take the bus.",
+  "options": [
+   "Vi kan gå, eller vi kan ta bussen.",
+   "Vi kan gå, eller kan vi ta bussen."
+  ],
+  "answer": "Vi kan gå, eller vi kan ta bussen.",
+  "tree_path": [
+   "link:yes",
+   "slot1_after_link:subject"
+  ],
+  "wrong_paths": {
+   "Vi kan gå, eller kan vi ta bussen.": [
+    "link:no",
+    "slot1:other"
+   ]
+  }
+ }
+]

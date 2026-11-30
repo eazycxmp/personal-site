@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RULE_BY_ID, noteTutorMiss } from "./rule-data";
 import {
   CATEGORY_LABEL,
   MAX_CHARS,
@@ -148,6 +149,8 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
           for (const c of turn.corrections) n[c.category] = (n[c.category] ?? 0) + 1;
           return n;
         });
+        // Mistakes tagged with a grammar rule go back to that rule's drills.
+        for (const c of turn.corrections) if (c.rule_id && c.rule_id !== "none") noteTutorMiss(c.rule_id);
       }
       if (autoplay) speech.speak(turn.reply);
     } catch {
@@ -366,6 +369,11 @@ export function TutorChat({ speech, stage, isOpen }: { speech: ChatSpeech; stage
                       <p className="text-xs mt-0.5 opacity-90">
                         {c.why} <span className="opacity-70">· {CATEGORY_LABEL[c.category]}</span>
                       </p>
+                      {c.rule_id && RULE_BY_ID.has(c.rule_id) && (
+                        <p className="text-xs mt-1 font-semibold" data-rule-tag={c.rule_id}>
+                          🧩 Rule: {RULE_BY_ID.get(c.rule_id)!.en} · added to your rule review
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>

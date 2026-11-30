@@ -1,0 +1,504 @@
+/*
+ * The verb gym: every verb written out by conjugation group, the rule for each group, drills that
+ * make you produce the forms, and the nouns and phrases each verb usually comes with.
+ * Pure data and functions, tested in Node.
+ */
+import { normalize, shuffle, type Rng } from "./engine";
+
+export type Tense = "inf" | "pres" | "past" | "perf";
+export type Pair = { no: string; en: string; alt?: string[] };
+
+export type Verb = {
+  inf: string;
+  pres: string;
+  past: string;
+  /** The participle, without har. */
+  perf: string;
+  en: string;
+  /** Other accepted spellings, e.g. snakka for snakket. */
+  alt?: Partial<Record<Tense, string[]>>;
+  /** What usually comes after the verb, each with the whole phrase in English. The first one is used in gap sentences. */
+  with: Pair[];
+  /** Things you'll hear people say with this verb. */
+  heard: Pair[];
+  /**
+   * A state rather than an action (bo, kjenne, vite): gap sentences use nå / før / lenge
+   * instead of i dag / i går.
+   */
+  state?: boolean;
+  /** Which forms the gap sentences ask for (modals have no natural perfect or infinitive frame). */
+  frames?: Tense[];
+};
+
+export type VerbGroup = {
+  id: string;
+  emoji: string;
+  title: string;
+  en: string;
+  /** The pattern in one line, e.g. "-er · -et · har -et". */
+  pattern: string;
+  /** How to recognise the group and what happens to the verb, as short points. */
+  rule: string[];
+  verbs: Verb[];
+};
+
+/* Regular -et verbs also allow -a in Bokmål (snakka, har snakka), which is very common in speech. */
+const a = (past: string) => ({ past: [past.replace(/et$/, "a")], perf: [past.replace(/et$/, "a")] });
+
+export const VERB_GROUPS: VerbGroup[] = [
+  {
+    id: "et",
+    emoji: "1️⃣",
+    title: "Gruppe 1: -et",
+    en: "The biggest group: past and perfect end in -et",
+    pattern: "snakke → snakker → snakket → har snakket",
+    rule: [
+      "This is the default group. Most verbs belong here, and new verbs (like å google) join it.",
+      "There's a tendency, not a rule: many have two consonants before the -e (snakke, jobbe, vaske), but lage and bade are here too, and tenke and ringe are -te verbs. When unsure, -et is the safe guess.",
+      "Present: add -r to the infinitive (snakker). Past and perfect: drop the -e and add -et (snakket, har snakket).",
+      "In speech, and in writing too, -a is just as correct: snakka, har snakka.",
+      "lage can also go -de: lagde, har lagd.",
+    ],
+    verbs: [
+      { inf: "snakke", pres: "snakker", past: "snakket", perf: "snakket", en: "talk, speak", alt: a("snakket"),
+        with: [{ no: "med mormor", en: "talk to grandma" }, { no: "norsk", en: "speak Norwegian" }, { no: "i telefonen", en: "talk on the phone" }],
+        heard: [{ no: "Vi snakkes!", en: "Talk soon!" }, { no: "Hva snakker du om?", en: "What are you talking about?" }] },
+      { inf: "jobbe", pres: "jobber", past: "jobbet", perf: "jobbet", en: "work", alt: a("jobbet"),
+        with: [{ no: "hjemmefra", en: "work from home" }, { no: "på kontoret", en: "work at the office" }, { no: "overtid", en: "work overtime" }],
+        heard: [{ no: "Jobber du i morgen?", en: "Are you working tomorrow?" }, { no: "Jeg har jobbet hele dagen.", en: "I've worked all day." }] },
+      { inf: "vaske", pres: "vasker", past: "vasket", perf: "vasket", en: "wash", alt: a("vasket"),
+        with: [{ no: "opp", en: "do the dishes" }, { no: "klær", en: "wash clothes" }, { no: "bilen", en: "wash the car" }],
+        heard: [{ no: "Kan du vaske opp?", en: "Can you do the dishes?" }] },
+      { inf: "klatre", pres: "klatrer", past: "klatret", perf: "klatret", en: "climb", alt: a("klatret"),
+        with: [{ no: "inne", en: "climb indoors" }, { no: "ute", en: "climb outdoors" }, { no: "i fjellet", en: "climb in the mountains" }],
+        heard: [{ no: "Skal vi klatre i helga?", en: "Shall we climb this weekend?" }] },
+      { inf: "handle", pres: "handler", past: "handlet", perf: "handlet", en: "shop", alt: a("handlet"),
+        with: [{ no: "mat", en: "buy groceries" }, { no: "på butikken", en: "shop at the store" }, { no: "inn", en: "do the shopping" }],
+        heard: [{ no: "Jeg må handle på vei hjem.", en: "I have to get groceries on the way home." }] },
+      { inf: "huske", pres: "husker", past: "husket", perf: "husket", en: "remember", alt: a("husket"),
+        with: [{ no: "nøklene", en: "remember the keys" }, { no: "navnet", en: "remember the name" }, { no: "bursdagen hennes", en: "remember her birthday" }],
+        heard: [{ no: "Husker du meg?", en: "Do you remember me?" }, { no: "Jeg husker ikke.", en: "I don't remember." }] },
+      { inf: "vente", pres: "venter", past: "ventet", perf: "ventet", en: "wait", alt: a("ventet"),
+        with: [{ no: "på bussen", en: "wait for the bus" }, { no: "på deg", en: "wait for you" }, { no: "litt", en: "wait a bit" }],
+        heard: [{ no: "Vent litt!", en: "Wait a sec!" }, { no: "Hvor lenge har du ventet?", en: "How long have you been waiting?" }] },
+      { inf: "åpne", pres: "åpner", past: "åpnet", perf: "åpnet", en: "open", alt: a("åpnet"),
+        with: [{ no: "døra", alt: ["døren"], en: "open the door" }, { no: "vinduet", en: "open the window" }, { no: "en flaske vin", en: "open a bottle of wine" }],
+        heard: [{ no: "Kan du åpne døra?", en: "Can you open the door?" }] },
+      { inf: "savne", pres: "savner", past: "savnet", perf: "savnet", en: "miss", alt: a("savnet"), state: true,
+        with: [{ no: "familien", en: "miss my family" }, { no: "deg", en: "miss you" }, { no: "Norge", en: "miss Norway" }],
+        heard: [{ no: "Jeg savner deg.", en: "I miss you." }] },
+      { inf: "lage", pres: "lager", past: "laget", perf: "laget", en: "make", alt: { past: ["lagde", "laga"], perf: ["lagd", "laga"] },
+        with: [{ no: "middag", en: "make dinner" }, { no: "mat", en: "cook" }, { no: "kaffe", en: "make coffee" }],
+        heard: [{ no: "Hva lager du?", en: "What are you making?" }] },
+      { inf: "bade", pres: "bader", past: "badet", perf: "badet", en: "swim, bathe", alt: a("badet"),
+        with: [{ no: "i sjøen", en: "swim in the sea" }, { no: "i vannet", en: "swim in the lake" }],
+        heard: [{ no: "Skal vi bade?", en: "Shall we go for a swim?" }] },
+      { inf: "hente", pres: "henter", past: "hentet", perf: "hentet", en: "pick up, fetch", alt: a("hentet"),
+        with: [{ no: "barna", en: "pick up the kids" }, { no: "en pakke", en: "pick up a package" }, { no: "deg på stasjonen", en: "pick you up at the station" }],
+        heard: [{ no: "Kan du hente meg?", en: "Can you pick me up?" }] },
+    ],
+  },
+  {
+    id: "te",
+    emoji: "2️⃣",
+    title: "Gruppe 2: -te",
+    en: "Past ends in -te, perfect in -t",
+    pattern: "spise → spiser → spiste → har spist",
+    rule: [
+      "Usually one consonant before the final -e (spise, lese, kjøpe), or a double consonant that gets simplified (spille → spilte, glemme → glemte).",
+      "Present: add -r (spiser). Past: drop the -e and add -te (spiste). Perfect: drop the -e and add -t (har spist).",
+      "Many everyday verbs live here: eat, read, buy, drive, hear, learn, call, think.",
+      "Quick check: if 'spiste' sounds right, the perfect is 'har spist'. The -te and -t go together.",
+    ],
+    verbs: [
+      { inf: "spise", pres: "spiser", past: "spiste", perf: "spist", en: "eat",
+        with: [{ no: "middag", en: "eat dinner" }, { no: "frokost", en: "eat breakfast" }, { no: "ute", en: "eat out" }],
+        heard: [{ no: "Har du spist?", en: "Have you eaten?" }, { no: "Vi spiser klokka fem.", en: "We eat at five." }] },
+      { inf: "lese", pres: "leser", past: "leste", perf: "lest", en: "read",
+        with: [{ no: "avisa", en: "read the paper" }, { no: "en bok", en: "read a book" }, { no: "nyhetene", en: "read the news" }],
+        heard: [{ no: "Har du lest den?", en: "Have you read it?" }] },
+      { inf: "kjøpe", pres: "kjøper", past: "kjøpte", perf: "kjøpt", en: "buy",
+        with: [{ no: "mat", en: "buy food" }, { no: "billetter", en: "buy tickets" }, { no: "en gave", en: "buy a present" }],
+        heard: [{ no: "Hva kjøpte du?", en: "What did you buy?" }] },
+      { inf: "kjøre", pres: "kjører", past: "kjørte", perf: "kjørt", en: "drive",
+        with: [{ no: "til jobben", en: "drive to work" }, { no: "bil", en: "drive (a car)" }, { no: "forsiktig", en: "drive carefully" }],
+        heard: [{ no: "Kjør forsiktig!", en: "Drive safe!" }] },
+      { inf: "høre", pres: "hører", past: "hørte", perf: "hørt", en: "hear, listen",
+        with: [{ no: "på musikk", en: "listen to music" }, { no: "på en podkast", en: "listen to a podcast" }, { no: "nyhetene", en: "hear the news" }],
+        heard: [{ no: "Har du hørt?", en: "Have you heard?" }, { no: "Hører du?", en: "Are you listening?" }] },
+      { inf: "lære", pres: "lærer", past: "lærte", perf: "lært", en: "learn",
+        with: [{ no: "noe nytt", en: "learn something new" }, { no: "norsk", en: "learn Norwegian" }, { no: "av feilene sine", en: "learn from your mistakes" }],
+        heard: [{ no: "Lærer du norsk?", en: "Are you learning Norwegian?" }] },
+      { inf: "ringe", pres: "ringer", past: "ringte", perf: "ringt", en: "call",
+        with: [{ no: "mamma", en: "call mom" }, { no: "legen", en: "call the doctor" }, { no: "tilbake", en: "call back" }],
+        heard: [{ no: "Jeg ringer deg i kveld.", en: "I'll call you tonight." }, { no: "Ring meg!", en: "Call me!" }] },
+      { inf: "tenke", pres: "tenker", past: "tenkte", perf: "tenkt", en: "think",
+        with: [{ no: "på det", en: "think about it" }, { no: "på deg", en: "think about you" }, { no: "høyt", en: "think out loud" }],
+        heard: [{ no: "Hva tenker du på?", en: "What are you thinking about?" }] },
+      { inf: "bruke", pres: "bruker", past: "brukte", perf: "brukt", en: "use",
+        with: [{ no: "telefonen", en: "use the phone" }, { no: "mye tid", en: "spend a lot of time" }, { no: "penger", en: "spend money" }],
+        heard: [{ no: "Jeg bruker for mye tid på telefonen.", en: "I spend too much time on my phone." }] },
+      { inf: "reise", pres: "reiser", past: "reiste", perf: "reist", en: "travel, leave",
+        with: [{ no: "til Norge", en: "travel to Norway" }, { no: "med tog", en: "travel by train" }, { no: "mye", en: "travel a lot" }],
+        heard: [{ no: "Når reiser du?", en: "When are you leaving?" }] },
+      { inf: "begynne", pres: "begynner", past: "begynte", perf: "begynt", en: "begin, start",
+        with: [{ no: "i ny jobb", en: "start a new job" }, { no: "på skolen", en: "start school" }, { no: "klokka åtte", en: "start at eight" }],
+        heard: [{ no: "Når begynner filmen?", en: "When does the movie start?" }] },
+      { inf: "glemme", pres: "glemmer", past: "glemte", perf: "glemt", en: "forget",
+        with: [{ no: "nøklene", en: "forget the keys" }, { no: "navnet hans", en: "forget his name" }, { no: "å ringe", en: "forget to call" }],
+        heard: [{ no: "Glem det!", en: "Forget it!" }, { no: "Jeg glemte det helt.", en: "I totally forgot." }] },
+      { inf: "spille", pres: "spiller", past: "spilte", perf: "spilt", en: "play",
+        with: [{ no: "fotball", en: "play soccer" }, { no: "gitar", en: "play guitar" }, { no: "kort", en: "play cards" }],
+        heard: [{ no: "Skal vi spille kort?", en: "Shall we play cards?" }] },
+      { inf: "kjenne", pres: "kjenner", past: "kjente", perf: "kjent", en: "know (a person or place)", state: true,
+        with: [{ no: "henne", en: "know her" }, { no: "byen godt", en: "know the town well" }, { no: "noen her", en: "know someone here" }],
+        heard: [{ no: "Kjenner du ham?", en: "Do you know him?" }] },
+    ],
+  },
+  {
+    id: "de",
+    emoji: "3️⃣",
+    title: "Gruppe 3: -de",
+    en: "Past ends in -de, perfect in -d",
+    pattern: "prøve → prøver → prøvde → har prøvd",
+    rule: [
+      "A small group: verbs whose stem ends in -v or -g, or in a diphthong like ei or øy (prøve, øve, bygge, eie, leie).",
+      "Present: add -r (prøver). Past: drop the -e and add -de (prøvde). Perfect: drop the -e and add -d (har prøvd).",
+      "The -de and -d go together, just like -te and -t in group 2. A few also allow -et: bygget, øvet.",
+    ],
+    verbs: [
+      { inf: "prøve", pres: "prøver", past: "prøvde", perf: "prøvd", en: "try",
+        with: [{ no: "brunost", en: "try brown cheese" }, { no: "på nytt", en: "try again" }, { no: "jakka", en: "try on the jacket" }],
+        heard: [{ no: "Prøv igjen!", en: "Try again!" }, { no: "Har du prøvd brunost?", en: "Have you tried brown cheese?" }] },
+      { inf: "øve", pres: "øver", past: "øvde", perf: "øvd", en: "practice", alt: { past: ["øvet"], perf: ["øvet"] },
+        with: [{ no: "på norsk", en: "practice Norwegian" }, { no: "til konserten", en: "practice for the concert" }, { no: "hver dag", en: "practice every day" }],
+        heard: [{ no: "Øvelse gjør mester.", en: "Practice makes perfect." }] },
+      { inf: "bygge", pres: "bygger", past: "bygde", perf: "bygd", en: "build", alt: { past: ["bygget"], perf: ["bygget"] },
+        with: [{ no: "en snømann", en: "build a snowman" }, { no: "en hytte", en: "build a cabin" }, { no: "et hus", en: "build a house" }],
+        heard: [{ no: "Bestefar bygde hytta selv.", en: "Grandpa built the cabin himself." }] },
+      { inf: "eie", pres: "eier", past: "eide", perf: "eid", en: "own", state: true,
+        with: [{ no: "huset", en: "own the house" }, { no: "en bil", en: "own a car" }, { no: "ingenting", en: "own nothing" }],
+        heard: [{ no: "Hvem eier hytta?", en: "Who owns the cabin?" }] },
+      { inf: "leie", pres: "leier", past: "leide", perf: "leid", en: "rent", state: true,
+        with: [{ no: "leilighet", en: "rent an apartment" }, { no: "en hytte", en: "rent a cabin" }, { no: "bil", en: "rent a car" }],
+        heard: [{ no: "Vi leier en hytte i sommer.", en: "We're renting a cabin this summer." }] },
+      { inf: "greie", pres: "greier", past: "greide", perf: "greid", en: "manage",
+        with: [{ no: "det", en: "manage it" }, { no: "eksamen", en: "pass the exam" }, { no: "seg selv", en: "manage on your own" }],
+        heard: [{ no: "Jeg greier det!", en: "I can manage!" }, { no: "Greide du det?", en: "Did you manage it?" }] },
+    ],
+  },
+  {
+    id: "dde",
+    emoji: "4️⃣",
+    title: "Gruppe 4: -dde",
+    en: "Short verbs ending in a vowel: past -dde, perfect -dd",
+    pattern: "bo → bor → bodde → har bodd",
+    rule: [
+      "Short verbs that end in a stressed vowel: bo, tro, nå, sy (and snø, bety).",
+      "Present: just add -r (bor, tror). Past: add -dde (bodde). Perfect: add -dd (har bodd).",
+      "The o is short (like 'good') and the dd is held a little: bodde ≈ 'BOOD-deh'.",
+    ],
+    verbs: [
+      { inf: "bo", pres: "bor", past: "bodde", perf: "bodd", en: "live (somewhere)", state: true,
+        with: [{ no: "i Oslo", en: "live in Oslo" }, { no: "hjemme", en: "live at home (with parents)" }, { no: "sammen", en: "live together" }],
+        heard: [{ no: "Hvor bor du?", en: "Where do you live?" }] },
+      { inf: "tro", pres: "tror", past: "trodde", perf: "trodd", en: "believe, think", state: true,
+        with: [{ no: "på deg", en: "believe in you" }, { no: "det", en: "think so" }, { no: "på julenissen", en: "believe in Santa" }],
+        heard: [{ no: "Jeg tror det.", en: "I think so." }, { no: "Tror du det?", en: "Do you think so?" }] },
+      { inf: "nå", pres: "når", past: "nådde", perf: "nådd", en: "reach, make it",
+        with: [{ no: "toppen", en: "reach the top" }, { no: "bussen", en: "make the bus" }, { no: "fram", alt: ["frem"], en: "get there" }],
+        heard: [{ no: "Vi nådde toppen!", en: "We reached the top!" }] },
+      { inf: "sy", pres: "syr", past: "sydde", perf: "sydd", en: "sew",
+        with: [{ no: "i en knapp", en: "sew on a button" }, { no: "klær", en: "sew clothes" }],
+        heard: [{ no: "Kan du sy på en knapp?", en: "Can you sew on a button?" }] },
+    ],
+  },
+  {
+    id: "sterke",
+    emoji: "⭐",
+    title: "Sterke verb: de 12 viktigste",
+    en: "The 12 irregular verbs you use every day",
+    pattern: "gå → går → gikk → har gått",
+    rule: [
+      "The most common verbs don't follow a group. Many change the vowel in the past instead of getting an ending (gå → gikk, se → så, ta → tok); others are just irregular (ha → hadde, gjøre → gjorde, vite → visste).",
+      "The present is still easy: add -r (går, ser, tar). The exceptions are er (være), gjør (gjøre) and vet (vite), and si adds -er: sier.",
+      "There's no rule to learn here, just these 12. They're in almost every sentence you say, so they stick fast.",
+    ],
+    verbs: [
+      { inf: "være", pres: "er", past: "var", perf: "vært", en: "be",
+        with: [{ no: "hjemme", en: "be at home" }, { no: "sliten", en: "be tired" }, { no: "på jobb", en: "be at work" }],
+        heard: [{ no: "Hvor er du?", en: "Where are you?" }, { no: "Det var hyggelig!", en: "That was nice!" }] },
+      { inf: "ha", pres: "har", past: "hadde", perf: "hatt", en: "have",
+        with: [{ no: "det gøy", en: "have fun" }, { no: "tid", en: "have time" }, { no: "lyst på kaffe", en: "feel like a coffee" }],
+        heard: [{ no: "Ha det!", en: "Bye!" }, { no: "Har du det bra?", en: "Are you doing well?" }] },
+      { inf: "gjøre", pres: "gjør", past: "gjorde", perf: "gjort", en: "do",
+        with: [{ no: "lekser", en: "do homework" }, { no: "ingenting", en: "do nothing" }, { no: "det", en: "do it" }],
+        heard: [{ no: "Hva gjør du?", en: "What are you doing?" }, { no: "Det gjør ingenting.", en: "No worries." }] },
+      { inf: "si", pres: "sier", past: "sa", perf: "sagt", en: "say",
+        with: [{ no: "hei til mormor", en: "say hi to grandma" }, { no: "ifra", alt: ["fra"], en: "let someone know" }, { no: "unnskyld", en: "say sorry" }],
+        heard: [{ no: "Hva sa du?", en: "What did you say?" }, { no: "Si ifra hvis du trenger noe.", en: "Let me know if you need anything." }] },
+      { inf: "gå", pres: "går", past: "gikk", perf: "gått", en: "go, walk",
+        with: [{ no: "på tur", en: "go for a hike" }, { no: "hjem", en: "go home" }, { no: "på kino", en: "go to the movies" }],
+        heard: [{ no: "Hvordan går det?", en: "How's it going?" }, { no: "Det går bra.", en: "It's going fine." }] },
+      { inf: "komme", pres: "kommer", past: "kom", perf: "kommet", en: "come",
+        with: [{ no: "hjem", en: "come home" }, { no: "for sent", en: "be late" }, { no: "på besøk", en: "come to visit" }],
+        heard: [{ no: "Kom inn!", en: "Come in!" }, { no: "Når kommer du?", en: "When are you coming?" }] },
+      { inf: "se", pres: "ser", past: "så", perf: "sett", en: "see, watch",
+        with: [{ no: "en film", en: "watch a movie" }, { no: "på TV", en: "watch TV" }, { no: "deg", en: "see you" }],
+        heard: [{ no: "Vi ses!", en: "See you!" }, { no: "Ser du?", en: "See?" }] },
+      { inf: "få", pres: "får", past: "fikk", perf: "fått", en: "get",
+        with: [{ no: "en gave", en: "get a present" }, { no: "lov", en: "be allowed" }, { no: "besøk", en: "have visitors" }],
+        heard: [{ no: "Kan jeg få en kaffe?", en: "Can I have a coffee?" }] },
+      { inf: "ta", pres: "tar", past: "tok", perf: "tatt", en: "take",
+        with: [{ no: "bussen", en: "take the bus" }, { no: "en kaffe", en: "grab a coffee" }, { no: "bilder", en: "take pictures" }],
+        heard: [{ no: "Ta det med ro!", en: "Take it easy!" }, { no: "Jeg tar den.", en: "I'll take it." }] },
+      { inf: "gi", pres: "gir", past: "ga", perf: "gitt", en: "give", alt: { past: ["gav"] },
+        with: [{ no: "mormor en gave", en: "give grandma a present" }, { no: "beskjed", en: "let someone know" }, { no: "opp", en: "give up" }],
+        heard: [{ no: "Ikke gi opp!", en: "Don't give up!" }] },
+      { inf: "bli", pres: "blir", past: "ble", perf: "blitt", en: "become, stay", alt: { past: ["blei"] },
+        with: [{ no: "hjemme", en: "stay home" }, { no: "med", en: "come along" }, { no: "sliten", en: "get tired" }],
+        heard: [{ no: "Blir du med?", en: "Are you coming along?" }] },
+      { inf: "vite", pres: "vet", past: "visste", perf: "visst", en: "know (a fact)", state: true,
+        with: [{ no: "svaret", en: "know the answer" }, { no: "det", en: "know it" }, { no: "hvor han bor", en: "know where he lives" }],
+        heard: [{ no: "Jeg vet ikke.", en: "I don't know." }, { no: "Visste du det?", en: "Did you know that?" }] },
+    ],
+  },
+  {
+    id: "sterke-2",
+    emoji: "🌟",
+    title: "Sterke verb: 13 til",
+    en: "13 more irregular verbs",
+    pattern: "drikke → drikker → drakk → har drukket",
+    rule: [
+      "More verbs that change the vowel: drikke → drakk → drukket, skrive → skrev → skrevet, finne → fant → funnet.",
+      "Many end in -et in the perfect (skrevet, sovet, funnet), but the past has no ending at all (skrev, sov, fant).",
+      "A few are irregular in a different way: spørre → spør (no -r added), selge → solgte, fortelle → fortalte, legge → la.",
+    ],
+    verbs: [
+      { inf: "drikke", pres: "drikker", past: "drakk", perf: "drukket", en: "drink",
+        with: [{ no: "kaffe", en: "drink coffee" }, { no: "vann", en: "drink water" }, { no: "en øl", en: "have a beer" }],
+        heard: [{ no: "Vil du ha noe å drikke?", en: "Would you like something to drink?" }] },
+      { inf: "skrive", pres: "skriver", past: "skrev", perf: "skrevet", en: "write", alt: { past: ["skreiv"] },
+        with: [{ no: "en melding", en: "write a message" }, { no: "et brev", en: "write a letter" }, { no: "på norsk", en: "write in Norwegian" }],
+        heard: [{ no: "Skriv til meg!", en: "Text me! / Write to me!" }] },
+      { inf: "sove", pres: "sover", past: "sov", perf: "sovet", en: "sleep",
+        with: [{ no: "lenge", en: "sleep in" }, { no: "godt", en: "sleep well" }, { no: "middag", en: "take an afternoon nap" }],
+        heard: [{ no: "Sov godt!", en: "Sleep well!" }] },
+      { inf: "finne", pres: "finner", past: "fant", perf: "funnet", en: "find",
+        with: [{ no: "nøklene", en: "find the keys" }, { no: "en jobb", en: "find a job" }, { no: "veien", en: "find the way" }],
+        heard: [{ no: "Fant du det?", en: "Did you find it?" }] },
+      { inf: "sitte", pres: "sitter", past: "satt", perf: "sittet", en: "sit",
+        with: [{ no: "på sofaen", en: "sit on the couch" }, { no: "ved bordet", en: "sit at the table" }, { no: "fast", en: "be stuck" }],
+        heard: [{ no: "Hvor sitter du?", en: "Where are you sitting?" }] },
+      { inf: "ligge", pres: "ligger", past: "lå", perf: "ligget", en: "lie, be (located)",
+        with: [{ no: "i senga", en: "lie in bed" }, { no: "på stranda", en: "lie on the beach" }, { no: "syk", en: "be sick in bed" }],
+        heard: [{ no: "Hvor ligger det?", en: "Where is it?" }] },
+      { inf: "stå", pres: "står", past: "sto", perf: "stått", en: "stand", alt: { past: ["stod"] },
+        with: [{ no: "opp tidlig", en: "get up early" }, { no: "i kø", en: "stand in line" }, { no: "på ski", en: "ski (downhill)" }],
+        heard: [{ no: "Når står du opp?", en: "When do you get up?" }] },
+      { inf: "dra", pres: "drar", past: "dro", perf: "dratt", en: "go, leave",
+        with: [{ no: "hjem", en: "head home" }, { no: "på hytta", en: "go to the cabin" }, { no: "til byen", en: "go into town" }],
+        heard: [{ no: "Jeg må dra.", en: "I have to go." }] },
+      { inf: "spørre", pres: "spør", past: "spurte", perf: "spurt", en: "ask",
+        with: [{ no: "om veien", en: "ask for directions" }, { no: "om hjelp", en: "ask for help" }, { no: "mamma", en: "ask mom" }],
+        heard: [{ no: "Kan jeg spørre deg om noe?", en: "Can I ask you something?" }] },
+      { inf: "selge", pres: "selger", past: "solgte", perf: "solgt", en: "sell",
+        with: [{ no: "bilen", en: "sell the car" }, { no: "huset", en: "sell the house" }, { no: "alt", en: "sell everything" }],
+        heard: [{ no: "De har solgt hytta.", en: "They've sold the cabin." }] },
+      { inf: "fortelle", pres: "forteller", past: "fortalte", perf: "fortalt", en: "tell",
+        with: [{ no: "en historie", en: "tell a story" }, { no: "om turen", en: "tell (someone) about the trip" }, { no: "sannheten", en: "tell the truth" }],
+        heard: [{ no: "Fortell!", en: "Tell me!" }] },
+      { inf: "legge", pres: "legger", past: "la", perf: "lagt", en: "lay, put",
+        with: [{ no: "barna", en: "put the kids to bed" }, { no: "nøklene på bordet", en: "put the keys on the table" }, { no: "seg", en: "go to bed" }],
+        heard: [{ no: "Når legger du deg?", en: "When do you go to bed?" }] },
+      { inf: "treffe", pres: "treffer", past: "traff", perf: "truffet", en: "meet",
+        with: [{ no: "venner", en: "meet friends" }, { no: "familien", en: "see my family" }, { no: "noen nye", en: "meet someone new" }],
+        heard: [{ no: "Hyggelig å treffe deg!", en: "Nice to meet you!" }] },
+    ],
+  },
+  {
+    id: "modal",
+    emoji: "🎯",
+    title: "Modalverb",
+    en: "Can, want, will, must, should",
+    pattern: "kunne → kan → kunne → har kunnet",
+    rule: [
+      "Five small verbs that go in front of another verb: kan (can), vil (want to), skal (will, going to), må (must), bør (should).",
+      "The present has no -r: kan, vil, skal, må, bør. The past looks like the infinitive: kunne, ville, skulle, måtte, burde.",
+      "The verb after them is the plain infinitive, without å: Jeg kan komme. Jeg må gå. Never 'jeg kan å komme'.",
+      "With a place, skal and må often drop the 'go': Jeg skal på jobb. Jeg må hjem.",
+      "In speech, burde is also used for 'should' right now: Du burde prøve det!",
+    ],
+    verbs: [
+      { inf: "kunne", pres: "kan", past: "kunne", perf: "kunnet", en: "can, be able to", state: true, frames: ["pres", "past"],
+        with: [{ no: "svømme", en: "can swim" }, { no: "norsk", en: "know Norwegian" }, { no: "komme", en: "can come" }],
+        heard: [{ no: "Kan du hjelpe meg?", en: "Can you help me?" }, { no: "Jeg kan ikke.", en: "I can't." }] },
+      { inf: "ville", pres: "vil", past: "ville", perf: "villet", en: "want to", state: true, frames: ["pres", "past"],
+        with: [{ no: "reise", en: "want to travel" }, { no: "hjem", en: "want to go home" }, { no: "ha kaffe", en: "want coffee" }],
+        heard: [{ no: "Vil du være med?", en: "Do you want to come along?" }] },
+      { inf: "skulle", pres: "skal", past: "skulle", perf: "skullet", en: "will, be going to", frames: ["pres", "past"],
+        with: [{ no: "på jobb", en: "be going to work" }, { no: "ut i kveld", en: "be going out tonight" }, { no: "reise", en: "be going to travel" }],
+        heard: [{ no: "Hva skal du i helga?", en: "What are you doing this weekend?" }] },
+      { inf: "måtte", pres: "må", past: "måtte", perf: "måttet", en: "must, have to", frames: ["pres", "past"],
+        with: [{ no: "jobbe", en: "have to work" }, { no: "gå", en: "have to go" }, { no: "på do", en: "need the bathroom" }],
+        heard: [{ no: "Jeg må gå nå.", en: "I have to go now." }] },
+      { inf: "burde", pres: "bør", past: "burde", perf: "burdet", en: "should", state: true, frames: ["pres"],
+        with: [{ no: "trene mer", en: "should work out more" }, { no: "ringe mamma", en: "should call mom" }, { no: "sove", en: "should sleep" }],
+        heard: [{ no: "Du burde prøve det!", en: "You should try it!" }] },
+    ],
+  },
+];
+
+export const TENSE_LABEL: Record<Tense, string> = { inf: "infinitive", pres: "present (now)", past: "past (yesterday)", perf: "perfect (have done)" };
+
+/** Every accepted spelling of a form. */
+export function formsOf(v: Verb, t: Tense): string[] {
+  return [v[t], ...(v.alt?.[t] ?? [])];
+}
+
+/** Split a form into the part shared with the infinitive and the part that changed, for highlighting. */
+export function ending(inf: string, form: string): { stem: string; end: string } {
+  let i = 0;
+  while (i < inf.length && i < form.length && inf[i] === form[i]) i++;
+  // Keep at least the first letter as stem so short irregulars (er, var) show as changed.
+  return { stem: form.slice(0, i), end: form.slice(i) };
+}
+
+/** A gap sentence that needs a given form, with the time word that signals it. */
+export function frame(v: Verb, t: Tense): { before: string; after: string; cue: string } {
+  const rest = v.with[0].no;
+  const tail = rest ? ` ${rest}.` : ".";
+  if (v.state) {
+    if (t === "pres") return { before: "Nå", after: `jeg${tail}`, cue: "nå = now → present" };
+    if (t === "past") return { before: "Før", after: `jeg${tail}`, cue: "før = before, back then → past" };
+    if (t === "perf") return { before: "Jeg har", after: `${rest} lenge.`.trim(), cue: "har → perfect" };
+    return { before: "Jeg vil", after: tail.slice(1), cue: "after vil → infinitive" };
+  }
+  if (t === "pres") return { before: "I dag", after: `jeg${tail}`, cue: "i dag = today → present" };
+  if (t === "past") return { before: "I går", after: `jeg${tail}`, cue: "i går = yesterday → past" };
+  if (t === "perf") return { before: "Jeg har", after: tail.slice(1), cue: "har → perfect" };
+  return { before: "Jeg skal", after: tail.slice(1), cue: "after skal → infinitive" };
+}
+
+export function framesFor(v: Verb): Tense[] {
+  if (v.frames) return v.frames;
+  return v.state ? ["pres", "past", "perf"] : ["pres", "past", "perf", "inf"];
+}
+
+/* ---------- drills ---------- */
+
+export type Q =
+  /** Type a form of the verb. */
+  | { kind: "form"; verb: Verb; tense: Tense }
+  /** Pick the right form for a gap sentence. */
+  | { kind: "gap"; verb: Verb; tense: Tense; options: string[] }
+  /** Type the Norwegian for a common verb + noun phrase. */
+  | { kind: "phrase"; verb: Verb; item: Pair }
+  /** Read something people say, pick what it means. */
+  | { kind: "heard"; verb: Verb; item: Pair; options: string[] };
+
+export const MAX_DRILL = 25;
+
+/** The four forms of a verb as distinct options (a gap question needs at least two different ones). */
+function formOptions(v: Verb, rng: Rng): string[] {
+  return shuffle([...new Set([v.inf, v.pres, v.past, v.perf])], rng);
+}
+
+/**
+ * A forms drill for one group: every verb gets a gap sentence and a typed past; the rest of the
+ * budget goes to typed perfect and present forms, round-robin across the verbs.
+ */
+export function formDrill(g: VerbGroup, rng: Rng, max = MAX_DRILL): Q[] {
+  const verbs = shuffle(g.verbs, rng);
+  const rounds: ((v: Verb, k: number) => Q | null)[] = [
+    (v, k) => {
+      const fr = framesFor(v);
+      return { kind: "gap", verb: v, tense: fr[k % fr.length], options: formOptions(v, rng) };
+    },
+    (v) => ({ kind: "form", verb: v, tense: "past" }),
+    (v) => (framesFor(v).includes("perf") ? { kind: "form", verb: v, tense: "perf" } : { kind: "form", verb: v, tense: "pres" }),
+    (v, k) => {
+      const fr = framesFor(v);
+      return { kind: "gap", verb: v, tense: fr[(k + 1) % fr.length], options: formOptions(v, rng) };
+    },
+    (v) => ({ kind: "form", verb: v, tense: "pres" }),
+  ];
+  const out: Q[] = [];
+  for (const round of rounds) {
+    for (let k = 0; k < verbs.length && out.length < max; k++) {
+      const q = round(verbs[k], k);
+      if (q) out.push(q);
+    }
+  }
+  return spread(out, rng);
+}
+
+/** A phrases drill: type the common verb + noun phrases, and read what people say. Every verb gets a phrase first. */
+export function phraseDrill(g: VerbGroup, rng: Rng, max = MAX_DRILL): Q[] {
+  const heardAll = g.verbs.flatMap((v) => v.heard.map((h) => ({ v, h })));
+  const verbs = shuffle(g.verbs, rng);
+  const depth = Math.max(...g.verbs.map((v) => Math.max(v.with.length, v.heard.length)));
+  const out: Q[] = [];
+  for (let d = 0; d < depth; d++) {
+    for (const v of verbs) if (d < v.with.length && out.length < max) out.push({ kind: "phrase", verb: v, item: v.with[d] });
+    for (const v of verbs) {
+      if (d >= v.heard.length || out.length >= max) continue;
+      const h = v.heard[d];
+      const wrong = shuffle(heardAll.filter((x) => x.h.en !== h.en), rng).slice(0, 3).map((x) => x.h.en);
+      out.push({ kind: "heard", verb: v, item: h, options: shuffle([h.en, ...wrong], rng) });
+    }
+  }
+  return spread(out, rng);
+}
+
+/** Random order, but never the same verb twice in a row when it can be avoided (greedy, with a few restarts). */
+function spread(qs: Q[], rng: Rng): Q[] {
+  let best: Q[] = qs;
+  let bestRep = Infinity;
+  for (let t = 0; t < 20 && bestRep > 0; t++) {
+    const left = shuffle(qs, rng);
+    const out: Q[] = [];
+    let rep = 0;
+    while (left.length) {
+      // Prefer a different verb, and among those the verb with the most questions left.
+      const counts = new Map<Verb, number>();
+      for (const q of left) counts.set(q.verb, (counts.get(q.verb) ?? 0) + 1);
+      let k = -1;
+      for (let i = 0; i < left.length; i++) {
+        if (out.length && left[i].verb === out[out.length - 1].verb) continue;
+        if (k < 0 || counts.get(left[i].verb)! > counts.get(left[k].verb)!) k = i;
+      }
+      if (k < 0) (k = 0), rep++;
+      out.push(left.splice(k, 1)[0]);
+    }
+    if (rep < bestRep) (best = out), (bestRep = rep);
+  }
+  return best;
+}
+
+/** The accepted answers for a question. */
+export function answers(q: Q): string[] {
+  if (q.kind === "form" || q.kind === "gap") return formsOf(q.verb, q.tense);
+  if (q.kind === "phrase") return [q.item.no, ...(q.item.alt ?? [])].flatMap((n) => [`${q.verb.inf} ${n}`, `å ${q.verb.inf} ${n}`, `${q.verb.pres} ${n}`]);
+  return [q.item.en];
+}
+
+/** Grade a typed or picked answer. Case, spacing and end punctuation don't matter; spelling does. */
+export function isRight(q: Q, given: string): boolean {
+  const g = normalize(given);
+  return answers(q).some((a) => normalize(a) === g);
+}
+
+/* ---------- progress ---------- */
+
+export type VerbProgress = Record<string, { forms?: number; phrases?: number }>;
+export const VERB_STORE = "norsk:verbs";
+
+export function parseVerbProgress(raw: string | null): VerbProgress {
+  try {
+    const p = raw ? JSON.parse(raw) : {};
+    return p && typeof p === "object" && !Array.isArray(p) ? p : {};
+  } catch {
+    return {};
+  }
+}

@@ -38,6 +38,8 @@ export type Correction = {
   better: string;
   why: string;
   category: ErrorCategory;
+  /** The grammar rule this mistake breaks (an id from content/norsk/rules.json), or "none". */
+  rule_id?: string;
 };
 
 /** One tutor turn, as the API route returns it. */

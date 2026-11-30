@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "rules": [
+  {
+   "id": "pron-subj-obj",
+   "tier": 1,
+   "order": 1,
+   "title": "Jeg or meg? Subject vs object pronouns",
+   "en": "Subject vs object pronoun",
+   "decide": "Doing the action → jeg, du, han, hun, vi, de. Receiving it, or after a preposition → meg, deg, ham, henne, oss, dem.",
+   "start": "after_prep",
+   "nodes": {
+    "after_prep": {
+     "q": "Does the pronoun come right after a preposition (med, til, på, for, om, hos, av, ved siden av…)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:object-prep"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "doing"
+      }
+     ]
+    },
+    "doing": {
+     "q": "Is it the subject: who or what the verb is about (doing it, or just being something)?",
+     "branches": [
+      {
+       "label": "Yes, it's the subject",
+       "value": "yes",
+       "to": "leaf:subject"
+      },
+      {
+       "label": "No, it's receiving the action",
+       "value": "no",
+       "to": "leaf:object"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "subject": {
+     "label": "Subject form: jeg, du, han, hun, vi, dere, de",
+     "example": "Jeg ringer henne."
+    },
+    "object-prep": {
+     "label": "After a preposition, always the object form: meg, deg, ham (han is also allowed), henne, oss, dere, dem",
+     "example": "Hun kommer med oss."
+    },
+    "object": {
+     "label": "Receiving the action → object form: meg, deg, ham (han is also allowed), henne, oss, dere, dem",
+     "example": "Kan du hjelpe meg?"
+    }
+   }
+  },
+  {
+   "id": "v2",
+   "tier": 1,
+   "order": 2,
+   "title": "Verb in slot 2",
+   "en": "V2 word order",
+   "decide": "In a main clause, the verb is always the second element. If something other than the subject comes first, the subject moves behind the verb: I dag går jeg, not I dag jeg går.",
+   "start": "link",
+   "nodes": {
+    "link": {
+     "q": "Does the clause start with og, men, eller, or for meaning 'because'?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "slot1_after_link"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "slot1"
+      }
+     ],
+     "note": "These linking words sit outside the slots. Skip them and count from the next word. Så meaning 'so' works the same way: Det regnet, så vi ble hjemme."
+    },
+    "slot1": {
+     "q": "What fills slot 1?",
+     "branches": [
+      {
+       "label": "The subject (jeg, mormor, vi…)",
+       "value": "subject",
+       "to": "leaf:sv"
+      },
+      {
+       "label": "Something else: a time, place, object, question word or a whole clause",
+       "value": "other",
+       "to": "leaf:vs"
+      }
+     ],
+     "note": "One exception: after kanskje both orders are fine: Kanskje kommer han / Kanskje han kommer."
+    },
+    "slot1_after_link": {
+     "q": "After the linking word, what fills slot 1?",
+     "branches": [
+      {
+       "label": "The subject",
+       "value": "subject",
+       "to": "leaf:link-sv"
+      },
+      {
+       "label": "Something else (så, da, nå, a time…)",
+       "value": "other",
+       "to": "leaf:link-vs"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "sv": {
+     "label": "Subject in slot 1, verb in slot 2",
+     "example": "Jeg går på jobb i dag."
+    },
+    "vs": {
+     "label": "Something else in slot 1 → verb in slot 2, subject right after it",
+     "example": "I dag går jeg på jobb."
+    },
+    "link-sv": {
+     "label": "Linking word, then subject, then verb",
+     "example": "…, men jeg er glad."
+    },
+    "link-vs": {
+     "label": "Linking word, then slot 1, then the verb, then the subject",
+     "example": "…, og så gikk vi hjem."
+    }
+   }
+  },
+  {
+   "id": "ikke",
+   "tier": 1,
+   "order": 3,
+   "title": "Where ikke goes",
+   "en": "ikke placement",
+   "decide": "Main clause → ikke after the verb (Jeg kommer ikke). Sub-clause → ikke before the verb (…fordi jeg ikke kommer).",
+   "start": "clause",
+   "nodes": {
+    "clause": {
+     "q": "Is it a sub-clause: introduced by at, som, hvis or fordi, or by om/når/da/hvorfor in the middle of a sentence (not as a question word, not 'om kvelden', not da = then)?",
+     "branches": [
+      {
+       "label": "No, a main clause",
+       "value": "main",
+       "to": "slot1"
+      },
+      {
+       "label": "Yes, a sub-clause",
+       "value": "sub",
+       "to": "leaf:sub"
+      }
+     ]
+    },
+    "slot1": {
+     "q": "What's in slot 1: the subject, or something else?",
+     "branches": [
+      {
+       "label": "The subject",
+       "value": "subject",
+       "to": "leaf:main-sv"
+      },
+      {
+       "label": "Something else",
+       "value": "other",
+       "to": "leaf:main-vs"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "sub": {
+     "label": "Sub-clause: ikke goes before the verb",
+     "example": "Jeg vet at han ikke kommer."
+    },
+    "main-sv": {
+     "label": "Main clause: ikke right after the first verb (the one that shows the tense): Jeg har ikke spist",
+     "example": "Jeg kommer ikke i dag."
+    },
+    "main-vs": {
+     "label": "Main clause with something else first: verb, subject, then ikke",
+     "example": "I dag kommer jeg ikke."
+    }
+   }
+  },
+  {
+   "id": "adj-agree",
+   "tier": 1,
+   "order": 4,
+   "title": "Adjective endings: ny, nytt or nye?",
+   "en": "Adjective agreement",
+   "decide": "In front of a 'the'-noun → always -e. Otherwise match the noun: en/ei → no ending, et → -t, plural → -e.",
+   "start": "front_def",
+   "nodes": {
+    "front_def": {
+     "q": "Is the adjective in front of a 'the'-noun (den/det/de…, min/din…, denne/dette…)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:def-e"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "plural"
+      }
+     ],
+     "note": "After er or blir it's never in front of the noun, so the answer is no: Bilen er ny."
+    },
+    "plural": {
+     "q": "Is the noun plural?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:pl-e"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "gender"
+      }
+     ]
+    },
+    "gender": {
+     "q": "Is the noun an en/ei-word or an et-word?",
+     "branches": [
+      {
+       "label": "en / ei",
+       "value": "en",
+       "to": "leaf:en-bare"
+      },
+      {
+       "label": "et",
+       "value": "et",
+       "to": "leaf:et-t"
+      }
+     ],
+     "note": "Some adjectives never take -t: ones ending in -ig, -isk or -t, and glad, fremmed (et glad barn, et svart hus). Some have their own forms: liten/lite/små, annen/annet."
+    }
+   },
+   "leaves": {
+    "def-e": {
+     "label": "In front of a 'the'-noun → always -e",
+     "example": "den nye bilen, min nye jakke"
+    },
+    "pl-e": {
+     "label": "Plural → -e",
+     "example": "to nye biler · Bilene er nye."
+    },
+    "en-bare": {
+     "label": "en/ei-word → no ending",
+     "example": "en ny bil · Bilen er ny."
+    },
+    "et-t": {
+     "label": "et-word → add -t",
+     "example": "et nytt hus · Huset er nytt."
+    }
+   }
+  },
+  {
+   "id": "double-def",
+   "tier": 1,
+   "order": 5,
+   "title": "Double definiteness: den nye bilen",
+   "en": "Adjective + 'the'",
+   "decide": "Adjective + 'the' → put den/det/de in front, and keep the 'the' ending on the noun: den nye bilen.",
+   "start": "adjective",
+   "nodes": {
+    "adjective": {
+     "q": "Is there an adjective in front of the noun?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "definite"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "leaf:plain"
+      }
+     ]
+    },
+    "definite": {
+     "q": "Does it mean 'the …'?",
+     "branches": [
+      {
+       "label": "Yes, 'the'",
+       "value": "yes",
+       "to": "gender"
+      },
+      {
+       "label": "No, 'a' or no article",
+       "value": "no",
+       "to": "leaf:indef"
+      }
+     ]
+    },
+    "gender": {
+     "q": "Which word goes in front? Is the noun an en/ei-word, an et-word, or plural?",
+     "branches": [
+      {
+       "label": "en / ei → den",
+       "value": "en",
+       "to": "leaf:den"
+      },
+      {
+       "label": "et → det",
+       "value": "et",
+       "to": "leaf:det"
+      },
+      {
+       "label": "plural → de",
+       "value": "pl",
+       "to": "leaf:de"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "plain": {
+     "label": "No adjective → just the ending",
+     "example": "bilen, huset, husene"
+    },
+    "indef": {
+     "label": "No 'the' → en/ei/et + adjective + plain noun",
+     "example": "et stort hus"
+    },
+    "den": {
+     "label": "den + adjective with -e + noun with its 'the' ending",
+     "example": "den nye bilen"
+    },
+    "det": {
+     "label": "det + adjective with -e + noun with its 'the' ending",
+     "example": "det store huset"
+    },
+    "de": {
+     "label": "de + adjective with -e + noun with its 'the' ending",
+     "example": "de gamle husene"
+    }
+   }
+  },
+  {
+   "id": "adj-vs-adv",
+   "tier": 1,
+   "order": 6,
+   "title": "god or godt? Adjective vs adverb",
+   "en": "Adjective vs adverb",
+   "decide": "er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).",
+   "start": "er_blir",
+   "nodes": {
+    "er_blir": {
+     "q": "Is the verb er or blir (var, ble, har vært), or a linking verb like se ut, virke, føle seg?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "noun"
+      },
+      {
+       "label": "No, another verb",
+       "value": "no",
+       "to": "how"
+      }
+     ],
+     "note": "Linking verbs describe the noun, like er: Hun ser glad ut. Han virker sliten."
+    },
+    "noun": {
+     "q": "Then match the noun. Is it an en/ei-word, an et-word, or plural?",
+     "branches": [
+      {
+       "label": "en / ei",
+       "value": "en",
+       "to": "leaf:en"
+      },
+      {
+       "label": "et",
+       "value": "et",
+       "to": "leaf:et"
+      },
+      {
+       "label": "plural",
+       "value": "pl",
+       "to": "leaf:pl"
+      }
+     ]
+    },
+    "how": {
+     "q": "Does the word describe how the action happens (how it tastes, sounds, goes)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:adv"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "leaf:other"
+      }
+     ],
+     "note": "Ha det bra / fint / godt is a fixed expression that works the same way: Vi har det fint."
+    }
+   },
+   "leaves": {
+    "en": {
+     "label": "er/blir + en/ei-word → no ending",
+     "example": "Kaffen er god."
+    },
+    "et": {
+     "label": "er/blir + et-word → -t",
+     "example": "Ølet er godt."
+    },
+    "pl": {
+     "label": "er/blir + plural → -e",
+     "example": "Kakene er gode."
+    },
+    "adv": {
+     "label": "Another verb, describing how → -t form (an adverb)",
+     "example": "Kaffen smaker godt."
+    },
+    "other": {
+     "label": "It describes a noun directly: use the adjective endings",
+     "example": "en god kaffe"
+    }
+   }
+  }
+ ]
+}

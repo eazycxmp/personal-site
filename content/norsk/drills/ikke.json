@@ -1,0 +1,517 @@
+[
+ {
+  "id": "ikke-001",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right in writing?",
+  "en": "I know he isn't coming.",
+  "options": [
+   "Jeg vet at han ikke kommer.",
+   "Jeg vet at han kommer ikke."
+  ],
+  "answer": "Jeg vet at han ikke kommer.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Jeg vet at han kommer ikke.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  },
+  "wrong_notes": {
+   "Jeg vet at han kommer ikke.": "You'll hear this order in speech after 'si at' / 'vite at', but standard written order puts ikke before the verb."
+  }
+ },
+ {
+  "id": "ikke-002",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I'm not coming today.",
+  "options": [
+   "Jeg kommer ikke i dag.",
+   "Jeg ikke kommer i dag."
+  ],
+  "answer": "Jeg kommer ikke i dag.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Jeg ikke kommer i dag.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-003",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Today I'm not coming.",
+  "options": [
+   "I dag kommer jeg ikke.",
+   "I dag ikke kommer jeg."
+  ],
+  "answer": "I dag kommer jeg ikke.",
+  "tree_path": [
+   "clause:main",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "I dag ikke kommer jeg.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-004",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right in writing?",
+  "en": "He said he wasn't hungry.",
+  "options": [
+   "Han sa at han ikke var sulten.",
+   "Han sa at han var ikke sulten."
+  ],
+  "answer": "Han sa at han ikke var sulten.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Han sa at han var ikke sulten.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  },
+  "wrong_notes": {
+   "Han sa at han var ikke sulten.": "You'll hear this order in speech after 'si at' / 'vite at', but standard written order puts ikke before the verb."
+  }
+ },
+ {
+  "id": "ikke-005",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "If you don't want to, that's fine.",
+  "options": [
+   "Hvis du ikke vil, er det greit.",
+   "Hvis du vil ikke, er det greit."
+  ],
+  "answer": "Hvis du ikke vil, er det greit.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Hvis du vil ikke, er det greit.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-006",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I haven't eaten.",
+  "options": [
+   "Jeg har ikke spist.",
+   "Jeg ikke har spist."
+  ],
+  "answer": "Jeg har ikke spist.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Jeg ikke har spist.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-007",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "It's a movie I haven't seen.",
+  "options": [
+   "Det er en film som jeg ikke har sett.",
+   "Det er en film som jeg har ikke sett."
+  ],
+  "answer": "Det er en film som jeg ikke har sett.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Det er en film som jeg har ikke sett.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-008",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "When I don't sleep, I get grumpy.",
+  "options": [
+   "Når jeg ikke sover, blir jeg sur.",
+   "Når jeg sover ikke, blir jeg sur."
+  ],
+  "answer": "Når jeg ikke sover, blir jeg sur.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Når jeg sover ikke, blir jeg sur.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-009",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "She doesn't eat meat.",
+  "options": [
+   "Hun spiser ikke kjøtt.",
+   "Hun ikke spiser kjøtt."
+  ],
+  "answer": "Hun spiser ikke kjøtt.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Hun ikke spiser kjøtt.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-010",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "In the evening I don't work.",
+  "options": [
+   "Om kvelden jobber jeg ikke.",
+   "Om kvelden ikke jobber jeg."
+  ],
+  "answer": "Om kvelden jobber jeg ikke.",
+  "tree_path": [
+   "clause:main",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Om kvelden ikke jobber jeg.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-011",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I wonder if he doesn't like me.",
+  "options": [
+   "Jeg lurer på om han ikke liker meg.",
+   "Jeg lurer på om han liker ikke meg."
+  ],
+  "answer": "Jeg lurer på om han ikke liker meg.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Jeg lurer på om han liker ikke meg.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-012",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right in writing?",
+  "en": "I hope it doesn't rain.",
+  "options": [
+   "Jeg håper at det ikke regner.",
+   "Jeg håper at det regner ikke."
+  ],
+  "answer": "Jeg håper at det ikke regner.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Jeg håper at det regner ikke.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  },
+  "wrong_notes": {
+   "Jeg håper at det regner ikke.": "You'll hear this order in speech after 'si at' / 'vite at', but standard written order puts ikke before the verb."
+  }
+ },
+ {
+  "id": "ikke-013",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "We can't come.",
+  "options": [
+   "Vi kan ikke komme.",
+   "Vi ikke kan komme."
+  ],
+  "answer": "Vi kan ikke komme.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Vi ikke kan komme.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-014",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "That's why I didn't come.",
+  "options": [
+   "Derfor kom jeg ikke.",
+   "Derfor ikke kom jeg."
+  ],
+  "answer": "Derfor kom jeg ikke.",
+  "tree_path": [
+   "clause:main",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Derfor ikke kom jeg.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-015",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I don't understand why she didn't call.",
+  "options": [
+   "Jeg forstår ikke hvorfor hun ikke ringte.",
+   "Jeg forstår ikke hvorfor hun ringte ikke."
+  ],
+  "answer": "Jeg forstår ikke hvorfor hun ikke ringte.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Jeg forstår ikke hvorfor hun ringte ikke.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-016",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "When we couldn't find the way, we called grandma.",
+  "options": [
+   "Da vi ikke fant veien, ringte vi mormor.",
+   "Da vi fant ikke veien, ringte vi mormor."
+  ],
+  "answer": "Da vi ikke fant veien, ringte vi mormor.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Da vi fant ikke veien, ringte vi mormor.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-017",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Grandma doesn't like coffee.",
+  "options": [
+   "Mormor liker ikke kaffe.",
+   "Mormor ikke liker kaffe."
+  ],
+  "answer": "Mormor liker ikke kaffe.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Mormor ikke liker kaffe.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-018",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Yesterday I wasn't home.",
+  "options": [
+   "I går var jeg ikke hjemme.",
+   "I går ikke var jeg hjemme."
+  ],
+  "answer": "I går var jeg ikke hjemme.",
+  "tree_path": [
+   "clause:main",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "I går ikke var jeg hjemme.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-019",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "It's a shame you can't come.",
+  "options": [
+   "Det er synd at du ikke kan komme.",
+   "Det er synd at du kan ikke komme."
+  ],
+  "answer": "Det er synd at du ikke kan komme.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Det er synd at du kan ikke komme.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-020",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "I'm not working tomorrow.",
+  "options": [
+   "Jeg skal ikke jobbe i morgen.",
+   "Jeg ikke skal jobbe i morgen."
+  ],
+  "answer": "Jeg skal ikke jobbe i morgen.",
+  "tree_path": [
+   "clause:main",
+   "slot1:subject"
+  ],
+  "wrong_paths": {
+   "Jeg ikke skal jobbe i morgen.": [
+    "clause:sub"
+   ]
+  }
+ },
+ {
+  "id": "ikke-021",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "He asked if I wasn't tired.",
+  "options": [
+   "Han spurte om jeg ikke var trøtt.",
+   "Han spurte om jeg var ikke trøtt."
+  ],
+  "answer": "Han spurte om jeg ikke var trøtt.",
+  "tree_path": [
+   "clause:sub"
+  ],
+  "wrong_paths": {
+   "Han spurte om jeg var ikke trøtt.": [
+    "clause:main",
+    "slot1:subject"
+   ]
+  }
+ },
+ {
+  "id": "ikke-022",
+  "rule_ids": [
+   "ikke"
+  ],
+  "tier": 1,
+  "prompt": "Which is right?",
+  "en": "Now we don't live in Oslo anymore.",
+  "options": [
+   "Nå bor vi ikke i Oslo lenger.",
+   "Nå ikke bor vi i Oslo lenger."
+  ],
+  "answer": "Nå bor vi ikke i Oslo lenger.",
+  "tree_path": [
+   "clause:main",
+   "slot1:other"
+  ],
+  "wrong_paths": {
+   "Nå ikke bor vi i Oslo lenger.": [
+    "clause:sub"
+   ]
+  }
+ }
+]

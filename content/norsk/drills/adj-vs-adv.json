@@ -1,0 +1,794 @@
+[
+ {
+  "id": "adj-vs-adv-001",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Kaffen er ___.",
+  "en": "The coffee is good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "god",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:en"
+  ],
+  "wrong_paths": {
+   "godt": [
+    "er_blir:yes",
+    "noun:et"
+   ],
+   "gode": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "kaffe is an en-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-002",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Ølet er ___.",
+  "en": "The beer is good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "gode": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "øl is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-003",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Kakene er ___.",
+  "en": "The cakes are good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "gode",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:pl"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "godt": [
+    "er_blir:yes",
+    "noun:et"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "kakene is plural"
+  }
+ },
+ {
+  "id": "adj-vs-adv-004",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Kaffen smaker ___.",
+  "en": "The coffee tastes good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "smaker isn't er or blir"
+  },
+  "wrong_notes": {
+   "gode": "There's no plural noun here, and smaker isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-005",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Suppa smaker ___.",
+  "en": "The soup tastes good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "smaker isn't er or blir"
+  },
+  "wrong_notes": {
+   "gode": "There's no plural noun here, and smaker isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-006",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Hun synger ___.",
+  "en": "She sings nicely.",
+  "options": [
+   "fin",
+   "fint",
+   "fine"
+  ],
+  "answer": "fint",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "fin": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "synger isn't er or blir"
+  },
+  "wrong_notes": {
+   "fine": "There's no plural noun here, and synger isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-007",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Han snakker norsk ___.",
+  "en": "He speaks Norwegian well.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "snakker isn't er or blir"
+  },
+  "wrong_notes": {
+   "gode": "There's no plural noun here, and snakker isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-008",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Maten lukter ___.",
+  "en": "The food smells good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "god": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "lukter isn't er or blir"
+  },
+  "wrong_notes": {
+   "gode": "There's no plural noun here, and lukter isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-009",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Vi sov ___ i natt.",
+  "en": "We slept well last night.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "gode": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "sov isn't er or blir"
+  },
+  "wrong_notes": {
+   "god": "The subject is plural, and anyway sov isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-010",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Filmen ble ___.",
+  "en": "The movie ran long.",
+  "options": [
+   "lang",
+   "langt",
+   "lange"
+  ],
+  "answer": "lang",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:en"
+  ],
+  "wrong_paths": {
+   "langt": [
+    "er_blir:yes",
+    "noun:et"
+   ],
+   "lange": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is ble (blir)",
+   "noun": "film is an en-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-011",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Dagene blir ___ om sommeren.",
+  "en": "The days get long in summer.",
+  "options": [
+   "lang",
+   "langt",
+   "lange"
+  ],
+  "answer": "lange",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:pl"
+  ],
+  "wrong_paths": {
+   "lang": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "langt": [
+    "er_blir:yes",
+    "noun:et"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is blir",
+   "noun": "dagene is plural"
+  }
+ },
+ {
+  "id": "adj-vs-adv-012",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Han løper ___.",
+  "en": "He runs fast.",
+  "options": [
+   "rask",
+   "raskt",
+   "raske"
+  ],
+  "answer": "raskt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "rask": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "løper isn't er or blir"
+  },
+  "wrong_notes": {
+   "raske": "There's no plural noun here, and løper isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-013",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Været er ___ i dag.",
+  "en": "The weather is nice today.",
+  "options": [
+   "fin",
+   "fint",
+   "fine"
+  ],
+  "answer": "fint",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "fin": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "fine": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "vær is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-014",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Vannet var ___.",
+  "en": "The water was cold.",
+  "options": [
+   "kald",
+   "kaldt",
+   "kalde"
+  ],
+  "answer": "kaldt",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "kald": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "kalde": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is var (er)",
+   "noun": "vann is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-015",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Hun svarte ___.",
+  "en": "She answered quickly.",
+  "options": [
+   "rask",
+   "raskt",
+   "raske"
+  ],
+  "answer": "raskt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "rask": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "svarte isn't er or blir"
+  },
+  "wrong_notes": {
+   "raske": "There's no plural noun here, and svarte isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-016",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Jakka er ___.",
+  "en": "The jacket is warm.",
+  "options": [
+   "varm",
+   "varmt",
+   "varme"
+  ],
+  "answer": "varm",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:en"
+  ],
+  "wrong_paths": {
+   "varmt": [
+    "er_blir:yes",
+    "noun:et"
+   ],
+   "varme": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "jakke is an ei-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-017",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Hun snakker ___.",
+  "en": "She talks loudly.",
+  "options": [
+   "høy",
+   "høyt",
+   "høye"
+  ],
+  "answer": "høyt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "høy": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "snakker isn't er or blir"
+  },
+  "wrong_notes": {
+   "høye": "There's no plural noun here, and snakker isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-018",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Huset ble ___.",
+  "en": "The house turned out big.",
+  "options": [
+   "stor",
+   "stort",
+   "store"
+  ],
+  "answer": "stort",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "stor": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "store": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is ble (blir)",
+   "noun": "hus is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-019",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Han synger ___.",
+  "en": "He sings beautifully.",
+  "options": [
+   "pen",
+   "pent",
+   "pene"
+  ],
+  "answer": "pent",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "pen": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "synger isn't er or blir"
+  },
+  "wrong_notes": {
+   "pene": "There's no plural noun here, and synger isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-020",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Kaffen var ___.",
+  "en": "The coffee was strong.",
+  "options": [
+   "sterk",
+   "sterkt",
+   "sterke"
+  ],
+  "answer": "sterk",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:en"
+  ],
+  "wrong_paths": {
+   "sterkt": [
+    "er_blir:yes",
+    "noun:et"
+   ],
+   "sterke": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is var (er)",
+   "noun": "kaffe is an en-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-021",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Vi har det ___.",
+  "en": "We're having a good time.",
+  "options": [
+   "fin",
+   "fint",
+   "fine"
+  ],
+  "answer": "fint",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "fine": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "har isn't er or blir"
+  },
+  "wrong_notes": {
+   "fin": "The subject is plural, and anyway har isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-022",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Det smakte ___!",
+  "en": "That tasted good!",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "notes": {
+   "er_blir": "smakte isn't er or blir"
+  },
+  "wrong_notes": {
+   "god": "smakte isn't er or blir, so the word describes how it happens → -t.",
+   "gode": "smakte isn't er or blir, so the word describes how it happens → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-023",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Vi bor ___.",
+  "en": "We live somewhere nice.",
+  "options": [
+   "fin",
+   "fint",
+   "fine"
+  ],
+  "answer": "fint",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "fine": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "bor isn't er or blir"
+  },
+  "wrong_notes": {
+   "fin": "The subject is plural, and anyway bor isn't er or blir → -t."
+  }
+ },
+ {
+  "id": "adj-vs-adv-024",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Brødet er ___.",
+  "en": "The bread is fresh.",
+  "options": [
+   "fersk",
+   "ferskt",
+   "ferske"
+  ],
+  "answer": "ferskt",
+  "tree_path": [
+   "er_blir:yes",
+   "noun:et"
+  ],
+  "wrong_paths": {
+   "fersk": [
+    "er_blir:yes",
+    "noun:en"
+   ],
+   "ferske": [
+    "er_blir:yes",
+    "noun:pl"
+   ]
+  },
+  "notes": {
+   "er_blir": "the verb is er",
+   "noun": "brød is an et-word"
+  }
+ },
+ {
+  "id": "adj-vs-adv-025",
+  "rule_ids": [
+   "adj-vs-adv"
+  ],
+  "tier": 1,
+  "prompt": "Kaffen smaker ___.",
+  "en": "The coffee tastes strong.",
+  "options": [
+   "sterk",
+   "sterkt",
+   "sterke"
+  ],
+  "answer": "sterkt",
+  "tree_path": [
+   "er_blir:no",
+   "how:yes"
+  ],
+  "wrong_paths": {
+   "sterk": [
+    "er_blir:yes",
+    "noun:en"
+   ]
+  },
+  "notes": {
+   "er_blir": "smaker isn't er or blir"
+  },
+  "wrong_notes": {
+   "sterke": "There's no plural noun here, and smaker isn't er or blir → -t."
+  }
+ }
+]

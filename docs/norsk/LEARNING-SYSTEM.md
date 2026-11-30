@@ -1,0 +1,237 @@
+# Norsk: how the learning system is built
+
+This document describes the Norwegian tutor at `/play/norsk`, so that a reviewer (a person or an LLM) can judge **what** the learner is being taught and **how**, and suggest improvements. Everything below describes the code as it is; the inventory in section 7 is generated from the content files, not written by hand.
+
+## 1. The learner and the goal
+
+- An American adult with Norwegian family. Speaks basic, English-influenced ("American") Norwegian.
+- Self-reported weak spots: building sentences and grammar (word order, *ikke*, adjective endings, *de/det/dette*, *-en/-et* endings, prepositions, *tenker/synes/tror*, *vil/skal/blir*), more complex vocabulary, and anything beyond basic conversation.
+- Goals, in order: (1) hold real conversations with family about everyday things (weather, TV, daily life, the people in their life), then complex and slangy conversation; (2) business Norwegian; (3) pass the Bergen test (*Bergenstesten*) at a high level; (4) eventually, academic and legal Norwegian writing (Norwegian law school).
+- Uses the app on a laptop (large screen) and a phone; practises in short sessions.
+
+## 2. The parts of the app
+
+| Tab | What it does | Main files |
+|---|---|---|
+| **Regler · Rules** (opens first) | Grammar as decision trees. Six Tier 1 rules, each a short set of yes/no questions, a guided walk through an example, and 20–30 drills. A wrong pick shows the exact step in the tree where the learner went off. Mastery tracked per rule; the next rule opens at 85% across two different days. | `content/norsk/rules.json`, `content/norsk/drills/*.json`, `components/norsk/rules.ts`, `components/norsk/rule-gym.tsx` |
+| **Kurs · Course** | 9 stages of units and lessons (grammar → conjugations → sentence structure → sayings → conversation → complex conversation & slang → business → Northern Norwegian → Bergen test). Each unit has a "read first" primer (grammar notes + word list); each lesson opens with a briefing (2–3+ points and examples) before the exercises. | `components/norsk/content.ts`, `components/norsk/engine.ts`, `components/norsk-tutor.tsx` |
+| **Verb · Verbs** | Every verb written out by conjugation group (‑et, ‑te, ‑de, ‑dde, two sets of irregulars, modals), the rule for each group, a forms drill, and a "goes with" section: the nouns each verb usually takes and phrases you hear. | `components/norsk/verbs.ts`, `components/norsk/verb-gym.tsx` |
+| **Repetisjon · Review** | Spaced repetition of every phrase card the learner has met in the course. | `engine.ts` (Leitner boxes) |
+| **Samtale · Talk** | Conversation with an AI tutor in role-play scenarios (family dinner, weather, TV, a cousin, work, Bergen test oral and essay practice, Northern Norwegian…). Corrects mistakes each turn and tags each correction with a grammar rule, which feeds the Rules review. Behind a passcode. | `components/norsk/tutor-chat.tsx`, `components/norsk/tutor-shared.ts`, `app/api/norsk/tutor/route.ts` |
+| **Parlør · Phrasebook** | Searchable list of every phrase, with a slang filter. | `norsk-tutor.tsx` |
+
+Audio is the browser's built-in text-to-speech (Norwegian voice when the device has one) and the browser's speech recognition (Chrome) for speaking exercises.
+
+## 3. Content as data
+
+### Grammar rules (`content/norsk/rules.json`)
+
+Each rule is a tree. Nodes ask a question; branches lead to another node or to a leaf (the form to use).
+
+```json
+{
+  "id": "adj-vs-adv", "tier": 1, "order": 6,
+  "title": "god or godt? Adjective vs adverb",
+  "decide": "er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).",
+  "start": "er_blir",
+  "nodes": {
+    "er_blir": { "q": "Is the verb er or blir (var, ble, har vært), or a linking verb like se ut, virke, føle seg?",
+                 "branches": [ { "label": "Yes", "value": "yes", "to": "noun" },
+                               { "label": "No, another verb", "value": "no", "to": "how" } ] },
+    "how":     { "q": "Does the word describe how the action happens (how it tastes, sounds, goes)?",
+                 "branches": [ { "label": "Yes", "value": "yes", "to": "leaf:adv" }, … ] }
+  },
+  "leaves": { "adv": { "label": "Another verb, describing how → -t form (an adverb)", "example": "Kaffen smaker godt." } }
+}
+```
+
+### Drills (`content/norsk/drills/<rule-id>.json`)
+
+Every drill is tagged with the rule(s) it tests and stores the path to the right answer, plus the path each wrong option implies:
+
+```json
+{
+  "id": "adj-vs-adv-004", "rule_ids": ["adj-vs-adv"], "tier": 1,
+  "prompt": "Kaffen smaker ___.", "en": "The coffee tastes good.",
+  "options": ["god", "godt", "gode"], "answer": "godt",
+  "tree_path": ["er_blir:no", "how:yes"],
+  "wrong_paths": { "god": ["er_blir:yes", "noun:en"] },
+  "wrong_notes": { "gode": "There's no plural noun here, and smaker isn't er or blir → -t." },
+  "notes": { "er_blir": "smaker isn't er or blir" }
+}
+```
+
+Comparing `tree_path` with the wrong option's path gives the first step that differs. That step is highlighted in the walk-back ("✗ You went: Yes. ✓ No, another verb (smaker isn't er or blir)"). A validator (`validate()` in `rules.ts`) checks that every path is a real walk through its tree, every wrong option is explained, and every answer is one of the options. Drills can be generated in bulk without touching app logic, as long as they pass the validator.
+
+### Course content (`components/norsk/content.ts`)
+
+TypeScript data: `Unit { id, stage, title, en, blurb, requires?, primer?, lessons }`, `Lesson { id, title, en, tip, cards }`, `Card { no, en, alt?, note?, level?, std?, map?, cue?, cueEn? }`.
+- `alt`: other accepted answers (e.g. *-a* vs *-en* forms).
+- `cue`/`cueEn`: what the other person says. These are dialogue cards, practised as replies.
+- `map`: a sentence structure, e.g. `[X:I dag] [V:går] [S:jeg] [R:på jobb]`. It's drawn as coloured slots with V2 numbering.
+- `level`: slang/register.
+- `std`: the Bokmål version of a dialect line.
+- `requires`: units that must be finished first (Northern Norwegian is locked until the basics are done).
+
+### Verbs (`components/norsk/verbs.ts`)
+
+`Verb { inf, pres, past, perf, en, alt?, with: {no, en}[], heard: {no, en}[], state?, frames? }`. Tests check that each verb's forms follow the rule its group teaches (e.g. every ‑te verb has past = stem + ‑te and perfect = stem + ‑t) and compare the irregulars with a standard verb list.
+
+## 4. How practice works
+
+**Course lessons** (`lessonSteps` in `engine.ts`):
+- Cards are introduced in groups of three. Each new card is shown with its translation, a note, a picture strip (every word with an icon, meaning and job: who / doing / what / where / when) and, where present, its sentence map.
+- A lesson asks **at most 25 questions**. Every card is produced once (type it, or build it from tiles), and dialogue cards are answered as replies. The rest of the budget goes to recognition (pick the Norwegian), listening, and, when speaking is on, a spoken check on about a third of the cards first.
+- A missed question comes back once at the end.
+
+**Speaking:**
+- Takes keep listening through pauses and end 2.5 s after the learner stops, or when they tap Done.
+- Grading is fuzzy (`spokenScore`) and accepts every listed alternative. Right words in the wrong order are flagged with a word-order hint.
+
+**Review (phrases):**
+- Leitner boxes with intervals of 0, 1, 3, 7, 16, 35 and 90 days. Right moves a card up a box; wrong sends it back to the start.
+- Sessions take 12 due cards, with at most 25 questions.
+
+**Rules** (`rules.ts`):
+- Drill sessions are 25 drills from one rule, or a mixed review across due rules (rules flagged by the tutor first, then the weakest).
+- Per rule, the app stores:
+  - the last 30 answers;
+  - the days on which a session scored ≥ 85%;
+  - a review box (intervals of 0, 1, 3, 7, 16 and 35 days, moving up at most once a day; below 70% drops a box);
+  - misses reported by the tutor.
+- *Mastered* means at least 20 answers, ≥ 85% of the recent ones right, and passing sessions on two different days. Mastering a rule opens the next.
+- A tutor correction tagged with a rule counts as a miss and makes that rule due immediately.
+
+**Verbs:**
+- A forms drill gives every verb a gap sentence, where *i dag / i går / har / skal* (or *nå / før / lenge* for state verbs) signals the form, and a typed past. The rest of the 25 questions are typed perfect and present forms.
+- A phrases drill asks the learner to type the verb + noun phrases, and to pick the meaning of things people say.
+
+**Talk:**
+- Each turn returns structured JSON: the reply and its translation, at most 2 corrections (6 in essay mode) with `category` and `rule_id`, and a suggestion only when the learner is stuck.
+- The system prompt tells the tutor the learner's stage and weak spots, to recast mistakes naturally, to push past yes/no answers, and to put word order and *ikke* first.
+
+All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`, `norsk:verbs`). Nothing is synced between devices.
+
+## 5. How correctness is checked
+
+- **Engine tests** (Node), millions of generated checks: lesson budgets, SRS invariants, spoken grading, word-order slips, sentence-map parsing. Plus the verb tests (forms match group rules) and the rule tests (content validator, tree divergence on hand-checked examples, mastery and unlock invariants over 3,000 random histories).
+- **Browser tests** (Playwright against the dev server) for:
+  - every flow: lessons with deliberate mistakes, the review schedule, speaking with a simulated recognizer, locked units, primers;
+  - the tutor, against a fake API;
+  - the verb drills and the rule drills, including the walk-back step;
+  - tutor corrections → rule review;
+  - every screen fitting a 375 px phone.
+- **Norwegian content** has been reviewed by independent AI reviewers prompted as native Bokmål speakers and teachers, and their corrections were applied. **No human native speaker has reviewed it yet.**
+
+## 6. Known gaps and open questions
+
+1. **Course cards are not tagged with rules yet.** Only rule drills and tutor corrections carry `rule_ids`, so a mistake in a course lesson doesn't yet count toward a rule's mastery.
+2. **Rule drills are recognition only** (pick among options). There is no typed or spoken production per rule yet.
+3. **Only Tier 1 (six rules) is built as decision trees.** Candidates for more trees:
+   - *en/ei/et* gender;
+   - *de/det/dette*, *den/det*;
+   - *min bil* / *bilen min*;
+   - *sin/hans*;
+   - *på/i/til* prepositions;
+   - *vil/skal/blir*;
+   - *tenker/synes/tror*;
+   - *-et/-te* past tense;
+   - *at* clauses.
+   Most of these exist as course lessons, not as trees.
+4. **Tiers 2–4 from the plan are partly there.** Conversation topics, slang, business, Northern Norwegian and the Bergen test exist as course stages and tutor scenarios. Not built yet:
+   - scripted scenes that route mistakes back to rules;
+   - modal particles (*jo, da, vel, altså*) as a unit;
+   - reduced speech;
+   - dialect audio;
+   - texting register;
+   - timed mock tests;
+   - presentation practice with follow-up questions.
+5. **Audio is device text-to-speech.** There's no real-speaker audio, no pitch accent work, and dialects are text only.
+6. **Progress lives in one browser,** so laptop and phone don't share it.
+7. **Mastery gating is strict** (two separate days per rule). It may be too slow for rules the learner already knows; there is no test-out.
+
+## 7. Inventory (generated from the content)
+
+Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73 with a sentence map); 66 verbs in 7 groups; 6 grammar rules with 148 drills; 13 tutor scenarios.
+
+**Stage 1 · Grammar**
+
+- 🧱 **Grunnmuren** (The foundations): Who's who: I, you, we, they (16); Nouns: a, the & plurals (9); When nouns take 'the' (-en) (10); Adjectives that agree (10); It, they, this, that (11); When a sentence needs 'det' (11); When does a word end in -et? (10)
+- 🔤 **En, ei, et, ett** (A, an & one: the four little words): En-words (masculine) (8); Ei-words (feminine) (8); Et-words (neuter) (8); Ett: the number one (8); Den vs det (10); This, that, these, those (12); Små vs liten (11); Gender through the whole sentence (10); En or et? Good bets (11)
+**Stage 2 · Conjugations**
+
+- 🔁 **Verbbøying** (Verb conjugations): Pronouns & verbs (11); Present tense & commands (9); Regular verbs: four groups (9); Irregular verbs (11); Talking about the past (9); Talking about the future (8); Vil vs skal vs blir (11); Can, want, shall, must (9)
+**Stage 3 · Sentence structure**
+
+- 🏗️ **Setningsbygging** (Building sentences): Sentence ladder 1: simple sentences (9); The verb comes second (9); Where 'not' goes (7); Little place & time words (13); My, your & 'sin' (9); My car: min bil or bilen min? (11); Linking ideas (10)
+- ❓ **Å stille spørsmål** (Asking questions): Asking questions (10); Asking family (8); Asking at work (8); Questions inside sentences (7); Asking out and about (8); Tag questions (6)
+**Stage 4 · Sayings**
+
+- 💬 **Vanlige uttrykk** (Common sayings): Everyday courtesy (10); Say it like a Norwegian (7); False friends (10); Four ways to say 'think' (11); Synes vs tror vs har lyst (11); Sayings everyone knows (9)
+**Stage 5 · Conversation**
+
+- 🗨️ **Samtalen** (Conversation kit): Keep the conversation going (10); Reactions (13); Answer, then ask back (8)
+- ☀️ **Været** (The weather): The weather (7); Weather small talk (9); Weather, in longer sentences (10)
+- 👨‍👩‍👧‍👦 **Familien** (Talking with family): Close family (12); Extended family & in-laws (14); Arriving at the family's (8); Around the dinner table (10); Catching up (10); Love you, family (8)
+- 🏔️ **Hverdagsprat** (Everyday conversation): Small talk (7); Cabin & outdoors (9); Climbing (11)
+- 🏠 **Hverdagen** (Everyday life): My day (10); How was your day? (8); Everyday life, in longer sentences (9)
+- 📺 **TV, serier og film** (TV, series & film): What are you watching? (10); Chatting about shows (8); Opinions on film & TV (10)
+- 👥 **Folk i livet mitt** (People in my life): Who's that? (10); Chatting about people (8); People, in longer sentences (10)
+**Stage 6 · Complex conversation**
+
+- 🧠 **Dypere samtaler** (Deeper conversation): Linking words for longer speech (10); Sentence ladder 2: long sentences (9); Opinions & discussion (9); Tell a story (7); What if: wishes & hypotheticals (8); Feelings (9)
+- 📚 **Større ordforråd** (Richer vocabulary): Richer vocabulary: ideas (10); Richer vocabulary: verbs (10); News & society at the table (10)
+- 🗣️ **Slang og småord** (Slang conversation): Everyday slang (12); The little words (12); Hanging out with your cousins (8); Oslo street talk (10); Swear words (know your audience) (9)
+**Stage 7 · Business**
+
+- 💼 **Norsk på jobben** (Business Norwegian): Meetings (10); Sales & customers (9); Conversations at work (8); Email & talking about work (8)
+**Stage 8 · Northern Norwegian**
+
+- 🌌 **Nordnorsk** (Northern Norwegian), locked until: grunnmur, kjonn-u, boying, setninger, uttrykk: Pronouns & question words (9); Verbs & sounds (8); Northern expressions & life (7)
+**Stage 9 · Bergen test**
+
+- 🎓 **Bergenstesten** (Bergen test prep): Writing: essay structure (9); Summary: retelling a text (7); Oral: presenting yourself & a picture (7); Oral: your opinion on a statement (8); Grammar traps on the test (8)
+
+**Verb groups**
+
+- Gruppe 1: -et: snakke, jobbe, vaske, klatre, handle, huske, vente, åpne, savne, lage, bade, hente
+- Gruppe 2: -te: spise, lese, kjøpe, kjøre, høre, lære, ringe, tenke, bruke, reise, begynne, glemme, spille, kjenne
+- Gruppe 3: -de: prøve, øve, bygge, eie, leie, greie
+- Gruppe 4: -dde: bo, tro, nå, sy
+- Sterke verb: de 12 viktigste: være, ha, gjøre, si, gå, komme, se, få, ta, gi, bli, vite
+- Sterke verb: 13 til: drikke, skrive, sove, finne, sitte, ligge, stå, dra, spørre, selge, fortelle, legge, treffe
+- Modalverb: kunne, ville, skulle, måtte, burde
+
+**Grammar rules (Tier 1, in unlock order)**
+
+- `pron-subj-obj` Jeg or meg? Subject vs object pronouns: 26 drills. Decides: Doing the action → jeg, du, han, hun, vi, de. Receiving it, or after a preposition → meg, deg, ham, henne, oss, dem.
+- `v2` Verb in slot 2: 28 drills. Decides: In a main clause, the verb is always the second element. If something other than the subject comes first, the subject moves behind the verb: I dag går jeg, not I dag jeg går.
+- `ikke` Where ikke goes: 22 drills. Decides: Main clause → ikke after the verb (Jeg kommer ikke). Sub-clause → ikke before the verb (…fordi jeg ikke kommer).
+- `adj-agree` Adjective endings: ny, nytt or nye?: 25 drills. Decides: In front of a 'the'-noun → always -e. Otherwise match the noun: en/ei → no ending, et → -t, plural → -e.
+- `double-def` Double definiteness: den nye bilen: 22 drills. Decides: Adjective + 'the' → put den/det/de in front, and keep the 'the' ending on the noun: den nye bilen.
+- `adj-vs-adv` god or godt? Adjective vs adverb: 25 drills. Decides: er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).
+
+**Tutor scenarios**
+
+- 💬 Fri prat (Free conversation)
+- 🍽️ Middag hos mormor (Dinner at grandma's)
+- ☀️ Værprat (Weather small talk)
+- 📺 Hva ser du på? (Talking about TV & films)
+- 🏠 Hvordan var dagen? (How was your day?)
+- 👥 Folk i livet ditt (People in your life)
+- 🍻 Ut med fetteren (Out with your cousin)
+- 💼 Forklar jobben din (Explain your job)
+- 🧠 Diskusjon ved bordet (Dinner-table debate)
+- 🤝 Salgsmøte (Sales meeting)
+- 🌌 Besøk i Tromsø (Visiting family in Tromsø), needs unit nordnorsk
+- 🎓 Muntlig prøve (Bergen test: oral exam)
+- ✍️ Skriftlig oppgave (Bergen test: essay practice)
+
+## 8. What a reviewer could look at
+
+- Is the order right for this learner? Rules first; course stages from grammar to conversation to business to dialect to the Bergen test.
+- Which grammar points are most worth turning into decision trees next, given the weak spots in section 1?
+- Is 25 questions per session, and "85% on two different days" for mastery, a good balance for an adult practising in short sessions?
+- Which everyday situations, phrases and vocabulary are missing for real family conversation?
+- How should course mistakes, verb mistakes and tutor corrections combine into one picture of what to practise next?
+- What should the Bergen test track contain (essay structure and connectors, oral presentation, listening, timed mocks)?

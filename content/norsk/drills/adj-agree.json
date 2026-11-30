@@ -1,0 +1,814 @@
+[
+ {
+  "id": "adj-agree-001",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "en ___ bil",
+  "en": "a new car",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "ny",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "nytt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "nye": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "bil is an en-word"
+  }
+ },
+ {
+  "id": "adj-agree-002",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ hus",
+  "en": "a big house",
+  "options": [
+   "stor",
+   "stort",
+   "store"
+  ],
+  "answer": "stort",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "stor": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "store": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "hus is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-003",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "to ___ biler",
+  "en": "two new cars",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "nye",
+  "tree_path": [
+   "front_def:no",
+   "plural:yes"
+  ],
+  "wrong_paths": {
+   "ny": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "nytt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-004",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "den ___ bilen",
+  "en": "the new car",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "nye",
+  "tree_path": [
+   "front_def:yes"
+  ],
+  "wrong_paths": {
+   "ny": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "nytt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-005",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Bilen er ___.",
+  "en": "The car is new.",
+  "options": [
+   "ny",
+   "nytt",
+   "nye"
+  ],
+  "answer": "ny",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "nytt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "nye": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "bil is an en-word"
+  }
+ },
+ {
+  "id": "adj-agree-006",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Huset er ___.",
+  "en": "The house is big.",
+  "options": [
+   "stor",
+   "stort",
+   "store"
+  ],
+  "answer": "stort",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "stor": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "store": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "hus is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-007",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Husene er ___.",
+  "en": "The houses are big.",
+  "options": [
+   "stor",
+   "stort",
+   "store"
+  ],
+  "answer": "store",
+  "tree_path": [
+   "front_def:no",
+   "plural:yes"
+  ],
+  "wrong_paths": {
+   "stor": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "stort": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-008",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ eple",
+  "en": "a red apple",
+  "options": [
+   "rød",
+   "rødt",
+   "røde"
+  ],
+  "answer": "rødt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "rød": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "røde": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "eple is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-009",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "ei ___ hytte",
+  "en": "a red cabin",
+  "options": [
+   "rød",
+   "rødt",
+   "røde"
+  ],
+  "answer": "rød",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "rødt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "røde": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "hytte is an ei-word"
+  }
+ },
+ {
+  "id": "adj-agree-010",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "en ___ kopp",
+  "en": "a warm cup",
+  "options": [
+   "varm",
+   "varmt",
+   "varme"
+  ],
+  "answer": "varm",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "varmt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "varme": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "kopp is an en-word"
+  }
+ },
+ {
+  "id": "adj-agree-011",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ glass",
+  "en": "a warm glass",
+  "options": [
+   "varm",
+   "varmt",
+   "varme"
+  ],
+  "answer": "varmt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "varm": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "varme": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "glass is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-012",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "to ___ sko",
+  "en": "two black shoes",
+  "options": [
+   "svart",
+   "svarte"
+  ],
+  "answer": "svarte",
+  "tree_path": [
+   "front_def:no",
+   "plural:yes"
+  ],
+  "wrong_paths": {
+   "svart": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-013",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "min ___ venn",
+  "en": "my good friend",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "gode",
+  "tree_path": [
+   "front_def:yes"
+  ],
+  "wrong_paths": {
+   "god": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "godt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-014",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "denne ___ filmen",
+  "en": "this long movie",
+  "options": [
+   "lang",
+   "langt",
+   "lange"
+  ],
+  "answer": "lange",
+  "tree_path": [
+   "front_def:yes"
+  ],
+  "wrong_paths": {
+   "lang": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "langt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-015",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Været er ___.",
+  "en": "The weather is nice.",
+  "options": [
+   "fin",
+   "fint",
+   "fine"
+  ],
+  "answer": "fint",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "fin": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "fine": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "vær is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-016",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Hun er ___.",
+  "en": "She's sick.",
+  "options": [
+   "syk",
+   "sykt",
+   "syke"
+  ],
+  "answer": "syk",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "sykt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "syke": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "hun is one person, so no ending"
+  }
+ },
+ {
+  "id": "adj-agree-017",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "De er ___.",
+  "en": "They're sick.",
+  "options": [
+   "syk",
+   "sykt",
+   "syke"
+  ],
+  "answer": "syke",
+  "tree_path": [
+   "front_def:no",
+   "plural:yes"
+  ],
+  "wrong_paths": {
+   "syk": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "sykt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-018",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ rom",
+  "en": "a cold room",
+  "options": [
+   "kald",
+   "kaldt",
+   "kalde"
+  ],
+  "answer": "kaldt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "kald": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "kalde": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "rom is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-019",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "en ___ dag",
+  "en": "a long day",
+  "options": [
+   "lang",
+   "langt",
+   "lange"
+  ],
+  "answer": "lang",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "langt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "lange": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "dag is an en-word"
+  }
+ },
+ {
+  "id": "adj-agree-020",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Rommet er ___.",
+  "en": "The room is cold.",
+  "options": [
+   "kald",
+   "kaldt",
+   "kalde"
+  ],
+  "answer": "kaldt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "kald": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "kalde": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "rom is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-021",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "et ___ spørsmål",
+  "en": "a good question",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "god": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "gode": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "spørsmål is an et-word"
+  }
+ },
+ {
+  "id": "adj-agree-022",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "dette ___ huset",
+  "en": "this yellow house",
+  "options": [
+   "gul",
+   "gult",
+   "gule"
+  ],
+  "answer": "gule",
+  "tree_path": [
+   "front_def:yes"
+  ],
+  "wrong_paths": {
+   "gul": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "gult": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-023",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "de ___ barna",
+  "en": "the kind children",
+  "options": [
+   "snill",
+   "snilt",
+   "snille"
+  ],
+  "answer": "snille",
+  "tree_path": [
+   "front_def:yes"
+  ],
+  "wrong_paths": {
+   "snill": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "snilt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ]
+  }
+ },
+ {
+  "id": "adj-agree-024",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Maten er ___.",
+  "en": "The food is good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "god",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "godt": [
+    "front_def:no",
+    "plural:no",
+    "gender:et"
+   ],
+   "gode": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "mat is an en-word"
+  }
+ },
+ {
+  "id": "adj-agree-025",
+  "rule_ids": [
+   "adj-agree"
+  ],
+  "tier": 1,
+  "prompt": "Ølet er ___.",
+  "en": "The beer is good.",
+  "options": [
+   "god",
+   "godt",
+   "gode"
+  ],
+  "answer": "godt",
+  "tree_path": [
+   "front_def:no",
+   "plural:no",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "god": [
+    "front_def:no",
+    "plural:no",
+    "gender:en"
+   ],
+   "gode": [
+    "front_def:no",
+    "plural:yes"
+   ]
+  },
+  "notes": {
+   "gender": "øl is an et-word"
+  }
+ }
+]

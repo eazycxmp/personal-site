@@ -1,0 +1,618 @@
+[
+ {
+  "id": "pron-subj-obj-001",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "___ snakker norsk.",
+  "en": "I speak Norwegian.",
+  "options": [
+   "Jeg",
+   "Meg"
+  ],
+  "answer": "Jeg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "Meg": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-002",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Kan du hjelpe ___?",
+  "en": "Can you help me?",
+  "options": [
+   "jeg",
+   "meg"
+  ],
+  "answer": "meg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "jeg": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-003",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Hun kommer med ___.",
+  "en": "She's coming with us.",
+  "options": [
+   "vi",
+   "oss"
+  ],
+  "answer": "oss",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "vi": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-004",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Mormor ringte ___ i går.",
+  "en": "Grandma called you yesterday.",
+  "options": [
+   "du",
+   "deg"
+  ],
+  "answer": "deg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "du": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-005",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Er det til ___?",
+  "en": "Is it for me?",
+  "options": [
+   "jeg",
+   "meg"
+  ],
+  "answer": "meg",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "jeg": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-006",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "I går så ___ en film.",
+  "en": "Yesterday we watched a movie.",
+  "options": [
+   "vi",
+   "oss"
+  ],
+  "answer": "vi",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "oss": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-007",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Vi besøker ___ i helga.",
+  "en": "We're visiting them this weekend.",
+  "options": [
+   "de",
+   "dem"
+  ],
+  "answer": "dem",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "de": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-008",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "___ bor i Bergen.",
+  "en": "They live in Bergen.",
+  "options": [
+   "De",
+   "Dem"
+  ],
+  "answer": "De",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "Dem": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-009",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Jeg kjenner ___ godt.",
+  "en": "I know her well.",
+  "options": [
+   "hun",
+   "henne"
+  ],
+  "answer": "henne",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "hun": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-010",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Har ___ sett filmen?",
+  "en": "Has she seen the movie?",
+  "options": [
+   "hun",
+   "henne"
+  ],
+  "answer": "hun",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "henne": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-011",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Jeg glemte å ringe ___.",
+  "en": "I forgot to call her.",
+  "options": [
+   "hun",
+   "henne"
+  ],
+  "answer": "henne",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "hun": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-012",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Kan ___ komme i kveld?",
+  "en": "Can you come tonight?",
+  "options": [
+   "du",
+   "deg"
+  ],
+  "answer": "du",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "deg": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-013",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Dette er til ___.",
+  "en": "This is for you.",
+  "options": [
+   "du",
+   "deg"
+  ],
+  "answer": "deg",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "du": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-014",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Vi var hos ___ i går.",
+  "en": "We were at their place yesterday.",
+  "options": [
+   "de",
+   "dem"
+  ],
+  "answer": "dem",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "de": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-015",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Han snakket om ___.",
+  "en": "He talked about us.",
+  "options": [
+   "vi",
+   "oss"
+  ],
+  "answer": "oss",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "vi": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-016",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Kommer ___ på festen?",
+  "en": "Are they coming to the party?",
+  "options": [
+   "de",
+   "dem"
+  ],
+  "answer": "de",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "dem": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-017",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Hun ga ___ en gave.",
+  "en": "She gave me a present.",
+  "options": [
+   "jeg",
+   "meg"
+  ],
+  "answer": "meg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "jeg": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-018",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Etter middag gikk ___ en tur.",
+  "en": "After dinner I went for a walk.",
+  "options": [
+   "jeg",
+   "meg"
+  ],
+  "answer": "jeg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "meg": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-019",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Han ligner på ___.",
+  "en": "He looks like you.",
+  "options": [
+   "du",
+   "deg"
+  ],
+  "answer": "deg",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "du": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-020",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Jeg savner ___.",
+  "en": "I miss you.",
+  "options": [
+   "du",
+   "deg"
+  ],
+  "answer": "deg",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "du": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-021",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "___ og jeg er søsken.",
+  "en": "She and I are siblings.",
+  "options": [
+   "Hun",
+   "Henne"
+  ],
+  "answer": "Hun",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "Henne": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-022",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Ser du ___?",
+  "en": "Can you see us?",
+  "options": [
+   "vi",
+   "oss"
+  ],
+  "answer": "oss",
+  "tree_path": [
+   "after_prep:no",
+   "doing:no"
+  ],
+  "wrong_paths": {
+   "vi": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-023",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Skal ___ være med?",
+  "en": "Shall we come along?",
+  "options": [
+   "vi",
+   "oss"
+  ],
+  "answer": "vi",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "oss": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-024",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Han sitter ved siden av ___.",
+  "en": "He's sitting next to me.",
+  "options": [
+   "jeg",
+   "meg"
+  ],
+  "answer": "meg",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "jeg": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-025",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "___ har ikke sett ham.",
+  "en": "She hasn't seen him.",
+  "options": [
+   "Hun",
+   "Henne"
+  ],
+  "answer": "Hun",
+  "tree_path": [
+   "after_prep:no",
+   "doing:yes"
+  ],
+  "wrong_paths": {
+   "Henne": [
+    "after_prep:no",
+    "doing:no"
+   ]
+  }
+ },
+ {
+  "id": "pron-subj-obj-026",
+  "rule_ids": [
+   "pron-subj-obj"
+  ],
+  "tier": 1,
+  "prompt": "Vil du spise med ___?",
+  "en": "Do you want to eat with them?",
+  "options": [
+   "de",
+   "dem"
+  ],
+  "answer": "dem",
+  "tree_path": [
+   "after_prep:yes"
+  ],
+  "wrong_paths": {
+   "de": [
+    "after_prep:no",
+    "doing:yes"
+   ]
+  }
+ }
+]

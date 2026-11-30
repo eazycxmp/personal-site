@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UNITS, ALL_LESSONS, CARD_BY_NO, LEVEL_LABEL, wordCard, type Card, type Lesson, type Unit, type Level } from "./norsk/content";
 import * as E from "./norsk/engine";
 import * as P from "./norsk/picture";
+import { VerbGym } from "./norsk/verb-gym";
+import { RuleGym } from "./norsk/rule-gym";
 import { TutorChat } from "./norsk/tutor-chat";
 
 const STORE_KEY = "norsk:v1";
@@ -1188,7 +1190,7 @@ type View =
   | { kind: "session"; key: number; title: string; steps: E.Step[]; lessonId?: string; again: () => void }
   | { kind: "results"; summary: Summary; again: () => void };
 
-type Tab = "course" | "review" | "talk" | "phrasebook";
+type Tab = "rules" | "course" | "verbs" | "review" | "talk" | "phrasebook";
 
 /* ---------------- theme ---------------- */
 
@@ -1219,7 +1221,7 @@ export function NorskTutor() {
   const speech = useSpeech();
   const { p, update, loaded } = useProgress();
   const [view, setView] = useState<View>({ kind: "home" });
-  const [tab, setTab] = useState<Tab>("course");
+  const [tab, setTab] = useState<Tab>("rules");
   const [openPrimer, setOpenPrimer] = useState<string | null>(null);
   const [openUnit, setOpenUnit] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -1364,7 +1366,7 @@ export function NorskTutor() {
         <div className="relative">
           {/* ---------- top bar ---------- */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("course"); }} className="flex items-center gap-3 text-left">
+            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("rules"); }} className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🇳🇴</span>
               <span>
                 <span className="block text-lg font-semibold leading-tight">Norsk</span>
@@ -1427,10 +1429,12 @@ export function NorskTutor() {
           {view.kind === "home" && (
             <>
               {/* ---------- tabs ---------- */}
-              <div className="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
+              <div className="grid grid-cols-3 md:grid-cols-6 gap-1 md:gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
                 {(
                   [
+                    ["rules", "🧩", "Regler", "Rules"],
                     ["course", "🧭", "Kurs", "Course"],
+                    ["verbs", "💪", "Verb", "Verbs"],
                     ["review", "🔁", "Repetisjon", `Review${due.length ? ` (${due.length})` : ""}`],
                     ["talk", "💬", "Samtale", "Talk"],
                     ["phrasebook", "📖", "Parlør", "Phrasebook"],
@@ -1754,6 +1758,18 @@ export function NorskTutor() {
                       </div>
                     )}
                   </div>
+                </Panel>
+              )}
+
+              {tab === "rules" && (
+                <Panel>
+                  <RuleGym voice={speech} />
+                </Panel>
+              )}
+
+              {tab === "verbs" && (
+                <Panel>
+                  <VerbGym voice={speech} />
                 </Panel>
               )}
 

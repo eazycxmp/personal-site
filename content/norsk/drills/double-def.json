@@ -1,0 +1,643 @@
+[
+ {
+  "id": "double-def-001",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the big house”",
+  "en": "the big house",
+  "options": [
+   "det store huset",
+   "det store hus",
+   "den store huset"
+  ],
+  "answer": "det store huset",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den store huset": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det store hus": "Both: det in front AND -et on the noun: det store huset."
+  }
+ },
+ {
+  "id": "double-def-002",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the new car”",
+  "en": "the new car",
+  "options": [
+   "den nye bilen",
+   "den nye bil",
+   "det nye bilen"
+  ],
+  "answer": "den nye bilen",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det nye bilen": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den nye bil": "Both: den in front AND -en on the noun: den nye bilen."
+  }
+ },
+ {
+  "id": "double-def-003",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the old houses”",
+  "en": "the old houses",
+  "options": [
+   "de gamle husene",
+   "de gamle hus",
+   "den gamle husene"
+  ],
+  "answer": "de gamle husene",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:pl"
+  ],
+  "wrong_paths": {
+   "den gamle husene": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "de gamle hus": "Both: de in front AND the plural 'the' ending: husene."
+  }
+ },
+ {
+  "id": "double-def-004",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “a big house”",
+  "en": "a big house",
+  "options": [
+   "et stort hus",
+   "det store huset",
+   "et store huset"
+  ],
+  "answer": "et stort hus",
+  "tree_path": [
+   "adjective:yes",
+   "definite:no"
+  ],
+  "wrong_paths": {
+   "det store huset": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "et store huset": "'A' house: no 'the' ending on the noun, and the adjective matches et → stort."
+  }
+ },
+ {
+  "id": "double-def-005",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the house”",
+  "en": "the house",
+  "options": [
+   "huset",
+   "det huset",
+   "den huset"
+  ],
+  "answer": "huset",
+  "tree_path": [
+   "adjective:no"
+  ],
+  "wrong_notes": {
+   "det huset": "With no adjective, just the ending. 'Det huset' means 'that house'.",
+   "den huset": "No adjective → no den/det in front; and hus is an et-word."
+  }
+ },
+ {
+  "id": "double-def-006",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the cold beer”",
+  "en": "the cold beer",
+  "options": [
+   "det kalde ølet",
+   "den kalde ølet",
+   "det kalde øl"
+  ],
+  "answer": "det kalde ølet",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den kalde ølet": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det kalde øl": "Both: det in front AND -et on the noun: ølet."
+  }
+ },
+ {
+  "id": "double-def-007",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the long day”",
+  "en": "the long day",
+  "options": [
+   "den lange dagen",
+   "det lange dagen",
+   "den lange dag"
+  ],
+  "answer": "den lange dagen",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det lange dagen": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den lange dag": "Both: den in front AND -en on the noun: dagen."
+  }
+ },
+ {
+  "id": "double-def-008",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the small children”",
+  "en": "the small children",
+  "options": [
+   "de små barna",
+   "de små barn",
+   "den små barna"
+  ],
+  "answer": "de små barna",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:pl"
+  ],
+  "wrong_paths": {
+   "den små barna": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "de små barn": "Both: de in front AND the plural 'the' ending: barna."
+  }
+ },
+ {
+  "id": "double-def-009",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the nice cabin”",
+  "en": "the nice cabin",
+  "options": [
+   "den fine hytta",
+   "det fine hytta",
+   "den fine hytte"
+  ],
+  "answer": "den fine hytta",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det fine hytta": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den fine hytte": "Both: den in front AND -a on the noun: hytta."
+  }
+ },
+ {
+  "id": "double-def-010",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the black shoes”",
+  "en": "the black shoes",
+  "options": [
+   "de svarte skoene",
+   "de svarte sko",
+   "den svarte skoene"
+  ],
+  "answer": "de svarte skoene",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:pl"
+  ],
+  "wrong_paths": {
+   "den svarte skoene": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "de svarte sko": "Both: de in front AND the plural 'the' ending: skoene."
+  }
+ },
+ {
+  "id": "double-def-011",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “a new jacket”",
+  "en": "a new jacket",
+  "options": [
+   "en ny jakke",
+   "den nye jakka",
+   "en nye jakke"
+  ],
+  "answer": "en ny jakke",
+  "tree_path": [
+   "adjective:yes",
+   "definite:no"
+  ],
+  "wrong_paths": {
+   "den nye jakka": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "en nye jakke": "'A' jacket: the adjective matches an en/ei-word, no ending → ny."
+  }
+ },
+ {
+  "id": "double-def-012",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the best movie”",
+  "en": "the best movie",
+  "options": [
+   "den beste filmen",
+   "det beste filmen",
+   "den beste film"
+  ],
+  "answer": "den beste filmen",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det beste filmen": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den beste film": "In modern Norwegian, keep the ending too: den beste filmen."
+  }
+ },
+ {
+  "id": "double-def-013",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the red house”",
+  "en": "the red house",
+  "options": [
+   "det røde huset",
+   "den røde huset",
+   "det røde hus"
+  ],
+  "answer": "det røde huset",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den røde huset": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det røde hus": "Both: det in front AND -et on the noun: huset."
+  }
+ },
+ {
+  "id": "double-def-014",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the warm water”",
+  "en": "the warm water",
+  "options": [
+   "det varme vannet",
+   "den varme vannet",
+   "det varme vann"
+  ],
+  "answer": "det varme vannet",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den varme vannet": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det varme vann": "Both: det in front AND -et on the noun: vannet."
+  }
+ },
+ {
+  "id": "double-def-015",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the new neighbors”",
+  "en": "the new neighbors",
+  "options": [
+   "de nye naboene",
+   "de nye naboer",
+   "den nye naboene"
+  ],
+  "answer": "de nye naboene",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:pl"
+  ],
+  "wrong_paths": {
+   "den nye naboene": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "de nye naboer": "Both: de in front AND the plural 'the' ending: naboene."
+  }
+ },
+ {
+  "id": "double-def-016",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the car”",
+  "en": "the car",
+  "options": [
+   "bilen",
+   "den bilen",
+   "det bilen"
+  ],
+  "answer": "bilen",
+  "tree_path": [
+   "adjective:no"
+  ],
+  "wrong_notes": {
+   "den bilen": "With no adjective, just the ending. 'Den bilen' means 'that car'.",
+   "det bilen": "No adjective → no den/det in front; and bil is an en-word."
+  }
+ },
+ {
+  "id": "double-def-017",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the big city”",
+  "en": "the big city",
+  "options": [
+   "den store byen",
+   "det store byen",
+   "den store by"
+  ],
+  "answer": "den store byen",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det store byen": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den store by": "Both: den in front AND -en on the noun: byen."
+  }
+ },
+ {
+  "id": "double-def-018",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the quiet room”",
+  "en": "the quiet room",
+  "options": [
+   "det rolige rommet",
+   "den rolige rommet",
+   "det rolige rom"
+  ],
+  "answer": "det rolige rommet",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den rolige rommet": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det rolige rom": "Both: det in front AND -et on the noun: rommet."
+  }
+ },
+ {
+  "id": "double-def-019",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “a long winter”",
+  "en": "a long winter",
+  "options": [
+   "en lang vinter",
+   "den lange vinteren",
+   "en lange vinter"
+  ],
+  "answer": "en lang vinter",
+  "tree_path": [
+   "adjective:yes",
+   "definite:no"
+  ],
+  "wrong_paths": {
+   "den lange vinteren": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "en lange vinter": "'A' winter: the adjective matches an en-word, no ending → lang."
+  }
+ },
+ {
+  "id": "double-def-020",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the cozy evening”",
+  "en": "the cozy evening",
+  "options": [
+   "den koselige kvelden",
+   "det koselige kvelden",
+   "den koselige kveld"
+  ],
+  "answer": "den koselige kvelden",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:en"
+  ],
+  "wrong_paths": {
+   "det koselige kvelden": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:et"
+   ]
+  },
+  "wrong_notes": {
+   "den koselige kveld": "Both: den in front AND -en on the noun: kvelden."
+  }
+ },
+ {
+  "id": "double-def-021",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the new books”",
+  "en": "the new books",
+  "options": [
+   "de nye bøkene",
+   "den nye bøkene",
+   "de nye bøker"
+  ],
+  "answer": "de nye bøkene",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:pl"
+  ],
+  "wrong_paths": {
+   "den nye bøkene": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "de nye bøker": "Both: de in front AND the plural 'the' ending: bøkene."
+  }
+ },
+ {
+  "id": "double-def-022",
+  "rule_ids": [
+   "double-def"
+  ],
+  "tier": 1,
+  "prompt": "Say: “the old table”",
+  "en": "the old table",
+  "options": [
+   "det gamle bordet",
+   "den gamle bordet",
+   "det gamle bord"
+  ],
+  "answer": "det gamle bordet",
+  "tree_path": [
+   "adjective:yes",
+   "definite:yes",
+   "gender:et"
+  ],
+  "wrong_paths": {
+   "den gamle bordet": [
+    "adjective:yes",
+    "definite:yes",
+    "gender:en"
+   ]
+  },
+  "wrong_notes": {
+   "det gamle bord": "Both: det in front AND -et on the noun: bordet."
+  }
+ }
+]
