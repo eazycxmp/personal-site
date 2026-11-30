@@ -1,0 +1,631 @@
+{
+ "id": "day-10",
+ "day": 10,
+ "week": 2,
+ "title": "I butikken",
+ "en": "At the shop",
+ "scenario": {
+  "setting": "You're buying a warm jacket in a clothes shop.",
+  "lines": [
+   {
+    "who": "Ekspeditør",
+    "no": "Hei! Kan jeg hjelpe deg med noe?",
+    "en": "Hi! Can I help you with anything?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk, jeg trenger en varm jakke.",
+    "en": "Yes please, I need a warm jacket."
+   },
+   {
+    "who": "Ekspeditør",
+    "no": "Hvilken størrelse bruker du?",
+    "en": "What size do you wear?"
+   },
+   {
+    "who": "Du",
+    "no": "Medium, tror jeg. Kan jeg prøve den?",
+    "en": "Medium, I think. Can I try it on?"
+   },
+   {
+    "who": "Ekspeditør",
+    "no": "Selvfølgelig. Prøverommet er der borte.",
+    "en": "Of course. The fitting room is over there."
+   },
+   {
+    "who": "Du",
+    "no": "Den passer perfekt. Hvor mye koster den?",
+    "en": "It fits perfectly. How much does it cost?"
+   },
+   {
+    "who": "Ekspeditør",
+    "no": "Den koster tolv hundre kroner. Vil du betale med kort?",
+    "en": "It's twelve hundred kroner. Would you like to pay by card?"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "How much does … cost?",
+   "pattern": "[X:Hvor mye] [V:koster] [S]?",
+   "map": "[X:Hvor mye] [V:koster] [S:jakka]",
+   "example": {
+    "no": "Hvor mye koster jakka?",
+    "en": "How much is the jacket?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Can I …?",
+   "pattern": "[M:Kan] [S:jeg] [V] [O]?",
+   "map": "[M:Kan] [S:jeg] [V:prøve] [O:den]",
+   "example": {
+    "no": "Kan jeg prøve den?",
+    "en": "Can I try it on?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "I need …",
+   "pattern": "[S] [V:trenger] [O]",
+   "map": "[S:Jeg] [V:trenger] [O:en varm jakke]",
+   "example": {
+    "no": "Jeg trenger en varm jakke.",
+    "en": "I need a warm jacket."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "It's too …",
+   "pattern": "[S] [V:er] [R:for + adjective]",
+   "map": "[S:Den] [V:er] [R:for stor]",
+   "example": {
+    "no": "Den er for stor.",
+    "en": "It's too big."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kjøpte en ny jakke.",
+    "en": "I bought a new jacket."
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvor mye koster den?",
+    "en": "How much does it cost?"
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan jeg betale med kort?",
+    "en": "Can I pay by card?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg trenger en pose.",
+    "en": "I need a bag."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg finner ikke størrelsen min.",
+    "en": "I can't find my size."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan jeg prøve den?",
+    "en": "Can I try it on?"
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg tar den.",
+    "en": "I'll take it."
+   }
+  },
+  {
+   "inf": "handle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi handler på lørdag.",
+    "en": "We shop on Saturday."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg bare ser, takk.",
+    "en": "I'm just looking, thanks."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "checkout, till",
+   "gender": "en",
+   "indef": "kasse",
+   "def": "kassen",
+   "plural": "kasser",
+   "plural_def": "kassene",
+   "good": null
+  },
+  {
+   "en": "card",
+   "gender": "et",
+   "indef": "kort",
+   "def": "kortet",
+   "plural": "kort",
+   "plural_def": "kortene",
+   "good": null
+  },
+  {
+   "en": "bag",
+   "gender": "en",
+   "indef": "pose",
+   "def": "posen",
+   "plural": "poser",
+   "plural_def": "posene",
+   "good": null
+  },
+  {
+   "en": "receipt",
+   "gender": "ei",
+   "indef": "kvittering",
+   "def": "kvitteringa",
+   "alt_gender": "en",
+   "def_alt": "kvitteringen",
+   "plural": "kvitteringer",
+   "plural_def": "kvitteringene",
+   "good": null
+  },
+  {
+   "en": "price",
+   "gender": "en",
+   "indef": "pris",
+   "def": "prisen",
+   "plural": "priser",
+   "plural_def": "prisene",
+   "good": "Prisen er høy."
+  },
+  {
+   "en": "size",
+   "gender": "en",
+   "indef": "størrelse",
+   "def": "størrelsen",
+   "plural": "størrelser",
+   "plural_def": "størrelsene",
+   "good": null
+  },
+  {
+   "en": "pants, trousers",
+   "gender": "ei",
+   "indef": "bukse",
+   "def": "buksa",
+   "alt_gender": "en",
+   "def_alt": "buksen",
+   "plural": "bukser",
+   "plural_def": "buksene",
+   "good": "Buksa er for lang."
+  },
+  {
+   "en": "shirt",
+   "gender": "ei",
+   "indef": "skjorte",
+   "def": "skjorta",
+   "alt_gender": "en",
+   "def_alt": "skjorten",
+   "plural": "skjorter",
+   "plural_def": "skjortene",
+   "good": "Skjorta er fin."
+  },
+  {
+   "en": "dress",
+   "gender": "en",
+   "indef": "kjole",
+   "def": "kjolen",
+   "plural": "kjoler",
+   "plural_def": "kjolene",
+   "good": "Kjolen er fin."
+  },
+  {
+   "en": "sneaker",
+   "gender": "en",
+   "indef": "joggesko",
+   "def": "joggeskoen",
+   "plural": "joggesko",
+   "plural_def": "joggeskoene",
+   "good": null
+  },
+  {
+   "en": "fitting room",
+   "gender": "et",
+   "indef": "prøverom",
+   "def": "prøverommet",
+   "plural": "prøverom",
+   "plural_def": "prøverommene",
+   "good": null
+  },
+  {
+   "en": "offer, deal",
+   "gender": "et",
+   "indef": "tilbud",
+   "def": "tilbudet",
+   "plural": "tilbud",
+   "plural_def": "tilbudene",
+   "good": "Tilbudet er godt."
+  },
+  {
+   "en": "sale",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": null
+  },
+  {
+   "en": "krone (money)",
+   "gender": "ei",
+   "indef": "krone",
+   "def": "krona",
+   "alt_gender": "en",
+   "def_alt": "kronen",
+   "plural": "kroner",
+   "plural_def": "kronene",
+   "good": null
+  },
+  {
+   "en": "shopping basket",
+   "gender": "en",
+   "indef": "handlekurv",
+   "def": "handlekurven",
+   "plural": "handlekurver",
+   "plural_def": "handlekurvene",
+   "good": null
+  },
+  {
+   "en": "item, product",
+   "gender": "en",
+   "indef": "vare",
+   "def": "varen",
+   "plural": "varer",
+   "plural_def": "varene",
+   "good": null
+  },
+  {
+   "en": "shop assistant",
+   "gender": "en",
+   "indef": "ekspeditør",
+   "def": "ekspeditøren",
+   "plural": "ekspeditører",
+   "plural_def": "ekspeditørene",
+   "good": "Ekspeditøren er hyggelig."
+  },
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": "Gaven er fin."
+  },
+  {
+   "en": "shopping list",
+   "gender": "en",
+   "indef": "handlelapp",
+   "def": "handlelappen",
+   "plural": "handlelapper",
+   "plural_def": "handlelappene",
+   "good": null
+  },
+  {
+   "en": "fruit",
+   "gender": "en",
+   "indef": "frukt",
+   "def": "frukten",
+   "plural": "frukter",
+   "plural_def": "fruktene",
+   "good": "Frukten er fersk."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d10-01",
+   "type": "build",
+   "en": "How much does the jacket cost?",
+   "tiles": [
+    "Hvor mye",
+    "koster",
+    "jakka",
+    "jakke"
+   ],
+   "answer": "Hvor mye koster jakka?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvor mye] [V:koster] [S:jakka]"
+  },
+  {
+   "id": "d10-02",
+   "type": "build",
+   "en": "Can I try it on?",
+   "tiles": [
+    "Kan",
+    "jeg",
+    "prøve",
+    "den",
+    "meg"
+   ],
+   "answer": "Kan jeg prøve den?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:jeg] [V:prøve] [O:den]"
+  },
+  {
+   "id": "d10-03",
+   "type": "build",
+   "en": "I need a warm jacket.",
+   "tiles": [
+    "Jeg",
+    "trenger",
+    "en",
+    "varm",
+    "jakke",
+    "varmt"
+   ],
+   "answer": "Jeg trenger en varm jakke.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d10-04",
+   "type": "build",
+   "en": "I'm just looking, thanks.",
+   "tiles": [
+    "Jeg",
+    "bare",
+    "ser,",
+    "takk",
+    "ser"
+   ],
+   "answer": "Jeg bare ser, takk.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ser bare, takk."
+   ]
+  },
+  {
+   "id": "d10-05",
+   "type": "pick",
+   "prompt": "Den er for ___.",
+   "en": "It's too big. (the jacket)",
+   "options": [
+    "stor",
+    "stort",
+    "store"
+   ],
+   "answer": "stor",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "stort": "Den = jakka, an ei/en-word, so no -t.",
+    "store": "One jacket, not a plural."
+   }
+  },
+  {
+   "id": "d10-06",
+   "type": "pick",
+   "prompt": "Tilbudet er ___.",
+   "en": "The deal is good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Tilbud is an et-word, so add -t: godt.",
+    "gode": "One deal, not a plural."
+   }
+  },
+  {
+   "id": "d10-07",
+   "type": "pick",
+   "prompt": "Skjortene er ___.",
+   "en": "The shirts are nice.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fine",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fin": "Skjortene is plural, so add -e.",
+    "fint": "Plural takes -e, not -t."
+   }
+  },
+  {
+   "id": "d10-08",
+   "type": "pick",
+   "prompt": "___ kort",
+   "en": "a card",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Kort is an et-word: et kort, kortet.",
+    "ei": "Kort is an et-word: et kort, kortet."
+   }
+  },
+  {
+   "id": "d10-09",
+   "type": "pick",
+   "prompt": "Jeg kjøpte to ___.",
+   "en": "I bought two shirts.",
+   "options": [
+    "skjorter",
+    "skjorte",
+    "skjortene"
+   ],
+   "answer": "skjorter",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "skjorte": "After a number, use the plural: skjorter.",
+    "skjortene": "That's 'the …' (skjortene). After a number, use the plain plural: skjorter."
+   }
+  },
+  {
+   "id": "d10-10",
+   "type": "pick",
+   "prompt": "Hvor mye ___ den?",
+   "en": "How much does it cost?",
+   "options": [
+    "koster",
+    "koste",
+    "kostet"
+   ],
+   "answer": "koster",
+   "rule_ids": [],
+   "wrong_notes": {
+    "koste": "Koste is the infinitive. A question about now takes the present: koster.",
+    "kostet": "Kostet is the past: 'how much did it cost?'"
+   }
+  },
+  {
+   "id": "d10-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "How much is the jacket?",
+   "options": [
+    "Hvor mye koster jakka?",
+    "Hvor mye jakka koster?"
+   ],
+   "answer": "Hvor mye koster jakka?",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Hvor mye jakka koster?": "Hvor mye takes slot 1, so the verb comes next: Hvor mye koster jakka?"
+   }
+  },
+  {
+   "id": "d10-12",
+   "type": "type",
+   "en": "I'll take it.",
+   "answer": "Jeg tar den.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tar den!",
+    "Den tar jeg."
+   ]
+  },
+  {
+   "id": "d10-13",
+   "type": "type",
+   "en": "Yes, thanks. I need a bag.",
+   "answer": "Ja takk, jeg trenger en pose.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, takk. Jeg trenger en pose."
+   ],
+   "cue": "Vil du ha en pose?",
+   "cueEn": "Would you like a bag?"
+  },
+  {
+   "id": "d10-14",
+   "type": "type",
+   "en": "Can I pay by card?",
+   "answer": "Kan jeg betale med kort?",
+   "rule_ids": []
+  },
+  {
+   "id": "d10-15",
+   "type": "type",
+   "en": "It's too expensive.",
+   "answer": "Den er for dyr.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er for dyrt."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "I butikken",
+  "role": "You are a friendly shop assistant in a clothes shop in Oslo. Helpful, speaks simple, clear Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Kan jeg hjelpe deg med noe?",
+  "goals": [
+   "Say what you need (frame C)",
+   "Ask to try something on (frame B)",
+   "Ask what it costs (frame A)",
+   "Say it's too big, small or expensive (frame D), and pay"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,637 @@
+{
+ "id": "day-13",
+ "day": 13,
+ "week": 2,
+ "title": "Husker du da …?",
+ "en": "Do you remember when …?",
+ "scenario": {
+  "setting": "Your grandfather remembers the summers you spent in Norway as a child.",
+  "lines": [
+   {
+    "who": "Morfar",
+    "no": "Husker du da du var liten og bodde hos oss?",
+    "en": "Do you remember when you were little and stayed with us?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja! Vi pleide å bade i sjøen hver dag.",
+    "en": "Yes! We used to swim in the lake every day."
+   },
+   {
+    "who": "Morfar",
+    "no": "Og du lekte med hunden vår hele sommeren.",
+    "en": "And you played with our dog all summer."
+   },
+   {
+    "who": "Du",
+    "no": "Hunden het Bamse, ikke sant?",
+    "en": "The dog was called Bamse, right?"
+   },
+   {
+    "who": "Morfar",
+    "no": "Ja. Han var så glad i deg.",
+    "en": "Yes. He loved you so much."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg glemmer aldri den sommeren.",
+    "en": "I'll never forget that summer."
+   },
+   {
+    "who": "Morfar",
+    "no": "Det var fine tider.",
+    "en": "Those were good times."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Do you remember when …?",
+   "pattern": "[V:Husker] [S] | [C:da] [S] [V:past] [rest]?",
+   "map": "[V:Husker] [S:du] | [C:da] [S:du] [V:var] [R:liten]",
+   "example": {
+    "no": "Husker du da du var liten?",
+    "en": "Do you remember when you were little?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "We used to …",
+   "pattern": "[S] [V:pleide] [R:å + verb]",
+   "map": "[S:Vi] [V:pleide] [R:å bade i sjøen]",
+   "example": {
+    "no": "Vi pleide å bade i sjøen.",
+    "en": "We used to swim in the lake."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "When I was …, we …",
+   "pattern": "[C:Da] [S] [V] [rest], [V] [S] [rest]",
+   "map": "[C:Da] [S:jeg] [V:var] [R:liten] | [V:bodde] [S:vi] [R:i Bergen]",
+   "example": {
+    "no": "Da jeg var liten, bodde vi i Bergen.",
+    "en": "When I was little, we lived in Bergen."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I never forget …",
+   "pattern": "[S] [V] [N:aldri] [O]",
+   "map": "[S:Jeg] [V:glemmer] [N:aldri] [O:den sommeren]",
+   "example": {
+    "no": "Jeg glemmer aldri den sommeren.",
+    "en": "I'll never forget that summer."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "huske",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Husker du det?",
+    "en": "Do you remember that?"
+   }
+  },
+  {
+   "inf": "pleie",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi pleide å fiske.",
+    "en": "We used to go fishing."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Da jeg var liten, bodde vi i Bergen.",
+    "en": "When I was little, we lived in Bergen."
+   }
+  },
+  {
+   "inf": "leke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi lekte ute hele dagen.",
+    "en": "We played outside all day."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A",
+    "C"
+   ],
+   "example": {
+    "no": "Det var fine tider.",
+    "en": "Those were good times."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi hadde en hund.",
+    "en": "We had a dog."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det glemmer jeg aldri.",
+    "en": "I'll never forget it."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Fortell om da du var liten!",
+    "en": "Tell me about when you were little!"
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi pleide å gå på tur.",
+    "en": "We used to go hiking."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "childhood",
+   "gender": "en",
+   "indef": "barndom",
+   "def": "barndommen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Barndommen var fin."
+  },
+  {
+   "en": "memory",
+   "gender": "et",
+   "indef": "minne",
+   "def": "minnet",
+   "plural": "minner",
+   "plural_def": "minnene",
+   "good": "Minnet er fint."
+  },
+  {
+   "en": "dog",
+   "gender": "en",
+   "indef": "hund",
+   "def": "hunden",
+   "plural": "hunder",
+   "plural_def": "hundene",
+   "good": "Hunden var snill."
+  },
+  {
+   "en": "cat",
+   "gender": "en",
+   "indef": "katt",
+   "def": "katten",
+   "plural": "katter",
+   "plural_def": "kattene",
+   "good": null
+  },
+  {
+   "en": "summer holiday",
+   "gender": "en",
+   "indef": "sommerferie",
+   "def": "sommerferien",
+   "plural": "sommerferier",
+   "plural_def": "sommerferiene",
+   "good": null
+  },
+  {
+   "en": "school",
+   "gender": "en",
+   "indef": "skole",
+   "def": "skolen",
+   "plural": "skoler",
+   "plural_def": "skolene",
+   "good": null
+  },
+  {
+   "en": "(female) friend",
+   "gender": "ei",
+   "indef": "venninne",
+   "def": "venninna",
+   "alt_gender": "en",
+   "def_alt": "venninnen",
+   "plural": "venninner",
+   "plural_def": "venninnene",
+   "good": null
+  },
+  {
+   "en": "bicycle",
+   "gender": "en",
+   "indef": "sykkel",
+   "def": "sykkelen",
+   "plural": "sykler",
+   "plural_def": "syklene",
+   "good": null
+  },
+  {
+   "en": "toy",
+   "gender": "ei",
+   "indef": "leke",
+   "def": "leka",
+   "alt_gender": "en",
+   "def_alt": "leken",
+   "plural": "leker",
+   "plural_def": "lekene",
+   "good": null
+  },
+  {
+   "en": "meadow",
+   "gender": "ei",
+   "indef": "eng",
+   "def": "enga",
+   "alt_gender": "en",
+   "def_alt": "engen",
+   "plural": "enger",
+   "plural_def": "engene",
+   "good": null
+  },
+  {
+   "en": "beach",
+   "gender": "ei",
+   "indef": "strand",
+   "def": "stranda",
+   "alt_gender": "en",
+   "def_alt": "stranden",
+   "plural": "strender",
+   "plural_def": "strendene",
+   "good": null
+  },
+  {
+   "en": "photo album",
+   "gender": "et",
+   "indef": "fotoalbum",
+   "def": "fotoalbumet",
+   "plural": "fotoalbum",
+   "plural_def": "fotoalbumene",
+   "good": null
+  },
+  {
+   "en": "daycare, preschool",
+   "gender": "en",
+   "indef": "barnehage",
+   "def": "barnehagen",
+   "plural": "barnehager",
+   "plural_def": "barnehagene",
+   "good": null
+  },
+  {
+   "en": "birthday",
+   "gender": "en",
+   "indef": "bursdag",
+   "def": "bursdagen",
+   "plural": "bursdager",
+   "plural_def": "bursdagene",
+   "good": null
+  },
+  {
+   "en": "tent",
+   "gender": "et",
+   "indef": "telt",
+   "def": "teltet",
+   "plural": "telt",
+   "plural_def": "teltene",
+   "good": null
+  },
+  {
+   "en": "letter",
+   "gender": "et",
+   "indef": "brev",
+   "def": "brevet",
+   "plural": "brev",
+   "plural_def": "brevene",
+   "good": null
+  },
+  {
+   "en": "snowman",
+   "gender": "en",
+   "indef": "snømann",
+   "def": "snømannen",
+   "plural": "snømenn",
+   "plural_def": "snømennene",
+   "good": null
+  },
+  {
+   "en": "berry",
+   "gender": "et",
+   "indef": "bær",
+   "def": "bæret",
+   "plural": "bær",
+   "plural_def": "bærene",
+   "good": "Bærene var søte."
+  },
+  {
+   "en": "year",
+   "gender": "et",
+   "indef": "år",
+   "def": "året",
+   "plural": "år",
+   "plural_def": "årene",
+   "good": null
+  },
+  {
+   "en": "fishing rod",
+   "gender": "ei",
+   "indef": "fiskestang",
+   "def": "fiskestanga",
+   "alt_gender": "en",
+   "def_alt": "fiskestangen",
+   "plural": "fiskestenger",
+   "plural_def": "fiskestengene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d13-01",
+   "type": "build",
+   "en": "Do you remember when you were little?",
+   "tiles": [
+    "Husker",
+    "du",
+    "da",
+    "du",
+    "var",
+    "liten",
+    "husket"
+   ],
+   "answer": "Husker du da du var liten?",
+   "rule_ids": [],
+   "map": "[V:Husker] [S:du] | [C:da] [S:du] [V:var] [R:liten]"
+  },
+  {
+   "id": "d13-02",
+   "type": "build",
+   "en": "We used to swim in the lake.",
+   "tiles": [
+    "Vi",
+    "pleide",
+    "å",
+    "bade",
+    "i",
+    "sjøen",
+    "pleier"
+   ],
+   "answer": "Vi pleide å bade i sjøen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d13-03",
+   "type": "build",
+   "en": "When I was little, we lived in Bergen.",
+   "tiles": [
+    "Da",
+    "jeg",
+    "var",
+    "liten,",
+    "bodde",
+    "vi",
+    "i Bergen"
+   ],
+   "answer": "Da jeg var liten, bodde vi i Bergen.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Da] [S:jeg] [V:var] [R:liten] | [V:bodde] [S:vi] [R:i Bergen]",
+   "alt": [
+    "Vi bodde i Bergen da jeg var liten."
+   ]
+  },
+  {
+   "id": "d13-04",
+   "type": "build",
+   "en": "I'll never forget that summer.",
+   "tiles": [
+    "Jeg",
+    "glemmer",
+    "aldri",
+    "den",
+    "sommeren",
+    "ikke"
+   ],
+   "answer": "Jeg glemmer aldri den sommeren.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Den sommeren glemmer jeg aldri."
+   ]
+  },
+  {
+   "id": "d13-05",
+   "type": "pick",
+   "prompt": "Da jeg var liten, ___ vi i Bergen.",
+   "en": "When I was little, we lived in Bergen.",
+   "options": [
+    "bodde",
+    "vi bodde"
+   ],
+   "answer": "bodde",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi bodde": "The da-clause takes slot 1 on its own, so the verb comes right after the comma: bodde vi."
+   }
+  },
+  {
+   "id": "d13-06",
+   "type": "pick",
+   "prompt": "Vi ___ å bade hver dag.",
+   "en": "We used to swim every day.",
+   "options": [
+    "pleide",
+    "pleier",
+    "pleid"
+   ],
+   "answer": "pleide",
+   "rule_ids": [],
+   "wrong_notes": {
+    "pleier": "Pleier is 'usually' (now). 'Used to' is the past: pleide.",
+    "pleid": "Pleid is the perfect, used after har."
+   }
+  },
+  {
+   "id": "d13-07",
+   "type": "pick",
+   "prompt": "Hunden var ___.",
+   "en": "The dog was kind.",
+   "options": [
+    "snill",
+    "snilt",
+    "snille"
+   ],
+   "answer": "snill",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "snilt": "Hund is an en-word, so no -t.",
+    "snille": "One dog, not a plural."
+   }
+  },
+  {
+   "id": "d13-08",
+   "type": "pick",
+   "prompt": "___ telt",
+   "en": "a tent",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Telt is an et-word: et telt, teltet.",
+    "ei": "Telt is an et-word: et telt, teltet."
+   }
+  },
+  {
+   "id": "d13-09",
+   "type": "pick",
+   "prompt": "Vi bygde tre ___.",
+   "en": "We built three snowmen.",
+   "options": [
+    "snømenn",
+    "snømanner",
+    "snømennene"
+   ],
+   "answer": "snømenn",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "snømanner": "Mann has an irregular plural: menn, so snømenn.",
+    "snømennene": "That's 'the snowmen'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d13-10",
+   "type": "pick",
+   "prompt": "Jeg glemmer ___ den sommeren.",
+   "en": "I'll never forget that summer.",
+   "options": [
+    "aldri",
+    "ikke aldri"
+   ],
+   "answer": "aldri",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke aldri": "Aldri already means 'never'. It goes where ikke would go, on its own."
+   }
+  },
+  {
+   "id": "d13-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Back then we had a dog.",
+   "options": [
+    "Da hadde vi en hund.",
+    "Da vi hadde en hund."
+   ],
+   "answer": "Da hadde vi en hund.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Da vi hadde en hund.": "Here da means 'then' and takes slot 1, so the verb comes next: Da hadde vi en hund. ('Da vi hadde en hund' starts a when-clause and isn't a full sentence.)"
+   }
+  },
+  {
+   "id": "d13-12",
+   "type": "type",
+   "en": "Those were good times.",
+   "answer": "Det var fine tider.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det var gode tider."
+   ]
+  },
+  {
+   "id": "d13-13",
+   "type": "type",
+   "en": "Yes! We used to swim every day.",
+   "answer": "Ja! Vi pleide å bade hver dag.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, vi pleide å bade hver dag."
+   ],
+   "cue": "Husker du somrene her?",
+   "cueEn": "Do you remember the summers here?"
+  },
+  {
+   "id": "d13-14",
+   "type": "type",
+   "en": "We had a dog.",
+   "answer": "Vi hadde en hund.",
+   "rule_ids": []
+  },
+  {
+   "id": "d13-15",
+   "type": "type",
+   "en": "Tell me about when you were little!",
+   "answer": "Fortell om da du var liten!",
+   "rule_ids": [],
+   "alt": [
+    "Fortell meg om da du var liten!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Husker du da …?",
+  "role": "You are the learner's grandfather, remembering the summers they spent in Norway as a child and asking what they remember. Gentle, nostalgic, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Husker du da du var liten og var hos oss om sommeren?",
+  "goals": [
+   "Say what you used to do (frame B)",
+   "Tell a memory with Da jeg var …, … (frame C)",
+   "Ask Husker du da …? (frame A)",
+   "Say what you'll never forget (frame D)"
+  ]
+ },
+ "reviewed": false
+}

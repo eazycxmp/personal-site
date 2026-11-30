@@ -449,6 +449,101 @@
      "example": "en god kaffe"
     }
    }
+  },
+  {
+   "id": "noun-forms",
+   "tier": 1,
+   "order": 7,
+   "title": "Noun forms: bil, bilen, biler, bilene",
+   "en": "Noun forms",
+   "decide": "'The …'? → add the ending (bilen, kaka, huset; plural -ene). More than one, no 'the' → -er (biler), but one-syllable et-words and their compounds take nothing (tre hus, to soverom). Gender (en/ei/et) is learned with each word.",
+   "start": "definite",
+   "nodes": {
+    "definite": {
+     "q": "Does it mean 'the …'?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "def_plural"
+      },
+      {
+       "label": "No ('a', a number, or no article)",
+       "value": "no",
+       "to": "indef_plural"
+      }
+     ],
+     "note": "Gender can't be worked out: learn each noun with en, ei or et. The rest follows from these questions."
+    },
+    "indef_plural": {
+     "q": "More than one?",
+     "branches": [
+      {
+       "label": "No, one",
+       "value": "no",
+       "to": "leaf:indef"
+      },
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "short_et"
+      }
+     ]
+    },
+    "short_et": {
+     "q": "Is it an et-word whose last part is one syllable (hus, glass, barn, tau; also compounds like soverom, julekort)?",
+     "branches": [
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:pl-same"
+      },
+      {
+       "label": "No",
+       "value": "no",
+       "to": "leaf:pl-er"
+      }
+     ],
+     "note": "Some common nouns are irregular and just have to be learned: bror → brødre, mann → menn, sko → sko, fisk → fisker (or fisk)."
+    },
+    "def_plural": {
+     "q": "More than one?",
+     "branches": [
+      {
+       "label": "No, one",
+       "value": "no",
+       "to": "leaf:def"
+      },
+      {
+       "label": "Yes",
+       "value": "yes",
+       "to": "leaf:def-pl"
+      }
+     ]
+    }
+   },
+   "leaves": {
+    "indef": {
+     "label": "One, no 'the': en / ei / et + the noun",
+     "example": "en bil · ei kake · et hus"
+    },
+    "pl-er": {
+     "label": "Plural, no 'the': add -er (-r after -e; sykkel → sykler, finger → fingrer)",
+     "example": "to biler · tre kaker"
+    },
+    "pl-same": {
+     "label": "Plural, one-syllable et-word (or a compound ending in one): no ending",
+     "example": "tre hus · to glass"
+    },
+    "def": {
+     "label": "'The', one: -en (en-words), -a (ei-words, or -en), -et (et-words)",
+     "example": "bilen · kaka · huset"
+    },
+    "def-pl": {
+     "label": "'The', more than one: -ene (et-words may also take -a: husa, barna)",
+     "example": "bilene · husene · (barn → barna)"
+    }
+   }
   }
  ]
 }

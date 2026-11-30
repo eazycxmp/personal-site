@@ -39,7 +39,7 @@ export type Day = {
   talk: { title: string; role: string; opening: string; goals: string[] };
 };
 
-/** Tracked like a rule for review, but has no decision tree yet. */
+/** The noun-forms rule (gender, definite and plural endings). */
 export const NOUN_FORMS = "noun-forms";
 
 /** The steps of a day, in order. */

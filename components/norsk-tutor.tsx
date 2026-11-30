@@ -1779,6 +1779,7 @@ export function NorskTutor() {
               {tab === "today" && (
                 <Panel>
                   <Today
+                    onGo={(t) => setTab(t as Tab)}
                     voice={speech}
                     stage={stageReached}
                     renderMap={(m) => <SentenceMap map={m} />}

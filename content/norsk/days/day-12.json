@@ -1,0 +1,633 @@
+{
+ "id": "day-12",
+ "day": 12,
+ "week": 2,
+ "title": "Jul og 17. mai",
+ "en": "Christmas and May 17th",
+ "scenario": {
+  "setting": "Grandma tells you how the family celebrates Christmas and Constitution Day.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Gleder du deg til jul?",
+    "en": "Are you looking forward to Christmas?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja! Hva gjør dere på julaften?",
+    "en": "Yes! What do you do on Christmas Eve?"
+   },
+   {
+    "who": "Mormor",
+    "no": "Vi spiser ribbe og åpner gavene etter middagen.",
+    "en": "We eat roast pork belly and open the presents after dinner."
+   },
+   {
+    "who": "Du",
+    "no": "Pynter dere juletreet sammen?",
+    "en": "Do you decorate the tree together?"
+   },
+   {
+    "who": "Mormor",
+    "no": "Ja, og så går vi rundt treet og synger.",
+    "en": "Yes, and then we walk around the tree and sing."
+   },
+   {
+    "who": "Du",
+    "no": "Og 17. mai, hvordan feirer dere den?",
+    "en": "And May 17th, how do you celebrate it?"
+   },
+   {
+    "who": "Mormor",
+    "no": "Med is, flagg og barnetog. Da går mange i bunad!",
+    "en": "With ice cream, flags and the children's parade. Lots of people wear bunad!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Are you looking forward to …?",
+   "pattern": "[V:Gleder] [S] [R:deg til …]?",
+   "map": "[V:Gleder] [S:du] [R:deg til jul]",
+   "example": {
+    "no": "Gleder du deg til jul?",
+    "en": "Are you looking forward to Christmas?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Time first (V2)",
+   "pattern": "[X:time] [V] [S] [rest]",
+   "map": "[X:På julaften] [V:spiser] [S:vi] [R:ribbe]",
+   "example": {
+    "no": "På julaften spiser vi ribbe.",
+    "en": "On Christmas Eve we eat roast pork belly."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "After …, we …",
+   "pattern": "[X:Etter …] [V] [S] [O]",
+   "map": "[X:Etter middagen] [V:åpner] [S:vi] [O:gavene]",
+   "example": {
+    "no": "Etter middagen åpner vi gavene.",
+    "en": "After dinner we open the presents."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "How do you …?",
+   "pattern": "[X:Hvordan] [V] [S] [O]?",
+   "map": "[X:Hvordan] [V:feirer] [S:dere] [O:den]",
+   "example": {
+    "no": "Hvordan feirer dere den?",
+    "en": "How do you celebrate it?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "feire",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvordan feirer dere jul?",
+    "en": "How do you celebrate Christmas?"
+   }
+  },
+  {
+   "inf": "pynte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi pynter juletreet sammen.",
+    "en": "We decorate the tree together."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi gir hverandre gaver.",
+    "en": "We give each other presents."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva fikk du til jul?",
+    "en": "What did you get for Christmas?"
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "På julaften spiser vi ribbe.",
+    "en": "On Christmas Eve we eat roast pork belly."
+   }
+  },
+  {
+   "inf": "synge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi synger rundt treet.",
+    "en": "We sing around the tree."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi går i barnetoget.",
+    "en": "We walk in the children's parade."
+   }
+  },
+  {
+   "inf": "åpne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Etter middagen åpner vi gavene.",
+    "en": "After dinner we open the presents."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "Christmas",
+   "gender": "ei",
+   "indef": "jul",
+   "def": "jula",
+   "alt_gender": "en",
+   "def_alt": "julen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Jula er koselig."
+  },
+  {
+   "en": "Christmas Eve",
+   "gender": "en",
+   "indef": "julaften",
+   "def": "julaftenen",
+   "plural": "julaftener",
+   "plural_def": "julaftenene",
+   "good": null
+  },
+  {
+   "en": "Christmas tree",
+   "gender": "et",
+   "indef": "juletre",
+   "def": "juletreet",
+   "plural": "juletrær",
+   "plural_def": "juletrærne",
+   "good": "Juletreet er høyt."
+  },
+  {
+   "en": "Christmas present",
+   "gender": "en",
+   "indef": "julegave",
+   "def": "julegaven",
+   "plural": "julegaver",
+   "plural_def": "julegavene",
+   "good": null
+  },
+  {
+   "en": "roast pork belly (Christmas dish)",
+   "gender": "ei",
+   "indef": "ribbe",
+   "def": "ribba",
+   "alt_gender": "en",
+   "def_alt": "ribben",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ribba er god."
+  },
+  {
+   "en": "gingerbread cookie",
+   "gender": "ei",
+   "indef": "pepperkake",
+   "def": "pepperkaka",
+   "alt_gender": "en",
+   "def_alt": "pepperkaken",
+   "plural": "pepperkaker",
+   "plural_def": "pepperkakene",
+   "good": "Pepperkakene er gode."
+  },
+  {
+   "en": "Santa; elf",
+   "gender": "en",
+   "indef": "nisse",
+   "def": "nissen",
+   "plural": "nisser",
+   "plural_def": "nissene",
+   "good": null
+  },
+  {
+   "en": "candle; light",
+   "gender": "et",
+   "indef": "lys",
+   "def": "lyset",
+   "plural": "lys",
+   "plural_def": "lysene",
+   "good": null
+  },
+  {
+   "en": "church",
+   "gender": "ei",
+   "indef": "kirke",
+   "def": "kirka",
+   "alt_gender": "en",
+   "def_alt": "kirken",
+   "plural": "kirker",
+   "plural_def": "kirkene",
+   "good": null
+  },
+  {
+   "en": "song",
+   "gender": "en",
+   "indef": "sang",
+   "def": "sangen",
+   "plural": "sanger",
+   "plural_def": "sangene",
+   "good": "Sangen er fin."
+  },
+  {
+   "en": "flag",
+   "gender": "et",
+   "indef": "flagg",
+   "def": "flagget",
+   "plural": "flagg",
+   "plural_def": "flaggene",
+   "good": null
+  },
+  {
+   "en": "bunad (folk costume)",
+   "gender": "en",
+   "indef": "bunad",
+   "def": "bunaden",
+   "plural": "bunader",
+   "plural_def": "bunadene",
+   "good": "Bunaden er vakker."
+  },
+  {
+   "en": "children's parade",
+   "gender": "et",
+   "indef": "barnetog",
+   "def": "barnetoget",
+   "plural": "barnetog",
+   "plural_def": "barnetogene",
+   "good": null
+  },
+  {
+   "en": "sausage, hot dog",
+   "gender": "ei",
+   "indef": "pølse",
+   "def": "pølsa",
+   "alt_gender": "en",
+   "def_alt": "pølsen",
+   "plural": "pølser",
+   "plural_def": "pølsene",
+   "good": null
+  },
+  {
+   "en": "national day",
+   "gender": "en",
+   "indef": "nasjonaldag",
+   "def": "nasjonaldagen",
+   "plural": "nasjonaldager",
+   "plural_def": "nasjonaldagene",
+   "good": null
+  },
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": "Festen var morsom."
+  },
+  {
+   "en": "tradition",
+   "gender": "en",
+   "indef": "tradisjon",
+   "def": "tradisjonen",
+   "plural": "tradisjoner",
+   "plural_def": "tradisjonene",
+   "good": null
+  },
+  {
+   "en": "Christmas card",
+   "gender": "et",
+   "indef": "julekort",
+   "def": "julekortet",
+   "plural": "julekort",
+   "plural_def": "julekortene",
+   "good": null
+  },
+  {
+   "en": "marzipan",
+   "gender": "en",
+   "indef": "marsipan",
+   "def": "marsipanen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "New Year",
+   "gender": "et",
+   "indef": "nyttår",
+   "def": "nyttåret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d12-01",
+   "type": "build",
+   "en": "On Christmas Eve we eat roast pork belly.",
+   "tiles": [
+    "På julaften",
+    "spiser",
+    "vi",
+    "ribbe",
+    "spise"
+   ],
+   "answer": "På julaften spiser vi ribbe.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:På julaften] [V:spiser] [S:vi] [R:ribbe]",
+   "alt": [
+    "Vi spiser ribbe på julaften."
+   ]
+  },
+  {
+   "id": "d12-02",
+   "type": "build",
+   "en": "After dinner we open the presents.",
+   "tiles": [
+    "Etter middagen",
+    "åpner",
+    "vi",
+    "gavene",
+    "åpnet"
+   ],
+   "answer": "Etter middagen åpner vi gavene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Etter middagen] [V:åpner] [S:vi] [O:gavene]",
+   "alt": [
+    "Vi åpner gavene etter middagen."
+   ]
+  },
+  {
+   "id": "d12-03",
+   "type": "build",
+   "en": "How do you celebrate it?",
+   "tiles": [
+    "Hvordan",
+    "feirer",
+    "dere",
+    "den",
+    "de"
+   ],
+   "answer": "Hvordan feirer dere den?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d12-04",
+   "type": "build",
+   "en": "Are you looking forward to Christmas?",
+   "tiles": [
+    "Gleder",
+    "du",
+    "deg",
+    "til",
+    "jul",
+    "seg"
+   ],
+   "answer": "Gleder du deg til jul?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d12-05",
+   "type": "pick",
+   "prompt": "Juletreet er ___.",
+   "en": "The Christmas tree is tall.",
+   "options": [
+    "høy",
+    "høyt",
+    "høye"
+   ],
+   "answer": "høyt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "høy": "Juletre is an et-word, so add -t: høyt.",
+    "høye": "One tree, not a plural."
+   }
+  },
+  {
+   "id": "d12-06",
+   "type": "pick",
+   "prompt": "Pepperkakene er ___.",
+   "en": "The gingerbread cookies are good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Pepperkakene is plural, so add -e.",
+    "godt": "Plural takes -e, not -t."
+   }
+  },
+  {
+   "id": "d12-07",
+   "type": "pick",
+   "prompt": "den ___ bunaden",
+   "en": "the beautiful bunad",
+   "options": [
+    "vakker",
+    "vakkert",
+    "vakre"
+   ],
+   "answer": "vakre",
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "vakker": "After den, the adjective takes -e (vakker → vakre).",
+    "vakkert": "After den, always -e, never -t: den vakre bunaden."
+   }
+  },
+  {
+   "id": "d12-08",
+   "type": "pick",
+   "prompt": "___ flagg",
+   "en": "a flag",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Flagg is an et-word: et flagg, flagget.",
+    "ei": "Flagg is an et-word: et flagg, flagget."
+   }
+  },
+  {
+   "id": "d12-09",
+   "type": "pick",
+   "prompt": "Vi har to ___.",
+   "en": "We have two Christmas trees.",
+   "options": [
+    "juletrær",
+    "juletreer",
+    "juletrærne"
+   ],
+   "answer": "juletrær",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "juletreer": "Tre has an irregular plural: trær, so juletrær.",
+    "juletrærne": "That's 'the Christmas trees'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d12-10",
+   "type": "pick",
+   "prompt": "I går ___ vi juletreet.",
+   "en": "Yesterday we decorated the tree.",
+   "options": [
+    "pyntet",
+    "pynter",
+    "pynte"
+   ],
+   "answer": "pyntet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "pynter": "I går = yesterday → past: pyntet.",
+    "pynte": "Pynte is the infinitive. After i går you need the past."
+   }
+  },
+  {
+   "id": "d12-11",
+   "type": "pick",
+   "prompt": "Hva ___ du til jul?",
+   "en": "What did you get for Christmas?",
+   "options": [
+    "fikk",
+    "får",
+    "fått"
+   ],
+   "answer": "fikk",
+   "rule_ids": [],
+   "wrong_notes": {
+    "får": "Får is the present: 'what are you getting?'",
+    "fått": "Fått is the perfect, used after har: Hva har du fått?"
+   }
+  },
+  {
+   "id": "d12-12",
+   "type": "type",
+   "en": "Merry Christmas!",
+   "answer": "God jul!",
+   "rule_ids": [],
+   "alt": [
+    "Gledelig jul!"
+   ]
+  },
+  {
+   "id": "d12-13",
+   "type": "type",
+   "en": "We sing around the Christmas tree.",
+   "answer": "Vi synger rundt juletreet.",
+   "rule_ids": [],
+   "alt": [
+    "Vi går rundt juletreet og synger."
+   ]
+  },
+  {
+   "id": "d12-14",
+   "type": "type",
+   "en": "Yes! What do you do on Christmas Eve?",
+   "answer": "Ja! Hva gjør dere på julaften?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Ja, hva gjør dere på julaften?"
+   ],
+   "cue": "Gleder du deg til jul?",
+   "cueEn": "Are you looking forward to Christmas?"
+  },
+  {
+   "id": "d12-15",
+   "type": "type",
+   "en": "Congratulations on the day! (May 17th)",
+   "answer": "Gratulerer med dagen!",
+   "rule_ids": []
+  }
+ ],
+ "talk": {
+  "title": "Jul og 17. mai",
+  "role": "You are the learner's grandmother, telling them about family traditions at Christmas and on May 17th and asking how they celebrate in the US. Warm, nostalgic, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Nå er det snart jul igjen! Gleder du deg?",
+  "goals": [
+   "Say whether you're looking forward to something (frame A)",
+   "Describe what you do with a time word first (frames B and C)",
+   "Ask how they celebrate (frame D)",
+   "Wish God jul or Gratulerer med dagen"
+  ]
+ },
+ "reviewed": false
+}

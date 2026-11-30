@@ -79,11 +79,6 @@ export function RuleGym({ voice }: { voice: Voice }) {
         )}
       </div>
 
-      {p.rules["noun-forms"]?.tutorMisses ? (
-        <p className="mt-4 text-sm text-[var(--color-ink-soft)]" data-testid="noun-forms-misses">
-          ⚑ Noun forms (gender and plurals, no decision tree yet): {p.rules["noun-forms"].tutorMisses} missed in the daily lessons. They come back in Review.
-        </p>
-      ) : null}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {RULES.map((r, k) => {
           const s = p.rules[r.id];

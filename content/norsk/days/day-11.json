@@ -1,0 +1,639 @@
+{
+ "id": "day-11",
+ "day": 11,
+ "week": 2,
+ "title": "Videosamtale",
+ "en": "A video call home",
+ "scenario": {
+  "setting": "A video call from the US with your aunt in Norway.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Hei! Hører du meg?",
+    "en": "Hi! Can you hear me?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, nå hører jeg deg. Ser du meg?",
+    "en": "Yes, I can hear you now. Can you see me?"
+   },
+   {
+    "who": "Tante",
+    "no": "Ja! Så godt å se deg. Vi savner deg.",
+    "en": "Yes! So good to see you. We miss you."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg savner dere også. Hvordan går det hjemme?",
+    "en": "I miss you too. How are things at home?"
+   },
+   {
+    "who": "Tante",
+    "no": "Bra! Mormor ba meg hilse.",
+    "en": "Good! Grandma says hi."
+   },
+   {
+    "who": "Du",
+    "no": "Hils tilbake! I sommer kommer jeg og besøker dere.",
+    "en": "Say hi back! This summer I'm coming to visit you."
+   },
+   {
+    "who": "Tante",
+    "no": "Så flott! Da må du fortelle oss alt.",
+    "en": "How great! Then you'll have to tell us everything."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Can you hear me?",
+   "pattern": "[V] [S] [O]?",
+   "map": "[V:Hører] [S:du] [O:meg]",
+   "example": {
+    "no": "Hører du meg?",
+    "en": "Can you hear me?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I miss you all",
+   "pattern": "[S] [V:savner] [O]",
+   "map": "[S:Jeg] [V:savner] [O:dere]",
+   "example": {
+    "no": "Jeg savner dere.",
+    "en": "I miss you all."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Time first (V2)",
+   "pattern": "[X:time] [V] [S] [rest]",
+   "map": "[X:I sommer] [V:kommer] [S:jeg] [R:og besøker dere]",
+   "example": {
+    "no": "I sommer kommer jeg og besøker dere.",
+    "en": "This summer I'm coming to visit you."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Then you have to …",
+   "pattern": "[X:Da] [M:må] [S] [V] [O]",
+   "map": "[X:Da] [M:må] [S:du] [V:fortelle] [O:oss alt]",
+   "example": {
+    "no": "Da må du fortelle oss alt.",
+    "en": "Then you'll have to tell us everything."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ringe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg ringer deg i morgen.",
+    "en": "I'll call you tomorrow."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hører du meg?",
+    "en": "Can you hear me?"
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Ser du meg nå?",
+    "en": "Can you see me now?"
+   }
+  },
+  {
+   "inf": "savne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi savner deg.",
+    "en": "We miss you."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Fortell meg alt!",
+    "en": "Tell me everything!"
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du vise meg huset?",
+    "en": "Can you show me the house?"
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det er så godt å snakke med deg.",
+    "en": "It's so good to talk to you."
+   }
+  },
+  {
+   "inf": "besøke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I sommer besøker jeg dere.",
+    "en": "This summer I'm visiting you."
+   }
+  },
+  {
+   "inf": "hilse",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hils til mormor!",
+    "en": "Say hi to grandma!"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": "Lyden er dårlig."
+  },
+  {
+   "en": "picture",
+   "gender": "et",
+   "indef": "bilde",
+   "def": "bildet",
+   "plural": "bilder",
+   "plural_def": "bildene",
+   "good": "Bildet er fint."
+  },
+  {
+   "en": "camera",
+   "gender": "et",
+   "indef": "kamera",
+   "def": "kameraet",
+   "plural": "kameraer",
+   "plural_def": "kameraene",
+   "good": null
+  },
+  {
+   "en": "microphone",
+   "gender": "en",
+   "indef": "mikrofon",
+   "def": "mikrofonen",
+   "plural": "mikrofoner",
+   "plural_def": "mikrofonene",
+   "good": null
+  },
+  {
+   "en": "internet, the net",
+   "gender": "et",
+   "indef": "nett",
+   "def": "nettet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Nettet er tregt."
+  },
+  {
+   "en": "conversation, call",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": "Samtalen var lang."
+  },
+  {
+   "en": "message",
+   "gender": "ei",
+   "indef": "melding",
+   "def": "meldinga",
+   "alt_gender": "en",
+   "def_alt": "meldingen",
+   "plural": "meldinger",
+   "plural_def": "meldingene",
+   "good": null
+  },
+  {
+   "en": "piece of news",
+   "gender": "en",
+   "indef": "nyhet",
+   "def": "nyheten",
+   "plural": "nyheter",
+   "plural_def": "nyhetene",
+   "good": null
+  },
+  {
+   "en": "time difference",
+   "gender": "en",
+   "indef": "tidsforskjell",
+   "def": "tidsforskjellen",
+   "plural": "tidsforskjeller",
+   "plural_def": "tidsforskjellene",
+   "good": "Tidsforskjellen er stor."
+  },
+  {
+   "en": "visit",
+   "gender": "et",
+   "indef": "besøk",
+   "def": "besøket",
+   "plural": "besøk",
+   "plural_def": "besøkene",
+   "good": null
+  },
+  {
+   "en": "relative",
+   "gender": "en",
+   "indef": "slektning",
+   "def": "slektningen",
+   "plural": "slektninger",
+   "plural_def": "slektningene",
+   "good": null
+  },
+  {
+   "en": "plane ticket",
+   "gender": "en",
+   "indef": "flybillett",
+   "def": "flybilletten",
+   "plural": "flybilletter",
+   "plural_def": "flybillettene",
+   "good": "Flybilletten var dyr."
+  },
+  {
+   "en": "plane",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": null
+  },
+  {
+   "en": "airport",
+   "gender": "en",
+   "indef": "flyplass",
+   "def": "flyplassen",
+   "plural": "flyplasser",
+   "plural_def": "flyplassene",
+   "good": null
+  },
+  {
+   "en": "greeting",
+   "gender": "en",
+   "indef": "hilsen",
+   "def": "hilsenen",
+   "plural": "hilsener",
+   "plural_def": "hilsenene",
+   "good": null
+  },
+  {
+   "en": "cousin",
+   "gender": "et",
+   "indef": "søskenbarn",
+   "def": "søskenbarnet",
+   "plural": "søskenbarn",
+   "plural_def": "søskenbarna",
+   "good": null
+  },
+  {
+   "en": "home",
+   "gender": "et",
+   "indef": "hjem",
+   "def": "hjemmet",
+   "plural": "hjem",
+   "plural_def": "hjemmene",
+   "good": null
+  },
+  {
+   "en": "package",
+   "gender": "en",
+   "indef": "pakke",
+   "def": "pakken",
+   "plural": "pakker",
+   "plural_def": "pakkene",
+   "good": null
+  },
+  {
+   "en": "time",
+   "gender": "ei",
+   "indef": "tid",
+   "def": "tida",
+   "alt_gender": "en",
+   "def_alt": "tiden",
+   "plural": "tider",
+   "plural_def": "tidene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d11-01",
+   "type": "build",
+   "en": "Can you hear me?",
+   "tiles": [
+    "Hører",
+    "du",
+    "meg",
+    "jeg"
+   ],
+   "answer": "Hører du meg?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[V:Hører] [S:du] [O:meg]"
+  },
+  {
+   "id": "d11-02",
+   "type": "build",
+   "en": "I miss you all.",
+   "tiles": [
+    "Jeg",
+    "savner",
+    "dere",
+    "de"
+   ],
+   "answer": "Jeg savner dere.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d11-03",
+   "type": "build",
+   "en": "This summer I'm coming to visit you.",
+   "tiles": [
+    "I sommer",
+    "kommer",
+    "jeg",
+    "og",
+    "besøker",
+    "dere"
+   ],
+   "answer": "I sommer kommer jeg og besøker dere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I sommer] [V:kommer] [S:jeg] [R:og besøker dere]",
+   "alt": [
+    "Jeg kommer og besøker dere i sommer.",
+    "Jeg kommer i sommer og besøker dere."
+   ]
+  },
+  {
+   "id": "d11-04",
+   "type": "build",
+   "en": "Then you'll have to tell us everything.",
+   "tiles": [
+    "Da",
+    "må",
+    "du",
+    "fortelle",
+    "oss",
+    "alt",
+    "vi"
+   ],
+   "answer": "Da må du fortelle oss alt.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Du må fortelle oss alt, da."
+   ]
+  },
+  {
+   "id": "d11-05",
+   "type": "pick",
+   "prompt": "Vi savner ___.",
+   "en": "We miss you.",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "You're receiving the missing, so use the object form deg."
+   }
+  },
+  {
+   "id": "d11-06",
+   "type": "pick",
+   "prompt": "Hils ___ mormor!",
+   "en": "Say hi to grandma!",
+   "options": [
+    "til",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [],
+   "wrong_notes": {
+    "på": "Hilse på someone is meeting them in person. Sending your greetings is hilse til."
+   }
+  },
+  {
+   "id": "d11-07",
+   "type": "pick",
+   "prompt": "Bildet er ___.",
+   "en": "The picture is nice.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fin": "Bilde is an et-word, so add -t: fint.",
+    "fine": "One picture, not a plural."
+   }
+  },
+  {
+   "id": "d11-08",
+   "type": "pick",
+   "prompt": "___ bilde",
+   "en": "a picture",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Bilde is an et-word: et bilde, bildet.",
+    "ei": "Bilde is an et-word: et bilde, bildet."
+   }
+  },
+  {
+   "id": "d11-09",
+   "type": "pick",
+   "prompt": "Vi tok to ___.",
+   "en": "We took two planes.",
+   "options": [
+    "fly",
+    "flyer",
+    "flyene"
+   ],
+   "answer": "fly",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "flyer": "Fly is a one-syllable et-word: no plural ending. To fly.",
+    "flyene": "That's 'the planes'. After a number, use the plain plural: fly."
+   }
+  },
+  {
+   "id": "d11-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "This summer I'm coming.",
+   "options": [
+    "I sommer kommer jeg.",
+    "I sommer jeg kommer."
+   ],
+   "answer": "I sommer kommer jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "I sommer jeg kommer.": "I sommer takes slot 1, so the verb comes next: I sommer kommer jeg."
+   }
+  },
+  {
+   "id": "d11-11",
+   "type": "pick",
+   "prompt": "Jeg fikk tre ___.",
+   "en": "I got three messages.",
+   "options": [
+    "meldinger",
+    "melding",
+    "meldingene"
+   ],
+   "answer": "meldinger",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "melding": "After a number, use the plural: meldinger.",
+    "meldingene": "That's 'the messages'. After a number, use the plain plural: meldinger."
+   }
+  },
+  {
+   "id": "d11-12",
+   "type": "type",
+   "en": "Can you see me now?",
+   "answer": "Ser du meg nå?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Kan du se meg nå?"
+   ]
+  },
+  {
+   "id": "d11-13",
+   "type": "type",
+   "en": "I miss you all too.",
+   "answer": "Jeg savner dere også.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Jeg savner deg også."
+   ],
+   "cue": "Vi savner deg!",
+   "cueEn": "We miss you!"
+  },
+  {
+   "id": "d11-14",
+   "type": "type",
+   "en": "The sound is bad.",
+   "answer": "Lyden er dårlig.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d11-15",
+   "type": "type",
+   "en": "Say hi to grandma!",
+   "answer": "Hils til mormor!",
+   "rule_ids": [],
+   "alt": [
+    "Hils mormor!",
+    "Hils til mormor fra meg!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Videosamtale",
+  "role": "You are the learner's aunt in Norway on a video call with them in the US. Warm and talkative, asks about their life and plans to visit. Speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Hører du meg? Så godt å se deg!",
+  "goals": [
+   "Check the connection: hear and see (frame A)",
+   "Say you miss them (frame B)",
+   "Say when you're coming to visit (frame C)",
+   "Ask about the family and send greetings"
+  ]
+ },
+ "reviewed": false
+}

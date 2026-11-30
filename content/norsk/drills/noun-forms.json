@@ -1,0 +1,631 @@
+[
+ {
+  "id": "noun-forms-001",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Jeg har to ___.",
+  "en": "I have two cars.",
+  "options": [
+   "biler",
+   "bil",
+   "bilene"
+  ],
+  "answer": "biler",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:no"
+  ],
+  "wrong_paths": {
+   "bil": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "bilene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-002",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Vi trenger tre ___.",
+  "en": "We need three glasses.",
+  "options": [
+   "glass",
+   "glasser",
+   "glassene"
+  ],
+  "answer": "glass",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:yes"
+  ],
+  "wrong_paths": {
+   "glasser": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "glassene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-003",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hvor er ___?",
+  "en": "Where is the car?",
+  "options": [
+   "bilen",
+   "bil",
+   "bilene"
+  ],
+  "answer": "bilen",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "bil": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "bilene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-004",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hvor er ___?",
+  "en": "Where are the keys?",
+  "options": [
+   "nøklene",
+   "nøkler",
+   "nøkkelen"
+  ],
+  "answer": "nøklene",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:yes"
+  ],
+  "wrong_paths": {
+   "nøkler": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "nøkkelen": [
+    "definite:yes",
+    "def_plural:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-005",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "De har fire ___.",
+  "en": "They have four houses.",
+  "options": [
+   "hus",
+   "huser",
+   "husene"
+  ],
+  "answer": "hus",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:yes"
+  ],
+  "wrong_paths": {
+   "huser": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "husene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-006",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "___ er stort.",
+  "en": "The house is big.",
+  "options": [
+   "Huset",
+   "Hus",
+   "Husene"
+  ],
+  "answer": "Huset",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "Hus": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "Husene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-007",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Jeg kjøpte ___.",
+  "en": "I bought a jacket.",
+  "options": [
+   "en jakke",
+   "jakka",
+   "jakker"
+  ],
+  "answer": "en jakke",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:no"
+  ],
+  "wrong_paths": {
+   "jakka": [
+    "definite:yes",
+    "def_plural:no"
+   ],
+   "jakker": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-008",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "___ er god.",
+  "en": "The cake is good.",
+  "options": [
+   "Kaka",
+   "Kake",
+   "Kakene"
+  ],
+  "answer": "Kaka",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "Kake": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "Kakene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-009",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Vi spiste alle ___.",
+  "en": "We ate all the cakes.",
+  "options": [
+   "kakene",
+   "kaker",
+   "kaka"
+  ],
+  "answer": "kakene",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:yes"
+  ],
+  "wrong_paths": {
+   "kaker": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "kaka": [
+    "definite:yes",
+    "def_plural:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-010",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hun har tre ___.",
+  "en": "She has three children.",
+  "options": [
+   "barn",
+   "barner",
+   "barna"
+  ],
+  "answer": "barn",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:yes"
+  ],
+  "wrong_paths": {
+   "barner": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "barna": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-011",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hvor er ___?",
+  "en": "Where are the children?",
+  "options": [
+   "barna",
+   "barn",
+   "barnet"
+  ],
+  "answer": "barna",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:yes"
+  ],
+  "wrong_paths": {
+   "barn": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:yes"
+   ],
+   "barnet": [
+    "definite:yes",
+    "def_plural:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-012",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Kan du sende meg ___?",
+  "en": "Can you pass me the bread?",
+  "options": [
+   "brødet",
+   "brød",
+   "brødene"
+  ],
+  "answer": "brødet",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "brød": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "brødene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-013",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Vi har to ___.",
+  "en": "We have two bedrooms.",
+  "options": [
+   "soverom",
+   "soverommer",
+   "soverommene"
+  ],
+  "answer": "soverom",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:yes"
+  ],
+  "wrong_paths": {
+   "soverommer": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "soverommene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-014",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Jeg tok to ___.",
+  "en": "I took two buses.",
+  "options": [
+   "busser",
+   "buss",
+   "bussene"
+  ],
+  "answer": "busser",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:no"
+  ],
+  "wrong_paths": {
+   "buss": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "bussene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-015",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "___ var lang.",
+  "en": "The trip was long.",
+  "options": [
+   "Turen",
+   "Tur",
+   "Turene"
+  ],
+  "answer": "Turen",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "Tur": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "Turene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-016",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Alle ___ var fulle.",
+  "en": "All the buses were full.",
+  "options": [
+   "bussene",
+   "busser",
+   "bussen"
+  ],
+  "answer": "bussene",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:yes"
+  ],
+  "wrong_paths": {
+   "busser": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "bussen": [
+    "definite:yes",
+    "def_plural:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-017",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hun har ___.",
+  "en": "She has a dog.",
+  "options": [
+   "en hund",
+   "hunden",
+   "hunder"
+  ],
+  "answer": "en hund",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:no"
+  ],
+  "wrong_paths": {
+   "hunden": [
+    "definite:yes",
+    "def_plural:no"
+   ],
+   "hunder": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-018",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Vi så tre ___.",
+  "en": "We saw three dogs.",
+  "options": [
+   "hunder",
+   "hund",
+   "hundene"
+  ],
+  "answer": "hunder",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:no"
+  ],
+  "wrong_paths": {
+   "hund": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "hundene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-019",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "___ er åpent.",
+  "en": "The window is open.",
+  "options": [
+   "Vinduet",
+   "Vindu",
+   "Vinduene"
+  ],
+  "answer": "Vinduet",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:no"
+  ],
+  "wrong_paths": {
+   "Vindu": [
+    "definite:no",
+    "indef_plural:no"
+   ],
+   "Vinduene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-020",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Jeg har to ___.",
+  "en": "I have two ropes.",
+  "options": [
+   "tau",
+   "tauer",
+   "tauene"
+  ],
+  "answer": "tau",
+  "tree_path": [
+   "definite:no",
+   "indef_plural:yes",
+   "short_et:yes"
+  ],
+  "wrong_paths": {
+   "tauer": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "tauene": [
+    "definite:yes",
+    "def_plural:yes"
+   ]
+  }
+ },
+ {
+  "id": "noun-forms-021",
+  "rule_ids": [
+   "noun-forms"
+  ],
+  "tier": 1,
+  "prompt": "Hvor er ___?",
+  "en": "Where are the tickets?",
+  "options": [
+   "billettene",
+   "billetter",
+   "billetten"
+  ],
+  "answer": "billettene",
+  "tree_path": [
+   "definite:yes",
+   "def_plural:yes"
+  ],
+  "wrong_paths": {
+   "billetter": [
+    "definite:no",
+    "indef_plural:yes",
+    "short_et:no"
+   ],
+   "billetten": [
+    "definite:yes",
+    "def_plural:no"
+   ]
+  }
+ }
+]

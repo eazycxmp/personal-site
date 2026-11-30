@@ -1,0 +1,622 @@
+{
+ "id": "day-08",
+ "day": 8,
+ "week": 2,
+ "title": "På hytta",
+ "en": "At the cabin",
+ "scenario": {
+  "setting": "You arrive at the family cabin in the mountains with your cousin.",
+  "lines": [
+   {
+    "who": "Fetter",
+    "no": "Velkommen til hytta! Var det en lang kjøretur?",
+    "en": "Welcome to the cabin! Was it a long drive?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, men utsikten var helt fantastisk.",
+    "en": "Yes, but the view was absolutely amazing."
+   },
+   {
+    "who": "Fetter",
+    "no": "Jeg har tent i peisen. Sett deg og kos deg.",
+    "en": "I've lit the fire. Sit down and relax."
+   },
+   {
+    "who": "Du",
+    "no": "Så koselig! Skal vi gå på tur i morgen?",
+    "en": "How cozy! Shall we go hiking tomorrow?"
+   },
+   {
+    "who": "Fetter",
+    "no": "Gjerne. Vi kan gå opp på fjellet og ta med matpakke.",
+    "en": "Sure. We can hike up the mountain and bring a packed lunch."
+   },
+   {
+    "who": "Du",
+    "no": "Og kanskje bade i sjøen etterpå?",
+    "en": "And maybe swim in the lake afterwards?"
+   },
+   {
+    "who": "Fetter",
+    "no": "Den er iskald, men det må du prøve!",
+    "en": "It's ice cold, but you have to try it!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Suggestion: Skal vi …?",
+   "pattern": "[M:Skal] [S:vi] [V] [rest]?",
+   "map": "[M:Skal] [S:vi] [V:gå] [R:på tur i morgen]",
+   "example": {
+    "no": "Skal vi gå på tur i morgen?",
+    "en": "Shall we go hiking tomorrow?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "We can …",
+   "pattern": "[S] [M:kan] [V] [rest]",
+   "map": "[S:Vi] [M:kan] [V:ta] [R:med matpakke]",
+   "example": {
+    "no": "Vi kan ta med matpakke.",
+    "en": "We can bring a packed lunch."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "I've done it",
+   "pattern": "[S] [V:har] [R:perfect …]",
+   "map": "[S:Jeg] [V:har] [R:tent i peisen]",
+   "example": {
+    "no": "Jeg har tent i peisen.",
+    "en": "I've lit the fire."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Place first (V2)",
+   "pattern": "[X:place] [V] [S] [rest]",
+   "map": "[X:På hytta] [V:koser] [S:vi] [R:oss]",
+   "example": {
+    "no": "På hytta koser vi oss.",
+    "en": "At the cabin we have a cozy time."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "dra",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi drar på hytta i helga.",
+    "en": "We're going to the cabin this weekend."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Skal vi gå på tur?",
+    "en": "Shall we go for a hike?"
+   }
+  },
+  {
+   "inf": "bade",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Vi kan bade i sjøen.",
+    "en": "We can swim in the lake."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har sovet så godt.",
+    "en": "I've slept so well."
+   }
+  },
+  {
+   "inf": "lage",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi kan lage bål.",
+    "en": "We can make a campfire."
+   }
+  },
+  {
+   "inf": "hente",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan du hente ved?",
+    "en": "Can you get some firewood?"
+   }
+  },
+  {
+   "inf": "tenne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har tent i peisen.",
+    "en": "I've lit the fire."
+   }
+  },
+  {
+   "inf": "kose",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "På hytta koser vi oss.",
+    "en": "At the cabin we have a cozy time."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta er koselig."
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": "Fjellet er høyt."
+  },
+  {
+   "en": "forest",
+   "gender": "en",
+   "indef": "skog",
+   "def": "skogen",
+   "plural": "skoger",
+   "plural_def": "skogene",
+   "good": "Skogen er stille."
+  },
+  {
+   "en": "lake; sea",
+   "gender": "en",
+   "indef": "sjø",
+   "def": "sjøen",
+   "plural": "sjøer",
+   "plural_def": "sjøene",
+   "good": null
+  },
+  {
+   "en": "fireplace",
+   "gender": "en",
+   "indef": "peis",
+   "def": "peisen",
+   "plural": "peiser",
+   "plural_def": "peisene",
+   "good": "Peisen er varm."
+  },
+  {
+   "en": "firewood",
+   "gender": "en",
+   "indef": "ved",
+   "def": "veden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "hike, trip",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var lang."
+  },
+  {
+   "en": "path, trail",
+   "gender": "en",
+   "indef": "sti",
+   "def": "stien",
+   "plural": "stier",
+   "plural_def": "stiene",
+   "good": null
+  },
+  {
+   "en": "view",
+   "gender": "en",
+   "indef": "utsikt",
+   "def": "utsikten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Utsikten er fin."
+  },
+  {
+   "en": "sleeping bag",
+   "gender": "en",
+   "indef": "sovepose",
+   "def": "soveposen",
+   "plural": "soveposer",
+   "plural_def": "soveposene",
+   "good": null
+  },
+  {
+   "en": "backpack",
+   "gender": "en",
+   "indef": "ryggsekk",
+   "def": "ryggsekken",
+   "plural": "ryggsekker",
+   "plural_def": "ryggsekkene",
+   "good": "Ryggsekken er tung."
+  },
+  {
+   "en": "packed lunch",
+   "gender": "ei",
+   "indef": "matpakke",
+   "def": "matpakka",
+   "alt_gender": "en",
+   "def_alt": "matpakken",
+   "plural": "matpakker",
+   "plural_def": "matpakkene",
+   "good": null
+  },
+  {
+   "en": "thermos",
+   "gender": "en",
+   "indef": "termos",
+   "def": "termosen",
+   "plural": "termoser",
+   "plural_def": "termosene",
+   "good": null
+  },
+  {
+   "en": "boat",
+   "gender": "en",
+   "indef": "båt",
+   "def": "båten",
+   "plural": "båter",
+   "plural_def": "båtene",
+   "good": null
+  },
+  {
+   "en": "dock, jetty",
+   "gender": "ei",
+   "indef": "brygge",
+   "def": "brygga",
+   "alt_gender": "en",
+   "def_alt": "bryggen",
+   "plural": "brygger",
+   "plural_def": "bryggene",
+   "good": null
+  },
+  {
+   "en": "ski",
+   "gender": "en",
+   "indef": "ski",
+   "def": "skien",
+   "plural": "ski",
+   "plural_def": "skiene",
+   "good": null
+  },
+  {
+   "en": "campfire",
+   "gender": "et",
+   "indef": "bål",
+   "def": "bålet",
+   "plural": "bål",
+   "plural_def": "bålene",
+   "good": "Bålet er varmt."
+  },
+  {
+   "en": "moon",
+   "gender": "en",
+   "indef": "måne",
+   "def": "månen",
+   "plural": "måner",
+   "plural_def": "månene",
+   "good": "Månen er stor."
+  },
+  {
+   "en": "northern lights",
+   "gender": "et",
+   "indef": "nordlys",
+   "def": "nordlyset",
+   "plural": null,
+   "plural_def": null,
+   "good": "Nordlyset er vakkert."
+  },
+  {
+   "en": "hot chocolate",
+   "gender": "en",
+   "indef": "kakao",
+   "def": "kakaoen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kakaoen er god."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d08-01",
+   "type": "build",
+   "en": "Shall we go hiking tomorrow?",
+   "tiles": [
+    "Skal",
+    "vi",
+    "gå",
+    "på tur",
+    "i morgen",
+    "går"
+   ],
+   "answer": "Skal vi gå på tur i morgen?",
+   "rule_ids": [],
+   "map": "[M:Skal] [S:vi] [V:gå] [R:på tur i morgen]"
+  },
+  {
+   "id": "d08-02",
+   "type": "build",
+   "en": "I've lit the fire.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "tent",
+    "i",
+    "peisen",
+    "tenner"
+   ],
+   "answer": "Jeg har tent i peisen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d08-03",
+   "type": "build",
+   "en": "At the cabin we have a cozy time.",
+   "tiles": [
+    "På hytta",
+    "koser",
+    "vi",
+    "oss",
+    "seg"
+   ],
+   "answer": "På hytta koser vi oss.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:På hytta] [V:koser] [S:vi] [R:oss]",
+   "alt": [
+    "Vi koser oss på hytta."
+   ]
+  },
+  {
+   "id": "d08-04",
+   "type": "build",
+   "en": "The lake isn't warm.",
+   "tiles": [
+    "Sjøen",
+    "er",
+    "ikke",
+    "varm"
+   ],
+   "answer": "Sjøen er ikke varm.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d08-05",
+   "type": "pick",
+   "prompt": "Hytta er ___.",
+   "en": "The cabin is cozy.",
+   "options": [
+    "koselig",
+    "koselige"
+   ],
+   "answer": "koselig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "koselige": "One cabin, not a plural, and -ig adjectives never take -t either."
+   }
+  },
+  {
+   "id": "d08-06",
+   "type": "pick",
+   "prompt": "Fjellet er ___.",
+   "en": "The mountain is high.",
+   "options": [
+    "høy",
+    "høyt",
+    "høye"
+   ],
+   "answer": "høyt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "høy": "Fjell is an et-word, so add -t: høyt.",
+    "høye": "One mountain, not a plural."
+   }
+  },
+  {
+   "id": "d08-07",
+   "type": "pick",
+   "prompt": "Bålet er ___.",
+   "en": "The campfire is warm.",
+   "options": [
+    "varm",
+    "varmt",
+    "varme"
+   ],
+   "answer": "varmt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "varm": "Bål is an et-word, so add -t: varmt.",
+    "varme": "One campfire, not a plural."
+   }
+  },
+  {
+   "id": "d08-08",
+   "type": "pick",
+   "prompt": "___ fjell",
+   "en": "a mountain",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Fjell is an et-word: et fjell, fjellet.",
+    "ei": "Fjell is an et-word: et fjell, fjellet."
+   }
+  },
+  {
+   "id": "d08-09",
+   "type": "pick",
+   "prompt": "Vi har to ___.",
+   "en": "We have two boats.",
+   "options": [
+    "båter",
+    "båt",
+    "båtene"
+   ],
+   "answer": "båter",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "båt": "After a number, use the plural: båter.",
+    "båtene": "That's 'the …' (båtene). After a number, use the plain plural: båter."
+   }
+  },
+  {
+   "id": "d08-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "At the cabin we have a cozy time.",
+   "options": [
+    "På hytta koser vi oss.",
+    "På hytta vi koser oss."
+   ],
+   "answer": "På hytta koser vi oss.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "På hytta vi koser oss.": "På hytta takes slot 1, so the verb comes next: På hytta koser vi oss."
+   }
+  },
+  {
+   "id": "d08-11",
+   "type": "pick",
+   "prompt": "Vi koser ___.",
+   "en": "We're having a cozy time.",
+   "options": [
+    "oss",
+    "seg",
+    "vi"
+   ],
+   "answer": "oss",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "seg": "Seg is for han, hun, de. With vi it's oss: vi koser oss.",
+    "vi": "Vi is the subject form. The reflexive here is oss."
+   }
+  },
+  {
+   "id": "d08-12",
+   "type": "type",
+   "en": "Can you light the fire?",
+   "answer": "Kan du tenne i peisen?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du tenne opp i peisen?"
+   ]
+  },
+  {
+   "id": "d08-13",
+   "type": "type",
+   "en": "Yes, but the view was amazing.",
+   "answer": "Ja, men utsikten var fantastisk.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, men utsikten var helt fantastisk."
+   ],
+   "cue": "Var det en lang kjøretur?",
+   "cueEn": "Was it a long drive?"
+  },
+  {
+   "id": "d08-14",
+   "type": "type",
+   "en": "We can bring a packed lunch.",
+   "answer": "Vi kan ta med matpakke.",
+   "rule_ids": [],
+   "alt": [
+    "Vi kan ta med en matpakke.",
+    "Vi kan ta med oss matpakke.",
+    "Vi kan ha med matpakke.",
+    "Vi kan ha med oss matpakke.",
+    "Vi kan ta med ei matpakke."
+   ]
+  },
+  {
+   "id": "d08-15",
+   "type": "type",
+   "en": "Shall we swim in the lake?",
+   "answer": "Skal vi bade i sjøen?",
+   "rule_ids": [],
+   "alt": [
+    "Skal vi bade i vannet?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "På hytta",
+  "role": "You are the learner's cousin at the family cabin in the Norwegian mountains. Relaxed and outdoorsy, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Velkommen til hytta! Var det en lang kjøretur?",
+  "goals": [
+   "Suggest something to do with Skal vi …? (frame A)",
+   "Say what you can bring or do (frame B)",
+   "Say what you've done (frame C)",
+   "Say something nice about the cabin"
+  ]
+ },
+ "reviewed": false
+}

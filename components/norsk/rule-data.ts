@@ -9,10 +9,11 @@ import ikke from "@/content/norsk/drills/ikke.json";
 import adjAgree from "@/content/norsk/drills/adj-agree.json";
 import doubleDef from "@/content/norsk/drills/double-def.json";
 import adjAdv from "@/content/norsk/drills/adj-vs-adv.json";
+import nounForms from "@/content/norsk/drills/noun-forms.json";
 import * as R from "./rules";
 
 export const RULES: R.Rule[] = (rulesJson.rules as unknown as R.Rule[]).slice().sort((a, b) => a.tier - b.tier || a.order - b.order);
-export const DRILLS: R.Drill[] = ([pronouns, v2, ikke, adjAgree, doubleDef, adjAdv] as unknown as R.Drill[][]).flat();
+export const DRILLS: R.Drill[] = ([pronouns, v2, ikke, adjAgree, doubleDef, adjAdv, nounForms] as unknown as R.Drill[][]).flat();
 export const RULE_IDS = RULES.map((r) => r.id) as [string, ...string[]];
 export const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
 
@@ -32,7 +33,6 @@ export function saveRuleProgress(p: R.RuleProgress) {
 }
 /** Called when the conversation tutor corrects a mistake tagged with a rule, or a daily lesson drill tagged with a rule is missed. */
 export function noteTutorMiss(ruleId: string) {
-  // noun-forms has no decision tree yet, but its misses are tracked the same way.
-  if (!RULE_BY_ID.has(ruleId) && ruleId !== "noun-forms") return;
+  if (!RULE_BY_ID.has(ruleId)) return;
   saveRuleProgress(R.recordTutorMiss(loadRuleProgress(), ruleId, Date.now()));
 }

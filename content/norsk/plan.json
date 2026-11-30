@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "title": "16 uker · 16 weeks to conversational confidence",
+ "minutesPerDay": 60,
+ "phases": [
+  {
+   "id": "family", "weeks": [1, 4], "title": "Familien", "en": "Family basics",
+   "goal": "Hold everyday conversations with family: visits, meals, the home, the weather, your day, the people in your life.",
+   "hour": [
+    { "id": "review", "tab": "review", "minutes": 10, "title": "Repetisjon", "en": "Spaced review of everything due" },
+    { "id": "lesson", "tab": "today", "minutes": 20, "title": "Dagens leksjon", "en": "Today's lesson: scene, frames, verbs, nouns, build" },
+    { "id": "rules", "tab": "rules", "minutes": 10, "title": "Regler", "en": "Rule drills: what's due, flagged or open" },
+    { "id": "talk", "tab": "today", "minutes": 15, "title": "Samtale", "en": "The day's role-play with the tutor" },
+    { "id": "aloud", "tab": "today", "minutes": 5, "title": "Høyt", "en": "Read today's scene out loud twice" }
+   ]
+  },
+  {
+   "id": "conversation", "weeks": [5, 8], "title": "Samtale", "en": "Confident conversation",
+   "goal": "Talk for several minutes about news, hobbies, travel and home life; give opinions, tell stories, and sound natural with jo, da, vel, altså.",
+   "hour": [
+    { "id": "review", "tab": "review", "minutes": 10, "title": "Repetisjon", "en": "Spaced review of everything due" },
+    { "id": "lesson", "tab": "today", "minutes": 20, "title": "Dagens leksjon", "en": "Today's lesson" },
+    { "id": "rules", "tab": "rules", "minutes": 10, "title": "Regler", "en": "Rule drills" },
+    { "id": "talk", "tab": "talk", "minutes": 20, "title": "Samtale", "en": "Free conversation in Talk: 10+ turns, ask follow-up questions" }
+   ]
+  },
+  {
+   "id": "work", "weeks": [9, 12], "title": "Jobb", "en": "Work Norwegian",
+   "goal": "Explain your job (GTM, automation, operations), take part in meetings, give opinions politely, and write work emails and messages.",
+   "hour": [
+    { "id": "review", "tab": "review", "minutes": 10, "title": "Repetisjon", "en": "Spaced review" },
+    { "id": "lesson", "tab": "today", "minutes": 20, "title": "Dagens leksjon", "en": "Today's work lesson" },
+    { "id": "rules", "tab": "rules", "minutes": 10, "title": "Regler", "en": "Rule drills" },
+    { "id": "talk", "tab": "talk", "minutes": 15, "title": "Møte", "en": "Work role-play in Talk (Forklar jobben din / Møtet)" },
+    { "id": "write", "tab": "talk", "minutes": 5, "title": "Skriv", "en": "Write one short work message or email" }
+   ]
+  },
+  {
+   "id": "bergen", "weeks": [13, 16], "title": "Bergenstesten", "en": "Bergen test preparation",
+   "goal": "Write structured argumentative texts with good connectors and formal register, give a 3–5 minute presentation and handle follow-up questions, and do timed mock sections.",
+   "hour": [
+    { "id": "review", "tab": "review", "minutes": 10, "title": "Repetisjon", "en": "Spaced review" },
+    { "id": "lesson", "tab": "today", "minutes": 15, "title": "Dagens leksjon", "en": "Today's lesson: connectors, register, structure" },
+    { "id": "rules", "tab": "rules", "minutes": 10, "title": "Regler", "en": "Weakest rules first" },
+    { "id": "write", "tab": "talk", "minutes": 15, "title": "Skriv", "en": "Timed writing in Talk (Bergenstesten: skriftlig)" },
+    { "id": "oral", "tab": "talk", "minutes": 10, "title": "Muntlig", "en": "Oral practice in Talk (Bergenstesten: muntlig)" }
+   ]
+  }
+ ],
+ "weeks": [
+  { "week": 1, "status": "ready", "title": "Familiebesøk", "en": "A family visit", "rules": ["pron-subj-obj", "v2", "adj-agree"],
+    "days": ["Middag hos mormor", "Hos familien", "Været", "Dagen min", "Hva ser du på?", "Folk i livet mitt", "Repetisjon"] },
+  { "week": 2, "status": "ready", "title": "En sommer i Norge", "en": "A summer in Norway", "rules": ["noun-forms", "ikke", "v2"],
+    "days": ["På hytta", "Klatring", "I butikken", "Videosamtale", "Jul og 17. mai", "Husker du da …?", "Repetisjon"] },
+  { "week": 3, "status": "outline", "title": "Hverdagen hjemme", "en": "Everyday life at home", "rules": ["double-def", "adj-vs-adv"],
+    "days": ["Matlaging", "Husarbeid og dugnad", "Barna i familien", "Hos legen", "Planer og kalender", "I telefonen", "Repetisjon"] },
+  { "week": 4, "status": "outline", "title": "Følelser og meninger", "en": "Feelings and opinions", "rules": ["adj-vs-adv", "ikke"],
+    "days": ["Hvordan føler du deg?", "Enig eller uenig", "Fortell en historie", "Unnskyld og takk", "Småprat med fremmede", "Invitasjoner", "Repetisjon"] },
+  { "week": 5, "status": "outline", "title": "Nyheter og samfunn", "en": "News and society", "rules": ["v2", "ikke"], "newRules": ["at-clauses"],
+    "days": ["Nyhetene i dag", "Klima og natur", "Norge og USA", "Skole og utdanning", "Helse", "Hva synes du?", "Repetisjon"] },
+  { "week": 6, "status": "outline", "title": "Fritid", "en": "Free time", "rules": ["adj-agree"], "newRules": ["tenker-synes-tror"],
+    "days": ["Ski og vinter", "Fotball og sport", "Musikk og konserter", "Bøker og podkaster", "Friluftsliv", "En helg med venner", "Repetisjon"] },
+  { "week": 7, "status": "outline", "title": "Reise", "en": "Travel", "rules": ["double-def"], "newRules": ["prepositions-place"],
+    "days": ["På togstasjonen", "På flyplassen", "På hotellet", "Veibeskrivelse", "Ferieplaner", "Noe gikk galt", "Repetisjon"] },
+  { "week": 8, "status": "outline", "title": "Å høres norsk ut", "en": "Sounding Norwegian", "rules": ["v2"], "newRules": ["modal-particles"],
+    "days": ["jo, da, vel, altså", "liksom, sånn, ass", "Muntlig norsk: jæ, ikke'", "Dialekter: Oslo, Bergen, Trøndelag", "Tekstmeldinger", "Humor og ironi", "Repetisjon"] },
+  { "week": 9, "status": "outline", "title": "Jobben min", "en": "My job", "rules": ["v2", "pron-subj-obj"], "newRules": ["vil-skal-blir"],
+    "days": ["Hva jobber du med?", "GTM og salg", "Automatisering og drift", "Kolleger og team", "En vanlig arbeidsdag", "Lunsj og dugnad på jobb", "Repetisjon"] },
+  { "week": 10, "status": "outline", "title": "Møter", "en": "Meetings", "rules": ["ikke"], "newRules": ["polite-opinions"],
+    "days": ["Starte et møte", "Si din mening høflig", "Være uenig på en god måte", "Spørre og avklare", "Oppsummere og neste steg", "Et vanskelig møte", "Repetisjon"] },
+  { "week": 11, "status": "outline", "title": "Skrive på jobb", "en": "Writing at work", "rules": ["double-def", "adj-agree"], "newRules": ["formal-register"],
+    "days": ["E-post: hei og hilsen", "Be om noe", "Svare på en kunde", "Slack og Teams", "Rapport og status", "Takk og oppfølging", "Repetisjon"] },
+  { "week": 12, "status": "outline", "title": "Presentere", "en": "Presenting", "rules": ["v2"], "newRules": ["connectors"],
+    "days": ["Struktur: innledning, hoveddel, avslutning", "Tall og grafer", "Fortelle om et prosjekt", "Svare på spørsmål", "Småprat på jobbfest", "Intervju", "Repetisjon"] },
+  { "week": 13, "status": "outline", "title": "Bergenstesten: skriftlig", "en": "Bergen test: writing", "rules": [], "newRules": ["connectors", "formal-register"],
+    "days": ["Hva er testen?", "Innledning og tese", "Argumenter: derimot, dessuten", "På den ene siden, på den andre siden", "Konklusjon", "Første prøvetekst (tidtatt)", "Repetisjon"] },
+  { "week": 14, "status": "outline", "title": "Argumenterende tekst", "en": "Argumentative essays", "rules": ["ikke", "v2"],
+    "days": ["Tema: arbeid og fritid", "Tema: teknologi", "Tema: miljø", "Tema: integrering", "Tema: utdanning", "Prøvetekst 2 (tidtatt)", "Repetisjon"] },
+  { "week": 15, "status": "outline", "title": "Bergenstesten: muntlig", "en": "Bergen test: oral", "rules": [],
+    "days": ["Lytte: nyheter", "Uttale: tonelag og trykk", "Presentasjon: 3–5 minutter", "Oppfølgingsspørsmål", "Samtale om et tema", "Muntlig prøve (tidtatt)", "Repetisjon"] },
+  { "week": 16, "status": "outline", "title": "Prøvetester", "en": "Mock tests", "rules": [],
+    "days": ["Mock: lytting", "Mock: lesing", "Mock: skriving", "Mock: muntlig", "De svakeste reglene dine", "Siste gjennomgang", "Hva nå?"] }
+ ]
+}

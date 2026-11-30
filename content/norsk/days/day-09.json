@@ -1,0 +1,644 @@
+{
+ "id": "day-09",
+ "day": 9,
+ "week": 2,
+ "title": "Klatring",
+ "en": "Climbing",
+ "scenario": {
+  "setting": "At the climbing gym with a Norwegian friend.",
+  "lines": [
+   {
+    "who": "Venn",
+    "no": "Har du klatret før?",
+    "en": "Have you climbed before?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg klatrer tre ganger i uka hjemme.",
+    "en": "Yes, I climb three times a week at home."
+   },
+   {
+    "who": "Venn",
+    "no": "Kult! Vil du sikre meg først?",
+    "en": "Cool! Do you want to belay me first?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, sett i gang! Jeg holder tauet.",
+    "en": "Yes, go for it! I've got the rope."
+   },
+   {
+    "who": "Venn",
+    "no": "Denne ruta er vanskelig. Jeg fikk den ikke i går.",
+    "en": "This route is hard. I didn't get it yesterday."
+   },
+   {
+    "who": "Du",
+    "no": "Du klarer det! Hvil litt og prøv igjen.",
+    "en": "You can do it! Rest a bit and try again."
+   },
+   {
+    "who": "Venn",
+    "no": "Puh, jeg er helt ferdig i armene.",
+    "en": "Phew, my arms are completely done."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Have you … before?",
+   "pattern": "[V:Har] [S] [R:perfect + før]?",
+   "map": "[V:Har] [S:du] [R:klatret før]",
+   "example": {
+    "no": "Har du klatret før?",
+    "en": "Have you climbed before?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Do you want to …?",
+   "pattern": "[M:Vil] [S] [V] [O]?",
+   "map": "[M:Vil] [S:du] [V:sikre] [O:meg]",
+   "example": {
+    "no": "Vil du sikre meg?",
+    "en": "Do you want to belay me?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Didn't (past + ikke)",
+   "pattern": "[S] [V:past] [O:den] [N:ikke] [rest]",
+   "map": "[S:Jeg] [V:fikk] [O:den] [N:ikke] [R:i går]",
+   "example": {
+    "no": "Jeg fikk den ikke i går.",
+    "en": "I didn't get it yesterday."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Do this, then that",
+   "pattern": "[V:command] [rest] og [V:command] [rest]",
+   "map": "[V:Hvil] [R:litt] | [K:og] [V:prøv] [R:igjen]",
+   "example": {
+    "no": "Hvil litt og prøv igjen.",
+    "en": "Rest a bit and try again."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "klatre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg klatrer tre ganger i uka.",
+    "en": "I climb three times a week."
+   }
+  },
+  {
+   "inf": "sikre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vil du sikre meg?",
+    "en": "Do you want to belay me?"
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Prøv igjen!",
+    "en": "Try again!"
+   }
+  },
+  {
+   "inf": "falle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg falt på slutten.",
+    "en": "I fell at the end."
+   }
+  },
+  {
+   "inf": "holde",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg holder tauet.",
+    "en": "I've got the rope."
+   }
+  },
+  {
+   "inf": "trene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvor ofte trener du?",
+    "en": "How often do you train?"
+   }
+  },
+  {
+   "inf": "hvile",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvil litt.",
+    "en": "Rest a bit."
+   }
+  },
+  {
+   "inf": "greie",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg greide det ikke.",
+    "en": "I didn't manage it."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg fikk den på andre forsøk.",
+    "en": "I got it on the second try."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "rope",
+   "gender": "et",
+   "indef": "tau",
+   "def": "tauet",
+   "plural": "tau",
+   "plural_def": "tauene",
+   "good": "Tauet er langt."
+  },
+  {
+   "en": "helmet",
+   "gender": "en",
+   "indef": "hjelm",
+   "def": "hjelmen",
+   "plural": "hjelmer",
+   "plural_def": "hjelmene",
+   "good": null
+  },
+  {
+   "en": "climbing shoe",
+   "gender": "en",
+   "indef": "klatresko",
+   "def": "klatreskoen",
+   "plural": "klatresko",
+   "plural_def": "klatreskoene",
+   "good": null
+  },
+  {
+   "en": "route",
+   "gender": "ei",
+   "indef": "rute",
+   "def": "ruta",
+   "alt_gender": "en",
+   "def_alt": "ruten",
+   "plural": "ruter",
+   "plural_def": "rutene",
+   "good": "Ruta er vanskelig."
+  },
+  {
+   "en": "wall",
+   "gender": "en",
+   "indef": "vegg",
+   "def": "veggen",
+   "plural": "vegger",
+   "plural_def": "veggene",
+   "good": "Veggen er høy."
+  },
+  {
+   "en": "hold, grip",
+   "gender": "et",
+   "indef": "grep",
+   "def": "grepet",
+   "plural": "grep",
+   "plural_def": "grepene",
+   "good": "Grepet er lite."
+  },
+  {
+   "en": "climbing gym",
+   "gender": "en",
+   "indef": "klatrehall",
+   "def": "klatrehallen",
+   "plural": "klatrehaller",
+   "plural_def": "klatrehallene",
+   "good": null
+  },
+  {
+   "en": "chalk",
+   "gender": "en",
+   "indef": "kalk",
+   "def": "kalken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "knot",
+   "gender": "en",
+   "indef": "knute",
+   "def": "knuten",
+   "plural": "knuter",
+   "plural_def": "knutene",
+   "good": null
+  },
+  {
+   "en": "belay; protection",
+   "gender": "ei",
+   "indef": "sikring",
+   "def": "sikringa",
+   "alt_gender": "en",
+   "def_alt": "sikringen",
+   "plural": "sikringer",
+   "plural_def": "sikringene",
+   "good": null
+  },
+  {
+   "en": "arm",
+   "gender": "en",
+   "indef": "arm",
+   "def": "armen",
+   "plural": "armer",
+   "plural_def": "armene",
+   "good": null
+  },
+  {
+   "en": "finger",
+   "gender": "en",
+   "indef": "finger",
+   "def": "fingeren",
+   "plural": "fingrer",
+   "plural_def": "fingrene",
+   "good": null
+  },
+  {
+   "en": "hand",
+   "gender": "ei",
+   "indef": "hånd",
+   "def": "hånda",
+   "alt_gender": "en",
+   "def_alt": "hånden",
+   "plural": "hender",
+   "plural_def": "hendene",
+   "good": null
+  },
+  {
+   "en": "foot",
+   "gender": "en",
+   "indef": "fot",
+   "def": "foten",
+   "plural": "føtter",
+   "plural_def": "føttene",
+   "good": null
+  },
+  {
+   "en": "training, workout",
+   "gender": "ei",
+   "indef": "trening",
+   "def": "treninga",
+   "alt_gender": "en",
+   "def_alt": "treningen",
+   "plural": "treninger",
+   "plural_def": "treningene",
+   "good": "Treninga var tung."
+  },
+  {
+   "en": "top",
+   "gender": "en",
+   "indef": "topp",
+   "def": "toppen",
+   "plural": "topper",
+   "plural_def": "toppene",
+   "good": null
+  },
+  {
+   "en": "fall",
+   "gender": "et",
+   "indef": "fall",
+   "def": "fallet",
+   "plural": "fall",
+   "plural_def": "fallene",
+   "good": null
+  },
+  {
+   "en": "injury",
+   "gender": "en",
+   "indef": "skade",
+   "def": "skaden",
+   "plural": "skader",
+   "plural_def": "skadene",
+   "good": null
+  },
+  {
+   "en": "water bottle",
+   "gender": "ei",
+   "indef": "drikkeflaske",
+   "def": "drikkeflaska",
+   "alt_gender": "en",
+   "def_alt": "drikkeflasken",
+   "plural": "drikkeflasker",
+   "plural_def": "drikkeflaskene",
+   "good": null
+  },
+  {
+   "en": "instructor",
+   "gender": "en",
+   "indef": "instruktør",
+   "def": "instruktøren",
+   "plural": "instruktører",
+   "plural_def": "instruktørene",
+   "good": "Instruktøren er flink."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d09-01",
+   "type": "build",
+   "en": "Have you climbed before?",
+   "tiles": [
+    "Har",
+    "du",
+    "klatret",
+    "før",
+    "klatrer"
+   ],
+   "answer": "Har du klatret før?",
+   "rule_ids": [],
+   "map": "[V:Har] [S:du] [R:klatret før]"
+  },
+  {
+   "id": "d09-02",
+   "type": "build",
+   "en": "Do you want to belay me?",
+   "tiles": [
+    "Vil",
+    "du",
+    "sikre",
+    "meg",
+    "jeg"
+   ],
+   "answer": "Vil du sikre meg?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[M:Vil] [S:du] [V:sikre] [O:meg]"
+  },
+  {
+   "id": "d09-03",
+   "type": "build",
+   "en": "I didn't get it yesterday.",
+   "tiles": [
+    "Jeg",
+    "fikk",
+    "den",
+    "ikke",
+    "i går"
+   ],
+   "answer": "Jeg fikk den ikke i går.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:fikk] [O:den] [N:ikke] [R:i går]",
+   "alt": [
+    "I går fikk jeg den ikke."
+   ]
+  },
+  {
+   "id": "d09-04",
+   "type": "build",
+   "en": "Rest a bit and try again.",
+   "tiles": [
+    "Hvil",
+    "litt",
+    "og",
+    "prøv",
+    "igjen",
+    "prøver"
+   ],
+   "answer": "Hvil litt og prøv igjen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d09-05",
+   "type": "pick",
+   "prompt": "Ruta er ___.",
+   "en": "The route is hard.",
+   "options": [
+    "vanskelig",
+    "vanskelige"
+   ],
+   "answer": "vanskelig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "vanskelige": "One route, not a plural. (-ig adjectives never take -t.)"
+   }
+  },
+  {
+   "id": "d09-06",
+   "type": "pick",
+   "prompt": "Tauet er ___.",
+   "en": "The rope is long.",
+   "options": [
+    "lang",
+    "langt",
+    "lange"
+   ],
+   "answer": "langt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "lang": "Tau is an et-word, so add -t: langt.",
+    "lange": "One rope, not a plural."
+   }
+  },
+  {
+   "id": "d09-07",
+   "type": "pick",
+   "prompt": "Instruktøren er ___.",
+   "en": "The instructor is good.",
+   "options": [
+    "flink",
+    "flinkt",
+    "flinke"
+   ],
+   "answer": "flink",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "flinkt": "Instruktør is an en-word, so no -t.",
+    "flinke": "One instructor, not a plural."
+   }
+  },
+  {
+   "id": "d09-08",
+   "type": "pick",
+   "prompt": "___ tau",
+   "en": "a rope",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Tau is an et-word: et tau, tauet.",
+    "ei": "Tau is an et-word: et tau, tauet."
+   }
+  },
+  {
+   "id": "d09-09",
+   "type": "pick",
+   "prompt": "Jeg har to ___.",
+   "en": "I have two helmets.",
+   "options": [
+    "hjelmer",
+    "hjelm",
+    "hjelmene"
+   ],
+   "answer": "hjelmer",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "hjelm": "After a number, use the plural: hjelmer.",
+    "hjelmene": "That's 'the …' (hjelmene). After a number, use the plain plural: hjelmer."
+   }
+  },
+  {
+   "id": "d09-10",
+   "type": "pick",
+   "prompt": "Jeg har tre ___.",
+   "en": "I have three ropes.",
+   "options": [
+    "tau",
+    "tauer",
+    "tauene"
+   ],
+   "answer": "tau",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "tauer": "Tau is a one-syllable et-word: no plural ending. Tre tau.",
+    "tauene": "That's 'the ropes'. After a number, use the plain plural: tau."
+   }
+  },
+  {
+   "id": "d09-11",
+   "type": "pick",
+   "prompt": "Kan du sikre ___?",
+   "en": "Can you belay me?",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're receiving the action (being belayed), so use the object form meg."
+   }
+  },
+  {
+   "id": "d09-12",
+   "type": "type",
+   "en": "I climb three times a week.",
+   "answer": "Jeg klatrer tre ganger i uka.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg klatrer tre ganger i uken.",
+    "Jeg klatrer tre ganger om uka.",
+    "Jeg klatrer tre ganger per uke."
+   ]
+  },
+  {
+   "id": "d09-13",
+   "type": "type",
+   "en": "Rest a bit and try again!",
+   "answer": "Hvil litt og prøv igjen!",
+   "rule_ids": []
+  },
+  {
+   "id": "d09-14",
+   "type": "type",
+   "en": "I didn't manage it.",
+   "answer": "Jeg greide det ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg klarte det ikke.",
+    "Jeg klarte den ikke.",
+    "Jeg greide den ikke.",
+    "Jeg fikk den ikke.",
+    "Nei, jeg greide det ikke.",
+    "Nei, jeg klarte det ikke.",
+    "Nei, jeg klarte den ikke.",
+    "Nei, jeg greide den ikke.",
+    "Nei, jeg fikk den ikke."
+   ],
+   "cue": "Fikk du ruta?",
+   "cueEn": "Did you get the route?"
+  },
+  {
+   "id": "d09-15",
+   "type": "type",
+   "en": "The route is hard.",
+   "answer": "Ruta er vanskelig.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Ruten er vanskelig."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Klatring",
+  "role": "You are a Norwegian friend at the climbing gym, an experienced and encouraging climber. Speaks simple everyday Bokmål with a bit of climbing slang. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Har du klatret her før?",
+  "goals": [
+   "Say how often you climb or train",
+   "Offer to belay (frame B)",
+   "Say you didn't manage something (frame C)",
+   "Encourage your friend (frame D)"
+  ]
+ },
+ "reviewed": false
+}

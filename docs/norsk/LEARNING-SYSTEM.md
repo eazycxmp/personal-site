@@ -13,7 +13,7 @@ This document describes the Norwegian tutor at `/play/norsk`, so that a reviewer
 
 | Tab | What it does | Main files |
 |---|---|---|
-| **I dag · Today** (opens first) | One daily lesson (~15 min) built around a real family situation, in steps: a short **scene** (dialogue) → 3–5 sentence **frames** (drawn with the sentence-map slots, including O = object and M = modal) → 8–10 **verbs** with all forms → 20 **nouns** with gender and all four forms → 15 **build** drills (pick / build from tiles / type) → **talk** (an AI role-play limited to the day's words and frames) → done. Each drill is tagged with rule IDs; a miss counts against that rule and makes it due in Rules review. A finished day adds its lines, frame examples and nouns to Review and unlocks the next day. Days 1–7 exist (week 1); all are marked "not yet reviewed by a native speaker". | `content/norsk/days/day-NN.json`, `components/norsk/days.ts`, `components/norsk/day-data.ts`, `components/norsk/today.tsx` |
+| **I dag · Today** (opens first) | One daily lesson (~15 min) built around a real family situation, in steps: a short **scene** (dialogue) → 3–5 sentence **frames** (drawn with the sentence-map slots, including O = object and M = modal) → 8–10 **verbs** with all forms → 20 **nouns** with gender and all four forms → 15 **build** drills (pick / build from tiles / type) → **talk** (an AI role-play limited to the day's words and frames) → done. Each drill is tagged with rule IDs; a miss counts against that rule and makes it due in Rules review. A finished day adds its lines, frame examples and nouns to Review and unlocks the next day. Days 1–14 exist (weeks 1–2); all are marked "not yet reviewed by a native speaker". At the top of Today, **Dagens time · Today's hour** lays out a 60-minute session from the 16-week plan (`content/norsk/plan.json`): spaced review, the day's lesson, rule drills, the role-play, reading aloud, and, in later phases, writing and oral tasks for the Bergen test. It logs the blocks done, the streak and total time (`components/norsk/plan.ts`). | `content/norsk/days/day-NN.json`, `components/norsk/days.ts`, `components/norsk/day-data.ts`, `components/norsk/today.tsx` |
 | **Regler · Rules** | Grammar as decision trees. Six Tier 1 rules, each a short set of yes/no questions, a guided walk through an example, and 20–30 drills. A wrong pick shows the exact step in the tree where the learner went off. Mastery tracked per rule; the next rule opens at 85% across two different days. | `content/norsk/rules.json`, `content/norsk/drills/*.json`, `components/norsk/rules.ts`, `components/norsk/rule-gym.tsx` |
 | **Kurs · Course** | 9 stages of units and lessons (grammar → conjugations → sentence structure → sayings → conversation → complex conversation & slang → business → Northern Norwegian → Bergen test). Each unit has a "read first" primer (grammar notes + word list); each lesson opens with a briefing (2–3+ points and examples) before the exercises. | `components/norsk/content.ts`, `components/norsk/engine.ts`, `components/norsk-tutor.tsx` |
 | **Verb · Verbs** | Every verb written out by conjugation group (‑et, ‑te, ‑de, ‑dde, two sets of irregulars, modals), the rule for each group, a forms drill, and a "goes with" section: the nouns each verb usually takes and phrases you hear. | `components/norsk/verbs.ts`, `components/norsk/verb-gym.tsx` |
@@ -128,11 +128,16 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
   - every screen fitting a 375 px phone.
 - **Norwegian content** has been reviewed by independent AI reviewers prompted as native Bokmål speakers and teachers, and their corrections were applied. **No human native speaker has reviewed it yet.**
 
+## 5b. The 16-week plan
+
+`content/norsk/plan.json` is the roadmap for about an hour a day over four months, in four phases: family basics (weeks 1–4), confident conversation (5–8), work Norwegian (9–12, including explaining a GTM and automation job, meetings and writing) and Bergen test preparation (13–16: argumentative writing with connectors, a 3–5 minute presentation with follow-up questions, timed mock sections). Each week lists its seven day topics and the grammar rules it focuses on; `newRules` names decision trees still to be written (at-clauses, tenker/synes/tror, place prepositions, modal particles, vil/skal/blir, polite opinions, formal register, connectors). Weeks marked `ready` have day files; `outline` weeks have topics only. `validatePlan()` checks that every phase's hour adds up to 60 minutes and that each ready week's day titles match its day files.
+
 ## 6. Known gaps and open questions
 
 1. **Course cards are not tagged with rules yet.** Rule drills, daily-lesson drills and tutor corrections carry `rule_ids`; course lessons don't, so a mistake there doesn't yet count toward a rule's mastery. `noun-forms` misses are tracked, but have no decision tree or drills of their own yet.
 2. **Rule drills are recognition only** (pick among options). There is no typed or spoken production per rule yet.
-3. **Only Tier 1 (six rules) is built as decision trees.** Candidates for more trees:
+0. **Weeks 3–16 are outlined, not written.** Each needs seven day files (and a native speaker's check), written to the same standard as weeks 1–2.
+3. **Only Tier 1 (seven rules, including noun forms) is built as decision trees.** Candidates for more trees:
    - *en/ei/et* gender;
    - *de/det/dette*, *den/det*;
    - *min bil* / *bilen min*;
@@ -157,7 +162,7 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 
 ## 7. Inventory (generated from the content)
 
-Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73 with a sentence map); 66 verbs in 7 groups; 6 grammar rules with 148 drills; 13 tutor scenarios.
+Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73 with a sentence map); 105 verbs in 8 groups; 7 grammar rules with 177 drills; 13 tutor scenarios.
 
 **Stage 1 · Grammar**
 
@@ -199,12 +204,13 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 
 **Verb groups**
 
-- Gruppe 1: -et: snakke, jobbe, vaske, klatre, handle, huske, vente, åpne, savne, lage, bade, hente
-- Gruppe 2: -te: spise, lese, kjøpe, kjøre, høre, lære, ringe, tenke, bruke, reise, begynne, glemme, spille, kjenne
-- Gruppe 3: -de: prøve, øve, bygge, eie, leie, greie
-- Gruppe 4: -dde: bo, tro, nå, sy
+- Gruppe 1: -et: snakke, jobbe, vaske, klatre, handle, huske, vente, åpne, savne, lage, bade, hente, regne, våkne, dusje, slutte, gifte, flytte, ligne, sikre, koste, feire, pynte
+- Gruppe 2: -te: spise, lese, kjøpe, kjøre, høre, lære, ringe, tenke, bruke, reise, begynne, glemme, spille, kjenne, sende, like
+- Gruppe 2: -te (flere): smake, hilse, vise, blåse, skinne, møte, anbefale, studere, kose, tenne, trene, hvile, betale, trenge, besøke, leke
+- Gruppe 3: -de: prøve, øve, bygge, eie, leie, greie, pleie
+- Gruppe 4: -dde: bo, tro, nå, sy, snø, kle
 - Sterke verb: de 12 viktigste: være, ha, gjøre, si, gå, komme, se, få, ta, gi, bli, vite
-- Sterke verb: 13 til: drikke, skrive, sove, finne, sitte, ligge, stå, dra, spørre, selge, fortelle, legge, treffe
+- Sterke verb: flere: drikke, skrive, sove, finne, sitte, ligge, stå, dra, spørre, selge, fortelle, legge, treffe, hjelpe, synes, henge, hete, falle, holde, synge
 - Modalverb: kunne, ville, skulle, måtte, burde
 
 **Grammar rules (Tier 1, in unlock order)**
@@ -212,9 +218,10 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 - `pron-subj-obj` Jeg or meg? Subject vs object pronouns: 26 drills. Decides: Doing the action → jeg, du, han, hun, vi, de. Receiving it, or after a preposition → meg, deg, ham, henne, oss, dem.
 - `v2` Verb in slot 2: 28 drills. Decides: In a main clause, the verb is always the second element. If something other than the subject comes first, the subject moves behind the verb: I dag går jeg, not I dag jeg går.
 - `ikke` Where ikke goes: 22 drills. Decides: Main clause → ikke after the verb (Jeg kommer ikke). Sub-clause → ikke before the verb (…fordi jeg ikke kommer).
-- `adj-agree` Adjective endings: ny, nytt or nye?: 25 drills. Decides: In front of a 'the'-noun → always -e. Otherwise match the noun: en/ei → no ending, et → -t, plural → -e.
+- `adj-agree` Adjective endings: ny, nytt or nye?: 30 drills. Decides: After den/det/de, denne/dette/disse, a possessive (min, din, hans, vår…) or a genitive (Espens) → always -e. Otherwise match the noun: en/ei → no ending, et → -t (except -ig, -sk, -t: et viktig møte), plural → -e.
 - `double-def` Double definiteness: den nye bilen: 22 drills. Decides: Adjective + 'the' → put den/det/de in front, and keep the 'the' ending on the noun: den nye bilen.
-- `adj-vs-adv` god or godt? Adjective vs adverb: 25 drills. Decides: er/blir → match the noun (Kaffen er god, Ølet er godt). Any other verb, describing how it happens → -t (Kaffen smaker godt).
+- `adj-vs-adv` god or godt? Adjective vs adverb: 28 drills. Decides: er/blir/se ut/virke/føle seg → match the noun (Kaffen er god, Huset ser nytt ut). smake/lukte + godt/vondt, and action verbs (går, synger) → -t (Kaffen smaker godt).
+- `noun-forms` Noun forms: bil, bilen, biler, bilene: 21 drills. Decides: 'The …'? → add the ending (bilen, kaka, huset; plural -ene). More than one, no 'the' → -er (biler), but one-syllable et-words and their compounds take nothing (tre hus, to soverom). Gender (en/ei/et) is learned with each word.
 
 **Tutor scenarios**
 
@@ -231,6 +238,42 @@ Totals: 19 units, 93 lessons, 873 phrase cards (80 dialogue cards with a cue, 73
 - 🌌 Besøk i Tromsø (Visiting family in Tromsø), needs unit nordnorsk
 - 🎓 Muntlig prøve (Bergen test: oral exam)
 - ✍️ Skriftlig oppgave (Bergen test: essay practice)
+
+**Daily lessons (written)**
+
+- Day 1 (week 1): Middag hos mormor (Dinner at grandma's): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 2 (week 1): Hos familien (At the family's house): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 3 (week 1): Været (The weather): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 4 (week 1): Dagen min (My day): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 5 (week 1): Hva ser du på? (What are you watching?): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 6 (week 1): Folk i livet mitt (People in my life): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 7 (week 1): Repetisjon (Review: a full family visit): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 8 (week 2): På hytta (At the cabin): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 9 (week 2): Klatring (Climbing): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 10 (week 2): I butikken (At the shop): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 11 (week 2): Videosamtale (A video call home): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 12 (week 2): Jul og 17. mai (Christmas and May 17th): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 13 (week 2): Husker du da …? (Do you remember when …?): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 14 (week 2): Repetisjon (Review: a summer in Norway): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+
+**16-week plan**
+
+- Week 1 (ready): Familiebesøk (A family visit): Middag hos mormor · Hos familien · Været · Dagen min · Hva ser du på? · Folk i livet mitt · Repetisjon
+- Week 2 (ready): En sommer i Norge (A summer in Norway): På hytta · Klatring · I butikken · Videosamtale · Jul og 17. mai · Husker du da …? · Repetisjon
+- Week 3 (outline): Hverdagen hjemme (Everyday life at home): Matlaging · Husarbeid og dugnad · Barna i familien · Hos legen · Planer og kalender · I telefonen · Repetisjon
+- Week 4 (outline): Følelser og meninger (Feelings and opinions): Hvordan føler du deg? · Enig eller uenig · Fortell en historie · Unnskyld og takk · Småprat med fremmede · Invitasjoner · Repetisjon
+- Week 5 (outline): Nyheter og samfunn (News and society): Nyhetene i dag · Klima og natur · Norge og USA · Skole og utdanning · Helse · Hva synes du? · Repetisjon
+- Week 6 (outline): Fritid (Free time): Ski og vinter · Fotball og sport · Musikk og konserter · Bøker og podkaster · Friluftsliv · En helg med venner · Repetisjon
+- Week 7 (outline): Reise (Travel): På togstasjonen · På flyplassen · På hotellet · Veibeskrivelse · Ferieplaner · Noe gikk galt · Repetisjon
+- Week 8 (outline): Å høres norsk ut (Sounding Norwegian): jo, da, vel, altså · liksom, sånn, ass · Muntlig norsk: jæ, ikke' · Dialekter: Oslo, Bergen, Trøndelag · Tekstmeldinger · Humor og ironi · Repetisjon
+- Week 9 (outline): Jobben min (My job): Hva jobber du med? · GTM og salg · Automatisering og drift · Kolleger og team · En vanlig arbeidsdag · Lunsj og dugnad på jobb · Repetisjon
+- Week 10 (outline): Møter (Meetings): Starte et møte · Si din mening høflig · Være uenig på en god måte · Spørre og avklare · Oppsummere og neste steg · Et vanskelig møte · Repetisjon
+- Week 11 (outline): Skrive på jobb (Writing at work): E-post: hei og hilsen · Be om noe · Svare på en kunde · Slack og Teams · Rapport og status · Takk og oppfølging · Repetisjon
+- Week 12 (outline): Presentere (Presenting): Struktur: innledning, hoveddel, avslutning · Tall og grafer · Fortelle om et prosjekt · Svare på spørsmål · Småprat på jobbfest · Intervju · Repetisjon
+- Week 13 (outline): Bergenstesten: skriftlig (Bergen test: writing): Hva er testen? · Innledning og tese · Argumenter: derimot, dessuten · På den ene siden, på den andre siden · Konklusjon · Første prøvetekst (tidtatt) · Repetisjon
+- Week 14 (outline): Argumenterende tekst (Argumentative essays): Tema: arbeid og fritid · Tema: teknologi · Tema: miljø · Tema: integrering · Tema: utdanning · Prøvetekst 2 (tidtatt) · Repetisjon
+- Week 15 (outline): Bergenstesten: muntlig (Bergen test: oral): Lytte: nyheter · Uttale: tonelag og trykk · Presentasjon: 3–5 minutter · Oppfølgingsspørsmål · Samtale om et tema · Muntlig prøve (tidtatt) · Repetisjon
+- Week 16 (outline): Prøvetester (Mock tests): Mock: lytting · Mock: lesing · Mock: skriving · Mock: muntlig · De svakeste reglene dine · Siste gjennomgang · Hva nå?
 
 ## 8. What a reviewer could look at
 

@@ -9,9 +9,16 @@ import d4 from "@/content/norsk/days/day-04.json";
 import d5 from "@/content/norsk/days/day-05.json";
 import d6 from "@/content/norsk/days/day-06.json";
 import d7 from "@/content/norsk/days/day-07.json";
+import d8 from "@/content/norsk/days/day-08.json";
+import d9 from "@/content/norsk/days/day-09.json";
+import d10 from "@/content/norsk/days/day-10.json";
+import d11 from "@/content/norsk/days/day-11.json";
+import d12 from "@/content/norsk/days/day-12.json";
+import d13 from "@/content/norsk/days/day-13.json";
+import d14 from "@/content/norsk/days/day-14.json";
 import * as D from "./days";
 
-export const DAYS: D.Day[] = ([d1, d2, d3, d4, d5, d6, d7] as unknown as D.Day[]).slice().sort((a, b) => a.day - b.day);
+export const DAYS: D.Day[] = ([d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14] as unknown as D.Day[]).slice().sort((a, b) => a.day - b.day);
 export const DAY_BY_ID = new Map(DAYS.map((d) => [d.id, d]));
 
 export function loadDayProgress(): D.DayProgress {
