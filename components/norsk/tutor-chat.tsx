@@ -65,7 +65,26 @@ export function toApiMessages(msgs: Msg[]): ChatMessage[] {
   return trimmed;
 }
 
-export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech; stage: number; isOpen: (unitId: string) => boolean; fixed?: Scenario }) {
+export function TutorChat({
+  speech,
+  stage,
+  isOpen,
+  fixed,
+  game = false,
+  onTurn,
+  locked = false,
+}: {
+  speech: ChatSpeech;
+  stage: number;
+  isOpen: (unitId: string) => boolean;
+  fixed?: Scenario;
+  /** Conversation game: the server scores missions for this day's role-play. */
+  game?: boolean;
+  /** Called with every tutor turn (the game uses it to score). */
+  onTurn?: (turn: TutorTurn) => void;
+  /** No more messages (the game is over). */
+  locked?: boolean;
+}) {
   const [pass, setPass] = useState<string | null>(null);
   const [passInput, setPassInput] = useState("");
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -111,7 +130,7 @@ export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech
 
   const send = async (textArg?: string) => {
     const text = (textArg ?? input).trim();
-    if (!text || busy || !scenario || !pass) return;
+    if (!text || busy || !scenario || !pass || locked) return;
     if (text.length > (scenario.maxChars ?? MAX_CHARS)) return setError(`That message is too long (max ${scenario.maxChars ?? MAX_CHARS} characters).`);
     const userIdx = msgs.length;
     const next: Msg[] = [...msgs, { role: "user", text }];
@@ -123,7 +142,7 @@ export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech
       const res = await fetch("/api/norsk/tutor", {
         method: "POST",
         headers: { "content-type": "application/json", "x-tutor-passcode": pass },
-        body: JSON.stringify({ scenario: scenario.id, messages: toApiMessages(next), weakSpots: weakSpots.slice(0, 3), stage }),
+        body: JSON.stringify({ scenario: scenario.id, messages: toApiMessages(next), weakSpots: weakSpots.slice(0, 3), stage, game }),
       });
       const data = await res.json().catch(() => ({ error: "upstream" }));
       if (!res.ok) {
@@ -158,6 +177,7 @@ export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech
         // Mistakes tagged with a grammar rule go back to that rule's drills.
         for (const c of turn.corrections) if (c.rule_id && c.rule_id !== "none") noteTutorMiss(c.rule_id);
       }
+      onTurn?.(turn);
       if (autoplay) speech.speak(turn.reply);
     } catch {
       setError(ERROR_TEXT.network);
@@ -426,6 +446,7 @@ export function TutorChat({ speech, stage, isOpen, fixed }: { speech: ChatSpeech
           maxLength={scenario.maxChars ?? MAX_CHARS}
           placeholder={scenario.maxChars ? "Skriv teksten din her…" : "Skriv på norsk… (or English if you're stuck)"}
           aria-label="Your message"
+          disabled={locked}
           className="w-full px-4 py-3 rounded-xl border-2 border-[var(--color-line-strong)] focus:border-[var(--color-ink)] outline-none bg-white resize-none"
         />
         <div className="flex flex-wrap items-center gap-2 mt-2">

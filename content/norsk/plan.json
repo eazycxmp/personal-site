@@ -52,7 +52,7 @@
     "days": ["Middag hos mormor", "Hos familien", "Været", "Dagen min", "Hva ser du på?", "Folk i livet mitt", "Repetisjon"] },
   { "week": 2, "status": "ready", "title": "En sommer i Norge", "en": "A summer in Norway", "rules": ["noun-forms", "ikke", "v2"],
     "days": ["På hytta", "Klatring", "I butikken", "Videosamtale", "Jul og 17. mai", "Husker du da …?", "Repetisjon"] },
-  { "week": 3, "status": "outline", "title": "Hverdagen hjemme", "en": "Everyday life at home", "rules": ["double-def", "adj-vs-adv"],
+  { "week": 3, "status": "ready", "title": "Hverdagen hjemme", "en": "Everyday life at home", "rules": ["double-def", "adj-vs-adv"],
     "days": ["Matlaging", "Husarbeid og dugnad", "Barna i familien", "Hos legen", "Planer og kalender", "I telefonen", "Repetisjon"] },
   { "week": 4, "status": "outline", "title": "Følelser og meninger", "en": "Feelings and opinions", "rules": ["adj-vs-adv", "ikke"],
     "days": ["Hvordan føler du deg?", "Enig eller uenig", "Fortell en historie", "Unnskyld og takk", "Småprat med fremmede", "Invitasjoner", "Repetisjon"] },

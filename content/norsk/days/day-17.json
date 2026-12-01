@@ -1,0 +1,639 @@
+{
+ "id": "day-17",
+ "day": 17,
+ "week": 3,
+ "title": "Barna i familien",
+ "en": "The kids in the family",
+ "scenario": {
+  "setting": "Your sister asks you to babysit her kids for the afternoon.",
+  "lines": [
+   {
+    "who": "Søster",
+    "no": "Kan du passe barna i et par timer?",
+    "en": "Can you look after the kids for a couple of hours?"
+   },
+   {
+    "who": "Du",
+    "no": "Klart! Hva liker de å gjøre?",
+    "en": "Sure! What do they like to do?"
+   },
+   {
+    "who": "Søster",
+    "no": "Emma liker å tegne, og Jonas vil helst spille fotball.",
+    "en": "Emma likes drawing, and Jonas would rather play soccer."
+   },
+   {
+    "who": "Du",
+    "no": "Skal de spise middag her?",
+    "en": "Are they having dinner here?"
+   },
+   {
+    "who": "Søster",
+    "no": "Ja, det står fiskeboller i kjøleskapet. De legger seg klokka åtte.",
+    "en": "Yes, there are fish balls in the fridge. They go to bed at eight."
+   },
+   {
+    "who": "Du",
+    "no": "Ok. Hva gjør jeg hvis de krangler?",
+    "en": "Ok. What do I do if they fight?"
+   },
+   {
+    "who": "Søster",
+    "no": "Da må du være streng, men snill!",
+    "en": "Then you have to be strict, but kind!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Can you look after …?",
+   "pattern": "[M:Kan] [S:du] [V:passe] [O]?",
+   "map": "[M:Kan] [S:du] [V:passe] [O:barna]",
+   "example": {
+    "no": "Kan du passe barna?",
+    "en": "Can you look after the kids?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "… likes to …",
+   "pattern": "[S] [V:liker] [R:å + verb]",
+   "map": "[S:Emma] [V:liker] [R:å tegne]",
+   "example": {
+    "no": "Emma liker å tegne.",
+    "en": "Emma likes drawing."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "What do I do if …?",
+   "pattern": "[X:Hva] [V] [S] | [C:hvis] [S] [V]",
+   "map": "[X:Hva] [V:gjør] [S:jeg] | [C:hvis] [S:de] [V:krangler]",
+   "example": {
+    "no": "Hva gjør jeg hvis de krangler?",
+    "en": "What do I do if they fight?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "They go to bed (seg)",
+   "pattern": "[S] [V:legger] [R:seg …]",
+   "map": "[S:De] [V:legger] [R:seg klokka åtte]",
+   "example": {
+    "no": "De legger seg klokka åtte.",
+    "en": "They go to bed at eight."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "passe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du passe barna?",
+    "en": "Can you look after the kids?"
+   }
+  },
+  {
+   "inf": "tegne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Emma tegner en hest.",
+    "en": "Emma is drawing a horse."
+   }
+  },
+  {
+   "inf": "leke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Barna leker ute.",
+    "en": "The kids are playing outside."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jonas spiller fotball.",
+    "en": "Jonas plays soccer."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "De legger seg klokka åtte.",
+    "en": "They go to bed at eight."
+   }
+  },
+  {
+   "inf": "krangle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Ikke krangle!",
+    "en": "Don't fight!"
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du lese et eventyr?",
+    "en": "Can you read a fairy tale?"
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hva liker de å gjøre?",
+    "en": "What do they like to do?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "babysitter",
+   "gender": "en",
+   "indef": "barnevakt",
+   "def": "barnevakten",
+   "plural": "barnevakter",
+   "plural_def": "barnevaktene",
+   "good": null
+  },
+  {
+   "en": "drawing",
+   "gender": "ei",
+   "indef": "tegning",
+   "def": "tegninga",
+   "alt_gender": "en",
+   "def_alt": "tegningen",
+   "plural": "tegninger",
+   "plural_def": "tegningene",
+   "good": "Tegninga er fin."
+  },
+  {
+   "en": "colored pencil",
+   "gender": "en",
+   "indef": "fargeblyant",
+   "def": "fargeblyanten",
+   "plural": "fargeblyanter",
+   "plural_def": "fargeblyantene",
+   "good": null
+  },
+  {
+   "en": "soccer ball; soccer",
+   "gender": "en",
+   "indef": "fotball",
+   "def": "fotballen",
+   "plural": "fotballer",
+   "plural_def": "fotballene",
+   "good": null
+  },
+  {
+   "en": "fairy tale",
+   "gender": "et",
+   "indef": "eventyr",
+   "def": "eventyret",
+   "plural": "eventyr",
+   "plural_def": "eventyrene",
+   "good": null
+  },
+  {
+   "en": "bedtime",
+   "gender": "ei",
+   "indef": "leggetid",
+   "def": "leggetida",
+   "alt_gender": "en",
+   "def_alt": "leggetiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "pajamas",
+   "gender": "en",
+   "indef": "pyjamas",
+   "def": "pyjamasen",
+   "plural": "pyjamaser",
+   "plural_def": "pyjamasene",
+   "good": null
+  },
+  {
+   "en": "tooth",
+   "gender": "ei",
+   "indef": "tann",
+   "def": "tanna",
+   "alt_gender": "en",
+   "def_alt": "tannen",
+   "plural": "tenner",
+   "plural_def": "tennene",
+   "good": null
+  },
+  {
+   "en": "toothbrush",
+   "gender": "en",
+   "indef": "tannbørste",
+   "def": "tannbørsten",
+   "plural": "tannbørster",
+   "plural_def": "tannbørstene",
+   "good": null
+  },
+  {
+   "en": "duvet",
+   "gender": "ei",
+   "indef": "dyne",
+   "def": "dyna",
+   "alt_gender": "en",
+   "def_alt": "dynen",
+   "plural": "dyner",
+   "plural_def": "dynene",
+   "good": null
+  },
+  {
+   "en": "teddy bear",
+   "gender": "en",
+   "indef": "bamse",
+   "def": "bamsen",
+   "plural": "bamser",
+   "plural_def": "bamsene",
+   "good": "Bamsen er myk."
+  },
+  {
+   "en": "playground",
+   "gender": "en",
+   "indef": "lekeplass",
+   "def": "lekeplassen",
+   "plural": "lekeplasser",
+   "plural_def": "lekeplassene",
+   "good": null
+  },
+  {
+   "en": "swing",
+   "gender": "ei",
+   "indef": "huske",
+   "def": "huska",
+   "alt_gender": "en",
+   "def_alt": "husken",
+   "plural": "husker",
+   "plural_def": "huskene",
+   "good": null
+  },
+  {
+   "en": "slide",
+   "gender": "ei",
+   "indef": "sklie",
+   "def": "sklia",
+   "alt_gender": "en",
+   "def_alt": "sklien",
+   "plural": "sklier",
+   "plural_def": "skliene",
+   "good": null
+  },
+  {
+   "en": "niece",
+   "gender": "ei",
+   "indef": "niese",
+   "def": "niesa",
+   "alt_gender": "en",
+   "def_alt": "niesen",
+   "plural": "nieser",
+   "plural_def": "niesene",
+   "good": null
+  },
+  {
+   "en": "nephew",
+   "gender": "en",
+   "indef": "nevø",
+   "def": "nevøen",
+   "plural": "nevøer",
+   "plural_def": "nevøene",
+   "good": null
+  },
+  {
+   "en": "baby",
+   "gender": "en",
+   "indef": "baby",
+   "def": "babyen",
+   "plural": "babyer",
+   "plural_def": "babyene",
+   "good": null
+  },
+  {
+   "en": "diaper",
+   "gender": "ei",
+   "indef": "bleie",
+   "def": "bleia",
+   "alt_gender": "en",
+   "def_alt": "bleien",
+   "plural": "bleier",
+   "plural_def": "bleiene",
+   "good": null
+  },
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": null
+  },
+  {
+   "en": "homework",
+   "gender": "ei",
+   "indef": "lekse",
+   "def": "leksa",
+   "alt_gender": "en",
+   "def_alt": "leksen",
+   "plural": "lekser",
+   "plural_def": "leksene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d17-01",
+   "type": "build",
+   "en": "Can you look after the kids?",
+   "tiles": [
+    "Kan",
+    "du",
+    "passe",
+    "barna",
+    "barn"
+   ],
+   "answer": "Kan du passe barna?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:du] [V:passe] [O:barna]"
+  },
+  {
+   "id": "d17-02",
+   "type": "build",
+   "en": "Emma likes drawing.",
+   "tiles": [
+    "Emma",
+    "liker",
+    "å",
+    "tegne",
+    "tegner"
+   ],
+   "answer": "Emma liker å tegne.",
+   "rule_ids": []
+  },
+  {
+   "id": "d17-03",
+   "type": "build",
+   "en": "What do I do if they fight?",
+   "tiles": [
+    "Hva",
+    "gjør",
+    "jeg",
+    "hvis",
+    "de",
+    "krangler",
+    "dem"
+   ],
+   "answer": "Hva gjør jeg hvis de krangler?",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:Hva] [V:gjør] [S:jeg] | [C:hvis] [S:de] [V:krangler]",
+   "alt": [
+    "Hvis de krangler, hva gjør jeg?"
+   ]
+  },
+  {
+   "id": "d17-04",
+   "type": "build",
+   "en": "They go to bed at eight.",
+   "tiles": [
+    "De",
+    "legger",
+    "seg",
+    "klokka åtte",
+    "dem"
+   ],
+   "answer": "De legger seg klokka åtte.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Klokka åtte legger de seg."
+   ]
+  },
+  {
+   "id": "d17-05",
+   "type": "pick",
+   "prompt": "Bamsen er ___.",
+   "en": "The teddy bear is soft.",
+   "options": [
+    "myk",
+    "mykt",
+    "myke"
+   ],
+   "answer": "myk",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "mykt": "Bamse is an en-word, so no -t.",
+    "myke": "One teddy bear, not a plural."
+   }
+  },
+  {
+   "id": "d17-06",
+   "type": "pick",
+   "prompt": "Tegninga er ___.",
+   "en": "The drawing is nice.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fin",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fint": "Tegning is an ei/en-word, so no -t.",
+    "fine": "One drawing, not a plural."
+   }
+  },
+  {
+   "id": "d17-07",
+   "type": "pick",
+   "prompt": "den ___ bamsen",
+   "en": "the little teddy bear",
+   "options": [
+    "lille",
+    "liten",
+    "små"
+   ],
+   "answer": "lille",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "liten": "After den, liten becomes lille: den lille bamsen.",
+    "små": "Små is the plural: de små bamsene."
+   }
+  },
+  {
+   "id": "d17-08",
+   "type": "pick",
+   "prompt": "___ eventyr",
+   "en": "a fairy tale",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Eventyr is an et-word: et eventyr, eventyret.",
+    "ei": "Eventyr is an et-word: et eventyr, eventyret."
+   }
+  },
+  {
+   "id": "d17-09",
+   "type": "pick",
+   "prompt": "Hun har to nye ___.",
+   "en": "She has two new teeth.",
+   "options": [
+    "tenner",
+    "tann",
+    "tennene"
+   ],
+   "answer": "tenner",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "tann": "After a number, use the plural. Tann has an irregular plural: tenner.",
+    "tennene": "That's 'the teeth'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d17-10",
+   "type": "pick",
+   "prompt": "De legger ___ klokka åtte.",
+   "en": "They go to bed at eight.",
+   "options": [
+    "seg",
+    "dem",
+    "de"
+   ],
+   "answer": "seg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "dem": "They put themselves to bed, so it's reflexive: seg.",
+    "de": "De is the subject form. The reflexive here is seg."
+   }
+  },
+  {
+   "id": "d17-11",
+   "type": "pick",
+   "prompt": "Barna leker ___.",
+   "en": "The kids are playing nicely.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fin": "It describes how they play → -t: Barna leker fint.",
+    "fine": "It describes how they play, so it's -t, even though barna is plural."
+   }
+  },
+  {
+   "id": "d17-12",
+   "type": "type",
+   "en": "Sure! What do they like to do?",
+   "answer": "Klart! Hva liker de å gjøre?",
+   "rule_ids": [],
+   "alt": [
+    "Ja, klart! Hva liker de å gjøre?"
+   ],
+   "cue": "Kan du passe barna?",
+   "cueEn": "Can you look after the kids?"
+  },
+  {
+   "id": "d17-13",
+   "type": "type",
+   "en": "Be strict, but kind!",
+   "answer": "Vær streng, men snill!",
+   "rule_ids": []
+  },
+  {
+   "id": "d17-14",
+   "type": "type",
+   "en": "The kids are tired.",
+   "answer": "Barna er trøtte.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Barna er slitne.",
+    "Barna er trette."
+   ]
+  },
+  {
+   "id": "d17-15",
+   "type": "type",
+   "en": "Shall I read a fairy tale?",
+   "answer": "Skal jeg lese et eventyr?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg lese en historie?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Barnevakt",
+  "role": "You are the learner's sister, dropping off your two kids (Emma, 7, and Jonas, 9) for them to babysit. A bit rushed but warm, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Tusen takk for at du kan passe barna! Har du noen spørsmål?",
+  "goals": [
+   "Ask what the kids like to do (frame B)",
+   "Ask about dinner and bedtime (frame D)",
+   "Ask what to do if something happens (frame C)",
+   "Promise to look after them well"
+  ]
+ },
+ "reviewed": false
+}

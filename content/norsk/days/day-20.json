@@ -1,0 +1,623 @@
+{
+ "id": "day-20",
+ "day": 20,
+ "week": 3,
+ "title": "I telefonen",
+ "en": "On the phone",
+ "scenario": {
+  "setting": "You call your grandmother, and your uncle answers.",
+  "lines": [
+   {
+    "who": "Onkel",
+    "no": "Hallo?",
+    "en": "Hello?"
+   },
+   {
+    "who": "Du",
+    "no": "Hei, det er meg! Er mormor hjemme?",
+    "en": "Hi, it's me! Is grandma home?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Nei, hun er på butikken. Skal jeg be henne ringe deg?",
+    "en": "No, she's at the store. Shall I ask her to call you?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk. Kan du si til henne at jeg ringte?",
+    "en": "Yes please. Can you tell her I called?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Selvfølgelig. Er det noe viktig?",
+    "en": "Of course. Is it anything important?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei da, jeg ville bare høre hvordan det går.",
+    "en": "No, no, I just wanted to hear how things are."
+   },
+   {
+    "who": "Onkel",
+    "no": "Så hyggelig. Jeg skal si det til henne. Ha det!",
+    "en": "How nice. I'll tell her. Bye!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Is … home?",
+   "pattern": "[V:Er] [S] [R:hjemme]?",
+   "map": "[V:Er] [S:mormor] [R:hjemme]",
+   "example": {
+    "no": "Er mormor hjemme?",
+    "en": "Is grandma home?"
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Can you tell her that …?",
+   "pattern": "[M:Kan] [S:du] [V:si] [R:til henne] | [C:at] [S] [V]",
+   "map": "[M:Kan] [S:du] [V:si] [R:til henne] | [C:at] [S:jeg] [V:ringte]",
+   "example": {
+    "no": "Kan du si til henne at jeg ringte?",
+    "en": "Can you tell her I called?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Shall I ask her to …?",
+   "pattern": "[M:Skal] [S:jeg] [V:be] [O:henne] [R:verb …]?",
+   "map": "[M:Skal] [S:jeg] [V:be] [O:henne] [R:ringe deg]",
+   "example": {
+    "no": "Skal jeg be henne ringe deg?",
+    "en": "Shall I ask her to call you?"
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I just wanted to …",
+   "pattern": "[S] [M:ville] [R:bare + verb …]",
+   "map": "[S:Jeg] [M:ville] [R:bare høre hvordan det går]",
+   "example": {
+    "no": "Jeg ville bare høre hvordan det går.",
+    "en": "I just wanted to hear how things are."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ringe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg ringer tilbake senere.",
+    "en": "I'll call back later."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan du si at jeg ringte?",
+    "en": "Can you say I called?"
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg ville bare høre hvordan det går.",
+    "en": "I just wanted to hear how things are."
+   }
+  },
+  {
+   "inf": "be",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skal jeg be henne ringe deg?",
+    "en": "Shall I ask her to call you?"
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan jeg snakke med mormor?",
+    "en": "Can I talk to grandma?"
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Når kommer hun hjem?",
+    "en": "When is she coming home?"
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vent litt, jeg skal hente henne.",
+    "en": "Hold on, I'll get her."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Er mormor hjemme?",
+    "en": "Is grandma home?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "cell phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": null
+  },
+  {
+   "en": "number",
+   "gender": "et",
+   "indef": "nummer",
+   "def": "nummeret",
+   "plural": "numre",
+   "plural_def": "numrene",
+   "good": null
+  },
+  {
+   "en": "voicemail",
+   "gender": "en",
+   "indef": "telefonsvarer",
+   "def": "telefonsvareren",
+   "plural": "telefonsvarere",
+   "plural_def": "telefonsvarerne",
+   "good": null
+  },
+  {
+   "en": "message (to pass on)",
+   "gender": "en",
+   "indef": "beskjed",
+   "def": "beskjeden",
+   "plural": "beskjeder",
+   "plural_def": "beskjedene",
+   "good": null
+  },
+  {
+   "en": "reception, coverage",
+   "gender": "ei",
+   "indef": "dekning",
+   "def": "dekninga",
+   "alt_gender": "en",
+   "def_alt": "dekningen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Dekninga er dårlig."
+  },
+  {
+   "en": "battery",
+   "gender": "et",
+   "indef": "batteri",
+   "def": "batteriet",
+   "plural": "batterier",
+   "plural_def": "batteriene",
+   "good": null
+  },
+  {
+   "en": "charger",
+   "gender": "en",
+   "indef": "lader",
+   "def": "laderen",
+   "plural": "ladere",
+   "plural_def": "laderne",
+   "good": null
+  },
+  {
+   "en": "voice",
+   "gender": "ei",
+   "indef": "stemme",
+   "def": "stemma",
+   "alt_gender": "en",
+   "def_alt": "stemmen",
+   "plural": "stemmer",
+   "plural_def": "stemmene",
+   "good": null
+  },
+  {
+   "en": "text message",
+   "gender": "en",
+   "indef": "sms",
+   "def": "sms-en",
+   "plural": "sms-er",
+   "plural_def": "sms-ene",
+   "good": null
+  },
+  {
+   "en": "call (on the phone)",
+   "gender": "et",
+   "indef": "anrop",
+   "def": "anropet",
+   "plural": "anrop",
+   "plural_def": "anropene",
+   "good": null
+  },
+  {
+   "en": "line",
+   "gender": "ei",
+   "indef": "linje",
+   "def": "linja",
+   "alt_gender": "en",
+   "def_alt": "linjen",
+   "plural": "linjer",
+   "plural_def": "linjene",
+   "good": null
+  },
+  {
+   "en": "customer service",
+   "gender": "en",
+   "indef": "kundeservice",
+   "def": "kundeservicen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "queue, line",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "name",
+   "gender": "et",
+   "indef": "navn",
+   "def": "navnet",
+   "plural": "navn",
+   "plural_def": "navnene",
+   "good": null
+  },
+  {
+   "en": "app",
+   "gender": "en",
+   "indef": "app",
+   "def": "appen",
+   "plural": "apper",
+   "plural_def": "appene",
+   "good": null
+  },
+  {
+   "en": "password",
+   "gender": "et",
+   "indef": "passord",
+   "def": "passordet",
+   "plural": "passord",
+   "plural_def": "passordene",
+   "good": null
+  },
+  {
+   "en": "contact",
+   "gender": "en",
+   "indef": "kontakt",
+   "def": "kontakten",
+   "plural": "kontakter",
+   "plural_def": "kontaktene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d20-01",
+   "type": "build",
+   "en": "Is grandma home?",
+   "tiles": [
+    "Er",
+    "mormor",
+    "hjemme",
+    "hjem"
+   ],
+   "answer": "Er mormor hjemme?",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "map": "[V:Er] [S:mormor] [R:hjemme]"
+  },
+  {
+   "id": "d20-02",
+   "type": "build",
+   "en": "Can you tell her I called?",
+   "tiles": [
+    "Kan",
+    "du",
+    "si",
+    "til",
+    "henne",
+    "at",
+    "jeg",
+    "ringte",
+    "hun"
+   ],
+   "answer": "Kan du si til henne at jeg ringte?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d20-03",
+   "type": "build",
+   "en": "Shall I ask her to call you?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "be",
+    "henne",
+    "ringe",
+    "deg",
+    "hun"
+   ],
+   "answer": "Skal jeg be henne ringe deg?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d20-04",
+   "type": "build",
+   "en": "I just wanted to hear how things are.",
+   "tiles": [
+    "Jeg",
+    "ville",
+    "bare",
+    "høre",
+    "hvordan",
+    "det",
+    "går",
+    "går det"
+   ],
+   "answer": "Jeg ville bare høre hvordan det går.",
+   "rule_ids": []
+  },
+  {
+   "id": "d20-05",
+   "type": "pick",
+   "prompt": "Hun er ___ butikken.",
+   "en": "She's at the store.",
+   "options": [
+    "på",
+    "til",
+    "hos"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "Til is movement towards (Hun går til butikken). For where she is, use på.",
+    "hos": "Butikken is a place, not a person → på."
+   }
+  },
+  {
+   "id": "d20-06",
+   "type": "pick",
+   "prompt": "Dekninga er ___.",
+   "en": "The reception is bad.",
+   "options": [
+    "dårlig",
+    "dårlige"
+   ],
+   "answer": "dårlig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "dårlige": "One thing, not a plural (and -ig adjectives never take -t)."
+   }
+  },
+  {
+   "id": "d20-07",
+   "type": "pick",
+   "prompt": "Kan du be ___ ringe meg?",
+   "en": "Can you ask her to call me?",
+   "options": [
+    "henne",
+    "hun"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "She's receiving the asking, so use the object form henne."
+   }
+  },
+  {
+   "id": "d20-08",
+   "type": "pick",
+   "prompt": "___ nummer",
+   "en": "a number",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Nummer is an et-word: et nummer, nummeret.",
+    "ei": "Nummer is an et-word: et nummer, nummeret."
+   }
+  },
+  {
+   "id": "d20-09",
+   "type": "pick",
+   "prompt": "Jeg har to ___.",
+   "en": "I have two numbers.",
+   "options": [
+    "numre",
+    "nummeret",
+    "numrene"
+   ],
+   "answer": "numre",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "nummeret": "That's 'the number' (one, definite). After a number, use the plural: numre (to nummer is also allowed).",
+    "numrene": "That's 'the numbers'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d20-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't know where she is.",
+   "options": [
+    "Jeg vet ikke hvor hun er.",
+    "Jeg vet ikke hvor er hun."
+   ],
+   "answer": "Jeg vet ikke hvor hun er.",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Jeg vet ikke hvor er hun.": "After hvor in the middle of a sentence, the subject comes before the verb: hvor hun er."
+   }
+  },
+  {
+   "id": "d20-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Can you call me back?",
+   "options": [
+    "Kan du ringe meg tilbake?",
+    "Kan du ringe jeg tilbake?"
+   ],
+   "answer": "Kan du ringe meg tilbake?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "Kan du ringe jeg tilbake?": "You're receiving the call, so use the object form meg."
+   }
+  },
+  {
+   "id": "d20-12",
+   "type": "type",
+   "en": "Can I take a message?",
+   "answer": "Kan jeg ta en beskjed?",
+   "rule_ids": [],
+   "alt": [
+    "Kan jeg ta imot en beskjed?",
+    "Skal jeg ta imot en beskjed?",
+    "Vil du legge igjen en beskjed?"
+   ]
+  },
+  {
+   "id": "d20-13",
+   "type": "type",
+   "en": "No, I just wanted to hear how things are.",
+   "answer": "Nei da, jeg ville bare høre hvordan det går.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, jeg ville bare høre hvordan det går."
+   ],
+   "cue": "Er det noe viktig?",
+   "cueEn": "Is it anything important?"
+  },
+  {
+   "id": "d20-14",
+   "type": "type",
+   "en": "I'll call back later.",
+   "answer": "Jeg ringer tilbake senere.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ringer igjen senere.",
+    "Jeg ringer deg tilbake senere."
+   ]
+  },
+  {
+   "id": "d20-15",
+   "type": "type",
+   "en": "Say hi to grandma from me!",
+   "answer": "Hils mormor fra meg!",
+   "rule_ids": [],
+   "alt": [
+    "Hils til mormor fra meg!",
+    "Si hei til mormor fra meg!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "I telefonen",
+  "role": "You are the learner's uncle answering grandma's phone in Norway. Grandma is out. Friendly, speaks simple Bokmål, sometimes a little hard to hear (bad reception). Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hallo? Hvem er det?",
+  "goals": [
+   "Say who you are and ask for grandma (frame A)",
+   "Leave a message (frame B)",
+   "Answer the offer to call back (frame C)",
+   "Say why you called (frame D)"
+  ]
+ },
+ "reviewed": false
+}

@@ -49,6 +49,8 @@ export type TutorTurn = {
   corrections: Correction[];
   suggestion: string | null;
   suggestion_en: string | null;
+  /** Conversation game: missions (1-based) accomplished in the learner's last message. */
+  goals_met?: number[];
 };
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };

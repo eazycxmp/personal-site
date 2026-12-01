@@ -1,0 +1,613 @@
+{
+ "id": "day-18",
+ "day": 18,
+ "week": 3,
+ "title": "Hos legen",
+ "en": "At the doctor's",
+ "scenario": {
+  "setting": "You're sick and see a doctor in Norway.",
+  "lines": [
+   {
+    "who": "Lege",
+    "no": "Hei, hva kan jeg hjelpe deg med?",
+    "en": "Hi, what can I help you with?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har hatt vondt i halsen i tre dager.",
+    "en": "I've had a sore throat for three days."
+   },
+   {
+    "who": "Lege",
+    "no": "Har du feber?",
+    "en": "Do you have a fever?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, litt. Og jeg er veldig sliten.",
+    "en": "Yes, a little. And I'm very tired."
+   },
+   {
+    "who": "Lege",
+    "no": "La meg se. Åpne munnen og si «a».",
+    "en": "Let me see. Open your mouth and say 'ah'."
+   },
+   {
+    "who": "Du",
+    "no": "Trenger jeg medisin?",
+    "en": "Do I need medicine?"
+   },
+   {
+    "who": "Lege",
+    "no": "Nei, det er nok bare et virus. Drikk mye vann og hvil deg.",
+    "en": "No, it's probably just a virus. Drink lots of water and rest."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "It hurts: vondt i …",
+   "pattern": "[S] [V:har] [R:vondt i + body part]",
+   "map": "[S:Jeg] [V:har] [R:vondt i halsen]",
+   "example": {
+    "no": "Jeg har vondt i halsen.",
+    "en": "I have a sore throat."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "For how long: har hatt … i …",
+   "pattern": "[S] [V:har] [R:hatt … i + time]",
+   "map": "[S:Jeg] [V:har] [R:hatt feber i tre dager]",
+   "example": {
+    "no": "Jeg har hatt feber i tre dager.",
+    "en": "I've had a fever for three days."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Do I need …?",
+   "pattern": "[V:Trenger] [S:jeg] [O]?",
+   "map": "[V:Trenger] [S:jeg] [O:medisin]",
+   "example": {
+    "no": "Trenger jeg medisin?",
+    "en": "Do I need medicine?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Doctor's orders",
+   "pattern": "[V:command] [rest] og [V:command] [rest]",
+   "map": "[V:Drikk] [R:mye vann] | [K:og] [V:hvil] [R:deg]",
+   "example": {
+    "no": "Drikk mye vann og hvil deg.",
+    "en": "Drink lots of water and rest."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ha",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har vondt i magen.",
+    "en": "I have a stomachache."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg er veldig sliten.",
+    "en": "I'm very tired."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Trenger jeg medisin?",
+    "en": "Do I need medicine?"
+   }
+  },
+  {
+   "inf": "drikke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Drikk mye vann!",
+    "en": "Drink lots of water!"
+   }
+  },
+  {
+   "inf": "hvile",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvil deg i noen dager.",
+    "en": "Rest for a few days."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Ta en tablett om morgenen.",
+    "en": "Take one tablet in the morning."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg har sovet dårlig.",
+    "en": "I've slept badly."
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg føler meg syk.",
+    "en": "I feel sick."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "doctor",
+   "gender": "en",
+   "indef": "lege",
+   "def": "legen",
+   "plural": "leger",
+   "plural_def": "legene",
+   "good": "Legen er hyggelig."
+  },
+  {
+   "en": "doctor's office",
+   "gender": "et",
+   "indef": "legekontor",
+   "def": "legekontoret",
+   "plural": "legekontorer",
+   "plural_def": "legekontorene",
+   "good": null
+  },
+  {
+   "en": "prescription",
+   "gender": "en",
+   "indef": "resept",
+   "def": "resepten",
+   "plural": "resepter",
+   "plural_def": "reseptene",
+   "good": null
+  },
+  {
+   "en": "medicine",
+   "gender": "en",
+   "indef": "medisin",
+   "def": "medisinen",
+   "plural": "medisiner",
+   "plural_def": "medisinene",
+   "good": null
+  },
+  {
+   "en": "tablet, pill",
+   "gender": "en",
+   "indef": "tablett",
+   "def": "tabletten",
+   "plural": "tabletter",
+   "plural_def": "tablettene",
+   "good": null
+  },
+  {
+   "en": "fever",
+   "gender": "en",
+   "indef": "feber",
+   "def": "feberen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Feberen er høy."
+  },
+  {
+   "en": "throat",
+   "gender": "en",
+   "indef": "hals",
+   "def": "halsen",
+   "plural": "halser",
+   "plural_def": "halsene",
+   "good": null
+  },
+  {
+   "en": "head",
+   "gender": "et",
+   "indef": "hode",
+   "def": "hodet",
+   "plural": "hoder",
+   "plural_def": "hodene",
+   "good": null
+  },
+  {
+   "en": "stomach",
+   "gender": "en",
+   "indef": "mage",
+   "def": "magen",
+   "plural": "mager",
+   "plural_def": "magene",
+   "good": null
+  },
+  {
+   "en": "back",
+   "gender": "en",
+   "indef": "rygg",
+   "def": "ryggen",
+   "plural": "rygger",
+   "plural_def": "ryggene",
+   "good": null
+  },
+  {
+   "en": "cold (illness)",
+   "gender": "en",
+   "indef": "forkjølelse",
+   "def": "forkjølelsen",
+   "plural": "forkjølelser",
+   "plural_def": "forkjølelsene",
+   "good": null
+  },
+  {
+   "en": "cough",
+   "gender": "en",
+   "indef": "hoste",
+   "def": "hosten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "pharmacy",
+   "gender": "et",
+   "indef": "apotek",
+   "def": "apoteket",
+   "plural": "apotek",
+   "plural_def": "apotekene",
+   "good": null
+  },
+  {
+   "en": "nurse",
+   "gender": "en",
+   "indef": "sykepleier",
+   "def": "sykepleieren",
+   "plural": "sykepleiere",
+   "plural_def": "sykepleierne",
+   "good": null
+  },
+  {
+   "en": "sick note",
+   "gender": "ei",
+   "indef": "sykemelding",
+   "def": "sykemeldinga",
+   "alt_gender": "en",
+   "def_alt": "sykemeldingen",
+   "plural": "sykemeldinger",
+   "plural_def": "sykemeldingene",
+   "good": null
+  },
+  {
+   "en": "waiting room",
+   "gender": "et",
+   "indef": "venterom",
+   "def": "venterommet",
+   "plural": "venterom",
+   "plural_def": "venterommene",
+   "good": null
+  },
+  {
+   "en": "virus",
+   "gender": "et",
+   "indef": "virus",
+   "def": "viruset",
+   "plural": "virus",
+   "plural_def": "virusene",
+   "good": null
+  },
+  {
+   "en": "blood pressure",
+   "gender": "et",
+   "indef": "blodtrykk",
+   "def": "blodtrykket",
+   "plural": null,
+   "plural_def": null,
+   "good": "Blodtrykket er høyt."
+  },
+  {
+   "en": "allergy",
+   "gender": "en",
+   "indef": "allergi",
+   "def": "allergien",
+   "plural": "allergier",
+   "plural_def": "allergiene",
+   "good": null
+  },
+  {
+   "en": "band-aid",
+   "gender": "et",
+   "indef": "plaster",
+   "def": "plasteret",
+   "plural": "plaster",
+   "plural_def": "plastrene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d18-01",
+   "type": "build",
+   "en": "I have a sore throat.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "vondt",
+    "i",
+    "halsen",
+    "er"
+   ],
+   "answer": "Jeg har vondt i halsen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d18-02",
+   "type": "build",
+   "en": "I've had a fever for three days.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "hatt",
+    "feber",
+    "i",
+    "tre",
+    "dager",
+    "hadde"
+   ],
+   "answer": "Jeg har hatt feber i tre dager.",
+   "rule_ids": [],
+   "alt": [
+    "I tre dager har jeg hatt feber."
+   ]
+  },
+  {
+   "id": "d18-03",
+   "type": "build",
+   "en": "Do I need medicine?",
+   "tiles": [
+    "Trenger",
+    "jeg",
+    "medisin",
+    "meg"
+   ],
+   "answer": "Trenger jeg medisin?",
+   "rule_ids": []
+  },
+  {
+   "id": "d18-04",
+   "type": "build",
+   "en": "Drink lots of water and rest.",
+   "tiles": [
+    "Drikk",
+    "mye",
+    "vann",
+    "og",
+    "hvil",
+    "deg",
+    "drikker"
+   ],
+   "answer": "Drikk mye vann og hvil deg.",
+   "rule_ids": [],
+   "alt": [
+    "Hvil deg og drikk mye vann."
+   ]
+  },
+  {
+   "id": "d18-05",
+   "type": "pick",
+   "prompt": "Feberen er ___.",
+   "en": "The fever is high.",
+   "options": [
+    "høy",
+    "høyt",
+    "høye"
+   ],
+   "answer": "høy",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "høyt": "Feber is an en-word, so no -t.",
+    "høye": "One fever, not a plural."
+   }
+  },
+  {
+   "id": "d18-06",
+   "type": "pick",
+   "prompt": "Blodtrykket er ___.",
+   "en": "The blood pressure is high.",
+   "options": [
+    "høy",
+    "høyt",
+    "høye"
+   ],
+   "answer": "høyt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "høy": "Blodtrykk is an et-word, so add -t: høyt.",
+    "høye": "One blood pressure, not a plural."
+   }
+  },
+  {
+   "id": "d18-07",
+   "type": "pick",
+   "prompt": "Jeg føler ___ bedre.",
+   "en": "I feel better.",
+   "options": [
+    "meg",
+    "jeg",
+    "seg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "Jeg is the subject. The reflexive with jeg is meg: jeg føler meg.",
+    "seg": "Seg is for han, hun, den, det, de and man. With jeg it's meg."
+   }
+  },
+  {
+   "id": "d18-08",
+   "type": "pick",
+   "prompt": "___ hode",
+   "en": "a head",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Hode is an et-word: et hode, hodet.",
+    "ei": "Hode is an et-word: et hode, hodet."
+   }
+  },
+  {
+   "id": "d18-09",
+   "type": "pick",
+   "prompt": "Ta to ___ om dagen.",
+   "en": "Take two tablets a day.",
+   "options": [
+    "tabletter",
+    "tablett",
+    "tablettene"
+   ],
+   "answer": "tabletter",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "tablett": "After a number, use the plural: tabletter.",
+    "tablettene": "That's 'the tablets'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d18-10",
+   "type": "pick",
+   "prompt": "Jeg har ___ i magen.",
+   "en": "I have a stomachache.",
+   "options": [
+    "vondt",
+    "vond",
+    "vonde"
+   ],
+   "answer": "vondt",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vond": "'Ha vondt' is a fixed phrase: always vondt.",
+    "vonde": "'Ha vondt' is a fixed phrase: always vondt."
+   }
+  },
+  {
+   "id": "d18-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Yesterday I was at the doctor's.",
+   "options": [
+    "I går var jeg hos legen.",
+    "I går jeg var hos legen."
+   ],
+   "answer": "I går var jeg hos legen.",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "I går jeg var hos legen.": "I går takes slot 1, so the verb comes next: I går var jeg."
+   }
+  },
+  {
+   "id": "d18-12",
+   "type": "type",
+   "en": "I have a headache.",
+   "answer": "Jeg har vondt i hodet.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har hodepine."
+   ],
+   "cue": "Hva kan jeg hjelpe deg med?",
+   "cueEn": "What can I help you with?"
+  },
+  {
+   "id": "d18-13",
+   "type": "type",
+   "en": "I'm very tired.",
+   "answer": "Jeg er veldig sliten.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er veldig trøtt.",
+    "Jeg er veldig trett."
+   ]
+  },
+  {
+   "id": "d18-14",
+   "type": "type",
+   "en": "I was at the doctor's yesterday.",
+   "answer": "Jeg var hos legen i går.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "I går var jeg hos legen."
+   ]
+  },
+  {
+   "id": "d18-15",
+   "type": "type",
+   "en": "Get well soon!",
+   "answer": "God bedring!",
+   "rule_ids": []
+  }
+ ],
+ "talk": {
+  "title": "Hos legen",
+  "role": "You are a calm, friendly doctor (fastlege) in Norway seeing the learner, who feels sick. Ask about symptoms and how long they've had them, and give simple advice. Speak simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei, kom inn. Hva kan jeg hjelpe deg med i dag?",
+  "goals": [
+   "Say where it hurts (frame A)",
+   "Say how long you've been sick (frame B)",
+   "Ask if you need medicine (frame C)",
+   "Understand and repeat the doctor's advice"
+  ]
+ },
+ "reviewed": false
+}

@@ -16,7 +16,7 @@ import * as D from "./days";
 import { DAYS, DAY_BY_ID, loadDayProgress, saveDayProgress } from "./day-data";
 import { RULE_BY_ID, noteTutorMiss } from "./rule-data";
 import { VERB_GROUPS, type Verb } from "./verbs";
-import { TutorChat } from "./tutor-chat";
+import { TalkGame } from "./talk-game";
 import type { Card } from "./content";
 import planJson from "@/content/norsk/plan.json";
 import * as PL from "./plan";
@@ -577,22 +577,7 @@ export function Today({
 
         {step === "talk" && (
           <section data-testid="day-talk">
-            <div className="rounded-2xl bg-[var(--color-cream)] p-4 md:p-5 mb-4">
-              <p className="font-semibold md:text-lg">
-                🗣️ {day.talk.title}: try to…
-              </p>
-              <ul className="mt-2 space-y-1 text-sm md:text-base list-disc pl-5">
-                {day.talk.goals.map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </div>
-            <TutorChat
-              speech={voice as never}
-              stage={stage}
-              isOpen={() => true}
-              fixed={D.dayScenario(day)}
-            />
+            <TalkGame day={day} speech={voice as never} stage={stage} onGo={onGo} />
             <div className="mt-6 flex flex-wrap justify-end gap-3">
               <button
                 type="button"

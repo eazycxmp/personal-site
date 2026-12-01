@@ -8,9 +8,9 @@ import { VerbGym } from "./norsk/verb-gym";
 import { RuleGym } from "./norsk/rule-gym";
 import { noteTutorMiss } from "./norsk/rule-data";
 import { Today } from "./norsk/today";
+import { TalkHub } from "./norsk/talk-game";
 import { DAYS } from "./norsk/day-data";
 import { dayCards } from "./norsk/days";
-import { TutorChat } from "./norsk/tutor-chat";
 
 const STORE_KEY = "norsk:v1";
 const PREF_SPEAK = "norsk:speak";
@@ -1813,7 +1813,7 @@ export function NorskTutor() {
 
               {tab === "talk" && (
                 <Panel>
-                  <TutorChat speech={speech} stage={stageReached} isOpen={(id) => lockOf(UNITS.find((u) => u.id === id)!).open} />
+                  <TalkHub speech={speech} stage={stageReached} isOpen={(id) => lockOf(UNITS.find((u) => u.id === id)!).open} onGo={(t) => setTab(t as Tab)} />
                 </Panel>
               )}
 

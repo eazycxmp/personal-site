@@ -1,0 +1,620 @@
+{
+ "id": "day-19",
+ "day": 19,
+ "week": 3,
+ "title": "Planer og kalender",
+ "en": "Plans and the calendar",
+ "scenario": {
+  "setting": "You and your cousin find a time to meet up.",
+  "lines": [
+   {
+    "who": "Fetter",
+    "no": "Har du tid på lørdag?",
+    "en": "Are you free on Saturday?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, på lørdag skal jeg i bursdag. Men søndag passer fint.",
+    "en": "No, on Saturday I'm going to a birthday party. But Sunday works."
+   },
+   {
+    "who": "Fetter",
+    "no": "Søndag klokka tolv, da?",
+    "en": "Sunday at twelve, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Kan vi si klokka ett? Jeg skal trene om morgenen.",
+    "en": "Can we say one o'clock? I'm working out in the morning."
+   },
+   {
+    "who": "Fetter",
+    "no": "Greit. Skal vi møtes på kafeen i sentrum?",
+    "en": "Ok. Shall we meet at the café downtown?"
+   },
+   {
+    "who": "Du",
+    "no": "Perfekt. Jeg sender deg en melding hvis noe skjer.",
+    "en": "Perfect. I'll send you a message if anything comes up."
+   },
+   {
+    "who": "Fetter",
+    "no": "Bra. Vi ses på søndag!",
+    "en": "Great. See you on Sunday!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Are you free …?",
+   "pattern": "[V:Har] [S] [R:tid på + day]?",
+   "map": "[V:Har] [S:du] [R:tid på lørdag]",
+   "example": {
+    "no": "Har du tid på lørdag?",
+    "en": "Are you free on Saturday?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Time first: På lørdag skal jeg …",
+   "pattern": "[X:time] [M:skal] [S] [rest]",
+   "map": "[X:På lørdag] [M:skal] [S:jeg] [R:i bursdag]",
+   "example": {
+    "no": "På lørdag skal jeg i bursdag.",
+    "en": "On Saturday I'm going to a birthday party."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Can we say …?",
+   "pattern": "[M:Kan] [S:vi] [V:si] [rest]?",
+   "map": "[M:Kan] [S:vi] [V:si] [R:klokka ett]",
+   "example": {
+    "no": "Kan vi si klokka ett?",
+    "en": "Can we say one o'clock?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "I'll … if something comes up",
+   "pattern": "[S] [V] [O] | [C:hvis] [S] [V]",
+   "map": "[S:Jeg] [V:sender] [O:deg en melding] | [C:hvis] [S:noe] [V:skjer]",
+   "example": {
+    "no": "Jeg sender deg en melding hvis noe skjer.",
+    "en": "I'll send you a message if anything comes up."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ha",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Har du tid på søndag?",
+    "en": "Are you free on Sunday?"
+   }
+  },
+  {
+   "inf": "passe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Søndag passer fint.",
+    "en": "Sunday works."
+   }
+  },
+  {
+   "inf": "møte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skal vi møtes på kafeen?",
+    "en": "Shall we meet at the café?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg sender deg en melding.",
+    "en": "I'll send you a message."
+   }
+  },
+  {
+   "inf": "trene",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg skal trene om morgenen.",
+    "en": "I'm working out in the morning."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan vi si klokka ett?",
+    "en": "Can we say one o'clock?"
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Ring meg hvis noe skjer.",
+    "en": "Call me if anything comes up."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kommer du på søndag?",
+    "en": "Are you coming on Sunday?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "calendar",
+   "gender": "en",
+   "indef": "kalender",
+   "def": "kalenderen",
+   "plural": "kalendere",
+   "plural_def": "kalenderne",
+   "good": null
+  },
+  {
+   "en": "appointment, plan",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "Saturday",
+   "gender": "en",
+   "indef": "lørdag",
+   "def": "lørdagen",
+   "plural": "lørdager",
+   "plural_def": "lørdagene",
+   "good": null
+  },
+  {
+   "en": "Sunday",
+   "gender": "en",
+   "indef": "søndag",
+   "def": "søndagen",
+   "plural": "søndager",
+   "plural_def": "søndagene",
+   "good": null
+  },
+  {
+   "en": "Monday",
+   "gender": "en",
+   "indef": "mandag",
+   "def": "mandagen",
+   "plural": "mandager",
+   "plural_def": "mandagene",
+   "good": null
+  },
+  {
+   "en": "Friday",
+   "gender": "en",
+   "indef": "fredag",
+   "def": "fredagen",
+   "plural": "fredager",
+   "plural_def": "fredagene",
+   "good": null
+  },
+  {
+   "en": "month",
+   "gender": "en",
+   "indef": "måned",
+   "def": "måneden",
+   "plural": "måneder",
+   "plural_def": "månedene",
+   "good": null
+  },
+  {
+   "en": "clock; o'clock",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": null
+  },
+  {
+   "en": "quarter of an hour",
+   "gender": "et",
+   "indef": "kvarter",
+   "def": "kvarteret",
+   "plural": "kvarter",
+   "plural_def": "kvarterene",
+   "good": null
+  },
+  {
+   "en": "half an hour",
+   "gender": "en",
+   "indef": "halvtime",
+   "def": "halvtimen",
+   "plural": "halvtimer",
+   "plural_def": "halvtimene",
+   "good": null
+  },
+  {
+   "en": "café",
+   "gender": "en",
+   "indef": "kafé",
+   "def": "kafeen",
+   "plural": "kafeer",
+   "plural_def": "kafeene",
+   "good": "Kafeen er koselig."
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": null
+  },
+  {
+   "en": "vacation, holiday",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": null
+  },
+  {
+   "en": "date (calendar)",
+   "gender": "en",
+   "indef": "dato",
+   "def": "datoen",
+   "plural": "datoer",
+   "plural_def": "datoene",
+   "good": null
+  },
+  {
+   "en": "reminder",
+   "gender": "en",
+   "indef": "påminnelse",
+   "def": "påminnelsen",
+   "plural": "påminnelser",
+   "plural_def": "påminnelsene",
+   "good": null
+  },
+  {
+   "en": "invitation",
+   "gender": "en",
+   "indef": "invitasjon",
+   "def": "invitasjonen",
+   "plural": "invitasjoner",
+   "plural_def": "invitasjonene",
+   "good": null
+  },
+  {
+   "en": "afternoon",
+   "gender": "en",
+   "indef": "ettermiddag",
+   "def": "ettermiddagen",
+   "plural": "ettermiddager",
+   "plural_def": "ettermiddagene",
+   "good": null
+  },
+  {
+   "en": "late morning",
+   "gender": "en",
+   "indef": "formiddag",
+   "def": "formiddagen",
+   "plural": "formiddager",
+   "plural_def": "formiddagene",
+   "good": null
+  },
+  {
+   "en": "traffic",
+   "gender": "en",
+   "indef": "trafikk",
+   "def": "trafikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Trafikken var tung."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d19-01",
+   "type": "build",
+   "en": "Are you free on Saturday?",
+   "tiles": [
+    "Har",
+    "du",
+    "tid",
+    "på lørdag",
+    "hadde"
+   ],
+   "answer": "Har du tid på lørdag?",
+   "rule_ids": []
+  },
+  {
+   "id": "d19-02",
+   "type": "build",
+   "en": "On Saturday I'm going to a birthday party.",
+   "tiles": [
+    "På lørdag",
+    "skal",
+    "jeg",
+    "i bursdag",
+    "jeg skal"
+   ],
+   "answer": "På lørdag skal jeg i bursdag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:På lørdag] [M:skal] [S:jeg] [R:i bursdag]",
+   "alt": [
+    "Jeg skal i bursdag på lørdag."
+   ]
+  },
+  {
+   "id": "d19-03",
+   "type": "build",
+   "en": "Can we say one o'clock?",
+   "tiles": [
+    "Kan",
+    "vi",
+    "si",
+    "klokka ett",
+    "sier"
+   ],
+   "answer": "Kan vi si klokka ett?",
+   "rule_ids": []
+  },
+  {
+   "id": "d19-04",
+   "type": "build",
+   "en": "I'll send you a message if anything comes up.",
+   "tiles": [
+    "Jeg",
+    "sender",
+    "deg",
+    "en melding",
+    "hvis",
+    "noe",
+    "skjer",
+    "du"
+   ],
+   "answer": "Jeg sender deg en melding hvis noe skjer.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Hvis noe skjer, sender jeg deg en melding."
+   ]
+  },
+  {
+   "id": "d19-05",
+   "type": "pick",
+   "prompt": "Kafeen er ___.",
+   "en": "The café is cozy.",
+   "options": [
+    "koselig",
+    "koselige"
+   ],
+   "answer": "koselig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "koselige": "One café, not a plural (and -ig adjectives never take -t)."
+   }
+  },
+  {
+   "id": "d19-06",
+   "type": "pick",
+   "prompt": "Trafikken var ___.",
+   "en": "The traffic was heavy.",
+   "options": [
+    "tung",
+    "tungt",
+    "tunge"
+   ],
+   "answer": "tung",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "tungt": "Trafikk is an en-word, so no -t.",
+    "tunge": "Trafikk isn't plural."
+   }
+  },
+  {
+   "id": "d19-07",
+   "type": "pick",
+   "prompt": "Vi ses ___ søndag!",
+   "en": "See you on Sunday!",
+   "options": [
+    "på",
+    "i",
+    "om"
+   ],
+   "answer": "på",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "Days of the week take på: på søndag.",
+    "om": "For one specific day, use på: på søndag. (Om søndagen = on Sundays in general. For a time of day, om works for one specific time too: om morgenen.)"
+   }
+  },
+  {
+   "id": "d19-08",
+   "type": "pick",
+   "prompt": "___ kvarter",
+   "en": "a quarter of an hour",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Kvarter is an et-word: et kvarter, kvarteret.",
+    "ei": "Kvarter is an et-word: et kvarter, kvarteret."
+   }
+  },
+  {
+   "id": "d19-09",
+   "type": "pick",
+   "prompt": "Jeg har tre ___ denne uka.",
+   "en": "I have three appointments this week.",
+   "options": [
+    "avtaler",
+    "avtale",
+    "avtalene"
+   ],
+   "answer": "avtaler",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "avtale": "After a number, use the plural: avtaler.",
+    "avtalene": "That's 'the appointments'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d19-10",
+   "type": "pick",
+   "prompt": "Søndag ___ fint.",
+   "en": "Sunday works.",
+   "options": [
+    "passer",
+    "passe",
+    "passet"
+   ],
+   "answer": "passer",
+   "rule_ids": [],
+   "wrong_notes": {
+    "passe": "Passe is the infinitive. Now → present: passer.",
+    "passet": "Passet is the past: 'Sunday worked'."
+   }
+  },
+  {
+   "id": "d19-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "In the morning I'm working out.",
+   "options": [
+    "Om morgenen skal jeg trene.",
+    "Om morgenen jeg skal trene."
+   ],
+   "answer": "Om morgenen skal jeg trene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Om morgenen jeg skal trene.": "Om morgenen takes slot 1, so the verb comes next: Om morgenen skal jeg."
+   }
+  },
+  {
+   "id": "d19-12",
+   "type": "type",
+   "en": "No, but Sunday works.",
+   "answer": "Nei, men søndag passer fint.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, men søndag passer.",
+    "Nei, men søndag passer bra."
+   ],
+   "cue": "Har du tid på lørdag?",
+   "cueEn": "Are you free on Saturday?"
+  },
+  {
+   "id": "d19-13",
+   "type": "type",
+   "en": "See you on Sunday!",
+   "answer": "Vi ses på søndag!",
+   "rule_ids": [],
+   "alt": [
+    "Vi ses søndag!"
+   ]
+  },
+  {
+   "id": "d19-14",
+   "type": "type",
+   "en": "Shall we meet at the café?",
+   "answer": "Skal vi møtes på kafeen?",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Skal vi møtes på kafé?",
+    "Skal vi treffes på kafeen?"
+   ]
+  },
+  {
+   "id": "d19-15",
+   "type": "type",
+   "en": "When shall we meet?",
+   "answer": "Når skal vi møtes?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Når skal vi treffes?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Planer",
+  "role": "You are the learner's cousin trying to find a time to meet up this weekend. Your own schedule is busy, so you suggest times that don't all work. Speaks simple everyday Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Har du tid til å finne på noe i helga?",
+  "goals": [
+   "Say when you're busy, time first (frame B)",
+   "Suggest another time (frame C)",
+   "Agree on a place to meet",
+   "Say you'll send a message if anything comes up (frame D)"
+  ]
+ },
+ "reviewed": false
+}

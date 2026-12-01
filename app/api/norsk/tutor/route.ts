@@ -28,6 +28,8 @@ const RequestSchema = z.object({
   weakSpots: z.array(z.enum(ERROR_CATEGORIES)).max(5).default([]),
   /** Highest course stage the learner has reached (1 = grammar … 9 = Bergen test). */
   stage: z.number().int().min(1).max(9).default(1),
+  /** Conversation game: only for a daily lesson's role-play. The missions come from the day file, never from the client. */
+  game: z.boolean().default(false),
 });
 
 const TurnSchema = z.object({
@@ -49,9 +51,22 @@ const TurnSchema = z.object({
     .nullable()
     .describe("Only when the learner seems stuck or confused: a short Norwegian sentence they could say next. Otherwise null."),
   suggestion_en: z.string().nullable().describe("English translation of `suggestion`, or null."),
+  goals_met: z
+    .array(z.number().int().min(1).max(10))
+    .describe("Only in the conversation game: the numbers of the missions the learner accomplished in their LAST message. Empty otherwise."),
 });
 
 const STAGE_NAME = ["", "grammar basics", "verb conjugations", "sentence structure", "common sayings", "everyday conversation", "complex conversation and slang", "business conversation", "Northern Norwegian dialect", "Bergen test preparation"];
+
+/** Extra instructions for the conversation game: the day's missions, numbered. */
+function gamePrompt(goals: string[] | null): string {
+  if (!goals) return "";
+  return `CONVERSATION GAME. The learner is playing a game: they score points for each sentence and must complete these missions during the conversation:
+${goals.map((g, i) => `${i + 1}. ${g}`).join("\n")}
+After each learner message, set \`goals_met\` to the numbers of the missions they accomplished in THAT message, in understandable Norwegian (small mistakes are fine; English is not). Only count a mission once it's really done. Don't list missions they did in earlier messages. Steer the conversation naturally so the remaining missions come up, but never read the missions out or tell them which one to do. Correct as usual in \`corrections\`.
+
+`;
+}
 
 function systemPrompt(scenarioSetup: string, opener: string, stage: number, weakSpots: string[], maxCorrections: number): string {
   return `You are a warm, patient Norwegian tutor having a spoken conversation with an American learner who wants to speak fluently with their Norwegian family. You play a role in a scenario (below) and stay in character, but your real job is teaching.
@@ -127,7 +142,7 @@ export async function POST(req: Request) {
       betas: ["server-side-fallback-2026-07-01"],
       // If the model declines a turn, the API retries it on a fallback model instead of failing.
       fallbacks: "default",
-      system: systemPrompt(scenario.setup, scenario.opener, body.stage, body.weakSpots, scenario.maxCorrections ?? 2),
+      system: gamePrompt(body.game && day ? day.talk.goals : null) + systemPrompt(scenario.setup, scenario.opener, body.stage, body.weakSpots, scenario.maxCorrections ?? 2),
       messages: body.messages,
       output_config: { format: betaZodOutputFormat(TurnSchema), effort: "medium" },
     });

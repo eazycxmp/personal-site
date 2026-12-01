@@ -1,0 +1,621 @@
+{
+ "id": "day-16",
+ "day": 16,
+ "week": 3,
+ "title": "Husarbeid og dugnad",
+ "en": "Chores and the work day",
+ "scenario": {
+  "setting": "Your uncle tells you about tomorrow's dugnad, the shared work day in the housing co-op.",
+  "lines": [
+   {
+    "who": "Onkel",
+    "no": "I morgen er det dugnad i borettslaget.",
+    "en": "Tomorrow there's a work day in the housing co-op."
+   },
+   {
+    "who": "Du",
+    "no": "Dugnad? Hva gjør man da?",
+    "en": "A dugnad? What do you do then?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Vi rydder, maler gjerdet og raker løv sammen.",
+    "en": "We tidy up, paint the fence and rake leaves together."
+   },
+   {
+    "who": "Du",
+    "no": "Høres koselig ut. Hva skal jeg ta med?",
+    "en": "Sounds nice. What should I bring?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Bare arbeidshansker. Etterpå griller vi pølser.",
+    "en": "Just work gloves. Afterwards we grill hot dogs."
+   },
+   {
+    "who": "Du",
+    "no": "Da blir jeg med! Skal jeg vaske opp først?",
+    "en": "Then I'm in! Shall I do the dishes first?"
+   },
+   {
+    "who": "Onkel",
+    "no": "Ja takk, og støvsug stua hvis du rekker det.",
+    "en": "Yes please, and vacuum the living room if you have time."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Tomorrow there's …",
+   "pattern": "[X:I morgen] [V:er] [S:det] [rest]",
+   "map": "[X:I morgen] [V:er] [S:det] [R:dugnad]",
+   "example": {
+    "no": "I morgen er det dugnad.",
+    "en": "Tomorrow there's a work day."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "A list of things you do",
+   "pattern": "[S] [V], [V] og [V] …",
+   "map": "[S:Vi] [V:rydder] [R:maler og raker løv]",
+   "example": {
+    "no": "Vi rydder, maler og raker løv.",
+    "en": "We tidy, paint and rake leaves."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Shall I … first?",
+   "pattern": "[M:Skal] [S:jeg] [V] [rest] først?",
+   "map": "[M:Skal] [S:jeg] [V:vaske] [R:opp først]",
+   "example": {
+    "no": "Skal jeg vaske opp først?",
+    "en": "Shall I do the dishes first?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "… if you have time",
+   "pattern": "[V:command] [O] | [C:hvis] [S] [V] [O]",
+   "map": "[V:Støvsug] [O:stua] | [C:hvis] [S:du] [V:rekker] [O:det]",
+   "example": {
+    "no": "Støvsug stua hvis du rekker det.",
+    "en": "Vacuum the living room if you have time."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "rydde",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi rydder sammen.",
+    "en": "We tidy up together."
+   }
+  },
+  {
+   "inf": "vaske",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skal jeg vaske opp?",
+    "en": "Shall I do the dishes?"
+   }
+  },
+  {
+   "inf": "male",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi maler gjerdet.",
+    "en": "We paint the fence."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Alle hjelper til.",
+    "en": "Everyone helps out."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Ta med arbeidshansker.",
+    "en": "Bring work gloves."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Da blir jeg med!",
+    "en": "Then I'm in!"
+   }
+  },
+  {
+   "inf": "henge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Heng opp klærne.",
+    "en": "Hang up the clothes."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Legg søppelet i posen.",
+    "en": "Put the trash in the bag."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "community work day",
+   "gender": "en",
+   "indef": "dugnad",
+   "def": "dugnaden",
+   "plural": "dugnader",
+   "plural_def": "dugnadene",
+   "good": "Dugnaden var hyggelig."
+  },
+  {
+   "en": "housing co-op",
+   "gender": "et",
+   "indef": "borettslag",
+   "def": "borettslaget",
+   "plural": "borettslag",
+   "plural_def": "borettslagene",
+   "good": null
+  },
+  {
+   "en": "fence",
+   "gender": "et",
+   "indef": "gjerde",
+   "def": "gjerdet",
+   "plural": "gjerder",
+   "plural_def": "gjerdene",
+   "good": null
+  },
+  {
+   "en": "paint",
+   "gender": "ei",
+   "indef": "maling",
+   "def": "malinga",
+   "alt_gender": "en",
+   "def_alt": "malingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "paintbrush",
+   "gender": "en",
+   "indef": "pensel",
+   "def": "penselen",
+   "plural": "pensler",
+   "plural_def": "penslene",
+   "good": null
+  },
+  {
+   "en": "leaves (fallen)",
+   "gender": "et",
+   "indef": "løv",
+   "def": "løvet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "rake",
+   "gender": "ei",
+   "indef": "rake",
+   "def": "raka",
+   "alt_gender": "en",
+   "def_alt": "raken",
+   "plural": "raker",
+   "plural_def": "rakene",
+   "good": null
+  },
+  {
+   "en": "trash bag",
+   "gender": "en",
+   "indef": "søppelpose",
+   "def": "søppelposen",
+   "plural": "søppelposer",
+   "plural_def": "søppelposene",
+   "good": null
+  },
+  {
+   "en": "vacuum cleaner",
+   "gender": "en",
+   "indef": "støvsuger",
+   "def": "støvsugeren",
+   "plural": "støvsugere",
+   "plural_def": "støvsugerne",
+   "good": null
+  },
+  {
+   "en": "washing machine",
+   "gender": "en",
+   "indef": "vaskemaskin",
+   "def": "vaskemaskinen",
+   "plural": "vaskemaskiner",
+   "plural_def": "vaskemaskinene",
+   "good": null
+  },
+  {
+   "en": "dishwasher",
+   "gender": "en",
+   "indef": "oppvaskmaskin",
+   "def": "oppvaskmaskinen",
+   "plural": "oppvaskmaskiner",
+   "plural_def": "oppvaskmaskinene",
+   "good": null
+  },
+  {
+   "en": "laundry",
+   "gender": "en",
+   "indef": "klesvask",
+   "def": "klesvasken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "glove",
+   "gender": "en",
+   "indef": "hanske",
+   "def": "hansken",
+   "plural": "hansker",
+   "plural_def": "hanskene",
+   "good": null
+  },
+  {
+   "en": "floor",
+   "gender": "et",
+   "indef": "gulv",
+   "def": "gulvet",
+   "plural": "gulv",
+   "plural_def": "gulvene",
+   "good": "Gulvet er rent."
+  },
+  {
+   "en": "bucket",
+   "gender": "ei",
+   "indef": "bøtte",
+   "def": "bøtta",
+   "alt_gender": "en",
+   "def_alt": "bøtten",
+   "plural": "bøtter",
+   "plural_def": "bøttene",
+   "good": null
+  },
+  {
+   "en": "broom",
+   "gender": "en",
+   "indef": "kost",
+   "def": "kosten",
+   "plural": "koster",
+   "plural_def": "kostene",
+   "good": null
+  },
+  {
+   "en": "grill",
+   "gender": "en",
+   "indef": "grill",
+   "def": "grillen",
+   "plural": "griller",
+   "plural_def": "grillene",
+   "good": "Grillen er varm."
+  },
+  {
+   "en": "lawn",
+   "gender": "en",
+   "indef": "plen",
+   "def": "plenen",
+   "plural": "plener",
+   "plural_def": "plenene",
+   "good": null
+  },
+  {
+   "en": "weeds",
+   "gender": "et",
+   "indef": "ugress",
+   "def": "ugresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "caretaker, janitor",
+   "gender": "en",
+   "indef": "vaktmester",
+   "def": "vaktmesteren",
+   "plural": "vaktmestere",
+   "plural_def": "vaktmesterne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d16-01",
+   "type": "build",
+   "en": "Tomorrow there's a work day.",
+   "tiles": [
+    "I morgen",
+    "er",
+    "det",
+    "dugnad",
+    "det er"
+   ],
+   "answer": "I morgen er det dugnad.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I morgen] [V:er] [S:det] [R:dugnad]",
+   "alt": [
+    "Det er dugnad i morgen."
+   ]
+  },
+  {
+   "id": "d16-02",
+   "type": "build",
+   "en": "We tidy, paint and rake leaves.",
+   "tiles": [
+    "Vi",
+    "rydder,",
+    "maler",
+    "og",
+    "raker",
+    "løv",
+    "rydde"
+   ],
+   "answer": "Vi rydder, maler og raker løv.",
+   "rule_ids": []
+  },
+  {
+   "id": "d16-03",
+   "type": "build",
+   "en": "Shall I do the dishes first?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "vaske",
+    "opp",
+    "først",
+    "vasker"
+   ],
+   "answer": "Skal jeg vaske opp først?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg først vaske opp?"
+   ]
+  },
+  {
+   "id": "d16-04",
+   "type": "build",
+   "en": "Vacuum the living room if you have time.",
+   "tiles": [
+    "Støvsug",
+    "stua",
+    "hvis",
+    "du",
+    "rekker",
+    "det",
+    "rekke"
+   ],
+   "answer": "Støvsug stua hvis du rekker det.",
+   "rule_ids": []
+  },
+  {
+   "id": "d16-05",
+   "type": "pick",
+   "prompt": "Gulvet er ___.",
+   "en": "The floor is clean.",
+   "options": [
+    "ren",
+    "rent",
+    "rene"
+   ],
+   "answer": "rent",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ren": "Gulv is an et-word, so add -t: rent.",
+    "rene": "One floor, not a plural."
+   }
+  },
+  {
+   "id": "d16-06",
+   "type": "pick",
+   "prompt": "det ___ gjerdet",
+   "en": "the white fence",
+   "options": [
+    "hvit",
+    "hvitt",
+    "hvite"
+   ],
+   "answer": "hvite",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "hvit": "After det, always -e: det hvite gjerdet.",
+    "hvitt": "After det, always -e, never -t."
+   }
+  },
+  {
+   "id": "d16-07",
+   "type": "pick",
+   "prompt": "Han maler ___.",
+   "en": "He paints nicely.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fin": "It describes how he paints → -t: Han maler fint.",
+    "fine": "No plural here; describing how he paints takes -t."
+   }
+  },
+  {
+   "id": "d16-08",
+   "type": "pick",
+   "prompt": "___ gulv",
+   "en": "a floor",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Gulv is an et-word: et gulv, gulvet.",
+    "ei": "Gulv is an et-word: et gulv, gulvet."
+   }
+  },
+  {
+   "id": "d16-09",
+   "type": "pick",
+   "prompt": "Vi trenger to ___.",
+   "en": "We need two gloves.",
+   "options": [
+    "hansker",
+    "hanske",
+    "hanskene"
+   ],
+   "answer": "hansker",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "hanske": "After a number, use the plural: hansker.",
+    "hanskene": "That's 'the gloves'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d16-10",
+   "type": "pick",
+   "prompt": "I morgen ___ det dugnad.",
+   "en": "Tomorrow there's a work day.",
+   "options": [
+    "er",
+    "var",
+    "vært"
+   ],
+   "answer": "er",
+   "rule_ids": [],
+   "wrong_notes": {
+    "var": "Var is the past. For something planned, Norwegian uses the present: I morgen er det dugnad.",
+    "vært": "Vært is the perfect, used after har."
+   }
+  },
+  {
+   "id": "d16-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Afterwards we grill hot dogs.",
+   "options": [
+    "Etterpå griller vi pølser.",
+    "Etterpå vi griller pølser."
+   ],
+   "answer": "Etterpå griller vi pølser.",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Etterpå vi griller pølser.": "Etterpå takes slot 1, so the verb comes next: Etterpå griller vi."
+   }
+  },
+  {
+   "id": "d16-12",
+   "type": "type",
+   "en": "Then I'm in!",
+   "answer": "Da blir jeg med!",
+   "rule_ids": [],
+   "alt": [
+    "Jeg blir med!",
+    "Da er jeg med!"
+   ]
+  },
+  {
+   "id": "d16-13",
+   "type": "type",
+   "en": "Yes, I can paint the fence.",
+   "answer": "Ja, jeg kan male gjerdet.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, jeg kan male gjerdet!"
+   ],
+   "cue": "Kan du hjelpe til på dugnaden?",
+   "cueEn": "Can you help out at the work day?"
+  },
+  {
+   "id": "d16-14",
+   "type": "type",
+   "en": "The floor is clean.",
+   "answer": "Gulvet er rent.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d16-15",
+   "type": "type",
+   "en": "Have you done the dishes?",
+   "answer": "Har du vasket opp?",
+   "rule_ids": [],
+   "alt": [
+    "Har du vaska opp?",
+    "Har du tatt oppvasken?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Dugnad",
+  "role": "You are the learner's uncle, getting ready for the dugnad (shared work day) in the housing co-op and asking for help with chores at home. Friendly and practical, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "I morgen er det dugnad i borettslaget. Blir du med?",
+  "goals": [
+   "Ask what happens at a dugnad",
+   "List what you'll do (frame B)",
+   "Offer to do a chore first (frame C)",
+   "Say what you'll bring"
+  ]
+ },
+ "reviewed": false
+}

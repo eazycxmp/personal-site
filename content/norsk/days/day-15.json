@@ -1,0 +1,639 @@
+{
+ "id": "day-15",
+ "day": 15,
+ "week": 3,
+ "title": "Matlaging",
+ "en": "Cooking together",
+ "scenario": {
+  "setting": "You help your aunt make dinner in her kitchen.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Vil du hjelpe meg med middagen?",
+    "en": "Do you want to help me with dinner?"
+   },
+   {
+    "who": "Du",
+    "no": "Gjerne! Hva skal vi lage?",
+    "en": "Sure! What are we making?"
+   },
+   {
+    "who": "Tante",
+    "no": "Fiskesuppe. Kan du skrelle potetene og kutte løken?",
+    "en": "Fish soup. Can you peel the potatoes and cut the onion?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Hvor finner jeg den store kniven?",
+    "en": "Yes. Where do I find the big knife?"
+   },
+   {
+    "who": "Tante",
+    "no": "Den ligger i skuffen ved komfyren.",
+    "en": "It's in the drawer by the stove."
+   },
+   {
+    "who": "Du",
+    "no": "Skal jeg sette på vann til suppa?",
+    "en": "Shall I put on water for the soup?"
+   },
+   {
+    "who": "Tante",
+    "no": "Ja takk. Og husk å smake på suppa før vi har i salt.",
+    "en": "Yes please. And remember to taste the soup before we add salt."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Can you …?",
+   "pattern": "[M:Kan] [S:du] [V] [O]?",
+   "map": "[M:Kan] [S:du] [V:skrelle] [O:potetene]",
+   "example": {
+    "no": "Kan du skrelle potetene?",
+    "en": "Can you peel the potatoes?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "the big …: den store kniven",
+   "pattern": "[X:Hvor] [V] [S] [O:den + adj-e + noun-en]",
+   "map": "[X:Hvor] [V:finner] [S:jeg] [O:den store kniven]",
+   "example": {
+    "no": "Hvor finner jeg den store kniven?",
+    "en": "Where do I find the big knife?"
+   },
+   "rule_ids": [
+    "double-def",
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Shall I …?",
+   "pattern": "[M:Skal] [S:jeg] [V] [rest]?",
+   "map": "[M:Skal] [S:jeg] [V:sette] [R:på vann]",
+   "example": {
+    "no": "Skal jeg sette på vann?",
+    "en": "Shall I put on water?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Remember to …",
+   "pattern": "[V:Husk] [R:å + verb …]",
+   "map": "[V:Husk] [R:å smake på suppa]",
+   "example": {
+    "no": "Husk å smake på suppa!",
+    "en": "Remember to taste the soup!"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva skal vi lage?",
+    "en": "What are we making?"
+   }
+  },
+  {
+   "inf": "skrelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du skrelle potetene?",
+    "en": "Can you peel the potatoes?"
+   }
+  },
+  {
+   "inf": "kutte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kutt løken i små biter.",
+    "en": "Cut the onion into small pieces."
+   }
+  },
+  {
+   "inf": "koke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vannet koker!",
+    "en": "The water's boiling!"
+   }
+  },
+  {
+   "inf": "steke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skal vi steke fisken?",
+    "en": "Shall we fry the fish?"
+   }
+  },
+  {
+   "inf": "smake",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Husk å smake på suppa!",
+    "en": "Remember to taste the soup!"
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skal jeg sette på vann?",
+    "en": "Shall I put on water?"
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Legg kniven i skuffen.",
+    "en": "Put the knife in the drawer."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du hjelpe meg?",
+    "en": "Do you want to help me?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "pot",
+   "gender": "ei",
+   "indef": "gryte",
+   "def": "gryta",
+   "alt_gender": "en",
+   "def_alt": "gryten",
+   "plural": "gryter",
+   "plural_def": "grytene",
+   "good": "Gryta er varm."
+  },
+  {
+   "en": "frying pan",
+   "gender": "ei",
+   "indef": "stekepanne",
+   "def": "stekepanna",
+   "alt_gender": "en",
+   "def_alt": "stekepannen",
+   "plural": "stekepanner",
+   "plural_def": "stekepannene",
+   "good": null
+  },
+  {
+   "en": "stove",
+   "gender": "en",
+   "indef": "komfyr",
+   "def": "komfyren",
+   "plural": "komfyrer",
+   "plural_def": "komfyrene",
+   "good": null
+  },
+  {
+   "en": "oven",
+   "gender": "en",
+   "indef": "ovn",
+   "def": "ovnen",
+   "plural": "ovner",
+   "plural_def": "ovnene",
+   "good": "Ovnen er varm."
+  },
+  {
+   "en": "fridge",
+   "gender": "et",
+   "indef": "kjøleskap",
+   "def": "kjøleskapet",
+   "plural": "kjøleskap",
+   "plural_def": "kjøleskapene",
+   "good": null
+  },
+  {
+   "en": "drawer",
+   "gender": "en",
+   "indef": "skuff",
+   "def": "skuffen",
+   "plural": "skuffer",
+   "plural_def": "skuffene",
+   "good": null
+  },
+  {
+   "en": "onion",
+   "gender": "en",
+   "indef": "løk",
+   "def": "løken",
+   "plural": "løker",
+   "plural_def": "løkene",
+   "good": null
+  },
+  {
+   "en": "carrot",
+   "gender": "ei",
+   "indef": "gulrot",
+   "def": "gulrota",
+   "alt_gender": "en",
+   "def_alt": "gulroten",
+   "plural": "gulrøtter",
+   "plural_def": "gulrøttene",
+   "good": null
+  },
+  {
+   "en": "tomato",
+   "gender": "en",
+   "indef": "tomat",
+   "def": "tomaten",
+   "plural": "tomater",
+   "plural_def": "tomatene",
+   "good": "Tomaten er moden."
+  },
+  {
+   "en": "egg",
+   "gender": "et",
+   "indef": "egg",
+   "def": "egget",
+   "plural": "egg",
+   "plural_def": "eggene",
+   "good": null
+  },
+  {
+   "en": "butter",
+   "gender": "et",
+   "indef": "smør",
+   "def": "smøret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "flour",
+   "gender": "et",
+   "indef": "mel",
+   "def": "melet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "sugar",
+   "gender": "et",
+   "indef": "sukker",
+   "def": "sukkeret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "recipe",
+   "gender": "ei",
+   "indef": "oppskrift",
+   "def": "oppskrifta",
+   "alt_gender": "en",
+   "def_alt": "oppskriften",
+   "plural": "oppskrifter",
+   "plural_def": "oppskriftene",
+   "good": "Oppskrifta er enkel."
+  },
+  {
+   "en": "dough",
+   "gender": "en",
+   "indef": "deig",
+   "def": "deigen",
+   "plural": "deiger",
+   "plural_def": "deigene",
+   "good": null
+  },
+  {
+   "en": "bowl",
+   "gender": "ei",
+   "indef": "skål",
+   "def": "skåla",
+   "alt_gender": "en",
+   "def_alt": "skålen",
+   "plural": "skåler",
+   "plural_def": "skålene",
+   "good": null
+  },
+  {
+   "en": "saucepan",
+   "gender": "en",
+   "indef": "kjele",
+   "def": "kjelen",
+   "plural": "kjeler",
+   "plural_def": "kjelene",
+   "good": null
+  },
+  {
+   "en": "apron",
+   "gender": "et",
+   "indef": "forkle",
+   "def": "forkleet",
+   "plural": "forklær",
+   "plural_def": "forklærne",
+   "good": null
+  },
+  {
+   "en": "dessert",
+   "gender": "en",
+   "indef": "dessert",
+   "def": "desserten",
+   "plural": "desserter",
+   "plural_def": "dessertene",
+   "good": "Desserten er god."
+  },
+  {
+   "en": "salad",
+   "gender": "en",
+   "indef": "salat",
+   "def": "salaten",
+   "plural": "salater",
+   "plural_def": "salatene",
+   "good": "Salaten er fersk."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d15-01",
+   "type": "build",
+   "en": "Can you peel the potatoes?",
+   "tiles": [
+    "Kan",
+    "du",
+    "skrelle",
+    "potetene",
+    "poteter"
+   ],
+   "answer": "Kan du skrelle potetene?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:du] [V:skrelle] [O:potetene]"
+  },
+  {
+   "id": "d15-02",
+   "type": "build",
+   "en": "Where do I find the big knife?",
+   "tiles": [
+    "Hvor",
+    "finner",
+    "jeg",
+    "den",
+    "store",
+    "kniven",
+    "stor"
+   ],
+   "answer": "Hvor finner jeg den store kniven?",
+   "rule_ids": [
+    "v2",
+    "double-def"
+   ],
+   "map": "[X:Hvor] [V:finner] [S:jeg] [O:den store kniven]"
+  },
+  {
+   "id": "d15-03",
+   "type": "build",
+   "en": "Shall I put on water?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "sette",
+    "på",
+    "vann",
+    "setter"
+   ],
+   "answer": "Skal jeg sette på vann?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg sette vann på?"
+   ]
+  },
+  {
+   "id": "d15-04",
+   "type": "build",
+   "en": "Remember to taste the soup!",
+   "tiles": [
+    "Husk",
+    "å",
+    "smake",
+    "på",
+    "suppa",
+    "smaker"
+   ],
+   "answer": "Husk å smake på suppa!",
+   "rule_ids": []
+  },
+  {
+   "id": "d15-05",
+   "type": "pick",
+   "prompt": "den ___ kniven",
+   "en": "the big knife",
+   "options": [
+    "stor",
+    "stort",
+    "store"
+   ],
+   "answer": "store",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "stor": "After den, always -e: den store kniven.",
+    "stort": "After den, always -e, never -t."
+   }
+  },
+  {
+   "id": "d15-06",
+   "type": "pick",
+   "prompt": "Suppa smaker ___.",
+   "en": "The soup tastes good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "With smake (and lukte), use -t: Suppa smaker godt.",
+    "gode": "No plural here, and with smake it's always -t."
+   }
+  },
+  {
+   "id": "d15-07",
+   "type": "pick",
+   "prompt": "Oppskrifta er ___.",
+   "en": "The recipe is simple.",
+   "options": [
+    "enkel",
+    "enkelt",
+    "enkle"
+   ],
+   "answer": "enkel",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "enkelt": "Oppskrift is an ei/en-word, so no -t.",
+    "enkle": "One recipe, not a plural."
+   }
+  },
+  {
+   "id": "d15-08",
+   "type": "pick",
+   "prompt": "det ___ kjøleskapet",
+   "en": "the new fridge",
+   "options": [
+    "ny",
+    "nytt",
+    "nye"
+   ],
+   "answer": "nye",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "ny": "After det, always -e: det nye kjøleskapet.",
+    "nytt": "After det, always -e, never -t: det nye kjøleskapet."
+   }
+  },
+  {
+   "id": "d15-09",
+   "type": "pick",
+   "prompt": "___ egg",
+   "en": "an egg",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Egg is an et-word: et egg, egget.",
+    "ei": "Egg is an et-word: et egg, egget."
+   }
+  },
+  {
+   "id": "d15-10",
+   "type": "pick",
+   "prompt": "Vi trenger tre ___.",
+   "en": "We need three onions.",
+   "options": [
+    "løker",
+    "løk",
+    "løkene"
+   ],
+   "answer": "løker",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "løk": "The standard plural is løker (in recipes you'll also see 2 løk).",
+    "løkene": "That's 'the onions'. After a number, use the plain plural."
+   }
+  },
+  {
+   "id": "d15-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "the hot pot",
+   "options": [
+    "den varme gryta",
+    "den varme gryte",
+    "det varme gryta"
+   ],
+   "answer": "den varme gryta",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "den varme gryte": "Both: den in front AND the 'the' ending on the noun: gryta.",
+    "det varme gryta": "Gryte is an ei/en-word, so it's den, not det."
+   }
+  },
+  {
+   "id": "d15-12",
+   "type": "type",
+   "en": "Shall I help you?",
+   "answer": "Skal jeg hjelpe deg?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg hjelpe til?"
+   ]
+  },
+  {
+   "id": "d15-13",
+   "type": "type",
+   "en": "Fish soup. Can you cut the onion?",
+   "answer": "Fiskesuppe. Kan du kutte løken?",
+   "rule_ids": [],
+   "alt": [
+    "Fiskesuppe! Kan du kutte løken?",
+    "Fiskesuppe. Kan du skjære løken?"
+   ],
+   "cue": "Hva skal vi lage?",
+   "cueEn": "What are we making?"
+  },
+  {
+   "id": "d15-14",
+   "type": "type",
+   "en": "The cake tastes good.",
+   "answer": "Kaka smaker godt.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Kaken smaker godt."
+   ]
+  },
+  {
+   "id": "d15-15",
+   "type": "type",
+   "en": "The food smells good.",
+   "answer": "Maten lukter godt.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Matlaging",
+  "role": "You are the learner's aunt cooking dinner with them in your kitchen. Practical and cheerful, speaks simple Bokmål. Use only today's nouns, verbs and frames where possible.",
+  "opening": "Hei! Vil du hjelpe meg med middagen?",
+  "goals": [
+   "Offer to help (frame C)",
+   "Ask where something is, using den + adjective (frame B)",
+   "Ask your aunt to do something (frame A)",
+   "Say how the food tastes or smells"
+  ]
+ },
+ "reviewed": false
+}
