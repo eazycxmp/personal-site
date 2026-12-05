@@ -1,0 +1,820 @@
+{
+ "id": "day-111",
+ "day": 111,
+ "week": 16,
+ "title": "Siste gjennomgang",
+ "en": "Final review",
+ "scenario": {
+  "setting": "The last lesson before the test: a free conversation with your teacher that mixes family, work and your opinions.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Siste time før testen! La oss bare prate. Hvordan har uka vært?",
+    "en": "Last lesson before the test! Let's just chat. How has your week been?"
+   },
+   {
+    "who": "Du",
+    "no": "Travel, men fin. Jeg har øvd hver kveld etter jobb, selv om jeg var sliten.",
+    "en": "Busy, but good. I've practised every evening after work, even though I was tired.",
+    "alt": [
+     "Travel, men bra. Jeg har øvd hver kveld etter jobb, selv om jeg var sliten.",
+     "Travel, men fin. Jeg har øvd hver kveld etter jobben, selv om jeg var sliten."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Så flink! Hva skal du gjøre i helga, da? Slappe av?",
+    "en": "Well done! What are you doing this weekend, then? Relaxing?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg skal besøke tante. Hun fyller seksti på lørdag, så det blir stor fest.",
+    "en": "No, I'm visiting my aunt. She turns sixty on Saturday, so there'll be a big party.",
+    "alt": [
+     "Nei, jeg skal besøke tanta mi. Hun fyller seksti på lørdag, så det blir stor fest.",
+     "Nei, jeg skal besøke tante. Hun fyller seksti på lørdag, så det blir en stor fest."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Så hyggelig! Snakker dere norsk sammen nå?",
+    "en": "How nice! Do you speak Norwegian together now?"
+   },
+   {
+    "who": "Du",
+    "no": "Mest norsk. Før byttet vi til engelsk når jeg ikke forsto, men nå skjer det sjelden.",
+    "en": "Mostly Norwegian. We used to switch to English when I didn't understand, but now that rarely happens.",
+    "alt": [
+     "Mest norsk. Før byttet vi til engelsk når jeg ikke skjønte, men nå skjer det sjelden.",
+     "For det meste norsk. Før byttet vi til engelsk når jeg ikke forsto, men nå skjer det sjelden."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det er stor fremgang. Og på jobben? Bruker du norsk der?",
+    "en": "That's real progress. And at work? Do you use Norwegian there?"
+   },
+   {
+    "who": "Du",
+    "no": "Litt. Vi har noen norske kunder, og forrige uke holdt jeg et kort møte på norsk.",
+    "en": "A bit. We have some Norwegian customers, and last week I ran a short meeting in Norwegian.",
+    "alt": [
+     "Litt. Vi har noen norske kunder, og i forrige uke holdt jeg et kort møte på norsk.",
+     "Litt. Vi har noen kunder i Norge, og forrige uke holdt jeg et kort møte på norsk."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Imponerende! Gikk det bra?",
+    "en": "Impressive! Did it go well?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, selv om jeg måtte spørre om noen ord. Kundene var veldig tålmodige.",
+    "en": "Yes, even though I had to ask about a few words. The customers were very patient.",
+    "alt": [
+     "Ja, selv om jeg måtte spørre om et par ord. Kundene var veldig tålmodige.",
+     "Ja, selv om jeg måtte spørre om noen ord. Kundene var kjempetålmodige."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Nå en debatt. Synes du det er viktig å lære språket i landet man bor i?",
+    "en": "Now a debate. Do you think it's important to learn the language of the country you live in?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, absolutt. Hvis man ikke kan språket, blir det vanskelig å bli en del av samfunnet.",
+    "en": "Yes, absolutely. If you don't know the language, it's hard to become part of society.",
+    "alt": [
+     "Ja, helt klart. Hvis man ikke kan språket, blir det vanskelig å bli en del av samfunnet.",
+     "Ja, absolutt. Hvis man ikke kan språket, er det vanskelig å bli en del av samfunnet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Men de fleste nordmenn snakker jo godt engelsk. Er ikke det nok?",
+    "en": "But most Norwegians speak good English, after all. Isn't that enough?"
+   },
+   {
+    "who": "Du",
+    "no": "For jobben, kanskje. Men man går glipp av humoren og småpraten rundt lunsjbordet.",
+    "en": "For work, maybe. But you miss out on the humour and the small talk around the lunch table.",
+    "alt": [
+     "På jobben, kanskje. Men man går glipp av humoren og småpraten rundt lunsjbordet.",
+     "For jobben, kanskje. Men da går man glipp av humoren og småpraten rundt lunsjbordet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt sagt. Hvordan føler du deg nå, rett før testen?",
+    "en": "Well said. How are you feeling now, right before the test?"
+   },
+   {
+    "who": "Du",
+    "no": "Ganske trygg, egentlig. Jeg er mest nervøs for lyttedelen, fordi folk snakker så fort.",
+    "en": "Pretty confident, actually. I'm most nervous about the listening part, because people talk so fast.",
+    "alt": [
+     "Ganske trygg, faktisk. Jeg er mest nervøs for lyttedelen, fordi folk snakker så fort.",
+     "Ganske trygg, egentlig. Jeg gruer meg mest til lyttedelen, fordi folk snakker så fort."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Husk at du har øvd mye. Du kommer til å klare deg fint.",
+    "en": "Remember you've practised a lot. You're going to do just fine."
+   },
+   {
+    "who": "Du",
+    "no": "Takk for at du har hjulpet meg så mye. Jeg hadde ikke klart det uten deg.",
+    "en": "Thank you for helping me so much. I couldn't have done it without you.",
+    "alt": [
+     "Tusen takk for at du har hjulpet meg så mye. Jeg hadde ikke klart det uten deg.",
+     "Takk for at du har hjulpet meg så mye. Jeg hadde aldri klart det uten deg."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "We used to …: Før + verb + subject",
+   "pattern": "[X:Før] [V] [S] [rest]",
+   "map": "[X:Før] [V:byttet] [S:vi] [R:til engelsk]",
+   "example": {
+    "no": "Før byttet vi til engelsk.",
+    "en": "We used to switch to English."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "… even though I was tired",
+   "pattern": "[S] [V] [rest] | [C:selv om] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:har øvd] [R:hver kveld] | [C:selv om] [S:jeg] [V:var] [R:sliten]",
+   "example": {
+    "no": "Jeg har øvd hver kveld, selv om jeg var sliten.",
+    "en": "I've practised every evening, even though I was tired."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "If you don't …, it gets …",
+   "pattern": "[C:Hvis] [S] [N:ikke] [V] [O] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:man] [N:ikke] [V:kan] [O:språket] | [V:blir] [S:det] [R:vanskelig]",
+   "example": {
+    "no": "Hvis man ikke kan språket, blir det vanskelig.",
+    "en": "If you don't know the language, it gets hard."
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "a short meeting: et kort møte",
+   "pattern": "[X] [V] [S] [O:et + adjective + noun] [rest]",
+   "map": "[X:Forrige uke] [V:holdt] [S:jeg] [O:et kort møte] [R:på norsk]",
+   "example": {
+    "no": "Forrige uke holdt jeg et kort møte på norsk.",
+    "en": "Last week I ran a short meeting in Norwegian."
+   },
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Thanks for …: Takk for at du …",
+   "pattern": "[R:Takk for] | [C:at] [S] [V] [O] [rest]",
+   "map": "[R:Takk for] | [C:at] [S:du] [V:har hjulpet] [O:meg] [R:så mye]",
+   "example": {
+    "no": "Takk for at du har hjulpet meg så mye.",
+    "en": "Thank you for helping me so much."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "øve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har øvd hver kveld.",
+    "en": "I've practised every evening."
+   }
+  },
+  {
+   "inf": "besøke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "I helga besøker jeg tante.",
+    "en": "This weekend I'm visiting my aunt."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Før byttet vi til engelsk når jeg ikke forsto.",
+    "en": "We used to switch to English when I didn't understand."
+   }
+  },
+  {
+   "inf": "holde",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Forrige uke holdt jeg et kort møte.",
+    "en": "Last week I ran a short meeting."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg måtte spørre om noen ord.",
+    "en": "I had to ask about a few words."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis man ikke kan språket, blir det vanskelig.",
+    "en": "If you don't know the language, it gets hard."
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvordan føler du deg nå?",
+    "en": "How are you feeling now?"
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Takk for at du har hjulpet meg.",
+    "en": "Thank you for helping me."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Snakker dere norsk sammen nå?",
+    "en": "Do you speak Norwegian together now?"
+   }
+  },
+  {
+   "inf": "fortsette",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Bare fortsett sånn!",
+    "en": "Just keep going like that!"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "progress",
+   "gender": "en",
+   "indef": "fremgang",
+   "def": "fremgangen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Fremgangen din er stor."
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var kort."
+  },
+  {
+   "en": "debate",
+   "gender": "en",
+   "indef": "debatt",
+   "def": "debatten",
+   "plural": "debatter",
+   "plural_def": "debattene",
+   "good": null
+  },
+  {
+   "en": "society, community",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  },
+  {
+   "en": "country",
+   "gender": "et",
+   "indef": "land",
+   "def": "landet",
+   "plural": "land",
+   "plural_def": "landene",
+   "good": null
+  },
+  {
+   "en": "part",
+   "gender": "en",
+   "indef": "del",
+   "def": "delen",
+   "plural": "deler",
+   "plural_def": "delene",
+   "good": null
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  },
+  {
+   "en": "birthday",
+   "gender": "en",
+   "indef": "bursdag",
+   "def": "bursdagen",
+   "plural": "bursdager",
+   "plural_def": "bursdagene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": null
+  },
+  {
+   "en": "aunt",
+   "gender": "ei",
+   "indef": "tante",
+   "def": "tanta",
+   "alt_gender": "en",
+   "def_alt": "tanten",
+   "plural": "tanter",
+   "plural_def": "tantene",
+   "good": null
+  },
+  {
+   "en": "cousin (m)",
+   "gender": "en",
+   "indef": "fetter",
+   "def": "fetteren",
+   "plural": "fettere",
+   "plural_def": "fetterne",
+   "good": null
+  },
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": "Jobben er spennende."
+  },
+  {
+   "en": "test",
+   "gender": "en",
+   "indef": "test",
+   "def": "testen",
+   "plural": "tester",
+   "plural_def": "testene",
+   "good": null
+  },
+  {
+   "en": "courage",
+   "gender": "et",
+   "indef": "mot",
+   "def": "motet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "patience",
+   "gender": "en",
+   "indef": "tålmodighet",
+   "def": "tålmodigheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "table",
+   "gender": "et",
+   "indef": "bord",
+   "def": "bordet",
+   "plural": "bord",
+   "plural_def": "bordene",
+   "good": null
+  },
+  {
+   "en": "self-confidence",
+   "gender": "en",
+   "indef": "selvtillit",
+   "def": "selvtilliten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "everyday life; weekday",
+   "gender": "en",
+   "indef": "hverdag",
+   "def": "hverdagen",
+   "plural": "hverdager",
+   "plural_def": "hverdagene",
+   "good": null
+  },
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": "Festen var morsom."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d111-01",
+   "type": "pick",
+   "prompt": "Før ___ til engelsk.",
+   "en": "We used to switch to English.",
+   "options": [
+    "byttet vi",
+    "vi byttet"
+   ],
+   "answer": "byttet vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi byttet": "Før is in slot 1, so the verb comes next: Før byttet vi."
+   }
+  },
+  {
+   "id": "d111-02",
+   "type": "pick",
+   "prompt": "Hvis man ___ språket, blir det vanskelig.",
+   "en": "If you don't know the language, it gets hard.",
+   "options": [
+    "ikke kan",
+    "kan ikke"
+   ],
+   "answer": "ikke kan",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kan ikke": "In a hvis-clause, ikke goes before the verb: hvis man ikke kan."
+   }
+  },
+  {
+   "id": "d111-03",
+   "type": "pick",
+   "prompt": "et ___ møte",
+   "en": "a short meeting",
+   "options": [
+    "kort",
+    "kortt",
+    "korte"
+   ],
+   "answer": "kort",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "kortt": "Adjectives that already end in -t don't add another one: et kort møte.",
+    "korte": "One meeting, no den/det in front: no -e. It's et kort møte."
+   }
+  },
+  {
+   "id": "d111-04",
+   "type": "pick",
+   "prompt": "Kundene var veldig ___.",
+   "en": "The customers were very patient.",
+   "options": [
+    "tålmodige",
+    "tålmodig"
+   ],
+   "answer": "tålmodige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "tålmodig": "Kundene is plural, so the adjective takes -e: tålmodige."
+   }
+  },
+  {
+   "id": "d111-05",
+   "type": "pick",
+   "prompt": "Takk for at du har hjulpet ___.",
+   "en": "Thank you for helping me.",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're receiving the help, so the object form: hjulpet meg."
+   }
+  },
+  {
+   "id": "d111-06",
+   "type": "pick",
+   "prompt": "Jeg skal besøke tante. Jeg sover ___ henne.",
+   "en": "I'm visiting my aunt. I'm sleeping at her place.",
+   "options": [
+    "hos",
+    "til",
+    "på"
+   ],
+   "answer": "hos",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "til is for going to someone. You're staying there: hos henne.",
+    "på": "With a person, use hos (being there) or til (going there)."
+   }
+  },
+  {
+   "id": "d111-07",
+   "type": "pick",
+   "prompt": "Folk snakker så ___.",
+   "en": "People talk so fast.",
+   "options": [
+    "raskt",
+    "rask",
+    "raske"
+   ],
+   "answer": "raskt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "rask": "It describes how they talk (an action), so it's the adverb, with -t: snakker raskt.",
+    "raske": "It describes the talking, not the people: snakker raskt."
+   }
+  },
+  {
+   "id": "d111-08",
+   "type": "pick",
+   "prompt": "Vi har noen norske ___.",
+   "en": "We have some Norwegian customers.",
+   "options": [
+    "kunder",
+    "kunde",
+    "kundene"
+   ],
+   "answer": "kunder",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "kunde": "More than one: kunder.",
+    "kundene": "That's 'the customers'. After noen, use the plain plural: noen norske kunder."
+   }
+  },
+  {
+   "id": "d111-09",
+   "type": "build",
+   "en": "We used to switch to English when I didn't understand.",
+   "tiles": [
+    "Før",
+    "byttet",
+    "vi",
+    "til engelsk",
+    "når",
+    "jeg",
+    "ikke",
+    "forsto",
+    "vi byttet"
+   ],
+   "answer": "Før byttet vi til engelsk når jeg ikke forsto.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "d111-10",
+   "type": "build",
+   "en": "Last week I ran a short meeting in Norwegian.",
+   "tiles": [
+    "Forrige uke",
+    "holdt",
+    "jeg",
+    "et",
+    "kort",
+    "møte",
+    "på norsk",
+    "kortt",
+    "jeg holdt"
+   ],
+   "answer": "Forrige uke holdt jeg et kort møte på norsk.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg holdt et kort møte på norsk forrige uke."
+   ],
+   "map": "[X:Forrige uke] [V:holdt] [S:jeg] [O:et kort møte] [R:på norsk]"
+  },
+  {
+   "id": "d111-11",
+   "type": "build",
+   "en": "If you don't know the language, it gets hard.",
+   "tiles": [
+    "Hvis",
+    "man",
+    "ikke",
+    "kan",
+    "språket",
+    "blir",
+    "det",
+    "vanskelig",
+    "det blir",
+    "kan ikke"
+   ],
+   "answer": "Hvis man ikke kan språket, blir det vanskelig.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[C:Hvis] [S:man] [N:ikke] [V:kan] [O:språket] | [V:blir] [S:det] [R:vanskelig]"
+  },
+  {
+   "id": "d111-12",
+   "type": "build",
+   "en": "I couldn't have done it without you.",
+   "tiles": [
+    "Jeg",
+    "hadde",
+    "ikke",
+    "klart",
+    "det",
+    "uten",
+    "deg",
+    "du"
+   ],
+   "answer": "Jeg hadde ikke klart det uten deg.",
+   "rule_ids": [
+    "pron-subj-obj",
+    "ikke"
+   ]
+  },
+  {
+   "id": "d111-13",
+   "type": "build",
+   "en": "This weekend I'm visiting my aunt.",
+   "tiles": [
+    "I helga",
+    "besøker",
+    "jeg",
+    "tanta",
+    "mi",
+    "tante",
+    "jeg besøker"
+   ],
+   "answer": "I helga besøker jeg tanta mi.",
+   "rule_ids": [
+    "v2",
+    "noun-forms"
+   ],
+   "alt": [
+    "Jeg besøker tanta mi i helga."
+   ]
+  },
+  {
+   "id": "d111-14",
+   "type": "type",
+   "en": "Busy, but good.",
+   "answer": "Travel, men fin.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Travel, men bra."
+   ],
+   "cue": "Hvordan har uka vært?",
+   "cueEn": "How has your week been?"
+  },
+  {
+   "id": "d111-15",
+   "type": "type",
+   "en": "The customers were very patient.",
+   "answer": "Kundene var veldig tålmodige.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Kundene var kjempetålmodige."
+   ]
+  },
+  {
+   "id": "d111-16",
+   "type": "type",
+   "en": "I'm most nervous about the listening part.",
+   "answer": "Jeg er mest nervøs for lyttedelen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg gruer meg mest til lyttedelen."
+   ]
+  },
+  {
+   "id": "d111-17",
+   "type": "type",
+   "en": "You're going to do fine.",
+   "answer": "Du kommer til å klare deg fint.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Du klarer deg fint.",
+    "Det kommer til å gå fint."
+   ]
+  },
+  {
+   "id": "d111-18",
+   "type": "type",
+   "en": "I've practised every evening after work.",
+   "answer": "Jeg har øvd hver kveld etter jobb.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har øvd hver kveld etter jobben."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Siste time",
+  "role": "You are the learner's Norwegian teacher in the last lesson before the Bergen test. Hold a relaxed but demanding free conversation: ask about their week, their family and their work, then start a short debate (for example whether you need to learn the local language, or remote work), disagree with them at least once, and finish by asking how they feel about the test. Natural Bokmål at normal speed. Use this week's words and frames.",
+  "opening": "Siste time før testen! Hvordan har uka vært?",
+  "goals": [
+   "Tell something that happened at work last week, in the past tense",
+   "Describe how things used to be and how they are now (Før … nå …)",
+   "Give an opinion with a hvis-sentence and defend it when the teacher disagrees",
+   "Concede a point with selv om and still keep your view",
+   "Thank the teacher and say how you feel about the test"
+  ]
+ },
+ "reviewed": false
+}

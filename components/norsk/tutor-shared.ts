@@ -161,6 +161,15 @@ export const SCENARIOS: Scenario[] = [
     opener: "Hei, takk for at du tok deg tid. Fortell litt om hva dere tilbyr?",
   },
   {
+    id: "intervju",
+    emoji: "💼",
+    title: "Jobbintervju",
+    en: "Job interview",
+    setup:
+      "You are a hiring manager at a software company in Oslo, interviewing the learner for a job as GTM engineer / revenue operations (automating sales and marketing workflows, CRM data, integrations). Run a realistic interview in Norwegian, one question at a time: start with small talk and 'fortell litt om deg selv', then experience with a concrete example and its result, how they work with others, a strength and a weakness, why this job and why Norway, practical questions (start date, notice period, salary expectations, said politely), and finally invite their questions. Ask natural follow-ups ('Kan du gi et konkret eksempel?', 'Hva var din rolle?'). Be friendly but probing, use 'du', and simplify your Norwegian when they struggle. When they have answered about eight questions or ask to finish, close the interview and give short feedback in simple Norwegian: two strengths, two things to improve, and a better way to phrase one answer they gave.",
+    opener: "Hei, og velkommen! Fant du fram greit? Sett deg. Kan du begynne med å fortelle litt om deg selv?",
+  },
+  {
     id: "nordnorsk",
     emoji: "🌌",
     title: "Besøk i Tromsø",

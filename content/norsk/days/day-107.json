@@ -1,0 +1,788 @@
+{
+ "id": "day-107",
+ "day": 107,
+ "week": 16,
+ "title": "Mock: lesing",
+ "en": "Mock test: reading",
+ "scenario": {
+  "setting": "After a reading mock test, you and your teacher discuss an article about banning phones in school: its main point, its arguments and the question you got wrong.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Du har lest artikkelen om mobilforbud i skolen. Hva er hovedpoenget?",
+    "en": "You've read the article about banning phones in school. What's the main point?"
+   },
+   {
+    "who": "Du",
+    "no": "Forfatteren mener at elever lærer mer når de ikke har mobilen i klasserommet.",
+    "en": "The author thinks students learn more when they don't have their phone in the classroom.",
+    "alt": [
+     "Forfatteren mener at elevene lærer mer når de ikke har mobilen i klasserommet.",
+     "Forfatteren mener at elever lærer mer når de ikke har mobil i klasserommet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Hvilke argumenter bruker hun?",
+    "en": "Right. What arguments does she use?"
+   },
+   {
+    "who": "Du",
+    "no": "Hun viser til en undersøkelse, og hun skriver at elevene blir mindre stresset.",
+    "en": "She refers to a study, and she writes that the students get less stressed.",
+    "alt": [
+     "Hun viser til en undersøkelse og skriver at elevene blir mindre stresset.",
+     "Hun viser til en undersøkelse, og hun sier at elevene blir mindre stresset."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Men på påstand fire svarte du «riktig». Der står det at forfatteren er imot all teknologi.",
+    "en": "Good. But on statement four you answered 'true'. It says the author is against all technology."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, hun skriver jo at skjermer er et problem. Er ikke det det samme?",
+    "en": "Yes, she does write that screens are a problem. Isn't that the same thing?",
+    "alt": [
+     "Ja, hun skriver jo at skjermer er et problem. Er det ikke det samme?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Ikke helt. Les tredje avsnitt en gang til.",
+    "en": "Not quite. Read the third paragraph again."
+   },
+   {
+    "who": "Du",
+    "no": "Å, nå ser jeg det. Hun er ikke imot nettbrett, bare mobiler.",
+    "en": "Oh, now I see it. She's not against tablets, just phones.",
+    "alt": [
+     "Å, nå ser jeg det. Hun er ikke mot nettbrett, bare mobiler.",
+     "Å, nå skjønner jeg. Hun er ikke imot nettbrett, bare mobiler."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Akkurat. Påstander med «all» eller «aldri» er ofte feller.",
+    "en": "Exactly. Statements with 'all' or 'never' are often traps."
+   },
+   {
+    "who": "Du",
+    "no": "Det skal jeg huske. Jeg leste for fort, fordi jeg var redd for å gå tom for tid.",
+    "en": "I'll remember that. I read too fast, because I was afraid of running out of time.",
+    "alt": [
+     "Det skal jeg huske. Jeg leste for fort fordi jeg var redd for å gå tom for tid.",
+     "Det skal jeg huske. Jeg leste for raskt, fordi jeg var redd for å gå tom for tid."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det er en vanlig feil. Hvor lang tid brukte du?",
+    "en": "That's a common mistake. How long did you take?"
+   },
+   {
+    "who": "Du",
+    "no": "Omtrent førti minutter. Jeg hadde ti minutter igjen, men jeg sjekket ikke svarene.",
+    "en": "About forty minutes. I had ten minutes left, but I didn't check my answers.",
+    "alt": [
+     "Cirka førti minutter. Jeg hadde ti minutter igjen, men jeg sjekket ikke svarene.",
+     "Omtrent førti minutter. Jeg hadde ti minutter igjen, men jeg sjekket ikke svarene mine."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Neste gang bør du bruke de minuttene på de vanskelige spørsmålene.",
+    "en": "Next time you should use those minutes on the difficult questions."
+   },
+   {
+    "who": "Du",
+    "no": "Enig. Er du enig med forfatteren, forresten?",
+    "en": "Agreed. Do you agree with the author, by the way?",
+    "alt": [
+     "Enig. Forresten, er du enig med forfatteren?",
+     "Greit. Er du enig med forfatteren, forresten?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Delvis. Men jeg synes at elevene også må lære å bruke mobilen fornuftig.",
+    "en": "Partly. But I think students also need to learn to use their phones sensibly."
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt motargument. Selv om et forbud hjelper, lærer de ikke selvkontroll.",
+    "en": "That's a good counterargument. Even if a ban helps, they don't learn self-control.",
+    "alt": [
+     "Det er et godt motargument. Selv om forbudet hjelper, lærer de ikke selvkontroll.",
+     "Det var et godt motargument. Selv om et forbud hjelper, lærer de ikke selvkontroll."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "The author thinks that …",
+   "pattern": "[S] [V:mener] | [C:at] [S] [V] [rest]",
+   "map": "[S:Forfatteren] [V:mener] | [C:at] [S:elever] [V:lærer] [R:mer]",
+   "example": {
+    "no": "Forfatteren mener at elever lærer mer.",
+    "en": "The author thinks students learn more."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "… when they don't …: ikke in a når-clause",
+   "pattern": "[S] [V] [rest] | [C:når] [S] [N:ikke] [V] [O]",
+   "map": "[S:Elever] [V:lærer] [R:mer] | [C:når] [S:de] [N:ikke] [V:har] [O:mobilen]",
+   "example": {
+    "no": "Elever lærer mer når de ikke har mobilen.",
+    "en": "Students learn more when they don't have their phone."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Even if …, verb comes next",
+   "pattern": "[C:Selv om] [S] [V] | [V] [S] [N:ikke] [O]",
+   "map": "[C:Selv om] [S:et forbud] [V:hjelper] | [V:lærer] [S:de] [N:ikke] [O:selvkontroll]",
+   "example": {
+    "no": "Selv om et forbud hjelper, lærer de ikke selvkontroll.",
+    "en": "Even if a ban helps, they don't learn self-control."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "She isn't against …",
+   "pattern": "[S] [V:er] [N:ikke] [R:imot …]",
+   "map": "[S:Hun] [V:er] [N:ikke] [R:imot nettbrett]",
+   "example": {
+    "no": "Hun er ikke imot nettbrett.",
+    "en": "She isn't against tablets."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Isn't that …? Er ikke det …?",
+   "pattern": "[V:Er] [N:ikke] [S:det] [rest]?",
+   "map": "[V:Er] [N:ikke] [S:det] [R:det samme]",
+   "example": {
+    "no": "Er ikke det det samme?",
+    "en": "Isn't that the same thing?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lese",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Les tredje avsnitt en gang til.",
+    "en": "Read the third paragraph again."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Forfatteren mener at elever lærer mer.",
+    "en": "The author thinks students learn more."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Selv om et forbud hjelper, lærer de ikke selvkontroll.",
+    "en": "Even if a ban helps, they don't learn self-control."
+   }
+  },
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du oppsummere teksten med én setning?",
+    "en": "Can you sum up the text in one sentence?"
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Elevene må lære å bruke mobilen fornuftig.",
+    "en": "Students need to learn to use their phones sensibly."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun skriver at skjermer er et problem.",
+    "en": "She writes that screens are a problem."
+   }
+  },
+  {
+   "inf": "huske",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det skal jeg huske.",
+    "en": "I'll remember that."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg sjekket ikke svarene.",
+    "en": "I didn't check my answers."
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Du svarte «riktig» på påstand fire.",
+    "en": "You answered 'true' on statement four."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selv om et forbud hjelper, er det ikke nok.",
+    "en": "Even if a ban helps, it isn't enough."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "article",
+   "gender": "en",
+   "indef": "artikkel",
+   "def": "artikkelen",
+   "plural": "artikler",
+   "plural_def": "artiklene",
+   "good": "Artikkelen var lang."
+  },
+  {
+   "en": "paragraph",
+   "gender": "et",
+   "indef": "avsnitt",
+   "def": "avsnittet",
+   "plural": "avsnitt",
+   "plural_def": "avsnittene",
+   "good": null
+  },
+  {
+   "en": "headline",
+   "gender": "ei",
+   "indef": "overskrift",
+   "def": "overskrifta",
+   "alt_gender": "en",
+   "def_alt": "overskriften",
+   "plural": "overskrifter",
+   "plural_def": "overskriftene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Argumentet er sterkt."
+  },
+  {
+   "en": "counterargument",
+   "gender": "et",
+   "indef": "motargument",
+   "def": "motargumentet",
+   "plural": "motargumenter",
+   "plural_def": "motargumentene",
+   "good": null
+  },
+  {
+   "en": "statement, claim",
+   "gender": "en",
+   "indef": "påstand",
+   "def": "påstanden",
+   "plural": "påstander",
+   "plural_def": "påstandene",
+   "good": null
+  },
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Poenget er klart."
+  },
+  {
+   "en": "author",
+   "gender": "en",
+   "indef": "forfatter",
+   "def": "forfatteren",
+   "plural": "forfattere",
+   "plural_def": "forfatterne",
+   "good": null
+  },
+  {
+   "en": "reader",
+   "gender": "en",
+   "indef": "leser",
+   "def": "leseren",
+   "plural": "lesere",
+   "plural_def": "leserne",
+   "good": null
+  },
+  {
+   "en": "source",
+   "gender": "en",
+   "indef": "kilde",
+   "def": "kilden",
+   "plural": "kilder",
+   "plural_def": "kildene",
+   "good": null
+  },
+  {
+   "en": "text",
+   "gender": "en",
+   "indef": "tekst",
+   "def": "teksten",
+   "plural": "tekster",
+   "plural_def": "tekstene",
+   "good": "Teksten er vanskelig."
+  },
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": null
+  },
+  {
+   "en": "topic, theme",
+   "gender": "et",
+   "indef": "tema",
+   "def": "temaet",
+   "plural": "temaer",
+   "plural_def": "temaene",
+   "good": null
+  },
+  {
+   "en": "dictionary",
+   "gender": "ei",
+   "indef": "ordbok",
+   "def": "ordboka",
+   "alt_gender": "en",
+   "def_alt": "ordboken",
+   "plural": "ordbøker",
+   "plural_def": "ordbøkene",
+   "good": null
+  },
+  {
+   "en": "point of view",
+   "gender": "et",
+   "indef": "synspunkt",
+   "def": "synspunktet",
+   "plural": "synspunkter",
+   "plural_def": "synspunktene",
+   "good": null
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": null
+  },
+  {
+   "en": "disadvantage",
+   "gender": "en",
+   "indef": "ulempe",
+   "def": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  },
+  {
+   "en": "researcher",
+   "gender": "en",
+   "indef": "forsker",
+   "def": "forskeren",
+   "plural": "forskere",
+   "plural_def": "forskerne",
+   "good": null
+  },
+  {
+   "en": "study, survey",
+   "gender": "en",
+   "indef": "undersøkelse",
+   "def": "undersøkelsen",
+   "plural": "undersøkelser",
+   "plural_def": "undersøkelsene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d107-01",
+   "type": "pick",
+   "prompt": "Elever lærer mer når de ___ mobilen.",
+   "en": "Students learn more when they don't have their phone.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "In a når-clause, ikke goes before the verb: når de ikke har."
+   }
+  },
+  {
+   "id": "d107-02",
+   "type": "pick",
+   "prompt": "Selv om et forbud hjelper, ___ ikke selvkontroll.",
+   "en": "Even if a ban helps, they don't learn self-control.",
+   "options": [
+    "lærer de",
+    "de lærer"
+   ],
+   "answer": "lærer de",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "de lærer": "The selv om-clause fills slot 1, so the verb comes straight after the comma: lærer de."
+   }
+  },
+  {
+   "id": "d107-03",
+   "type": "pick",
+   "prompt": "Jeg er enig med ___.",
+   "en": "I agree with her.",
+   "options": [
+    "henne",
+    "hun"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "After a preposition (med), use the object form: med henne."
+   }
+  },
+  {
+   "id": "d107-04",
+   "type": "pick",
+   "prompt": "Les det tredje ___ en gang til.",
+   "en": "Read the third paragraph again.",
+   "options": [
+    "avsnittet",
+    "avsnitt"
+   ],
+   "answer": "avsnittet",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "avsnitt": "After det + adjective (tredje), the noun still needs its ending: det tredje avsnittet."
+   }
+  },
+  {
+   "id": "d107-05",
+   "type": "pick",
+   "prompt": "Nettbrett kan være ___ i undervisningen.",
+   "en": "Tablets can be useful in teaching.",
+   "options": [
+    "nyttige",
+    "nyttig",
+    "nyttigt"
+   ],
+   "answer": "nyttige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "nyttig": "Nettbrett here means tablets in general, a plural, so the adjective takes -e: nyttige.",
+    "nyttigt": "-ig words never add -t, and this is a plural anyway: nyttige."
+   }
+  },
+  {
+   "id": "d107-06",
+   "type": "pick",
+   "prompt": "Elevene er ___ skolen hele dagen.",
+   "en": "The students are at school all day.",
+   "options": [
+    "på",
+    "i",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Skole is a på-place: på skolen.",
+    "til": "They're there, not going there. And skole is a på-place: på skolen."
+   }
+  },
+  {
+   "id": "d107-07",
+   "type": "pick",
+   "prompt": "Hun bruker tre ___.",
+   "en": "She uses three arguments.",
+   "options": [
+    "argumenter",
+    "argument",
+    "argumentene"
+   ],
+   "answer": "argumenter",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "argument": "Argument has more than one syllable, so it takes -er: tre argumenter.",
+    "argumentene": "That's 'the arguments'. After a number, use the plain plural: tre argumenter."
+   }
+  },
+  {
+   "id": "d107-08",
+   "type": "build",
+   "en": "The author thinks students learn more when they don't have their phone.",
+   "tiles": [
+    "Forfatteren",
+    "mener",
+    "at",
+    "elever",
+    "lærer",
+    "mer",
+    "når",
+    "de",
+    "ikke",
+    "har",
+    "mobilen",
+    "har ikke"
+   ],
+   "answer": "Forfatteren mener at elever lærer mer når de ikke har mobilen.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d107-09",
+   "type": "build",
+   "en": "Even if a ban helps, they don't learn self-control.",
+   "tiles": [
+    "Selv om",
+    "et",
+    "forbud",
+    "hjelper",
+    "lærer",
+    "de",
+    "ikke",
+    "selvkontroll",
+    "de lærer"
+   ],
+   "answer": "Selv om et forbud hjelper, lærer de ikke selvkontroll.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[C:Selv om] [S:et forbud] [V:hjelper] | [V:lærer] [S:de] [N:ikke] [O:selvkontroll]"
+  },
+  {
+   "id": "d107-10",
+   "type": "build",
+   "en": "Isn't that the same thing?",
+   "tiles": [
+    "Er",
+    "ikke",
+    "det",
+    "det samme",
+    "den"
+   ],
+   "answer": "Er ikke det det samme?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Er det ikke det samme?"
+   ],
+   "map": "[V:Er] [N:ikke] [S:det] [R:det samme]"
+  },
+  {
+   "id": "d107-11",
+   "type": "build",
+   "en": "She's not against tablets, just phones.",
+   "tiles": [
+    "Hun",
+    "er",
+    "ikke",
+    "imot",
+    "nettbrett",
+    "bare",
+    "mobiler",
+    "ikke er"
+   ],
+   "answer": "Hun er ikke imot nettbrett, bare mobiler.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d107-12",
+   "type": "build",
+   "en": "I read too fast because I was afraid of running out of time.",
+   "tiles": [
+    "Jeg",
+    "leste",
+    "for",
+    "fort",
+    "fordi",
+    "jeg",
+    "var",
+    "redd for",
+    "å gå tom for tid",
+    "raske"
+   ],
+   "answer": "Jeg leste for fort fordi jeg var redd for å gå tom for tid.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "d107-13",
+   "type": "type",
+   "en": "The author thinks phones should be banned in school.",
+   "answer": "Forfatteren mener at mobiler bør forbys i skolen.",
+   "rule_ids": [],
+   "alt": [
+    "Forfatteren mener at mobilen bør forbys i skolen.",
+    "Forfatteren mener at mobiler bør forbys på skolen.",
+    "Forfatteren mener at det bør være mobilforbud i skolen."
+   ],
+   "cue": "Hva er hovedpoenget?",
+   "cueEn": "What's the main point?"
+  },
+  {
+   "id": "d107-14",
+   "type": "type",
+   "en": "Do you agree with the author?",
+   "answer": "Er du enig med forfatteren?",
+   "rule_ids": [],
+   "alt": [
+    "Er du enig med forfatteren, forresten?"
+   ]
+  },
+  {
+   "id": "d107-15",
+   "type": "type",
+   "en": "I didn't check the answers.",
+   "answer": "Jeg sjekket ikke svarene.",
+   "rule_ids": [
+    "ikke",
+    "noun-forms"
+   ],
+   "alt": [
+    "Jeg sjekka ikke svarene.",
+    "Jeg sjekket ikke svarene mine."
+   ]
+  },
+  {
+   "id": "d107-16",
+   "type": "type",
+   "en": "That's a good counterargument.",
+   "answer": "Det er et godt motargument.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er et bra motargument.",
+    "Det var et godt motargument."
+   ]
+  },
+  {
+   "id": "d107-17",
+   "type": "type",
+   "en": "I'll read the third paragraph again.",
+   "answer": "Jeg leser det tredje avsnittet en gang til.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "alt": [
+    "Jeg leser det tredje avsnittet igjen.",
+    "Jeg skal lese det tredje avsnittet en gang til."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Etter lesetesten",
+  "role": "You are the learner's Norwegian teacher, discussing a reading mock test: an opinion piece arguing for a phone ban in schools. Ask for the main point and the arguments, challenge their answer to a tricky true/false statement, and then ask what they personally think. Natural, fairly quick Bokmål. Use today's words and frames.",
+  "opening": "Du har lest artikkelen om mobilforbud. Hva er hovedpoenget?",
+  "goals": [
+   "Sum up the text's main point with Forfatteren mener at …",
+   "Name two of the author's arguments",
+   "Explain why one of your answers was wrong",
+   "Give your own opinion, then concede a point with selv om"
+  ]
+ },
+ "reviewed": false
+}

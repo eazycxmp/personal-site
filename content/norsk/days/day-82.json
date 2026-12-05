@@ -1,0 +1,752 @@
+{
+ "id": "day-82",
+ "day": 82,
+ "week": 12,
+ "title": "Småprat på jobbfest",
+ "en": "Small talk at a work party",
+ "scenario": {
+  "setting": "At the company Christmas party, Henrik from finance starts chatting with you and gets a few things about you wrong.",
+  "lines": [
+   {
+    "who": "Henrik",
+    "no": "Hei! Jeg tror ikke vi har hilst. Jeg heter Henrik, og jeg jobber i økonomi.",
+    "en": "Hi! I don't think we've met. I'm Henrik, and I work in finance."
+   },
+   {
+    "who": "Du",
+    "no": "Hyggelig! Jeg jobber med salg og automatisering, men på det amerikanske kontoret.",
+    "en": "Nice to meet you! I work with sales and automation, but at the American office.",
+    "alt": [
+     "Hyggelig å hilse på deg! Jeg jobber med salg og automatisering, men på det amerikanske kontoret.",
+     "Hyggelig! Jeg jobber med salg og automatisering, men på kontoret i USA."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Å, så du har flyttet hit fra USA?",
+    "en": "Oh, so you've moved here from the US?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg bor fortsatt i USA. Jeg er bare her på besøk hos tanta mi.",
+    "en": "No, I still live in the US. I'm just here visiting my aunt.",
+    "alt": [
+     "Nei, jeg bor fremdeles i USA. Jeg er bare her på besøk hos tanta mi.",
+     "Nei, jeg bor fortsatt i USA. Jeg er bare her på besøk hos tanten min."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Men du snakker jo norsk! Hvordan lærte du det?",
+    "en": "But you speak Norwegian! How did you learn it?"
+   },
+   {
+    "who": "Du",
+    "no": "Mormoren min er norsk, og i tillegg øver jeg litt hver dag.",
+    "en": "My grandmother is Norwegian, and on top of that I practise a little every day.",
+    "alt": [
+     "Mormora mi er norsk, og i tillegg øver jeg litt hver dag.",
+     "Mormor er norsk, og i tillegg øver jeg litt hver dag."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Imponerende. Hva gjør du når du ikke jobber?",
+    "en": "Impressive. What do you do when you're not working?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg klatrer mye. I helgen skal jeg klatre inne med fetteren min.",
+    "en": "I climb a lot. This weekend I'm going indoor climbing with my cousin.",
+    "alt": [
+     "Jeg klatrer mye. I helga skal jeg klatre inne med fetteren min.",
+     "Jeg klatrer mye. Til helgen skal jeg klatre inne med fetteren min."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Klatring? Det tør ikke jeg. Jeg er redd for høyder.",
+    "en": "Climbing? I wouldn't dare. I'm afraid of heights."
+   },
+   {
+    "who": "Du",
+    "no": "Det var jeg også i starten. Likevel ble jeg hekta etter første gang.",
+    "en": "So was I at the start. Still, I got hooked after the first time.",
+    "alt": [
+     "Det var jeg også i begynnelsen. Likevel ble jeg hekta etter første gang.",
+     "Det var jeg også i starten. Likevel ble jeg hektet etter første gang."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Ha ha. Skal du hjem til jul, eller feirer du her?",
+    "en": "Ha ha. Are you going home for Christmas, or are you celebrating here?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg feirer her. Det blir min første norske jul, så jeg gleder meg veldig.",
+    "en": "I'm celebrating here. It'll be my first Norwegian Christmas, so I'm really looking forward to it.",
+    "alt": [
+     "Jeg feirer her. Det blir min første norske jul, så jeg gleder meg masse.",
+     "Jeg feirer her. Det blir min første jul i Norge, så jeg gleder meg veldig."
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Da må du smake pinnekjøtt! Har du prøvd det?",
+    "en": "Then you have to taste pinnekjøtt! Have you tried it?"
+   },
+   {
+    "who": "Du",
+    "no": "Ikke ennå, men tanta mi har lovet å lage det. Vil du ha noe å drikke, forresten?",
+    "en": "Not yet, but my aunt has promised to make it. Would you like something to drink, by the way?",
+    "alt": [
+     "Ikke ennå, men tanten min har lovet å lage det. Vil du ha noe å drikke, forresten?",
+     "Ikke enda, men tanta mi har lovet å lage det. Vil du ha noe å drikke, forresten?"
+    ]
+   },
+   {
+    "who": "Henrik",
+    "no": "Gjerne, en alkoholfri gløgg. Jeg blir med deg til baren.",
+    "en": "Sure, a non-alcoholic gløgg. I'll come with you to the bar."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "This weekend I'm going to …: time first, then verb",
+   "pattern": "[X:time] [M] [S] [V] [rest]",
+   "map": "[X:I helgen] [M:skal] [S:jeg] [V:klatre] [R:inne]",
+   "example": {
+    "no": "I helgen skal jeg klatre inne.",
+    "en": "This weekend I'm going indoor climbing."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Still, I …: Likevel + verb + subject",
+   "pattern": "[X:Likevel] [V] [S] [rest]",
+   "map": "[X:Likevel] [V:ble] [S:jeg] [R:hekta]",
+   "example": {
+    "no": "Likevel ble jeg hekta.",
+    "en": "Still, I got hooked."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "… when you're not …: når + ikke + verb",
+   "pattern": "[X:Hva] [V] [S] | [C:når] [S] [N:ikke] [V]",
+   "map": "[X:Hva] [V:gjør] [S:du] | [C:når] [S:du] [N:ikke] [V:jobber]",
+   "example": {
+    "no": "Hva gjør du når du ikke jobber?",
+    "en": "What do you do when you're not working?"
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "… and on top of that …: og i tillegg + verb + subject",
+   "pattern": "[S] [V] [rest] | [K:og] [X:i tillegg] [V] [S] [rest]",
+   "map": "[S:Mormoren min] [V:er] [R:norsk] | [K:og] [X:i tillegg] [V:øver] [S:jeg] [R:hver dag]",
+   "example": {
+    "no": "Mormoren min er norsk, og i tillegg øver jeg hver dag.",
+    "en": "My grandmother is Norwegian, and on top of that I practise every day."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "While …, verb first: Mens jeg er her, …",
+   "pattern": "[C:Mens] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Mens] [S:jeg] [V:er] [R:her] | [V:jobber] [S:jeg] [R:hjemmefra]",
+   "example": {
+    "no": "Mens jeg er her, jobber jeg hjemmefra.",
+    "en": "While I'm here, I'm working remotely."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "hilse",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror ikke vi har hilst.",
+    "en": "I don't think we've met."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "C",
+    "E"
+   ],
+   "example": {
+    "no": "Hva gjør du når du ikke jobber?",
+    "en": "What do you do when you're not working?"
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvordan lærte du norsk?",
+    "en": "How did you learn Norwegian?"
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "I tillegg øver jeg litt hver dag.",
+    "en": "On top of that, I practise a little every day."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I helgen skal jeg klatre inne.",
+    "en": "This weekend I'm going indoor climbing."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Likevel ble jeg hekta etter første gang.",
+    "en": "Still, I got hooked after the first time."
+   }
+  },
+  {
+   "inf": "feire",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Til jul skal jeg feire i Norge.",
+    "en": "For Christmas I'm going to celebrate in Norway."
+   }
+  },
+  {
+   "inf": "smake",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Har du smakt pinnekjøtt?",
+    "en": "Have you tasted pinnekjøtt?"
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har ikke prøvd det ennå.",
+    "en": "I haven't tried it yet."
+   }
+  },
+  {
+   "inf": "drikke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vil du ha noe å drikke?",
+    "en": "Would you like something to drink?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": "Festen var hyggelig."
+  },
+  {
+   "en": "Christmas party (work)",
+   "gender": "et",
+   "indef": "julebord",
+   "def": "julebordet",
+   "plural": "julebord",
+   "plural_def": "julebordene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "height",
+   "gender": "en",
+   "indef": "høyde",
+   "def": "høyden",
+   "plural": "høyder",
+   "plural_def": "høydene",
+   "good": null
+  },
+  {
+   "en": "climbing",
+   "gender": "ei",
+   "indef": "klatring",
+   "def": "klatringa",
+   "alt_gender": "en",
+   "def_alt": "klatringen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Klatring er gøy."
+  },
+  {
+   "en": "Christmas",
+   "gender": "ei",
+   "indef": "jul",
+   "def": "jula",
+   "alt_gender": "en",
+   "def_alt": "julen",
+   "plural": "juler",
+   "plural_def": "julene",
+   "good": null
+  },
+  {
+   "en": "mulled wine, gløgg",
+   "gender": "en",
+   "indef": "gløgg",
+   "def": "gløggen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Gløggen er varm."
+  },
+  {
+   "en": "pinnekjøtt (Christmas lamb ribs)",
+   "gender": "et",
+   "indef": "pinnekjøtt",
+   "def": "pinnekjøttet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "bar",
+   "gender": "en",
+   "indef": "bar",
+   "def": "baren",
+   "plural": "barer",
+   "plural_def": "barene",
+   "good": null
+  },
+  {
+   "en": "drink",
+   "gender": "en",
+   "indef": "drink",
+   "def": "drinken",
+   "plural": "drinker",
+   "plural_def": "drinkene",
+   "good": null
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": null
+  },
+  {
+   "en": "aunt",
+   "gender": "ei",
+   "indef": "tante",
+   "def": "tanta",
+   "alt_gender": "en",
+   "def_alt": "tanten",
+   "plural": "tanter",
+   "plural_def": "tantene",
+   "good": null
+  },
+  {
+   "en": "hobby",
+   "gender": "en",
+   "indef": "hobby",
+   "def": "hobbyen",
+   "plural": "hobbyer",
+   "plural_def": "hobbyene",
+   "good": null
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": null
+  },
+  {
+   "en": "party, gathering; company",
+   "gender": "et",
+   "indef": "selskap",
+   "def": "selskapet",
+   "plural": "selskaper",
+   "plural_def": "selskapene",
+   "good": null
+  },
+  {
+   "en": "host",
+   "gender": "en",
+   "indef": "vert",
+   "def": "verten",
+   "plural": "verter",
+   "plural_def": "vertene",
+   "good": null
+  },
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": null
+  },
+  {
+   "en": "speech",
+   "gender": "en",
+   "indef": "tale",
+   "def": "talen",
+   "plural": "taler",
+   "plural_def": "talene",
+   "good": "Talen var lang."
+  },
+  {
+   "en": "mood, atmosphere",
+   "gender": "ei",
+   "indef": "stemning",
+   "def": "stemninga",
+   "alt_gender": "en",
+   "def_alt": "stemningen",
+   "plural": "stemninger",
+   "plural_def": "stemningene",
+   "good": "Stemningen er god."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "indef": "kake",
+   "def": "kaka",
+   "alt_gender": "en",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka er god."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d82-01",
+   "type": "pick",
+   "prompt": "I helgen ___ klatre inne.",
+   "en": "This weekend I'm going indoor climbing.",
+   "options": [
+    "skal jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "I helgen is in slot 1, so the verb comes next: I helgen skal jeg."
+   }
+  },
+  {
+   "id": "d82-02",
+   "type": "pick",
+   "prompt": "Hva gjør du når du ___?",
+   "en": "What do you do when you're not working?",
+   "options": [
+    "ikke jobber",
+    "jobber ikke"
+   ],
+   "answer": "ikke jobber",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jobber ikke": "In a når-clause, ikke goes before the verb: når du ikke jobber."
+   }
+  },
+  {
+   "id": "d82-03",
+   "type": "pick",
+   "prompt": "Mormoren min er norsk, og i tillegg ___ litt hver dag.",
+   "en": "My grandmother is Norwegian, and on top of that I practise a little every day.",
+   "options": [
+    "øver jeg",
+    "jeg øver"
+   ],
+   "answer": "øver jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg øver": "og doesn't take a slot, so i tillegg is slot 1 of its clause and the verb comes next: og i tillegg øver jeg."
+   }
+  },
+  {
+   "id": "d82-04",
+   "type": "pick",
+   "prompt": "Det blir min første ___ jul.",
+   "en": "It'll be my first Norwegian Christmas.",
+   "options": [
+    "norske",
+    "norsk"
+   ],
+   "answer": "norske",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "norsk": "After a possessive like min, the adjective takes -e: min første norske jul."
+   }
+  },
+  {
+   "id": "d82-05",
+   "type": "pick",
+   "prompt": "Likevel ___ hekta etter første gang.",
+   "en": "Still, I got hooked after the first time.",
+   "options": [
+    "ble jeg",
+    "jeg ble",
+    "jeg blir"
+   ],
+   "answer": "ble jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg ble": "Likevel is in slot 1, so the verb comes next: Likevel ble jeg.",
+    "jeg blir": "Wrong order and wrong tense: it happened in the past, and the verb comes right after likevel: ble jeg."
+   }
+  },
+  {
+   "id": "d82-06",
+   "type": "pick",
+   "prompt": "Jeg er redd ___ høyder.",
+   "en": "I'm afraid of heights.",
+   "options": [
+    "for",
+    "av",
+    "på"
+   ],
+   "answer": "for",
+   "rule_ids": [],
+   "wrong_notes": {
+    "av": "In Norwegian you're redd for something, not av.",
+    "på": "It's always redd for: Jeg er redd for høyder."
+   }
+  },
+  {
+   "id": "d82-07",
+   "type": "build",
+   "en": "This weekend I'm going climbing with my cousin.",
+   "tiles": [
+    "I helgen",
+    "skal",
+    "jeg",
+    "klatre",
+    "med",
+    "fetteren",
+    "min",
+    "jeg skal",
+    "mitt"
+   ],
+   "answer": "I helgen skal jeg klatre med fetteren min.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I helgen] [M:skal] [S:jeg] [V:klatre] [R:med fetteren min]"
+  },
+  {
+   "id": "d82-08",
+   "type": "build",
+   "en": "What do you do when you're not working?",
+   "tiles": [
+    "Hva",
+    "gjør",
+    "du",
+    "når",
+    "du",
+    "ikke",
+    "jobber",
+    "du gjør"
+   ],
+   "answer": "Hva gjør du når du ikke jobber?",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "map": "[X:Hva] [V:gjør] [S:du] | [C:når] [S:du] [N:ikke] [V:jobber]"
+  },
+  {
+   "id": "d82-09",
+   "type": "build",
+   "en": "Still, I got hooked after the first time.",
+   "tiles": [
+    "Likevel",
+    "ble",
+    "jeg",
+    "hekta",
+    "etter",
+    "første",
+    "gang",
+    "jeg ble"
+   ],
+   "answer": "Likevel ble jeg hekta etter første gang.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Likevel] [V:ble] [S:jeg] [R:hekta etter første gang]"
+  },
+  {
+   "id": "d82-10",
+   "type": "build",
+   "en": "While I'm here, I'm working remotely.",
+   "tiles": [
+    "Mens",
+    "jeg",
+    "er",
+    "her",
+    "jobber",
+    "jeg",
+    "hjemmefra",
+    "jeg jobber"
+   ],
+   "answer": "Mens jeg er her, jobber jeg hjemmefra.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg jobber hjemmefra mens jeg er her."
+   ],
+   "map": "[C:Mens] [S:jeg] [V:er] [R:her] | [V:jobber] [S:jeg] [R:hjemmefra]"
+  },
+  {
+   "id": "d82-11",
+   "type": "build",
+   "en": "I'm just here visiting my aunt.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "bare",
+    "her",
+    "på besøk",
+    "hos",
+    "tanta",
+    "mi",
+    "hjemme"
+   ],
+   "answer": "Jeg er bare her på besøk hos tanta mi.",
+   "rule_ids": []
+  },
+  {
+   "id": "d82-12",
+   "type": "type",
+   "en": "No, I still live in the US. I'm just here visiting.",
+   "answer": "Nei, jeg bor fortsatt i USA. Jeg er bare her på besøk.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, jeg bor fremdeles i USA. Jeg er bare her på besøk.",
+    "Nei, jeg bor fortsatt i USA. Jeg er bare på besøk."
+   ],
+   "cue": "Så du har flyttet hit fra USA?",
+   "cueEn": "So you've moved here from the US?"
+  },
+  {
+   "id": "d82-13",
+   "type": "type",
+   "en": "Would you like something to drink, by the way?",
+   "answer": "Vil du ha noe å drikke, forresten?",
+   "rule_ids": [],
+   "alt": [
+    "Forresten, vil du ha noe å drikke?",
+    "Vil du ha noe å drikke?"
+   ]
+  },
+  {
+   "id": "d82-14",
+   "type": "type",
+   "en": "So was I at the start.",
+   "answer": "Det var jeg også i starten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det var jeg også i begynnelsen.",
+    "Det var jeg også, i starten."
+   ],
+   "cue": "Jeg er redd for høyder.",
+   "cueEn": "I'm afraid of heights."
+  },
+  {
+   "id": "d82-15",
+   "type": "type",
+   "en": "On top of that, I practise every day.",
+   "answer": "I tillegg øver jeg hver dag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "I tillegg øver jeg litt hver dag.",
+    "I tillegg trener jeg hver dag."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Julebord",
+  "role": "You are Henrik from the finance department, chatting with the learner at the company Christmas party. Friendly and curious; you make a wrong guess about them (that they've moved to Norway) and ask about family, hobbies and Christmas plans. Use today's words and frames.",
+  "opening": "Hei! Jeg tror ikke vi har hilst. Jeg heter Henrik, og jeg jobber i økonomi.",
+  "goals": [
+   "Introduce yourself and say what you work with",
+   "Correct Henrik's wrong guess about you",
+   "Talk about your plans with a time phrase first (I helgen skal jeg …)",
+   "Use i tillegg or likevel with the verb right after it",
+   "Keep the conversation going with a question of your own"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,728 @@
+{
+ "id": "day-65",
+ "day": 65,
+ "week": 10,
+ "title": "Si din mening høflig",
+ "en": "Giving your opinion politely",
+ "scenario": {
+  "setting": "In a planning meeting, your manager asks what you think about automating the follow-up of new customers.",
+  "lines": [
+   {
+    "who": "Leder",
+    "no": "Vi må bestemme om vi skal automatisere oppfølgingen av nye kunder. Hva tenker du?",
+    "en": "We need to decide whether to automate the follow-up of new customers. What do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er en god idé, men jeg lurer på om vi rekker det før sommeren.",
+    "en": "I think it's a good idea, but I wonder if we'll make it before the summer.",
+    "alt": [
+     "Jeg synes at det er en god idé, men jeg lurer på om vi rekker det før sommeren.",
+     "Jeg synes det er en god idé, men jeg lurer på om vi rekker det før sommerferien."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Jeg tror vi rekker det. Det meste er jo allerede bygget.",
+    "en": "I think we'll make it. Most of it is already built, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje vi kunne starte med én region og teste det der først?",
+    "en": "Maybe we could start with one region and test it there first?",
+    "alt": [
+     "Kanskje vi kunne begynne med én region og teste det der først?",
+     "Kanskje vi kan starte med én region og teste det der først?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hvorfor bare én region? Kundene venter på det overalt.",
+    "en": "Why only one region? Customers are waiting for it everywhere."
+   },
+   {
+    "who": "Du",
+    "no": "Fordi vi ikke vet hvor mange feil det blir. Jeg vil ikke at kundene skal få feil e-poster.",
+    "en": "Because we don't know how many bugs there'll be. I don't want customers to get the wrong emails.",
+    "alt": [
+     "Fordi vi ikke vet hvor mange feil det blir. Jeg vil ikke at kundene får feil e-poster.",
+     "Fordi vi ikke vet hvor mange feil det blir, og jeg vil ikke at kundene skal få feil e-poster."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Det er et godt poeng. Hvilken region foreslår du?",
+    "en": "That's a good point. Which region do you suggest?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg ville kanskje begynt med Norden, siden vi kjenner de kundene best.",
+    "en": "I'd probably start with the Nordics, since we know those customers best.",
+    "alt": [
+     "Jeg ville begynt med Norden, siden vi kjenner de kundene best.",
+     "Jeg ville kanskje ha begynt med Norden, siden vi kjenner de kundene best."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Greit for meg. Men da må noen sjekke e-postene manuelt den første uka.",
+    "en": "Fine by me. But then someone has to check the emails manually the first week."
+   },
+   {
+    "who": "Du",
+    "no": "Det kan jeg gjøre. Det tar ikke mer enn en time om dagen, tror jeg.",
+    "en": "I can do that. It doesn't take more than an hour a day, I think.",
+    "alt": [
+     "Det kan jeg ta. Det tar ikke mer enn en time om dagen, tror jeg.",
+     "Jeg kan gjøre det. Det tar ikke mer enn en time om dagen, tror jeg."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Er du sikker? Du har jo mye å gjøre allerede.",
+    "en": "Are you sure? You've got a lot on already, you know."
+   },
+   {
+    "who": "Du",
+    "no": "Det stemmer, men jeg synes dette er viktigere enn rapportene akkurat nå.",
+    "en": "That's true, but I think this is more important than the reports right now.",
+    "alt": [
+     "Det stemmer, men jeg synes at dette er viktigere enn rapportene akkurat nå.",
+     "Det er sant, men jeg synes dette er viktigere enn rapportene akkurat nå."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Da gjør vi det sånn. Takk for gode innspill.",
+    "en": "Then that's what we'll do. Thanks for the good input."
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Jeg sender et kort forslag til dere i morgen.",
+    "en": "Thanks! I'll send you a short proposal tomorrow.",
+    "alt": [
+     "Takk! Jeg sender dere et kort forslag i morgen.",
+     "Takk! I morgen sender jeg et kort forslag til dere."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I wonder if …: Jeg lurer på om …",
+   "pattern": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:vi] [V:rekker] [O:det]",
+   "example": {
+    "no": "Jeg lurer på om vi rekker det.",
+    "en": "I wonder if we'll make it."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Maybe we could …: Kanskje vi kunne … (kanskje doesn't move the verb)",
+   "pattern": "[R:Kanskje] [S:vi] [M:kunne] [V] [rest]?",
+   "map": "[R:Kanskje] [S:vi] [M:kunne] [V:starte] [R:med én region]",
+   "example": {
+    "no": "Kanskje vi kunne starte med én region?",
+    "en": "Maybe we could start with one region?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Because … not: fordi + ikke before the verb",
+   "pattern": "[C:fordi] [S] [N:ikke] [V] [rest]",
+   "map": "[C:Fordi] [S:vi] [N:ikke] [V:vet] [R:hvor mange feil det blir]",
+   "example": {
+    "no": "Fordi vi ikke vet hvor mange feil det blir.",
+    "en": "Because we don't know how many bugs there'll be."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I think (opinion): Jeg synes at …",
+   "pattern": "[S:Jeg] [V:synes] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] | [C:at] [S:dette] [V:er] [R:viktigere]",
+   "example": {
+    "no": "Jeg synes at dette er viktigere.",
+    "en": "I think this is more important."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "I'd …: Jeg ville + participle",
+   "pattern": "[S:Jeg] [M:ville] [R:kanskje] [V:participle] [rest]",
+   "map": "[S:Jeg] [M:ville] [R:kanskje] [V:begynt] [R:med Norden]",
+   "example": {
+    "no": "Jeg ville kanskje begynt med Norden.",
+    "en": "I'd probably start with the Nordics."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "synes",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg synes det er en god idé.",
+    "en": "I think it's a good idea."
+   }
+  },
+  {
+   "inf": "lure",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg lurer på om vi rekker det.",
+    "en": "I wonder if we'll make it."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg tror vi rekker det.",
+    "en": "I think we'll make it."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva mener du om forslaget?",
+    "en": "What do you think of the proposal?"
+   }
+  },
+  {
+   "inf": "foreslå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvilken region foreslår du?",
+    "en": "Which region do you suggest?"
+   }
+  },
+  {
+   "inf": "bestemme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi må bestemme oss i dag.",
+    "en": "We have to decide today."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Kanskje vi kunne automatisere oppfølgingen?",
+    "en": "Maybe we could automate the follow-up?"
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Noen må sjekke e-postene manuelt.",
+    "en": "Someone has to check the emails manually."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg sender et kort forslag i morgen.",
+    "en": "I'll send a short proposal tomorrow."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Ideen er god."
+  },
+  {
+   "en": "suggestion, proposal",
+   "gender": "et",
+   "indef": "forslag",
+   "def": "forslaget",
+   "plural": "forslag",
+   "plural_def": "forslagene",
+   "good": "Forslaget er godt."
+  },
+  {
+   "en": "point (in an argument)",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "input, contribution",
+   "gender": "et",
+   "indef": "innspill",
+   "def": "innspillet",
+   "plural": "innspill",
+   "plural_def": "innspillene",
+   "good": "Takk for gode innspill."
+  },
+  {
+   "en": "region",
+   "gender": "en",
+   "indef": "region",
+   "def": "regionen",
+   "plural": "regioner",
+   "plural_def": "regionene",
+   "good": null
+  },
+  {
+   "en": "mistake, error, bug",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": "Feilen er funnet."
+  },
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": "Kunden er fornøyd."
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": "Rapporten er ferdig."
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": null
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": null
+  },
+  {
+   "en": "risk",
+   "gender": "en",
+   "indef": "risiko",
+   "def": "risikoen",
+   "plural": "risikoer",
+   "plural_def": "risikoene",
+   "good": "Risikoen er liten."
+  },
+  {
+   "en": "test",
+   "gender": "en",
+   "indef": "test",
+   "def": "testen",
+   "plural": "tester",
+   "plural_def": "testene",
+   "good": null
+  },
+  {
+   "en": "alternative, option",
+   "gender": "et",
+   "indef": "alternativ",
+   "def": "alternativet",
+   "plural": "alternativer",
+   "plural_def": "alternativene",
+   "good": null
+  },
+  {
+   "en": "priority",
+   "gender": "en",
+   "indef": "prioritet",
+   "def": "prioriteten",
+   "plural": "prioriteter",
+   "plural_def": "prioritetene",
+   "good": null
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": null
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": null
+  },
+  {
+   "en": "need",
+   "gender": "et",
+   "indef": "behov",
+   "def": "behovet",
+   "plural": "behov",
+   "plural_def": "behovene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": null
+  },
+  {
+   "en": "argument (reason)",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Argumentet er sterkt."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d65-01",
+   "type": "pick",
+   "prompt": "___ om vi rekker det før sommeren.",
+   "en": "I wonder if we'll make it before the summer.",
+   "options": [
+    "Jeg lurer på",
+    "Jeg lurer",
+    "Jeg tror på"
+   ],
+   "answer": "Jeg lurer på",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Jeg lurer": "lure alone means 'to trick'. 'Wonder' is lure på: Jeg lurer på om …",
+    "Jeg tror på": "tro på means 'believe in'. To wonder whether, say lurer på om."
+   }
+  },
+  {
+   "id": "d65-02",
+   "type": "pick",
+   "prompt": "Fordi vi ___ hvor mange feil det blir.",
+   "en": "Because we don't know how many bugs there'll be.",
+   "options": [
+    "ikke vet",
+    "vet ikke"
+   ],
+   "answer": "ikke vet",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "vet ikke": "In a fordi-clause ikke goes before the verb: fordi vi ikke vet."
+   }
+  },
+  {
+   "id": "d65-03",
+   "type": "pick",
+   "prompt": "Which sounds polite in a meeting?",
+   "en": "Suggest starting with one region",
+   "options": [
+    "Kanskje vi kunne starte med én region?",
+    "Vi starter med én region.",
+    "Du må starte med én region."
+   ],
+   "answer": "Kanskje vi kunne starte med én region?",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Vi starter med én region.": "That announces a decision. To suggest, soften it: Kanskje vi kunne …?",
+    "Du må starte med én region.": "Du må … is an order. Too blunt for a suggestion in a meeting."
+   }
+  },
+  {
+   "id": "d65-04",
+   "type": "pick",
+   "prompt": "Jeg synes ___ dette er viktigere.",
+   "en": "I think this is more important.",
+   "options": [
+    "at",
+    "om",
+    "som"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "om": "om means 'whether'. Use it after lurer på, not after synes.",
+    "som": "som means 'who/which/that' about a noun. After synes, use at (or nothing)."
+   }
+  },
+  {
+   "id": "d65-05",
+   "type": "pick",
+   "prompt": "Det ___ mer enn en time om dagen.",
+   "en": "It doesn't take more than an hour a day.",
+   "options": [
+    "tar ikke",
+    "ikke tar"
+   ],
+   "answer": "tar ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke tar": "In a main clause ikke comes after the verb: Det tar ikke …"
+   }
+  },
+  {
+   "id": "d65-06",
+   "type": "pick",
+   "prompt": "Det er et ___ poeng.",
+   "en": "That's a good point.",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Poeng is an et-word, so add -t: et godt poeng.",
+    "gode": "gode is for plurals or after det/den: gode poeng, det gode poenget."
+   }
+  },
+  {
+   "id": "d65-07",
+   "type": "pick",
+   "prompt": "Jeg vil ikke at kundene ___ feil e-poster.",
+   "en": "I don't want customers to get the wrong emails.",
+   "options": [
+    "skal få",
+    "skal ikke få"
+   ],
+   "answer": "skal få",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "skal ikke få": "The ikke is already in 'Jeg vil ikke'. A second ikke would mean you don't want them NOT to get wrong emails."
+   }
+  },
+  {
+   "id": "d65-08",
+   "type": "build",
+   "en": "I wonder if we'll make it before the summer.",
+   "tiles": [
+    "Jeg",
+    "lurer",
+    "på",
+    "om",
+    "vi",
+    "rekker",
+    "det",
+    "før sommeren",
+    "at"
+   ],
+   "answer": "Jeg lurer på om vi rekker det før sommeren.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:vi] [V:rekker] [O:det] [R:før sommeren]"
+  },
+  {
+   "id": "d65-09",
+   "type": "build",
+   "en": "Maybe we could start with one region?",
+   "tiles": [
+    "Kanskje",
+    "vi",
+    "kunne",
+    "starte",
+    "med",
+    "én region",
+    "må"
+   ],
+   "answer": "Kanskje vi kunne starte med én region?",
+   "rule_ids": [],
+   "map": "[R:Kanskje] [S:vi] [M:kunne] [V:starte] [R:med én region]"
+  },
+  {
+   "id": "d65-10",
+   "type": "build",
+   "en": "Because we don't know how many bugs there'll be.",
+   "tiles": [
+    "Fordi",
+    "vi",
+    "ikke",
+    "vet",
+    "hvor mange",
+    "feil",
+    "det",
+    "blir",
+    "vet ikke"
+   ],
+   "answer": "Fordi vi ikke vet hvor mange feil det blir.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[C:Fordi] [S:vi] [N:ikke] [V:vet] [R:hvor mange feil det blir]"
+  },
+  {
+   "id": "d65-11",
+   "type": "build",
+   "en": "I think this is more important right now.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "at",
+    "dette",
+    "er",
+    "viktigere",
+    "akkurat nå",
+    "om"
+   ],
+   "answer": "Jeg synes at dette er viktigere akkurat nå.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes dette er viktigere akkurat nå.",
+    "Akkurat nå synes jeg at dette er viktigere."
+   ]
+  },
+  {
+   "id": "d65-12",
+   "type": "build",
+   "en": "I'd start with the Nordics.",
+   "tiles": [
+    "Jeg",
+    "ville",
+    "begynt",
+    "med",
+    "Norden",
+    "begynte"
+   ],
+   "answer": "Jeg ville begynt med Norden.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:ville] [V:begynt] [R:med Norden]"
+  },
+  {
+   "id": "d65-13",
+   "type": "type",
+   "en": "I'll send you a short proposal tomorrow.",
+   "answer": "Jeg sender et kort forslag til dere i morgen.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "I morgen sender jeg et kort forslag til dere.",
+    "Jeg sender dere et kort forslag i morgen."
+   ]
+  },
+  {
+   "id": "d65-14",
+   "type": "type",
+   "en": "I can do that.",
+   "answer": "Det kan jeg gjøre.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg kan gjøre det.",
+    "Det kan jeg ta."
+   ],
+   "cue": "Da må noen sjekke e-postene manuelt.",
+   "cueEn": "Then someone has to check the emails manually."
+  },
+  {
+   "id": "d65-15",
+   "type": "type",
+   "en": "That's a good point.",
+   "answer": "Det er et godt poeng.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Godt poeng!",
+    "Det var et godt poeng."
+   ]
+  },
+  {
+   "id": "d65-16",
+   "type": "type",
+   "en": "What do you think?",
+   "answer": "Hva tenker du?",
+   "rule_ids": [],
+   "alt": [
+    "Hva mener du?",
+    "Hva synes du?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Din mening",
+  "role": "You are the learner's team leader (Leder) in a planning meeting about automating the follow-up of new customers. Calm and open; you ask for opinions and follow up with 'Hvorfor?' and 'Hva foreslår du?'. Use today's words and frames.",
+  "opening": "Vi må bestemme om vi skal automatisere oppfølgingen av nye kunder. Hva tenker du?",
+  "goals": [
+   "Give your opinion with Jeg synes at …",
+   "Raise a doubt with Jeg lurer på om …",
+   "Make a soft suggestion with Kanskje vi kunne …",
+   "Give a reason with fordi, with ikke before the verb"
+  ]
+ },
+ "reviewed": false
+}

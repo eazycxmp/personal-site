@@ -1,0 +1,748 @@
+{
+ "id": "day-101",
+ "day": 101,
+ "week": 15,
+ "title": "Presentasjon: 3–5 minutter",
+ "en": "Presentation: 3–5 minutes",
+ "scenario": {
+  "setting": "In a practice exam you give a short presentation on working from home, and the examiner (Sensor) cuts in with questions.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Velkommen. Du har tre til fem minutter. Hva skal du snakke om?",
+    "en": "Welcome. You have three to five minutes. What are you going to talk about?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal snakke om hjemmekontor. Først forteller jeg om min egen erfaring, og så diskuterer jeg fordeler og ulemper.",
+    "en": "I'm going to talk about working from home. First I'll tell you about my own experience, and then I'll discuss the pros and cons.",
+    "alt": [
+     "Jeg skal snakke om hjemmekontor. Først forteller jeg om min egen erfaring, så diskuterer jeg fordeler og ulemper.",
+     "Jeg vil snakke om hjemmekontor. Først forteller jeg om min egen erfaring, og så diskuterer jeg fordeler og ulemper."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Fint. Bare begynn.",
+    "en": "Good. Go ahead."
+   },
+   {
+    "who": "Du",
+    "no": "I tre år har jeg jobbet hjemmefra for et amerikansk firma. Det har passet meg godt.",
+    "en": "For three years I've worked from home for an American company. It's suited me well.",
+    "alt": [
+     "Jeg har jobbet hjemmefra for et amerikansk firma i tre år. Det har passet meg godt.",
+     "I tre år har jeg jobbet hjemmefra for et amerikansk selskap. Det har passet meg godt."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Unnskyld at jeg avbryter, men hva gjør du egentlig i jobben?",
+    "en": "Sorry to interrupt, but what do you actually do in your job?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg jobber med automatisering og drift, så jeg trenger bare en PC og godt nett.",
+    "en": "I work with automation and operations, so all I need is a computer and a good connection.",
+    "alt": [
+     "Jeg jobber med drift og automatisering, så jeg trenger bare en PC og godt nett.",
+     "Jeg jobber med automatisering og drift, så jeg trenger bare en PC og en god nettforbindelse."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Skjønner. Fortsett gjerne.",
+    "en": "I see. Please carry on."
+   },
+   {
+    "who": "Du",
+    "no": "Den største fordelen er at jeg slipper å pendle. Da får jeg mer tid med familien.",
+    "en": "The biggest advantage is that I don't have to commute. That gives me more time with my family.",
+    "alt": [
+     "Den største fordelen er at jeg ikke trenger å pendle. Da får jeg mer tid med familien.",
+     "Den største fordelen er at jeg slipper å pendle, så jeg får mer tid med familien."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Og ulempene? Blir du ikke ensom?",
+    "en": "And the drawbacks? Don't you get lonely?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, noen ganger. Jeg savner kollegene mine, og det er lett å jobbe for lenge.",
+    "en": "Yes, sometimes. I miss my colleagues, and it's easy to work too long.",
+    "alt": [
+     "Jo, av og til. Jeg savner kollegene mine, og det er lett å jobbe for lenge.",
+     "Jo, noen ganger. Jeg savner kollegaene mine, og det er lett å jobbe for lenge."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Du har ett minutt igjen.",
+    "en": "You have one minute left."
+   },
+   {
+    "who": "Du",
+    "no": "Da vil jeg oppsummere. Hjemmekontor gir frihet, men man må sette grenser for seg selv.",
+    "en": "Then I'll sum up. Working from home gives you freedom, but you have to set limits for yourself.",
+    "alt": [
+     "Da oppsummerer jeg. Hjemmekontor gir frihet, men man må sette grenser for seg selv.",
+     "Da vil jeg oppsummere: Hjemmekontor gir frihet, men du må sette grenser for deg selv."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Hvilke grenser setter du selv?",
+    "en": "What limits do you set yourself?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg slår av PC-en klokka fem, og jeg svarer ikke på e-post etter middag.",
+    "en": "I turn off the computer at five, and I don't answer emails after dinner.",
+    "alt": [
+     "Jeg slår av PC-en klokka fem og svarer ikke på e-post etter middag.",
+     "Jeg skrur av PC-en klokka fem, og jeg svarer ikke på e-post etter middag."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Takk. Det var en tydelig og godt strukturert presentasjon.",
+    "en": "Thank you. That was a clear and well-structured presentation."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I'm going to talk about …",
+   "pattern": "[S:Jeg] [M:skal] [V:snakke] [R:om + topic]",
+   "map": "[S:Jeg] [M:skal] [V:snakke] [R:om hjemmekontor]",
+   "example": {
+    "no": "Jeg skal snakke om hjemmekontor.",
+    "en": "I'm going to talk about working from home."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "First …, then …: Først + verb + subject",
+   "pattern": "[X:Først] [V] [S] [rest], [K:og] [X:så] [V] [S] [rest]",
+   "map": "[X:Først] [V:forteller] [S:jeg] [R:om min egen erfaring]",
+   "example": {
+    "no": "Først forteller jeg om min egen erfaring.",
+    "en": "First I'll tell you about my own experience."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Time first: I tre år har jeg …",
+   "pattern": "[X:I + time] [V:har] [S] [rest]",
+   "map": "[X:I tre år] [V:har] [S:jeg] [R:jobbet hjemmefra]",
+   "example": {
+    "no": "I tre år har jeg jobbet hjemmefra.",
+    "en": "For three years I've worked from home."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "The biggest advantage is that …",
+   "pattern": "[S:Den største fordelen] [V:er] | [C:at] [S] [V] [rest]",
+   "map": "[S:Den største fordelen] [V:er] | [C:at] [S:jeg] [V:slipper] [R:å pendle]",
+   "example": {
+    "no": "Den største fordelen er at jeg slipper å pendle.",
+    "en": "The biggest advantage is that I don't have to commute."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Then I'll sum up: Da vil jeg …",
+   "pattern": "[X:Da] [M:vil] [S:jeg] [V]",
+   "map": "[X:Da] [M:vil] [S:jeg] [V:oppsummere]",
+   "example": {
+    "no": "Da vil jeg oppsummere.",
+    "en": "Then I'll sum up."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg skal snakke om hjemmekontor.",
+    "en": "I'm going to talk about working from home."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Først forteller jeg om min egen erfaring.",
+    "en": "First I'll tell you about my own experience."
+   }
+  },
+  {
+   "inf": "diskutere",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Så diskuterer jeg fordeler og ulemper.",
+    "en": "Then I'll discuss the pros and cons."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I tre år har jeg jobbet hjemmefra.",
+    "en": "For three years I've worked from home."
+   }
+  },
+  {
+   "inf": "passe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det har passet meg godt.",
+    "en": "It's suited me well."
+   }
+  },
+  {
+   "inf": "savne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg savner kollegene mine.",
+    "en": "I miss my colleagues."
+   }
+  },
+  {
+   "inf": "presentere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Nå skal jeg presentere temaet mitt.",
+    "en": "Now I'll present my topic."
+   }
+  },
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Da vil jeg oppsummere.",
+    "en": "Then I'll sum up."
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg svarer ikke på e-post etter middag.",
+    "en": "I don't answer emails after dinner."
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Man må sette grenser for seg selv.",
+    "en": "You have to set limits for yourself."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": "Presentasjonen var godt strukturert."
+  },
+  {
+   "en": "home office, working from home",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontor",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": "Den største fordelen er tiden."
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": "Jeg har god erfaring med det."
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  },
+  {
+   "en": "company, firm",
+   "gender": "et",
+   "indef": "firma",
+   "def": "firmaet",
+   "plural": "firmaer",
+   "plural_def": "firmaene",
+   "good": null
+  },
+  {
+   "en": "commuting",
+   "gender": "ei",
+   "indef": "pendling",
+   "def": "pendlinga",
+   "alt_gender": "en",
+   "def_alt": "pendlingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "limit, border",
+   "gender": "ei",
+   "indef": "grense",
+   "def": "grensa",
+   "alt_gender": "en",
+   "def_alt": "grensen",
+   "plural": "grenser",
+   "plural_def": "grensene",
+   "good": null
+  },
+  {
+   "en": "structure",
+   "gender": "en",
+   "indef": "struktur",
+   "def": "strukturen",
+   "plural": "strukturer",
+   "plural_def": "strukturene",
+   "good": null
+  },
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": "Innledningen var kort."
+  },
+  {
+   "en": "conclusion, ending",
+   "gender": "ei",
+   "indef": "avslutning",
+   "def": "avslutninga",
+   "alt_gender": "en",
+   "def_alt": "avslutningen",
+   "plural": "avslutninger",
+   "plural_def": "avslutningene",
+   "good": null
+  },
+  {
+   "en": "main part",
+   "gender": "en",
+   "indef": "hoveddel",
+   "def": "hoveddelen",
+   "plural": "hoveddeler",
+   "plural_def": "hoveddelene",
+   "good": null
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "topic, theme",
+   "gender": "et",
+   "indef": "tema",
+   "def": "temaet",
+   "plural": "temaer",
+   "plural_def": "temaene",
+   "good": "Temaet er hjemmekontor."
+  },
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "working day",
+   "gender": "en",
+   "indef": "arbeidsdag",
+   "def": "arbeidsdagen",
+   "plural": "arbeidsdager",
+   "plural_def": "arbeidsdagene",
+   "good": "Arbeidsdagen min slutter klokka fem."
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": null
+  },
+  {
+   "en": "note, slip of paper",
+   "gender": "en",
+   "indef": "lapp",
+   "def": "lappen",
+   "plural": "lapper",
+   "plural_def": "lappene",
+   "good": null
+  },
+  {
+   "en": "keyword",
+   "gender": "et",
+   "indef": "stikkord",
+   "def": "stikkordet",
+   "plural": "stikkord",
+   "plural_def": "stikkordene",
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d101-01",
+   "type": "pick",
+   "prompt": "Først ___ om min egen erfaring.",
+   "en": "First I'll tell you about my own experience.",
+   "options": [
+    "forteller jeg",
+    "jeg forteller"
+   ],
+   "answer": "forteller jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg forteller": "Først is in slot 1, so the verb comes next: Først forteller jeg."
+   }
+  },
+  {
+   "id": "d101-02",
+   "type": "pick",
+   "prompt": "I tre år ___ hjemmefra.",
+   "en": "For three years I've worked from home.",
+   "options": [
+    "har jeg jobbet",
+    "jeg har jobbet"
+   ],
+   "answer": "har jeg jobbet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg har jobbet": "'I tre år' fills slot 1, so har comes next, then jeg: I tre år har jeg jobbet."
+   }
+  },
+  {
+   "id": "d101-03",
+   "type": "pick",
+   "prompt": "Den ___ fordelen er at jeg slipper å pendle.",
+   "en": "The biggest advantage is that I don't have to commute.",
+   "options": [
+    "største",
+    "størst",
+    "stor"
+   ],
+   "answer": "største",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "størst": "After den, the adjective takes -e: den største fordelen.",
+    "stor": "You need 'biggest', and after den it takes -e: den største fordelen."
+   }
+  },
+  {
+   "id": "d101-04",
+   "type": "pick",
+   "prompt": "Blir du ikke ensom? — ___, noen ganger.",
+   "en": "Don't you get lonely? — Yes, sometimes.",
+   "options": [
+    "Jo",
+    "Ja",
+    "Nei"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "To say yes to a negative question (Blir du ikke …?), Norwegians say jo.",
+    "Nei": "Nei would mean you don't get lonely, but then you say 'sometimes'. Use jo."
+   }
+  },
+  {
+   "id": "d101-05",
+   "type": "pick",
+   "prompt": "…, og jeg ___ på e-post etter middag.",
+   "en": "…, and I don't answer emails after dinner.",
+   "options": [
+    "svarer ikke",
+    "ikke svarer"
+   ],
+   "answer": "svarer ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke svarer": "After og you're still in a main clause, so ikke comes after the verb: jeg svarer ikke."
+   }
+  },
+  {
+   "id": "d101-06",
+   "type": "pick",
+   "prompt": "Da ___ oppsummere.",
+   "en": "Then I'll sum up.",
+   "options": [
+    "vil jeg",
+    "jeg vil"
+   ],
+   "answer": "vil jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg vil": "Da is in slot 1, so the verb comes next: Da vil jeg."
+   }
+  },
+  {
+   "id": "d101-07",
+   "type": "build",
+   "en": "I'm going to talk about working from home.",
+   "tiles": [
+    "Jeg",
+    "skal",
+    "snakke",
+    "om",
+    "hjemmekontor",
+    "snakker"
+   ],
+   "answer": "Jeg skal snakke om hjemmekontor.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:skal] [V:snakke] [R:om hjemmekontor]"
+  },
+  {
+   "id": "d101-08",
+   "type": "build",
+   "en": "First I'll tell you about my own experience.",
+   "tiles": [
+    "Først",
+    "forteller",
+    "jeg",
+    "om",
+    "min",
+    "egen",
+    "erfaring",
+    "jeg forteller"
+   ],
+   "answer": "Først forteller jeg om min egen erfaring.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [V:forteller] [S:jeg] [R:om min egen erfaring]"
+  },
+  {
+   "id": "d101-09",
+   "type": "build",
+   "en": "For three years I've worked from home.",
+   "tiles": [
+    "I",
+    "tre",
+    "år",
+    "har",
+    "jeg",
+    "jobbet",
+    "hjemmefra",
+    "jeg har"
+   ],
+   "answer": "I tre år har jeg jobbet hjemmefra.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg har jobbet hjemmefra i tre år."
+   ]
+  },
+  {
+   "id": "d101-10",
+   "type": "build",
+   "en": "The biggest advantage is that I don't have to commute.",
+   "tiles": [
+    "Den",
+    "største",
+    "fordelen",
+    "er",
+    "at",
+    "jeg",
+    "slipper",
+    "å",
+    "pendle",
+    "stor"
+   ],
+   "answer": "Den største fordelen er at jeg slipper å pendle.",
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "d101-11",
+   "type": "build",
+   "en": "I don't answer emails after dinner.",
+   "tiles": [
+    "Jeg",
+    "svarer",
+    "ikke",
+    "på",
+    "e-post",
+    "etter",
+    "middag",
+    "ikke svarer"
+   ],
+   "answer": "Jeg svarer ikke på e-post etter middag.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d101-12",
+   "type": "type",
+   "en": "Then I'll sum up.",
+   "answer": "Da vil jeg oppsummere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da oppsummerer jeg."
+   ]
+  },
+  {
+   "id": "d101-13",
+   "type": "type",
+   "en": "Yes, sometimes. I miss my colleagues.",
+   "answer": "Jo, noen ganger. Jeg savner kollegene mine.",
+   "rule_ids": [],
+   "alt": [
+    "Jo, av og til. Jeg savner kollegene mine.",
+    "Jo, noen ganger. Jeg savner kollegaene mine.",
+    "Jo, av og til. Jeg savner kollegaene mine."
+   ],
+   "cue": "Blir du ikke ensom?",
+   "cueEn": "Don't you get lonely?"
+  },
+  {
+   "id": "d101-14",
+   "type": "type",
+   "en": "You have one minute left.",
+   "answer": "Du har ett minutt igjen.",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "alt": []
+  },
+  {
+   "id": "d101-15",
+   "type": "type",
+   "en": "It's suited me well.",
+   "answer": "Det har passet meg godt.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Det har passa meg godt."
+   ]
+  },
+  {
+   "id": "d101-16",
+   "type": "type",
+   "en": "Working from home gives freedom, but you have to set limits.",
+   "answer": "Hjemmekontor gir frihet, men man må sette grenser.",
+   "rule_ids": [],
+   "alt": [
+    "Hjemmekontor gir frihet, men du må sette grenser."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Presentasjon med avbrytelser",
+  "role": "You are Sensor, an examiner at the Bergen test (oral part). The learner gives a 3–5 minute presentation on a topic they choose (suggest working from home if they hesitate). Let them talk in chunks, then interrupt politely with short questions ('Unnskyld at jeg avbryter, men …'), and give time warnings ('Du har ett minutt igjen'). Neutral, professional spoken Bokmål. Use today's words and frames.",
+  "opening": "Velkommen. Du har tre til fem minutter. Hva skal du snakke om?",
+  "goals": [
+   "Announce your topic and the structure of your talk (Først …, og så …)",
+   "Answer an interruption and then get back on track",
+   "Name the biggest advantage and one drawback, with a reason",
+   "Sum up when you get the one-minute warning (Da vil jeg oppsummere …)"
+  ]
+ },
+ "reviewed": false
+}

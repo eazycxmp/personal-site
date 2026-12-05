@@ -1,0 +1,749 @@
+{
+ "id": "day-61",
+ "day": 61,
+ "week": 9,
+ "title": "En vanlig arbeidsdag",
+ "en": "A normal workday",
+ "scenario": {
+  "setting": "Your mormor asks what a normal workday looks like, and isn't sure working from home is real work.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Hvordan ser en vanlig arbeidsdag ut for deg?",
+    "en": "What does a normal workday look like for you?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg står opp klokka sju og jobber hjemmefra. Først sjekker jeg e-posten.",
+    "en": "I get up at seven and work from home. First I check my email.",
+    "alt": [
+     "Jeg står opp klokken sju og jobber hjemmefra. Først sjekker jeg e-posten.",
+     "Jeg står opp klokka syv og jobber hjemmefra. Først sjekker jeg e-posten.",
+     "Jeg står opp klokken syv og jobber hjemmefra. Først sjekker jeg e-posten."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Hjemmefra? Jobber du i pysjamas, da?",
+    "en": "From home? Do you work in your pyjamas, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei da! Jeg har mange videomøter, så jeg må se ordentlig ut.",
+    "en": "No, of course not! I have lots of video meetings, so I have to look presentable.",
+    "alt": [
+     "Nei da! Jeg har mange videomøter, så jeg må se pen ut.",
+     "Nei da, jeg har mange videomøter, så jeg må se ordentlig ut."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Hvor mange møter har du om dagen?",
+    "en": "How many meetings do you have a day?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje fire eller fem. På mandager har vi et langt ukemøte.",
+    "en": "Maybe four or five. On Mondays we have a long weekly meeting.",
+    "alt": [
+     "Kanskje fire eller fem. Hver mandag har vi et langt ukemøte.",
+     "Fire eller fem, kanskje. På mandager har vi et langt ukemøte."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Når får du gjort noe, da?",
+    "en": "So when do you get anything done?"
+   },
+   {
+    "who": "Du",
+    "no": "Om ettermiddagen. Da bygger jeg nye automatiseringer og ser på dashboardet.",
+    "en": "In the afternoon. Then I build new automations and look at the dashboard.",
+    "alt": [
+     "Om ettermiddagen. Da lager jeg nye automatiseringer og ser på dashboardet.",
+     "Om ettermiddagen. Da bygger jeg nye automatiseringer og sjekker dashboardet."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Hva gjorde du i går, for eksempel?",
+    "en": "What did you do yesterday, for example?"
+   },
+   {
+    "who": "Du",
+    "no": "I går fant jeg en feil i rapporten, og det tok hele dagen å fikse den.",
+    "en": "Yesterday I found a bug in the report, and it took all day to fix it.",
+    "alt": [
+     "I går fant jeg en feil i rapporten. Det tok hele dagen å fikse den.",
+     "I går fant jeg en feil i rapporten, og det tok hele dagen å rette den."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Stakkars deg. Og i morgen?",
+    "en": "Poor you. And tomorrow?"
+   },
+   {
+    "who": "Du",
+    "no": "I morgen skal jeg presentere tallene for ledelsen. Det blir spennende.",
+    "en": "Tomorrow I'm going to present the numbers to management. It'll be exciting.",
+    "alt": [
+     "I morgen skal jeg presentere tallene for ledergruppen. Det blir spennende.",
+     "I morgen skal jeg presentere tallene for ledelsen, så det blir spennende."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Er du nervøs?",
+    "en": "Are you nervous?"
+   },
+   {
+    "who": "Du",
+    "no": "Litt, men jeg vil gjøre et godt inntrykk. Jeg skal øve i kveld.",
+    "en": "A little, but I want to make a good impression. I'm going to practise tonight.",
+    "alt": [
+     "Litt, men jeg vil gjøre et godt inntrykk, så jeg skal øve i kveld.",
+     "Litt. Jeg vil gjøre et godt inntrykk, så jeg skal øve i kveld."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Når er du ferdig på jobben? Du må ikke jobbe for mye!",
+    "en": "When are you done at work? You mustn't work too much!"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ferdig klokka fem. Etterpå skal jeg klatre med en venn.",
+    "en": "I'm done at five. Afterwards I'm going climbing with a friend.",
+    "alt": [
+     "Jeg er ferdig klokken fem. Etterpå skal jeg klatre med en venn.",
+     "Jeg slutter klokka fem. Etterpå skal jeg klatre med en venn.",
+     "Jeg er ferdig klokka fem, og etterpå skal jeg klatre med en venn."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "First / then: Først sjekker jeg …",
+   "pattern": "[X:Først/Så/Da] [V] [S] [rest]",
+   "map": "[X:Først] [V:sjekker] [S:jeg] [O:e-posten]",
+   "example": {
+    "no": "Først sjekker jeg e-posten.",
+    "en": "First I check my email."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Yesterday (past): I går fant jeg …",
+   "pattern": "[X:I går] [V:past] [S] [rest]",
+   "map": "[X:I går] [V:fant] [S:jeg] [O:en feil] [R:i rapporten]",
+   "example": {
+    "no": "I går fant jeg en feil i rapporten.",
+    "en": "Yesterday I found a bug in the report."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Tomorrow (plan): I morgen skal jeg …",
+   "pattern": "[X] [M:skal] [S] [V] [rest]",
+   "map": "[X:I morgen] [M:skal] [S:jeg] [V:presentere] [O:tallene]",
+   "example": {
+    "no": "I morgen skal jeg presentere tallene.",
+    "en": "Tomorrow I'm going to present the numbers."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "It'll be …: Det blir + adjective",
+   "pattern": "[S:Det] [V:blir] [R:adjective]",
+   "map": "[S:Det] [V:blir] [R:spennende]",
+   "example": {
+    "no": "Det blir spennende.",
+    "en": "It'll be exciting."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "I want to …: Jeg vil + verb",
+   "pattern": "[S] [M:vil] [V] [O]",
+   "map": "[S:Jeg] [M:vil] [V:gjøre] [O:et godt inntrykk]",
+   "example": {
+    "no": "Jeg vil gjøre et godt inntrykk.",
+    "en": "I want to make a good impression."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "stå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg står opp klokka sju.",
+    "en": "I get up at seven."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Først sjekker jeg e-posten.",
+    "en": "First I check my email."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "På mandager har vi et langt ukemøte.",
+    "en": "On Mondays we have a long weekly meeting."
+   }
+  },
+  {
+   "inf": "bygge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Da bygger jeg nye automatiseringer.",
+    "en": "Then I build new automations."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "I går fant jeg en feil.",
+    "en": "Yesterday I found a bug."
+   }
+  },
+  {
+   "inf": "fikse",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det tok hele dagen å fikse den.",
+    "en": "It took all day to fix it."
+   }
+  },
+  {
+   "inf": "presentere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I morgen skal jeg presentere tallene.",
+    "en": "Tomorrow I'm going to present the numbers."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg skal øve i kveld.",
+    "en": "I'm going to practise tonight."
+   }
+  },
+  {
+   "inf": "slutte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg slutter klokka fem i dag.",
+    "en": "I finish at five today."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Etterpå skal jeg klatre.",
+    "en": "Afterwards I'm going climbing."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "workday",
+   "gender": "en",
+   "indef": "arbeidsdag",
+   "def": "arbeidsdagen",
+   "plural": "arbeidsdager",
+   "plural_def": "arbeidsdagene",
+   "good": "Arbeidsdagen er lang."
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": null
+  },
+  {
+   "en": "video meeting",
+   "gender": "et",
+   "indef": "videomøte",
+   "def": "videomøtet",
+   "plural": "videomøter",
+   "plural_def": "videomøtene",
+   "good": null
+  },
+  {
+   "en": "weekly meeting",
+   "gender": "et",
+   "indef": "ukemøte",
+   "def": "ukemøtet",
+   "plural": "ukemøter",
+   "plural_def": "ukemøtene",
+   "good": "Ukemøtet er langt."
+  },
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": "Rapporten er ferdig."
+  },
+  {
+   "en": "morning",
+   "gender": "en",
+   "indef": "morgen",
+   "def": "morgenen",
+   "plural": "morgener",
+   "plural_def": "morgenene",
+   "good": null
+  },
+  {
+   "en": "afternoon",
+   "gender": "en",
+   "indef": "ettermiddag",
+   "def": "ettermiddagen",
+   "plural": "ettermiddager",
+   "plural_def": "ettermiddagene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": null
+  },
+  {
+   "en": "pyjamas",
+   "gender": "en",
+   "indef": "pysjamas",
+   "def": "pysjamasen",
+   "plural": "pysjamaser",
+   "plural_def": "pysjamasene",
+   "good": null
+  },
+  {
+   "en": "management",
+   "gender": "en",
+   "indef": "ledelse",
+   "def": "ledelsen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "impression",
+   "gender": "et",
+   "indef": "inntrykk",
+   "def": "inntrykket",
+   "plural": "inntrykk",
+   "plural_def": "inntrykkene",
+   "good": null
+  },
+  {
+   "en": "error, mistake, bug",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "break",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "time",
+   "gender": "ei",
+   "indef": "tid",
+   "def": "tida",
+   "alt_gender": "en",
+   "def_alt": "tiden",
+   "plural": "tider",
+   "plural_def": "tidene",
+   "good": null
+  },
+  {
+   "en": "Monday",
+   "gender": "en",
+   "indef": "mandag",
+   "def": "mandagen",
+   "plural": "mandager",
+   "plural_def": "mandagene",
+   "good": null
+  },
+  {
+   "en": "clock, watch",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": null
+  },
+  {
+   "en": "overtime",
+   "gender": "en",
+   "indef": "overtid",
+   "def": "overtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": "Fristen er i morgen."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d61-01",
+   "type": "pick",
+   "prompt": "Først ___ e-posten.",
+   "en": "First I check my email.",
+   "options": [
+    "sjekker jeg",
+    "jeg sjekker"
+   ],
+   "answer": "sjekker jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg sjekker": "Først is in slot 1, so the verb comes next: Først sjekker jeg …"
+   }
+  },
+  {
+   "id": "d61-02",
+   "type": "pick",
+   "prompt": "I går ___ en feil i rapporten.",
+   "en": "Yesterday I found a bug in the report.",
+   "options": [
+    "fant jeg",
+    "jeg fant",
+    "finner jeg"
+   ],
+   "answer": "fant jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg fant": "I går is in slot 1, so the verb comes next: I går fant jeg …",
+    "finner jeg": "finner is the present. Yesterday needs the past: fant."
+   }
+  },
+  {
+   "id": "d61-03",
+   "type": "pick",
+   "prompt": "I morgen ___ presentere tallene.",
+   "en": "Tomorrow I'm going to present the numbers.",
+   "options": [
+    "skal jeg",
+    "jeg skal",
+    "blir jeg"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "I morgen is in slot 1, so the verb (skal) comes next, then jeg.",
+    "blir jeg": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb."
+   }
+  },
+  {
+   "id": "d61-04",
+   "type": "pick",
+   "prompt": "Det ___ spennende.",
+   "en": "It'll be exciting.",
+   "options": [
+    "blir",
+    "skal",
+    "vil"
+   ],
+   "answer": "blir",
+   "rule_ids": [],
+   "wrong_notes": {
+    "skal": "skal is for plans people make. For 'it will be' + an adjective, use blir.",
+    "vil": "vil is 'want to'. 'It' doesn't want anything: Det blir spennende."
+   }
+  },
+  {
+   "id": "d61-05",
+   "type": "pick",
+   "prompt": "Jeg vil gjøre et ___ inntrykk.",
+   "en": "I want to make a good impression.",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Inntrykk is an et-word, so the adjective takes -t: et godt inntrykk.",
+    "gode": "gode is for plurals or after den/det. 'A good' et-word: et godt inntrykk."
+   }
+  },
+  {
+   "id": "d61-06",
+   "type": "pick",
+   "prompt": "Det tok hele dagen å fikse ___.",
+   "en": "It took all day to fix it (the bug).",
+   "options": [
+    "den",
+    "det",
+    "han"
+   ],
+   "answer": "den",
+   "rule_ids": [],
+   "wrong_notes": {
+    "det": "feil is an en-word, so 'it' is den.",
+    "han": "In modern Bokmål, things are den (en/ei-words) or det (et-words), not han."
+   }
+  },
+  {
+   "id": "d61-07",
+   "type": "build",
+   "en": "First I check my email.",
+   "tiles": [
+    "Først",
+    "sjekker",
+    "jeg",
+    "e-posten",
+    "jeg sjekker"
+   ],
+   "answer": "Først sjekker jeg e-posten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg sjekker e-posten først."
+   ],
+   "map": "[X:Først] [V:sjekker] [S:jeg] [O:e-posten]"
+  },
+  {
+   "id": "d61-08",
+   "type": "build",
+   "en": "Tomorrow I'm going to present the numbers.",
+   "tiles": [
+    "I morgen",
+    "skal",
+    "jeg",
+    "presentere",
+    "tallene",
+    "blir"
+   ],
+   "answer": "I morgen skal jeg presentere tallene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I morgen] [M:skal] [S:jeg] [V:presentere] [O:tallene]"
+  },
+  {
+   "id": "d61-09",
+   "type": "build",
+   "en": "On Mondays we have a long weekly meeting.",
+   "tiles": [
+    "På mandager",
+    "har",
+    "vi",
+    "et",
+    "langt",
+    "ukemøte",
+    "lang"
+   ],
+   "answer": "På mandager har vi et langt ukemøte.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "map": "[X:På mandager] [V:har] [S:vi] [O:et langt ukemøte]"
+  },
+  {
+   "id": "d61-10",
+   "type": "build",
+   "en": "Afterwards I'm going climbing with a friend.",
+   "tiles": [
+    "Etterpå",
+    "skal",
+    "jeg",
+    "klatre",
+    "med",
+    "en venn",
+    "blir"
+   ],
+   "answer": "Etterpå skal jeg klatre med en venn.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Etterpå] [M:skal] [S:jeg] [V:klatre] [R:med en venn]"
+  },
+  {
+   "id": "d61-11",
+   "type": "build",
+   "en": "I want to make a good impression.",
+   "tiles": [
+    "Jeg",
+    "vil",
+    "gjøre",
+    "et",
+    "godt",
+    "inntrykk",
+    "god"
+   ],
+   "answer": "Jeg vil gjøre et godt inntrykk.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "map": "[S:Jeg] [M:vil] [V:gjøre] [O:et godt inntrykk]"
+  },
+  {
+   "id": "d61-12",
+   "type": "type",
+   "en": "I get up at seven and work from home.",
+   "answer": "Jeg står opp klokka sju og jobber hjemmefra.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg står opp klokken sju og jobber hjemmefra.",
+    "Jeg står opp klokka syv og jobber hjemmefra.",
+    "Jeg står opp klokken syv og jobber hjemmefra."
+   ],
+   "cue": "Hvordan ser en vanlig arbeidsdag ut for deg?",
+   "cueEn": "What does a normal workday look like for you?"
+  },
+  {
+   "id": "d61-13",
+   "type": "type",
+   "en": "It'll be exciting.",
+   "answer": "Det blir spennende.",
+   "rule_ids": [],
+   "alt": [
+    "Det blir spennende, altså."
+   ]
+  },
+  {
+   "id": "d61-14",
+   "type": "type",
+   "en": "I'm done at five.",
+   "answer": "Jeg er ferdig klokka fem.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er ferdig klokken fem.",
+    "Jeg slutter klokka fem.",
+    "Jeg slutter klokken fem."
+   ],
+   "cue": "Når er du ferdig på jobben?",
+   "cueEn": "When are you done at work?"
+  },
+  {
+   "id": "d61-15",
+   "type": "type",
+   "en": "Yesterday I found a bug in the report.",
+   "answer": "I går fant jeg en feil i rapporten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg fant en feil i rapporten i går."
+   ],
+   "cue": "Hva gjorde du i går?",
+   "cueEn": "What did you do yesterday?"
+  }
+ ],
+ "talk": {
+  "title": "Mormor lurer",
+  "role": "You are the learner's mormor (grandmother): warm, a little old-fashioned, and not quite sure that working from home is real work. Ask about their normal day, what they did yesterday and what they're doing tomorrow, in simple, slow Bokmål. Use today's words and frames.",
+  "opening": "Hvordan ser en vanlig arbeidsdag ut for deg?",
+  "goals": [
+   "Walk her through your day in order, starting sentences with Først / Så / Om ettermiddagen (verb second)",
+   "Tell her something that happened yesterday, in the past tense",
+   "Say what you're going to do tomorrow with skal, and how it will be with blir",
+   "Reassure her that you don't work too much, and give a reason"
+  ]
+ },
+ "reviewed": false
+}

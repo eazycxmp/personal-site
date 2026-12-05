@@ -1,0 +1,712 @@
+{
+ "id": "day-96",
+ "day": 96,
+ "week": 14,
+ "title": "Tema: utdanning",
+ "en": "Topic: education",
+ "scenario": {
+  "setting": "Marte argues that Norwegian students should pay something for university; you compare it with student loans back in the US.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "I Norge er det gratis å studere ved offentlige universiteter. Jeg mener at studentene burde betale litt selv.",
+    "en": "In Norway it's free to study at public universities. I think students should pay a bit themselves."
+   },
+   {
+    "who": "Du",
+    "no": "Det er jeg ikke enig i. I USA har mange studenter enorme lån når de er ferdige.",
+    "en": "I don't agree with that. In the US, many students have huge loans when they finish.",
+    "alt": [
+     "Jeg er ikke enig i det. I USA har mange studenter enorme lån når de er ferdige.",
+     "Det er jeg uenig i. I USA har mange studenter enorme lån når de er ferdige."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men noen må jo betale. Gratis utdanning betyr høyere skatt for alle.",
+    "en": "But someone has to pay. Free education means higher taxes for everyone."
+   },
+   {
+    "who": "Du",
+    "no": "Riktignok koster det mye, men samfunnet tjener på at folk har god utdanning.",
+    "en": "Admittedly it costs a lot, but society benefits from people having a good education.",
+    "alt": [
+     "Riktignok koster det mye, men samfunnet tjener på at folk er godt utdannet.",
+     "Riktignok koster det mye, men samfunnet tjener på at folk har en god utdanning."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Gjør det? Mange studerer i mange år uten å fullføre.",
+    "en": "Does it? Lots of people study for years without finishing."
+   },
+   {
+    "who": "Du",
+    "no": "Det er et problem, ja. Derfor bør vi heller gi bedre veiledning enn å innføre skolepenger.",
+    "en": "That's a problem, yes. That's why we should give better guidance rather than bring in tuition fees.",
+    "alt": [
+     "Det er et problem, ja. Derfor bør vi heller gi bedre veiledning enn å innføre studieavgift.",
+     "Det er et problem. Derfor bør vi heller gi bedre veiledning enn å innføre skolepenger."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Og hva med yrkesfag? Ikke alle trenger en mastergrad.",
+    "en": "And what about vocational training? Not everyone needs a master's degree."
+   },
+   {
+    "who": "Du",
+    "no": "Helt enig. For eksempel trenger samfunnet flere elektrikere og rørleggere, ikke bare økonomer.",
+    "en": "Totally agree. For example, society needs more electricians and plumbers, not just economists.",
+    "alt": [
+     "Helt enig. Samfunnet trenger for eksempel flere elektrikere og rørleggere, ikke bare økonomer.",
+     "Jeg er helt enig. For eksempel trenger samfunnet flere elektrikere og rørleggere, ikke bare økonomer."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Så du innrømmer at for mange tar høyere utdanning?",
+    "en": "So you admit that too many people go into higher education?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det sa jeg ikke. Jeg sa at yrkesfag fortjener mer respekt, ikke at færre bør studere.",
+    "en": "No, I didn't say that. I said vocational training deserves more respect, not that fewer people should study.",
+    "alt": [
+     "Nei, det har jeg ikke sagt. Jeg sa at yrkesfag fortjener mer respekt, ikke at færre bør studere.",
+     "Nei, det sa jeg ikke. Jeg sa at yrkesfagene fortjener mer respekt, ikke at færre bør studere."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Unnskyld, da misforsto jeg. Men burde ikke gratis utdanning kreve noe tilbake?",
+    "en": "Sorry, I misunderstood. But shouldn't free education ask for something in return?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje. Hvis staten betaler, er det rimelig at studentene ikke bruker altfor lang tid.",
+    "en": "Maybe. If the state pays, it's reasonable that students don't take far too long.",
+    "alt": [
+     "Kanskje. Hvis staten betaler, er det rimelig at studentene ikke bruker for lang tid.",
+     "Kanskje det. Hvis staten betaler, er det rimelig at studentene ikke bruker altfor lang tid."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Nå er vi nesten enige! Hva blir konklusjonen?",
+    "en": "Now we almost agree! What's the conclusion?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt bør utdanning være gratis, fordi alle skal ha de samme mulighetene uansett bakgrunn.",
+    "en": "All in all, education should be free, because everyone should have the same opportunities whatever their background.",
+    "alt": [
+     "Alt i alt bør utdanningen være gratis, fordi alle skal ha de samme mulighetene uansett bakgrunn.",
+     "Alt i alt bør utdanning være gratis, siden alle skal ha like muligheter uansett bakgrunn."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "No, I didn't say that: Det + verb + jeg + ikke",
+   "pattern": "[X:Det] [V] [S:jeg] [N:ikke]",
+   "map": "[X:Det] [V:sa] [S:jeg] [N:ikke]",
+   "example": {
+    "no": "Nei, det sa jeg ikke.",
+    "en": "No, I didn't say that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "because … not …: fordi + subject + ikke + verb",
+   "pattern": "[S] [V] | [C:fordi] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Mange] [V:slutter] | [C:fordi] [S:de] [N:ikke] [V:får] [O:veiledning]",
+   "example": {
+    "no": "Mange slutter fordi de ikke får veiledning.",
+    "en": "Many people drop out because they don't get guidance."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "rather … than: heller … enn å",
+   "pattern": "[X:Derfor] [M:bør] [S] [R:heller] [V] [O] [R:enn å …]",
+   "map": "[X:Derfor] [M:bør] [S:vi] [R:heller] [V:gi] [O:bedre veiledning] [R:enn å innføre skolepenger]",
+   "example": {
+    "no": "Derfor bør vi heller gi bedre veiledning enn å innføre skolepenger.",
+    "en": "That's why we should give better guidance rather than bring in tuition fees."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "If …, it's reasonable that … not …",
+   "pattern": "[C:Hvis] [S] [V] | [V:er] [S:det] [R:rimelig] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[C:Hvis] [S:staten] [V:betaler] | [V:er] [S:det] [R:rimelig] | [C:at] [S:studentene] [N:ikke] [V:bruker] [O:altfor lang tid]",
+   "example": {
+    "no": "Hvis staten betaler, er det rimelig at studentene ikke bruker altfor lang tid.",
+    "en": "If the state pays, it's reasonable that students don't take far too long."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "si",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Nei, det sa jeg ikke.",
+    "en": "No, I didn't say that."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det mente jeg ikke.",
+    "en": "That's not what I meant."
+   }
+  },
+  {
+   "inf": "studere",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Mange studerer ikke fordi de ikke har råd.",
+    "en": "Many people don't study because they can't afford it."
+   }
+  },
+  {
+   "inf": "slutte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Mange slutter fordi de ikke får hjelp.",
+    "en": "Many people drop out because they don't get help."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Derfor bør vi heller gi bedre veiledning.",
+    "en": "That's why we should give better guidance instead."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi bør heller hjelpe studentene enn å straffe dem.",
+    "en": "We should help students rather than punish them."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvis staten betaler, er det rimelig å stille krav.",
+    "en": "If the state pays, it's reasonable to set requirements."
+   }
+  },
+  {
+   "inf": "kreve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvis staten betaler, kan den kreve noe tilbake.",
+    "en": "If the state pays, it can demand something in return."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det er rimelig at studentene ikke bruker altfor lang tid.",
+    "en": "It's reasonable that students don't take far too long."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": "Utdanninga er gratis."
+  },
+  {
+   "en": "school",
+   "gender": "en",
+   "indef": "skole",
+   "def": "skolen",
+   "plural": "skoler",
+   "plural_def": "skolene",
+   "good": null
+  },
+  {
+   "en": "university",
+   "gender": "et",
+   "indef": "universitet",
+   "def": "universitetet",
+   "plural": "universiteter",
+   "plural_def": "universitetene",
+   "good": "Universitetet ligger i sentrum."
+  },
+  {
+   "en": "student (university)",
+   "gender": "en",
+   "indef": "student",
+   "def": "studenten",
+   "plural": "studenter",
+   "plural_def": "studentene",
+   "good": null
+  },
+  {
+   "en": "pupil",
+   "gender": "en",
+   "indef": "elev",
+   "def": "eleven",
+   "plural": "elever",
+   "plural_def": "elevene",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": "Læreren er streng."
+  },
+  {
+   "en": "student loan",
+   "gender": "et",
+   "indef": "studielån",
+   "def": "studielånet",
+   "plural": "studielån",
+   "plural_def": "studielånene",
+   "good": "Studielånet er stort."
+  },
+  {
+   "en": "grade, mark",
+   "gender": "en",
+   "indef": "karakter",
+   "def": "karakteren",
+   "plural": "karakterer",
+   "plural_def": "karakterene",
+   "good": "Hvilken karakter fikk du?"
+  },
+  {
+   "en": "exam",
+   "gender": "en",
+   "indef": "eksamen",
+   "def": "eksamenen",
+   "plural": "eksamener",
+   "plural_def": "eksamenene",
+   "good": "Eksamenen er i juni."
+  },
+  {
+   "en": "subject",
+   "gender": "et",
+   "indef": "fag",
+   "def": "faget",
+   "plural": "fag",
+   "plural_def": "fagene",
+   "good": "Hvilket fag liker du best?"
+  },
+  {
+   "en": "vocational subject, trade",
+   "gender": "et",
+   "indef": "yrkesfag",
+   "def": "yrkesfaget",
+   "plural": "yrkesfag",
+   "plural_def": "yrkesfagene",
+   "good": null
+  },
+  {
+   "en": "knowledge",
+   "gender": "en",
+   "indef": "kunnskap",
+   "def": "kunnskapen",
+   "plural": "kunnskaper",
+   "plural_def": "kunnskapene",
+   "good": null
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": "Hun har lang erfaring."
+  },
+  {
+   "en": "homework (one assignment)",
+   "gender": "ei",
+   "indef": "lekse",
+   "def": "leksa",
+   "alt_gender": "en",
+   "def_alt": "leksen",
+   "plural": "lekser",
+   "plural_def": "leksene",
+   "good": "Har du gjort leksene?"
+  },
+  {
+   "en": "grant, scholarship",
+   "gender": "et",
+   "indef": "stipend",
+   "def": "stipendet",
+   "plural": "stipender",
+   "plural_def": "stipendene",
+   "good": null
+  },
+  {
+   "en": "diploma",
+   "gender": "et",
+   "indef": "vitnemål",
+   "def": "vitnemålet",
+   "plural": "vitnemål",
+   "plural_def": "vitnemålene",
+   "good": null
+  },
+  {
+   "en": "competence, skills",
+   "gender": "en",
+   "indef": "kompetanse",
+   "def": "kompetansen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "apprentice",
+   "gender": "en",
+   "indef": "lærling",
+   "def": "lærlingen",
+   "plural": "lærlinger",
+   "plural_def": "lærlingene",
+   "good": null
+  },
+  {
+   "en": "tax",
+   "gender": "en",
+   "indef": "skatt",
+   "def": "skatten",
+   "plural": "skatter",
+   "plural_def": "skattene",
+   "good": "Skatten er høy i Norge."
+  },
+  {
+   "en": "guidance, counselling",
+   "gender": "ei",
+   "indef": "veiledning",
+   "def": "veiledninga",
+   "alt_gender": "en",
+   "def_alt": "veiledningen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d96-01",
+   "type": "pick",
+   "prompt": "Nei, det ___ ikke.",
+   "en": "No, I didn't say that.",
+   "options": [
+    "sa jeg",
+    "jeg sa"
+   ],
+   "answer": "sa jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg sa": "det is in slot 1, so the verb comes next: det sa jeg ikke."
+   }
+  },
+  {
+   "id": "d96-02",
+   "type": "pick",
+   "prompt": "Mange slutter fordi de ___ veiledning.",
+   "en": "Many people drop out because they don't get guidance.",
+   "options": [
+    "ikke får",
+    "får ikke"
+   ],
+   "answer": "ikke får",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "får ikke": "In a fordi-clause, ikke goes before the verb: fordi de ikke får."
+   }
+  },
+  {
+   "id": "d96-03",
+   "type": "pick",
+   "prompt": "Hvis staten betaler, ___ rimelig.",
+   "en": "If the state pays, it's reasonable.",
+   "options": [
+    "er det",
+    "det er"
+   ],
+   "answer": "er det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det er": "The hvis-clause is slot 1, so the verb comes right after the comma: er det."
+   }
+  },
+  {
+   "id": "d96-04",
+   "type": "pick",
+   "prompt": "Det er rimelig at studentene ___ altfor lang tid.",
+   "en": "It's reasonable that students don't take far too long.",
+   "options": [
+    "ikke bruker",
+    "bruker ikke"
+   ],
+   "answer": "ikke bruker",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "bruker ikke": "In an at-clause, ikke goes before the verb: at studentene ikke bruker."
+   }
+  },
+  {
+   "id": "d96-05",
+   "type": "pick",
+   "prompt": "Vi bør heller gi bedre veiledning ___ å innføre skolepenger.",
+   "en": "We should give better guidance rather than bring in tuition fees.",
+   "options": [
+    "enn",
+    "som",
+    "til"
+   ],
+   "answer": "enn",
+   "rule_ids": [],
+   "wrong_notes": {
+    "som": "heller … enn is the fixed pair for 'rather … than'. som means 'like/as'.",
+    "til": "til doesn't fit here. 'rather … than' is heller … enn."
+   }
+  },
+  {
+   "id": "d96-06",
+   "type": "pick",
+   "prompt": "I USA ___ enorme lån.",
+   "en": "In the US, many students have huge loans.",
+   "options": [
+    "har mange studenter",
+    "mange studenter har"
+   ],
+   "answer": "har mange studenter",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange studenter har": "I USA is in slot 1, so the verb comes before the subject: I USA har mange studenter."
+   }
+  },
+  {
+   "id": "d96-07",
+   "type": "build",
+   "en": "I don't agree with that.",
+   "tiles": [
+    "Det",
+    "er",
+    "jeg",
+    "ikke",
+    "enig i",
+    "jeg er"
+   ],
+   "answer": "Det er jeg ikke enig i.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er ikke enig i det."
+   ],
+   "map": "[X:Det] [V:er] [S:jeg] [N:ikke] [R:enig i]"
+  },
+  {
+   "id": "d96-08",
+   "type": "build",
+   "en": "Many people drop out because they don't get guidance.",
+   "tiles": [
+    "Mange",
+    "slutter",
+    "fordi",
+    "de",
+    "ikke",
+    "får",
+    "veiledning",
+    "får ikke"
+   ],
+   "answer": "Mange slutter fordi de ikke får veiledning.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Mange] [V:slutter] | [C:fordi] [S:de] [N:ikke] [V:får] [O:veiledning]"
+  },
+  {
+   "id": "d96-09",
+   "type": "build",
+   "en": "That's why we should give better guidance instead.",
+   "tiles": [
+    "Derfor",
+    "bør",
+    "vi",
+    "heller",
+    "gi",
+    "bedre veiledning",
+    "vi bør"
+   ],
+   "answer": "Derfor bør vi heller gi bedre veiledning.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d96-10",
+   "type": "build",
+   "en": "I said vocational training deserves more respect.",
+   "tiles": [
+    "Jeg",
+    "sa",
+    "at",
+    "yrkesfag",
+    "fortjener",
+    "mer respekt",
+    "sa jeg"
+   ],
+   "answer": "Jeg sa at yrkesfag fortjener mer respekt.",
+   "rule_ids": []
+  },
+  {
+   "id": "d96-11",
+   "type": "build",
+   "en": "If the state pays, it's reasonable.",
+   "tiles": [
+    "Hvis",
+    "staten",
+    "betaler",
+    "er",
+    "det",
+    "rimelig",
+    "det er"
+   ],
+   "answer": "Hvis staten betaler, er det rimelig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det er rimelig hvis staten betaler."
+   ]
+  },
+  {
+   "id": "d96-12",
+   "type": "type",
+   "en": "Totally agree.",
+   "answer": "Helt enig.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er helt enig.",
+    "Det er jeg helt enig i."
+   ],
+   "cue": "Ikke alle trenger en mastergrad.",
+   "cueEn": "Not everyone needs a master's degree."
+  },
+  {
+   "id": "d96-13",
+   "type": "type",
+   "en": "No, I didn't say that.",
+   "answer": "Nei, det sa jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Nei, det har jeg ikke sagt.",
+    "Det sa jeg ikke."
+   ],
+   "cue": "Så du mener at for mange studerer?",
+   "cueEn": "So you think too many people study?"
+  },
+  {
+   "id": "d96-14",
+   "type": "type",
+   "en": "Society benefits from people having a good education.",
+   "answer": "Samfunnet tjener på at folk har god utdanning.",
+   "rule_ids": [],
+   "alt": [
+    "Samfunnet tjener på at folk har en god utdanning."
+   ]
+  },
+  {
+   "id": "d96-15",
+   "type": "type",
+   "en": "Everyone should have the same opportunities.",
+   "answer": "Alle skal ha de samme mulighetene.",
+   "rule_ids": [],
+   "alt": [
+    "Alle bør ha de samme mulighetene.",
+    "Alle skal ha like muligheter."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Gratis utdanning?",
+  "role": "You are Marte, the learner's study partner. You argue that students should pay something for higher education (taxes, people studying too long, not everyone needs a degree). Take the opposite side, and at least once deliberately misunderstand what the learner said so they have to correct you. Clear, fairly formal Bokmål. Use today's words and frames.",
+  "opening": "Jeg mener at studentene burde betale litt for utdanningen selv. Er du enig?",
+  "goals": [
+   "Disagree and compare with the US",
+   "Correct a misunderstanding: «Det sa jeg ikke. Jeg sa at …»",
+   "Suggest an alternative with «heller … enn å»",
+   "Use fordi with ikke before the verb",
+   "Conclude with «alt i alt» and a reason"
+  ]
+ },
+ "reviewed": false
+}

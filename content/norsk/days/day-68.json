@@ -1,0 +1,747 @@
+{
+ "id": "day-68",
+ "day": 68,
+ "week": 10,
+ "title": "Oppsummere og neste steg",
+ "en": "Summing up and next steps",
+ "scenario": {
+  "setting": "At the end of the meeting your manager asks you to sum up, and you agree who does what and by when.",
+  "lines": [
+   {
+    "who": "Leder",
+    "no": "Vi har fem minutter igjen. Kan du oppsummere?",
+    "en": "We have five minutes left. Can you sum up?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Vi er enige om å teste den nye oppfølgingen i Norden først.",
+    "en": "Yes. We've agreed to test the new follow-up in the Nordics first.",
+    "alt": [
+     "Ja. Vi har blitt enige om å teste den nye oppfølgingen i Norden først.",
+     "Ja. Vi ble enige om å teste den nye oppfølgingen i Norden først."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Og at jeg lager den enkle versjonen, ikke sant?",
+    "en": "And that I make the simple version, right?"
+   },
+   {
+    "who": "Du",
+    "no": "Akkurat. Du har to uker, så vi ser på det igjen den femtende.",
+    "en": "Exactly. You have two weeks, so we'll look at it again on the fifteenth.",
+    "alt": [
+     "Nettopp. Du har to uker, så vi ser på det igjen den femtende.",
+     "Akkurat. Du har to uker, så vi ser på det igjen den 15."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hva med e-postmalene? Det sa vi ingenting om.",
+    "en": "What about the email templates? We didn't say anything about that."
+   },
+   {
+    "who": "Du",
+    "no": "Godt at du sier det. Kan du ta ansvar for dem?",
+    "en": "Good that you mention it. Can you take responsibility for them?",
+    "alt": [
+     "Bra at du sier det. Kan du ta ansvar for dem?",
+     "Godt at du sier det. Kan du ta ansvaret for dem?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Ja, men jeg rekker ikke alle før fredag.",
+    "en": "Yes, but I won't get through all of them before Friday."
+   },
+   {
+    "who": "Du",
+    "no": "Det går fint. Hvis du gjør de fem viktigste, venter vi med resten.",
+    "en": "That's fine. If you do the five most important ones, we'll wait with the rest.",
+    "alt": [
+     "Det går bra. Hvis du gjør de fem viktigste, venter vi med resten.",
+     "Det går fint. Hvis du tar de fem viktigste, venter vi med resten."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Og budsjettet? Har vi bestemt noe der?",
+    "en": "And the budget? Have we decided anything there?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det har vi ikke. Jeg foreslår at vi tar det på neste møte.",
+    "en": "No, we haven't. I suggest we take it at the next meeting.",
+    "alt": [
+     "Nei, det har vi ikke. Jeg foreslår vi tar det på neste møte.",
+     "Nei, det har vi ikke. Jeg foreslår at vi tar det opp på neste møte."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Greit. Hvem sender ut referatet?",
+    "en": "OK. Who's sending out the minutes?"
+   },
+   {
+    "who": "Du",
+    "no": "Det gjør jeg. Dere får det i dag før klokka fire.",
+    "en": "I will. You'll get it today before four o'clock.",
+    "alt": [
+     "Det gjør jeg. Dere får det i dag før klokken fire.",
+     "Det gjør jeg. Dere får det før klokka fire i dag."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Supert. Er det noe mer?",
+    "en": "Great. Is there anything else?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg tror vi er ferdige. Takk for et godt møte, alle sammen!",
+    "en": "No, I think we're done. Thanks for a good meeting, everyone!",
+    "alt": [
+     "Nei, jeg tror vi er ferdig. Takk for et godt møte, alle sammen!",
+     "Nei, jeg tror at vi er ferdige. Takk for et godt møte, alle sammen!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "We've agreed to …: Vi er enige om å …",
+   "pattern": "[S:Vi] [V:er] [R:enige om] [R:å + verb …]",
+   "map": "[S:Vi] [V:er] [R:enige om] [R:å teste det først]",
+   "example": {
+    "no": "Vi er enige om å teste det først.",
+    "en": "We've agreed to test it first."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "If you …, we'll …",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:du] [V:gjør] [O:de fem viktigste] | [V:venter] [S:vi] [R:med resten]",
+   "example": {
+    "no": "Hvis du gjør de fem viktigste, venter vi med resten.",
+    "en": "If you do the five most important ones, we'll wait with the rest."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I suggest that …: Jeg foreslår at …",
+   "pattern": "[S:Jeg] [V:foreslår] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:foreslår] | [C:at] [S:vi] [V:tar] [O:det] [R:på neste møte]",
+   "example": {
+    "no": "Jeg foreslår at vi tar det på neste møte.",
+    "en": "I suggest we take it at the next meeting."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Short answer: Nei, det har vi ikke",
+   "pattern": "[X:det] [V] [S] [N:ikke]",
+   "map": "[X:Det] [V:har] [S:vi] [N:ikke]",
+   "example": {
+    "no": "Nei, det har vi ikke.",
+    "en": "No, we haven't."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I'll do it: Det gjør jeg",
+   "pattern": "[X:Det] [V:gjør] [S:jeg]",
+   "map": "[X:Det] [V:gjør] [S:jeg]",
+   "example": {
+    "no": "Det gjør jeg.",
+    "en": "I'll do it."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Kan du oppsummere?",
+    "en": "Can you sum up?"
+   }
+  },
+  {
+   "inf": "foreslå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg foreslår at vi tar det på neste møte.",
+    "en": "I suggest we take it at the next meeting."
+   }
+  },
+  {
+   "inf": "bestemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Har vi bestemt noe? – Nei, det har vi ikke.",
+    "en": "Have we decided anything? – No, we haven't."
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg rekker ikke alle før fredag.",
+    "en": "I won't get through all of them before Friday."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan du ta ansvar for malene?",
+    "en": "Can you take responsibility for the templates?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvem sender ut referatet? – Det gjør jeg.",
+    "en": "Who's sending out the minutes? – I am."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Hvis du gjør de fem viktigste, venter vi med resten.",
+    "en": "If you do the five most important ones, we'll wait with the rest."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Dere får referatet i dag.",
+    "en": "You'll get the minutes today."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi venter med resten.",
+    "en": "We'll wait with the rest."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "step",
+   "gender": "et",
+   "indef": "steg",
+   "def": "steget",
+   "plural": "steg",
+   "plural_def": "stegene",
+   "good": "Neste steg er en test."
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "template",
+   "gender": "en",
+   "indef": "mal",
+   "def": "malen",
+   "plural": "maler",
+   "plural_def": "malene",
+   "good": null
+  },
+  {
+   "en": "resource",
+   "gender": "en",
+   "indef": "ressurs",
+   "def": "ressursen",
+   "plural": "ressurser",
+   "plural_def": "ressursene",
+   "good": null
+  },
+  {
+   "en": "task",
+   "gender": "en",
+   "indef": "oppgave",
+   "def": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": null
+  },
+  {
+   "en": "schedule, timeline",
+   "gender": "en",
+   "indef": "tidsplan",
+   "def": "tidsplanen",
+   "plural": "tidsplaner",
+   "plural_def": "tidsplanene",
+   "good": null
+  },
+  {
+   "en": "status",
+   "gender": "en",
+   "indef": "status",
+   "def": "statusen",
+   "plural": "statuser",
+   "plural_def": "statusene",
+   "good": null
+  },
+  {
+   "en": "decision",
+   "gender": "en",
+   "indef": "avgjørelse",
+   "def": "avgjørelsen",
+   "plural": "avgjørelser",
+   "plural_def": "avgjørelsene",
+   "good": null
+  },
+  {
+   "en": "checklist",
+   "gender": "ei",
+   "indef": "sjekkliste",
+   "def": "sjekklista",
+   "alt_gender": "en",
+   "def_alt": "sjekklisten",
+   "plural": "sjekklister",
+   "plural_def": "sjekklistene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "review, run-through",
+   "gender": "en",
+   "indef": "gjennomgang",
+   "def": "gjennomgangen",
+   "plural": "gjennomganger",
+   "plural_def": "gjennomgangene",
+   "good": null
+  },
+  {
+   "en": "draft",
+   "gender": "et",
+   "indef": "utkast",
+   "def": "utkastet",
+   "plural": "utkast",
+   "plural_def": "utkastene",
+   "good": null
+  },
+  {
+   "en": "clock, watch",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": null
+  },
+  {
+   "en": "quarter of an hour",
+   "gender": "et",
+   "indef": "kvarter",
+   "def": "kvarteret",
+   "plural": "kvarter",
+   "plural_def": "kvarterene",
+   "good": null
+  },
+  {
+   "en": "owner",
+   "gender": "en",
+   "indef": "eier",
+   "def": "eieren",
+   "plural": "eiere",
+   "plural_def": "eierne",
+   "good": null
+  },
+  {
+   "en": "phase",
+   "gender": "en",
+   "indef": "fase",
+   "def": "fasen",
+   "plural": "faser",
+   "plural_def": "fasene",
+   "good": null
+  },
+  {
+   "en": "pilot (trial run)",
+   "gender": "en",
+   "indef": "pilot",
+   "def": "piloten",
+   "plural": "piloter",
+   "plural_def": "pilotene",
+   "good": null
+  },
+  {
+   "en": "rest, remainder",
+   "gender": "en",
+   "indef": "rest",
+   "def": "resten",
+   "plural": "rester",
+   "plural_def": "restene",
+   "good": null
+  },
+  {
+   "en": "agreement",
+   "gender": "en",
+   "indef": "enighet",
+   "def": "enigheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d68-01",
+   "type": "pick",
+   "prompt": "Vi er ___ om å teste det først.",
+   "en": "We've agreed to test it first.",
+   "options": [
+    "enige",
+    "enig",
+    "enigt"
+   ],
+   "answer": "enige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "enig": "vi is plural, so the adjective takes -e: Vi er enige.",
+    "enigt": "There's no -t form of enig. With vi it's enige."
+   }
+  },
+  {
+   "id": "d68-02",
+   "type": "pick",
+   "prompt": "Hvis du gjør de fem viktigste, ___ med resten.",
+   "en": "If you do the five most important ones, we'll wait with the rest.",
+   "options": [
+    "venter vi",
+    "vi venter"
+   ],
+   "answer": "venter vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi venter": "The whole hvis-clause is slot 1, so the verb comes right after the comma: venter vi."
+   }
+  },
+  {
+   "id": "d68-03",
+   "type": "pick",
+   "prompt": "Har vi bestemt noe? – Nei, ___.",
+   "en": "Have we decided anything? – No, we haven't.",
+   "options": [
+    "det har vi ikke",
+    "det vi har ikke",
+    "det har ikke"
+   ],
+   "answer": "det har vi ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "det vi har ikke": "With det in slot 1, the verb comes next: det har vi ikke.",
+    "det har ikke": "The subject is missing. Say who: det har vi ikke."
+   }
+  },
+  {
+   "id": "d68-04",
+   "type": "pick",
+   "prompt": "Jeg ___ ikke alle før fredag.",
+   "en": "I won't get through all of them before Friday.",
+   "options": [
+    "rekker",
+    "rakk",
+    "rukket"
+   ],
+   "answer": "rekker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "rakk": "rakk is the past ('didn't make it'). Friday is still ahead, so use the present: rekker.",
+    "rukket": "rukket is the participle and needs har: Jeg har ikke rukket det."
+   }
+  },
+  {
+   "id": "d68-05",
+   "type": "pick",
+   "prompt": "Kan du ta ansvar for ___?",
+   "en": "Can you take responsibility for them?",
+   "options": [
+    "dem",
+    "de",
+    "dere"
+   ],
+   "answer": "dem",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "de": "After a preposition (for), use the object form: for dem.",
+    "dere": "dere means 'you (all)', not 'them'."
+   }
+  },
+  {
+   "id": "d68-06",
+   "type": "pick",
+   "prompt": "Jeg foreslår ___ vi tar det på neste møte.",
+   "en": "I suggest we take it at the next meeting.",
+   "options": [
+    "at",
+    "om",
+    "å"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "om": "om means 'whether'. After foreslår, use at + a full clause.",
+    "å": "å goes before a bare verb (foreslår å vente), not before vi + verb."
+   }
+  },
+  {
+   "id": "d68-07",
+   "type": "pick",
+   "prompt": "Takk for et ___ møte!",
+   "en": "Thanks for a good meeting!",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Møte is an et-word, so add -t: et godt møte.",
+    "gode": "gode is for plurals or after det/den: det gode møtet."
+   }
+  },
+  {
+   "id": "d68-08",
+   "type": "build",
+   "en": "We've agreed to test it in the Nordics first.",
+   "tiles": [
+    "Vi",
+    "er",
+    "enige",
+    "om",
+    "å",
+    "teste",
+    "det",
+    "i Norden",
+    "først",
+    "enig"
+   ],
+   "answer": "Vi er enige om å teste det i Norden først.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Vi er enige om å teste det først i Norden."
+   ]
+  },
+  {
+   "id": "d68-09",
+   "type": "build",
+   "en": "I suggest we take it at the next meeting.",
+   "tiles": [
+    "Jeg",
+    "foreslår",
+    "at",
+    "vi",
+    "tar",
+    "det",
+    "på",
+    "neste møte",
+    "om"
+   ],
+   "answer": "Jeg foreslår at vi tar det på neste møte.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg foreslår vi tar det på neste møte."
+   ],
+   "map": "[S:Jeg] [V:foreslår] | [C:at] [S:vi] [V:tar] [O:det] [R:på neste møte]"
+  },
+  {
+   "id": "d68-10",
+   "type": "build",
+   "en": "No, we haven't.",
+   "tiles": [
+    "Nei",
+    "det",
+    "har",
+    "vi",
+    "ikke",
+    "vi har"
+   ],
+   "answer": "Nei, det har vi ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[R:Nei,] [X:det] [V:har] [S:vi] [N:ikke]"
+  },
+  {
+   "id": "d68-11",
+   "type": "build",
+   "en": "I'll do it. You'll get it today.",
+   "tiles": [
+    "Det",
+    "gjør",
+    "jeg",
+    "Dere",
+    "får",
+    "det",
+    "i dag",
+    "jeg gjør"
+   ],
+   "answer": "Det gjør jeg. Dere får det i dag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg gjør det. Dere får det i dag.",
+    "Det gjør jeg. I dag får dere det."
+   ]
+  },
+  {
+   "id": "d68-12",
+   "type": "type",
+   "en": "Exactly. You have two weeks.",
+   "answer": "Akkurat. Du har to uker.",
+   "rule_ids": [],
+   "alt": [
+    "Nettopp. Du har to uker.",
+    "Akkurat! Du har to uker."
+   ]
+  },
+  {
+   "id": "d68-13",
+   "type": "type",
+   "en": "Good that you mention it.",
+   "answer": "Godt at du sier det.",
+   "rule_ids": [],
+   "alt": [
+    "Bra at du sier det.",
+    "Fint at du sier det."
+   ],
+   "cue": "Hva med e-postmalene?",
+   "cueEn": "What about the email templates?"
+  },
+  {
+   "id": "d68-14",
+   "type": "type",
+   "en": "Can you take responsibility for them?",
+   "answer": "Kan du ta ansvar for dem?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Kan du ta ansvaret for dem?"
+   ]
+  },
+  {
+   "id": "d68-15",
+   "type": "type",
+   "en": "No, I think we're done.",
+   "answer": "Nei, jeg tror vi er ferdige.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Nei, jeg tror vi er ferdig.",
+    "Nei, jeg tror at vi er ferdige."
+   ],
+   "cue": "Er det noe mer?",
+   "cueEn": "Is there anything else?"
+  },
+  {
+   "id": "d68-16",
+   "type": "type",
+   "en": "Can you sum up?",
+   "answer": "Kan du oppsummere?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du oppsummere litt?",
+    "Vil du oppsummere?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Neste steg",
+  "role": "You are the learner's team leader at the end of a meeting, asking the learner to sum up. Ask follow-up questions: who does what, by when, and what still isn't decided. Use today's words and frames.",
+  "opening": "Vi har fem minutter igjen. Kan du oppsummere?",
+  "goals": [
+   "Sum up what you agreed (Vi er enige om å …)",
+   "Give each task an owner and a date",
+   "Say what wasn't decided (Nei, det har vi ikke) and suggest when to take it (Jeg foreslår at …)",
+   "Close the meeting politely"
+  ]
+ },
+ "reviewed": false
+}

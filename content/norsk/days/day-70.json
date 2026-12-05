@@ -1,0 +1,787 @@
+{
+ "id": "day-70",
+ "day": 70,
+ "week": 10,
+ "title": "Repetisjon",
+ "en": "Review: a whole meeting",
+ "scenario": {
+  "setting": "You chair the team's quarterly planning meeting: you open it, disagree with Ola, check what Kari means, settle a compromise and sum up.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Er alle her? Sjefen kommer litt senere.",
+    "en": "Is everyone here? The boss is coming a bit later."
+   },
+   {
+    "who": "Du",
+    "no": "Da begynner vi uten henne. Velkommen! I dag skal vi planlegge neste kvartal.",
+    "en": "Then we'll start without her. Welcome! Today we're planning next quarter.",
+    "alt": [
+     "Da starter vi uten henne. Velkommen! I dag skal vi planlegge neste kvartal.",
+     "Da begynner vi uten henne. Velkommen! Vi skal planlegge neste kvartal i dag."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Jeg synes vi bør automatisere alle rapportene først.",
+    "en": "I think we should automate all the reports first."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg ser det litt annerledes. Jeg lurer på om kundene er viktigere enn rapportene.",
+    "en": "I see it a bit differently. I wonder if the customers are more important than the reports.",
+    "alt": [
+     "Jeg ser litt annerledes på det. Jeg lurer på om kundene er viktigere enn rapportene.",
+     "Jeg ser det litt annerledes. Jeg lurer på om kundene er viktigere."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hva mener du med det? Rapportene tar jo masse tid.",
+    "en": "What do you mean by that? The reports take loads of time, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Det er sant, men kundene merker ikke om rapportene er automatiske.",
+    "en": "That's true, but the customers don't notice whether the reports are automated.",
+    "alt": [
+     "Det stemmer, men kundene merker ikke om rapportene er automatiske.",
+     "Det er sant, men kundene merker ikke om rapportene er automatisert."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hvis jeg forstår deg riktig, vil du begynne med e-postene til kundene?",
+    "en": "If I understand you correctly, you want to start with the customer emails?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, akkurat. Kanskje vi kunne ta rapportene i mars i stedet?",
+    "en": "Yes, exactly. Maybe we could do the reports in March instead?",
+    "alt": [
+     "Ja, nettopp. Kanskje vi kunne ta rapportene i mars i stedet?",
+     "Ja, akkurat. Kanskje vi kan ta rapportene i mars i stedet?"
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Mars? Da rekker jeg ikke begge deler før sommeren.",
+    "en": "March? Then I won't manage both before the summer."
+   },
+   {
+    "who": "Du",
+    "no": "Det skjønner jeg. Hva om Kari hjelper deg med rapportene?",
+    "en": "I understand that. What if Kari helps you with the reports?",
+    "alt": [
+     "Det forstår jeg. Hva om Kari hjelper deg med rapportene?",
+     "Jeg skjønner det. Hva om Kari hjelper deg med rapportene?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Det kan jeg godt, hvis jeg ikke må ta alle kundemøtene også.",
+    "en": "I can do that, as long as I don't have to take all the customer meetings too."
+   },
+   {
+    "who": "Du",
+    "no": "Nei, dem tar jeg. Er alle enige da?",
+    "en": "No, I'll take those. Does everyone agree, then?",
+    "alt": [
+     "Nei, kundemøtene tar jeg. Er alle enige da?",
+     "Nei, jeg tar dem. Er alle enige da?"
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Ja, det høres greit ut.",
+    "en": "Yes, that sounds fine."
+   },
+   {
+    "who": "Du",
+    "no": "Bra. Da oppsummerer jeg: e-postene først, rapportene i mars, og jeg tar kundemøtene.",
+    "en": "Good. Then I'll sum up: the emails first, the reports in March, and I'll take the customer meetings.",
+    "alt": [
+     "Fint. Da oppsummerer jeg: e-postene først, rapportene i mars, og jeg tar kundemøtene.",
+     "Bra. Da oppsummerer jeg: e-postene først, rapportene i mars og jeg tar kundemøtene."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Perfekt. Og hvem forteller det til sjefen?",
+    "en": "Perfect. And who's going to tell the boss?"
+   },
+   {
+    "who": "Du",
+    "no": "Det gjør jeg. Jeg sender henne referatet i dag.",
+    "en": "I will. I'll send her the minutes today.",
+    "alt": [
+     "Det gjør jeg. Jeg sender referatet til henne i dag.",
+     "Det gjør jeg. I dag sender jeg henne referatet."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Then we'll …: Da + verb + subject",
+   "pattern": "[X:Da] [V] [S] [rest]",
+   "map": "[X:Da] [V:begynner] [S:vi] [R:uten henne]",
+   "example": {
+    "no": "Da begynner vi uten henne.",
+    "en": "Then we'll start without her."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I wonder if …: Jeg lurer på om …",
+   "pattern": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:kundene] [V:er] [R:viktigere]",
+   "example": {
+    "no": "Jeg lurer på om kundene er viktigere.",
+    "en": "I wonder if the customers are more important."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Maybe we could …: Kanskje vi kunne …",
+   "pattern": "[R:Kanskje] [S:vi] [M:kunne] [V] [rest]?",
+   "map": "[R:Kanskje] [S:vi] [M:kunne] [V:ta] [O:rapportene] [R:i mars]",
+   "example": {
+    "no": "Kanskje vi kunne ta rapportene i mars?",
+    "en": "Maybe we could do the reports in March?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "If I understand you correctly, …",
+   "pattern": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [M:vil] [S:du] [V:begynne] [R:med e-postene]",
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, vil du begynne med e-postene?",
+    "en": "If I understand you correctly, you want to start with the emails?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "… as long as I don't have to: hvis + ikke before the verb",
+   "pattern": "[X:Det] [M:kan] [S:jeg] [rest] | [C:hvis] [S] [N:ikke] [M:må] [V] [rest]",
+   "map": "[X:Det] [M:kan] [S:jeg] [R:godt] | [C:hvis] [S:jeg] [N:ikke] [M:må] [V:ta] [O:alle kundemøtene]",
+   "example": {
+    "no": "Det kan jeg godt, hvis jeg ikke må ta alle kundemøtene.",
+    "en": "I can do that, as long as I don't have to take all the customer meetings."
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Da begynner vi uten henne.",
+    "en": "Then we'll start without her."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg synes vi bør automatisere rapportene.",
+    "en": "I think we should automate the reports."
+   }
+  },
+  {
+   "inf": "lure",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg lurer på om kundene er viktigere.",
+    "en": "I wonder if the customers are more important."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva mener du med det?",
+    "en": "What do you mean by that?"
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, …",
+    "en": "If I understand you correctly, …"
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Da rekker jeg ikke begge deler.",
+    "en": "Then I won't manage both."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det skjønner jeg.",
+    "en": "I understand that."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva om Kari hjelper deg?",
+    "en": "What if Kari helps you?"
+   }
+  },
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Da oppsummerer jeg.",
+    "en": "Then I'll sum up."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kanskje vi kunne automatisere rapportene i mars?",
+    "en": "Maybe we could automate the reports in March?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet starter klokka ni."
+  },
+  {
+   "en": "agenda",
+   "gender": "en",
+   "indef": "agenda",
+   "def": "agendaen",
+   "plural": "agendaer",
+   "plural_def": "agendaene",
+   "good": "Agendaen er kort i dag."
+  },
+  {
+   "en": "minutes (of a meeting)",
+   "gender": "et",
+   "indef": "referat",
+   "def": "referatet",
+   "plural": "referater",
+   "plural_def": "referatene",
+   "good": "Referatet kommer i dag."
+  },
+  {
+   "en": "suggestion, proposal",
+   "gender": "et",
+   "indef": "forslag",
+   "def": "forslaget",
+   "plural": "forslag",
+   "plural_def": "forslagene",
+   "good": "Forslaget er godt."
+  },
+  {
+   "en": "point (in an argument)",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": "Verktøyet er dyrt."
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": "Kompromisset er greit."
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Godt spørsmål!"
+  },
+  {
+   "en": "misunderstanding",
+   "gender": "en",
+   "indef": "misforståelse",
+   "def": "misforståelsen",
+   "plural": "misforståelser",
+   "plural_def": "misforståelsene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": "Fristen er fredag."
+  },
+  {
+   "en": "step",
+   "gender": "et",
+   "indef": "steg",
+   "def": "steget",
+   "plural": "steg",
+   "plural_def": "stegene",
+   "good": "Neste steg er en test."
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "task",
+   "gender": "en",
+   "indef": "oppgave",
+   "def": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": null
+  },
+  {
+   "en": "delay",
+   "gender": "en",
+   "indef": "forsinkelse",
+   "def": "forsinkelsen",
+   "plural": "forsinkelser",
+   "plural_def": "forsinkelsene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": null
+  },
+  {
+   "en": "conflict",
+   "gender": "en",
+   "indef": "konflikt",
+   "def": "konflikten",
+   "plural": "konflikter",
+   "plural_def": "konfliktene",
+   "good": null
+  },
+  {
+   "en": "customer meeting",
+   "gender": "et",
+   "indef": "kundemøte",
+   "def": "kundemøtet",
+   "plural": "kundemøter",
+   "plural_def": "kundemøtene",
+   "good": null
+  },
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Ideen er god."
+  },
+  {
+   "en": "discussion",
+   "gender": "en",
+   "indef": "diskusjon",
+   "def": "diskusjonen",
+   "plural": "diskusjoner",
+   "plural_def": "diskusjonene",
+   "good": "Diskusjonen var nyttig."
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": "Rapporten er ferdig."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d70-01",
+   "type": "pick",
+   "prompt": "Da ___ uten henne.",
+   "en": "Then we'll start without her.",
+   "options": [
+    "begynner vi",
+    "vi begynner"
+   ],
+   "answer": "begynner vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi begynner": "Da is in slot 1, so the verb comes next: Da begynner vi."
+   }
+  },
+  {
+   "id": "d70-02",
+   "type": "pick",
+   "prompt": "Det er sant, men kundene ___ om rapportene er automatiske.",
+   "en": "That's true, but the customers don't notice whether the reports are automated.",
+   "options": [
+    "merker ikke",
+    "ikke merker"
+   ],
+   "answer": "merker ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke merker": "After men you're still in a main clause, so ikke comes after the verb: kundene merker ikke."
+   }
+  },
+  {
+   "id": "d70-03",
+   "type": "pick",
+   "prompt": "Det kan jeg godt, hvis jeg ___ ta alle kundemøtene.",
+   "en": "I can do that, as long as I don't have to take all the customer meetings.",
+   "options": [
+    "ikke må",
+    "må ikke"
+   ],
+   "answer": "ikke må",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "må ikke": "In a hvis-clause, ikke goes before the verb: hvis jeg ikke må."
+   }
+  },
+  {
+   "id": "d70-04",
+   "type": "pick",
+   "prompt": "Which is the polite way to disagree?",
+   "en": "Disagree politely",
+   "options": [
+    "Jeg ser det litt annerledes.",
+    "Nei, det er feil.",
+    "Du skjønner ikke dette."
+   ],
+   "answer": "Jeg ser det litt annerledes.",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Nei, det er feil.": "'No, that's wrong.' Too blunt for a planning meeting.",
+    "Du skjønner ikke dette.": "'You don't get this.' That's an attack on the person, not a view on the idea."
+   }
+  },
+  {
+   "id": "d70-05",
+   "type": "pick",
+   "prompt": "Jeg lurer på ___ kundene er viktigere.",
+   "en": "I wonder if the customers are more important.",
+   "options": [
+    "om",
+    "at",
+    "hvis"
+   ],
+   "answer": "om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "at states something as a fact. After lurer på (wonder), use om = whether.",
+    "hvis": "hvis is 'if' as a condition (Hvis det regner, …). For 'whether', use om."
+   }
+  },
+  {
+   "id": "d70-06",
+   "type": "pick",
+   "prompt": "Hva mener du ___ det?",
+   "en": "What do you mean by that?",
+   "options": [
+    "med",
+    "om"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "om": "Hva mener du om det? = 'What do you think about it?' To ask what someone means, use med."
+   }
+  },
+  {
+   "id": "d70-07",
+   "type": "pick",
+   "prompt": "Nei, ___ tar jeg.",
+   "en": "No, I'll take those.",
+   "options": [
+    "dem",
+    "de"
+   ],
+   "answer": "dem",
+   "rule_ids": [
+    "pron-subj-obj",
+    "v2"
+   ],
+   "wrong_notes": {
+    "de": "They're the object (what I take), so use dem, even in slot 1. jeg is the subject."
+   }
+  },
+  {
+   "id": "d70-08",
+   "type": "pick",
+   "prompt": "Er alle ___?",
+   "en": "Does everyone agree?",
+   "options": [
+    "enige",
+    "enig"
+   ],
+   "answer": "enige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "enig": "alle is plural, so enige."
+   }
+  },
+  {
+   "id": "d70-09",
+   "type": "build",
+   "en": "Then we'll start without her.",
+   "tiles": [
+    "Da",
+    "begynner",
+    "vi",
+    "uten",
+    "henne",
+    "hun",
+    "vi begynner"
+   ],
+   "answer": "Da begynner vi uten henne.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:Da] [V:begynner] [S:vi] [R:uten henne]"
+  },
+  {
+   "id": "d70-10",
+   "type": "build",
+   "en": "I wonder if the customers are more important.",
+   "tiles": [
+    "Jeg",
+    "lurer",
+    "på",
+    "om",
+    "kundene",
+    "er",
+    "viktigere",
+    "at"
+   ],
+   "answer": "Jeg lurer på om kundene er viktigere.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:kundene] [V:er] [R:viktigere]"
+  },
+  {
+   "id": "d70-11",
+   "type": "build",
+   "en": "Maybe we could do the reports in March instead?",
+   "tiles": [
+    "Kanskje",
+    "vi",
+    "kunne",
+    "ta",
+    "rapportene",
+    "i mars",
+    "i stedet",
+    "må"
+   ],
+   "answer": "Kanskje vi kunne ta rapportene i mars i stedet?",
+   "rule_ids": [],
+   "map": "[R:Kanskje] [S:vi] [M:kunne] [V:ta] [O:rapportene] [R:i mars i stedet]"
+  },
+  {
+   "id": "d70-12",
+   "type": "build",
+   "en": "If I understand you correctly, you want to start with the emails?",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "forstår",
+    "deg",
+    "riktig",
+    "vil",
+    "du",
+    "begynne",
+    "med e-postene",
+    "du vil"
+   ],
+   "answer": "Hvis jeg forstår deg riktig, vil du begynne med e-postene?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [M:vil] [S:du] [V:begynne] [R:med e-postene]"
+  },
+  {
+   "id": "d70-13",
+   "type": "build",
+   "en": "Then I'll sum up.",
+   "tiles": [
+    "Da",
+    "oppsummerer",
+    "jeg",
+    "oppsummert",
+    "jeg oppsummerer"
+   ],
+   "answer": "Da oppsummerer jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:oppsummerer] [S:jeg]"
+  },
+  {
+   "id": "d70-14",
+   "type": "type",
+   "en": "I see it a bit differently.",
+   "answer": "Jeg ser det litt annerledes.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ser litt annerledes på det."
+   ],
+   "cue": "Jeg synes vi bør automatisere alle rapportene først.",
+   "cueEn": "I think we should automate all the reports first."
+  },
+  {
+   "id": "d70-15",
+   "type": "type",
+   "en": "I understand that. What if Kari helps you?",
+   "answer": "Det skjønner jeg. Hva om Kari hjelper deg?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det forstår jeg. Hva om Kari hjelper deg?",
+    "Jeg skjønner det. Hva om Kari hjelper deg?"
+   ],
+   "cue": "Da rekker jeg ikke begge deler før sommeren.",
+   "cueEn": "Then I won't manage both before the summer."
+  },
+  {
+   "id": "d70-16",
+   "type": "type",
+   "en": "Does everyone agree?",
+   "answer": "Er alle enige?",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Er alle enige da?",
+    "Er vi enige?"
+   ]
+  },
+  {
+   "id": "d70-17",
+   "type": "type",
+   "en": "I will. I'll send her the minutes today.",
+   "answer": "Det gjør jeg. Jeg sender henne referatet i dag.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Det gjør jeg. Jeg sender referatet til henne i dag.",
+    "Det gjør jeg. I dag sender jeg henne referatet."
+   ],
+   "cue": "Hvem forteller det til sjefen?",
+   "cueEn": "Who's going to tell the boss?"
+  },
+  {
+   "id": "d70-18",
+   "type": "type",
+   "en": "Welcome! Today we're going to plan next quarter.",
+   "answer": "Velkommen! I dag skal vi planlegge neste kvartal.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Velkommen! Vi skal planlegge neste kvartal i dag."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Kvartalsmøtet",
+  "role": "You are Ola, a developer on the learner's team, in the quarterly planning meeting the learner is chairing. You want to automate all the reports first and push back when the learner disagrees; ask 'Hva mener du med det?' at least once, and accept a fair compromise. Use the week's words and frames.",
+  "opening": "Jeg synes vi bør automatisere alle rapportene først.",
+  "goals": [
+   "Open the meeting and say what it's about",
+   "Disagree politely and give a reason",
+   "Check you've understood someone (Hvis jeg forstår deg riktig, …)",
+   "Propose a compromise with Kanskje vi kunne …",
+   "Sum up who does what"
+  ]
+ },
+ "reviewed": false
+}

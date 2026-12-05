@@ -1,0 +1,818 @@
+{
+ "id": "day-110",
+ "day": 110,
+ "week": 16,
+ "title": "De svakeste reglene dine",
+ "en": "Your weakest rules",
+ "scenario": {
+  "setting": "Your teacher goes through the eight grammar rules you still trip on, and you have to fix each sentence and explain why.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "I dag tar vi reglene du fortsatt gjør feil på. Hva er galt her: «Hun ringte jeg i går»?",
+    "en": "Today we're doing the rules you still get wrong. What's wrong here: 'Hun ringte jeg i går'?"
+   },
+   {
+    "who": "Du",
+    "no": "Det skal være «meg», fordi jeg ikke gjør noe. Jeg er objektet.",
+    "en": "It should be 'meg', because I'm not doing anything. I'm the object.",
+    "alt": [
+     "Det skal være meg, fordi jeg ikke gjør noe. Jeg er objektet.",
+     "Det skal være «meg» fordi jeg ikke gjør noe. Jeg er objektet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Neste: «I morgen jeg skal klatre.»",
+    "en": "Right. Next: 'I morgen jeg skal klatre.'"
+   },
+   {
+    "who": "Du",
+    "no": "Verbet må stå på plass to, så det blir «I morgen skal jeg klatre».",
+    "en": "The verb has to be in slot two, so it's 'I morgen skal jeg klatre'.",
+    "alt": [
+     "Verbet må komme på plass to, så det blir «I morgen skal jeg klatre».",
+     "Verbet må stå på plass to, så det blir I morgen skal jeg klatre."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Og hvor står «ikke» her: «Jeg vet at han kommer ikke»?",
+    "en": "Good. And where does 'ikke' go here: 'Jeg vet at han kommer ikke'?"
+   },
+   {
+    "who": "Du",
+    "no": "I en at-setning står «ikke» foran verbet: «at han ikke kommer».",
+    "en": "In an at-clause, 'ikke' goes before the verb: 'at han ikke kommer'.",
+    "alt": [
+     "I en at-setning kommer «ikke» foran verbet: «at han ikke kommer».",
+     "I en at-setning står ikke foran verbet: at han ikke kommer."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Perfekt. Nå adjektiver: «et stor hus» eller «et stort hus»?",
+    "en": "Perfect. Now adjectives: 'et stor hus' or 'et stort hus'?"
+   },
+   {
+    "who": "Du",
+    "no": "«Et stort hus», fordi hus er et et-ord. Men «det store huset» med e.",
+    "en": "'Et stort hus', because hus is an et-word. But 'det store huset' with an e.",
+    "alt": [
+     "«Et stort hus», fordi hus er et et-ord. Men det heter «det store huset».",
+     "Et stort hus, fordi hus er et et-ord. Men det store huset med e."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Og hva er galt med «den nye bil»?",
+    "en": "And what's wrong with 'den nye bil'?"
+   },
+   {
+    "who": "Du",
+    "no": "Ordet «bil» må også ha endelse: «den nye bilen». Det glemmer jeg ofte.",
+    "en": "The word 'bil' needs its ending too: 'den nye bilen'. I often forget that.",
+    "alt": [
+     "Substantivet må også ha endelse: «den nye bilen». Det glemmer jeg ofte.",
+     "Ordet bil må også ha endelse: den nye bilen. Det glemmer jeg ofte."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Ja, det er dobbel bestemthet. Nå kommer en vanskelig en: «Kaffen smaker god» eller «godt»?",
+    "en": "Yes, that's double definiteness. Now a hard one: 'Kaffen smaker god' or 'godt'?"
+   },
+   {
+    "who": "Du",
+    "no": "«Godt», fordi vi alltid sier «smaker godt». Men «kaffen er god» er også riktig.",
+    "en": "'Godt', because we always say 'smaker godt'. But 'kaffen er god' is also right.",
+    "alt": [
+     "Godt, fordi vi alltid sier smaker godt. Men kaffen er god er også riktig.",
+     "«Godt», fordi vi alltid sier «smaker godt». Men «kaffen er god» er riktig også."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Veldig bra. Hva med denne: «I helga sover jeg til mormor»?",
+    "en": "Very good. What about this one: 'I helga sover jeg til mormor'?"
+   },
+   {
+    "who": "Du",
+    "no": "Det skal være «hos mormor», fordi jeg er der. «Til» bruker jeg når jeg drar dit.",
+    "en": "It should be 'hos mormor', because I'm there. I use 'til' when I'm going there.",
+    "alt": [
+     "Det skal være hos mormor, fordi jeg er der. Til bruker jeg når jeg drar dit.",
+     "Det skal være «hos mormor», fordi jeg er der. Jeg bruker «til» når jeg drar dit."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Supert. Den siste: «Mormor har fem barnebarner.»",
+    "en": "Great. The last one: 'Mormor har fem barnebarner.'"
+   },
+   {
+    "who": "Du",
+    "no": "Det skal være «fem barnebarn», fordi «barn» er et kort et-ord.",
+    "en": "It should be 'fem barnebarn', because 'barn' is a short et-word.",
+    "alt": [
+     "Det skal være fem barnebarn, fordi barn er et kort et-ord.",
+     "Det heter «fem barnebarn», fordi «barn» er et kort et-ord."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Imponerende! Hvilken regel synes du er vanskeligst nå?",
+    "en": "Impressive! Which rule do you find hardest now?"
+   },
+   {
+    "who": "Du",
+    "no": "Dobbel bestemthet, tror jeg. Men nå som jeg forklarer reglene selv, husker jeg dem bedre.",
+    "en": "Double definiteness, I think. But now that I'm explaining the rules myself, I remember them better.",
+    "alt": [
+     "Dobbel bestemthet, tror jeg. Men når jeg forklarer reglene selv, husker jeg dem bedre.",
+     "Dobbel bestemthet, tror jeg. Men nå som jeg forklarer reglene selv, husker jeg dem mye bedre."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Object form: meg, deg, ham, henne …",
+   "pattern": "[S] [V] [O:meg] [rest]",
+   "map": "[S:Hun] [V:ringte] [O:meg] [R:i går]",
+   "example": {
+    "no": "Hun ringte meg i går.",
+    "en": "She called me yesterday."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Something first → verb second",
+   "pattern": "[X] [M] [S] [V]",
+   "map": "[X:I morgen] [M:skal] [S:jeg] [V:klatre]",
+   "example": {
+    "no": "I morgen skal jeg klatre.",
+    "en": "Tomorrow I'm going climbing."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "ikke before the verb in an at-clause",
+   "pattern": "[S] [V] | [C:at] [S] [N:ikke] [V]",
+   "map": "[S:Jeg] [V:vet] | [C:at] [S:han] [N:ikke] [V:kommer]",
+   "example": {
+    "no": "Jeg vet at han ikke kommer.",
+    "en": "I know he isn't coming."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "den nye bilen: den + adjective-e + noun-en",
+   "pattern": "[S:den + adj-e + noun-en] [V] [rest]",
+   "map": "[S:Den nye bilen] [V:er] [R:rød]",
+   "example": {
+    "no": "Den nye bilen er rød.",
+    "en": "The new car is red."
+   },
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "hos (being there) vs til (going there)",
+   "pattern": "[X] [V] [S] [R:hos + person]",
+   "map": "[X:I helga] [V:sover] [S:jeg] [R:hos mormor]",
+   "example": {
+    "no": "I helga sover jeg hos mormor.",
+    "en": "This weekend I'm sleeping at Grandma's."
+   },
+   "rule_ids": [
+    "prep-place",
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ringe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun ringte meg i går.",
+    "en": "She called me yesterday."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "I morgen skal jeg klatre.",
+    "en": "Tomorrow I'm going climbing."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg vet at han ikke kommer.",
+    "en": "I know he isn't coming."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Han kommer ikke i dag.",
+    "en": "He isn't coming today."
+   }
+  },
+  {
+   "inf": "smake",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kaffen smaker godt.",
+    "en": "The coffee tastes good."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "I helga sover jeg hos mormor.",
+    "en": "This weekend I'm sleeping at Grandma's."
+   }
+  },
+  {
+   "inf": "dra",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg drar til mormor i morgen.",
+    "en": "I'm going to Grandma's tomorrow."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du forklare regelen for meg?",
+    "en": "Can you explain the rule to me?"
+   }
+  },
+  {
+   "inf": "huske",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Nå husker jeg dem bedre.",
+    "en": "Now I remember them better."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg glemmer ofte endelsen.",
+    "en": "I often forget the ending."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": "Regelen er enkel."
+  },
+  {
+   "en": "verb",
+   "gender": "et",
+   "indef": "verb",
+   "def": "verbet",
+   "plural": "verb",
+   "plural_def": "verbene",
+   "good": null
+  },
+  {
+   "en": "object",
+   "gender": "et",
+   "indef": "objekt",
+   "def": "objektet",
+   "plural": "objekter",
+   "plural_def": "objektene",
+   "good": null
+  },
+  {
+   "en": "subject",
+   "gender": "et",
+   "indef": "subjekt",
+   "def": "subjektet",
+   "plural": "subjekter",
+   "plural_def": "subjektene",
+   "good": null
+  },
+  {
+   "en": "ending",
+   "gender": "en",
+   "indef": "endelse",
+   "def": "endelsen",
+   "plural": "endelser",
+   "plural_def": "endelsene",
+   "good": null
+  },
+  {
+   "en": "place, slot, seat",
+   "gender": "en",
+   "indef": "plass",
+   "def": "plassen",
+   "plural": "plasser",
+   "plural_def": "plassene",
+   "good": null
+  },
+  {
+   "en": "house",
+   "gender": "et",
+   "indef": "hus",
+   "def": "huset",
+   "plural": "hus",
+   "plural_def": "husene",
+   "good": "Huset er stort."
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": "Bilen er ny."
+  },
+  {
+   "en": "grandchild",
+   "gender": "et",
+   "indef": "barnebarn",
+   "def": "barnebarnet",
+   "plural": "barnebarn",
+   "plural_def": "barnebarna",
+   "good": null
+  },
+  {
+   "en": "coffee",
+   "gender": "en",
+   "indef": "kaffe",
+   "def": "kaffen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kaffen er god."
+  },
+  {
+   "en": "cup",
+   "gender": "en",
+   "indef": "kopp",
+   "def": "koppen",
+   "plural": "kopper",
+   "plural_def": "koppene",
+   "good": null
+  },
+  {
+   "en": "exception",
+   "gender": "et",
+   "indef": "unntak",
+   "def": "unntaket",
+   "plural": "unntak",
+   "plural_def": "unntakene",
+   "good": null
+  },
+  {
+   "en": "gender",
+   "gender": "et",
+   "indef": "kjønn",
+   "def": "kjønnet",
+   "plural": "kjønn",
+   "plural_def": "kjønnene",
+   "good": null
+  },
+  {
+   "en": "pattern",
+   "gender": "et",
+   "indef": "mønster",
+   "def": "mønsteret",
+   "plural": "mønstre",
+   "plural_def": "mønstrene",
+   "good": null
+  },
+  {
+   "en": "habit",
+   "gender": "en",
+   "indef": "vane",
+   "def": "vanen",
+   "plural": "vaner",
+   "plural_def": "vanene",
+   "good": null
+  },
+  {
+   "en": "rule of thumb, mnemonic",
+   "gender": "en",
+   "indef": "huskeregel",
+   "def": "huskeregelen",
+   "plural": "huskeregler",
+   "plural_def": "huskereglene",
+   "good": null
+  },
+  {
+   "en": "board (blackboard)",
+   "gender": "ei",
+   "indef": "tavle",
+   "def": "tavla",
+   "alt_gender": "en",
+   "def_alt": "tavlen",
+   "plural": "tavler",
+   "plural_def": "tavlene",
+   "good": null
+  },
+  {
+   "en": "exercise",
+   "gender": "en",
+   "indef": "øvelse",
+   "def": "øvelsen",
+   "plural": "øvelser",
+   "plural_def": "øvelsene",
+   "good": null
+  },
+  {
+   "en": "review, revision",
+   "gender": "en",
+   "indef": "repetisjon",
+   "def": "repetisjonen",
+   "plural": "repetisjoner",
+   "plural_def": "repetisjonene",
+   "good": null
+  },
+  {
+   "en": "answer key",
+   "gender": "en",
+   "indef": "fasit",
+   "def": "fasiten",
+   "plural": "fasiter",
+   "plural_def": "fasitene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d110-01",
+   "type": "pick",
+   "prompt": "Hun ringte ___ i går.",
+   "en": "She called me yesterday.",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "You're receiving the call, not doing it, so the object form: meg."
+   }
+  },
+  {
+   "id": "d110-02",
+   "type": "pick",
+   "prompt": "I morgen ___ klatre.",
+   "en": "Tomorrow I'm going climbing.",
+   "options": [
+    "skal jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "I morgen is in slot 1, so the verb comes next: I morgen skal jeg."
+   }
+  },
+  {
+   "id": "d110-03",
+   "type": "pick",
+   "prompt": "Jeg vet at han ___.",
+   "en": "I know he isn't coming.",
+   "options": [
+    "ikke kommer",
+    "kommer ikke"
+   ],
+   "answer": "ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommer ikke": "In an at-clause, ikke goes before the verb: at han ikke kommer."
+   }
+  },
+  {
+   "id": "d110-04",
+   "type": "pick",
+   "prompt": "et ___ hus",
+   "en": "a big house",
+   "options": [
+    "stort",
+    "stor",
+    "store"
+   ],
+   "answer": "stort",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "stor": "Hus is an et-word, so the adjective takes -t: et stort hus.",
+    "store": "One house, no det in front: no -e. It's et stort hus (but det store huset)."
+   }
+  },
+  {
+   "id": "d110-05",
+   "type": "pick",
+   "prompt": "den nye ___",
+   "en": "the new car",
+   "options": [
+    "bilen",
+    "bil"
+   ],
+   "answer": "bilen",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "bil": "Double definiteness: den in front AND the ending on the noun: den nye bilen."
+   }
+  },
+  {
+   "id": "d110-06",
+   "type": "pick",
+   "prompt": "Kaffen smaker ___.",
+   "en": "The coffee tastes good.",
+   "options": [
+    "godt",
+    "god"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "With smake and lukte, always -t: smaker godt. (But Kaffen er god.)"
+   }
+  },
+  {
+   "id": "d110-07",
+   "type": "pick",
+   "prompt": "I helga sover jeg ___ mormor.",
+   "en": "This weekend I'm sleeping at Grandma's.",
+   "options": [
+    "hos",
+    "til",
+    "på"
+   ],
+   "answer": "hos",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "til is for going to a person. You're staying there, so hos.",
+    "på": "With a person, use hos (being there) or til (going there), never på."
+   }
+  },
+  {
+   "id": "d110-08",
+   "type": "pick",
+   "prompt": "Mormor har fem ___.",
+   "en": "Grandma has five grandchildren.",
+   "options": [
+    "barnebarn",
+    "barnebarner",
+    "barnebarna"
+   ],
+   "answer": "barnebarn",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "barnebarner": "Barn is a one-syllable et-word, and its compounds follow it: fem barnebarn.",
+    "barnebarna": "That's 'the grandchildren'. After a number, use the plain plural: fem barnebarn."
+   }
+  },
+  {
+   "id": "d110-09",
+   "type": "build",
+   "en": "She called me yesterday.",
+   "tiles": [
+    "Hun",
+    "ringte",
+    "meg",
+    "i går",
+    "jeg"
+   ],
+   "answer": "Hun ringte meg i går.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "I går ringte hun meg."
+   ],
+   "map": "[S:Hun] [V:ringte] [O:meg] [R:i går]"
+  },
+  {
+   "id": "d110-10",
+   "type": "build",
+   "en": "Tomorrow I'm going climbing.",
+   "tiles": [
+    "I morgen",
+    "skal",
+    "jeg",
+    "klatre",
+    "jeg skal"
+   ],
+   "answer": "I morgen skal jeg klatre.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg skal klatre i morgen."
+   ],
+   "map": "[X:I morgen] [M:skal] [S:jeg] [V:klatre]"
+  },
+  {
+   "id": "d110-11",
+   "type": "build",
+   "en": "I know he isn't coming.",
+   "tiles": [
+    "Jeg",
+    "vet",
+    "at",
+    "han",
+    "ikke",
+    "kommer",
+    "ham"
+   ],
+   "answer": "Jeg vet at han ikke kommer.",
+   "rule_ids": [
+    "ikke",
+    "pron-subj-obj"
+   ],
+   "map": "[S:Jeg] [V:vet] | [C:at] [S:han] [N:ikke] [V:kommer]"
+  },
+  {
+   "id": "d110-12",
+   "type": "build",
+   "en": "The new car is red.",
+   "tiles": [
+    "Den",
+    "nye",
+    "bilen",
+    "er",
+    "rød",
+    "bil",
+    "rødt"
+   ],
+   "answer": "Den nye bilen er rød.",
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ],
+   "map": "[S:Den nye bilen] [V:er] [R:rød]"
+  },
+  {
+   "id": "d110-13",
+   "type": "build",
+   "en": "This weekend I'm sleeping at Grandma's.",
+   "tiles": [
+    "I helga",
+    "sover",
+    "jeg",
+    "hos",
+    "mormor",
+    "til",
+    "jeg sover"
+   ],
+   "answer": "I helga sover jeg hos mormor.",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg sover hos mormor i helga."
+   ],
+   "map": "[X:I helga] [V:sover] [S:jeg] [R:hos mormor]"
+  },
+  {
+   "id": "d110-14",
+   "type": "type",
+   "en": "The coffee tastes good, and the cake is good.",
+   "answer": "Kaffen smaker godt, og kaka er god.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Kaffen smaker godt og kaka er god.",
+    "Kaffen smaker godt, og kaken er god."
+   ]
+  },
+  {
+   "id": "d110-15",
+   "type": "type",
+   "en": "Now that I explain the rules myself, I remember them better.",
+   "answer": "Nå som jeg forklarer reglene selv, husker jeg dem bedre.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Når jeg forklarer reglene selv, husker jeg dem bedre."
+   ]
+  },
+  {
+   "id": "d110-16",
+   "type": "type",
+   "en": "I'm going to Grandma's tomorrow.",
+   "answer": "Jeg drar til mormor i morgen.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "I morgen drar jeg til mormor.",
+    "Jeg skal til mormor i morgen."
+   ]
+  },
+  {
+   "id": "d110-17",
+   "type": "type",
+   "en": "It should be 'meg', because I'm the object.",
+   "answer": "Det skal være meg, fordi jeg er objektet.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Det skal være «meg», fordi jeg er objektet.",
+    "Det skal være meg fordi jeg er objektet."
+   ],
+   "cue": "Hun ringte jeg i går. Hva er feil?",
+   "cueEn": "'Hun ringte jeg i går.' What's wrong?"
+  },
+  {
+   "id": "d110-18",
+   "type": "type",
+   "en": "He said he didn't have time.",
+   "answer": "Han sa at han ikke hadde tid.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Han sa han ikke hadde tid."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Regeltrening",
+  "role": "You are the learner's Norwegian teacher running a final grammar clinic. Say a sentence with one mistake in it (wrong pronoun, broken V2, ikke in the wrong place in a sub-clause, wrong adjective ending, missing double definiteness, god/godt, hos/til/på/i, or a wrong plural), ask the learner to fix it and explain the rule in Norwegian, then move to the next rule. Cover all eight. Encouraging, clear Bokmål. Use today's words and frames.",
+  "opening": "I dag tar vi reglene du fortsatt gjør feil på. Hva er galt her: «Hun ringte jeg i går»?",
+  "goals": [
+   "Fix and explain at least five different rules in Norwegian",
+   "Explain the difference between hos and til with your own example",
+   "Explain when an adjective gets -t and when it gets -e",
+   "Say which rule is hardest for you and why"
+  ]
+ },
+ "reviewed": false
+}

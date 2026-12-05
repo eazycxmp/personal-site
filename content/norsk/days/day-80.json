@@ -1,0 +1,748 @@
+{
+ "id": "day-80",
+ "day": 80,
+ "week": 12,
+ "title": "Fortelle om et prosjekt",
+ "en": "Telling about a project",
+ "scenario": {
+  "setting": "At lunch, Jonas from another department asks how your team automated customer onboarding, and he isn't easily convinced.",
+  "lines": [
+   {
+    "who": "Jonas",
+    "no": "Jeg hørte at teamet ditt har automatisert onboardingen. Hva gjorde dere?",
+    "en": "I heard your team has automated the onboarding. What did you do?"
+   },
+   {
+    "who": "Du",
+    "no": "Først så vi på hele prosessen, fordi ingen visste hvor lang tid den tok.",
+    "en": "First we looked at the whole process, because nobody knew how long it took.",
+    "alt": [
+     "Først så vi på hele prosessen fordi ingen visste hvor lang tid den tok.",
+     "Først så vi på hele prosessen, fordi ingen visste hvor lang tid det tok."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Og hvor lang tid tok den?",
+    "en": "And how long did it take?"
+   },
+   {
+    "who": "Du",
+    "no": "Omtrent to uker per kunde. Det var altfor lenge.",
+    "en": "About two weeks per customer. That was far too long.",
+    "alt": [
+     "Cirka to uker per kunde. Det var altfor lenge.",
+     "Omtrent to uker per kunde. Det var altfor lang tid."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Så hva gjorde dere deretter?",
+    "en": "So what did you do next?"
+   },
+   {
+    "who": "Du",
+    "no": "Deretter bygde vi et verktøy som sender alle dokumentene automatisk.",
+    "en": "Then we built a tool that sends all the documents automatically.",
+    "alt": [
+     "Deretter bygget vi et verktøy som sender alle dokumentene automatisk.",
+     "Så bygde vi et verktøy som sender alle dokumentene automatisk."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Hvorfor kjøpte dere ikke bare et ferdig system?",
+    "en": "Why didn't you just buy a ready-made system?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi vurderte det, men det var for dyrt. Derfor valgte vi å lage det selv.",
+    "en": "We considered it, but it was too expensive. So we chose to build it ourselves.",
+    "alt": [
+     "Vi vurderte det, men det var altfor dyrt. Derfor valgte vi å lage det selv.",
+     "Vi tenkte på det, men det var for dyrt. Derfor valgte vi å lage det selv."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Smart. Gikk alt som planlagt?",
+    "en": "Smart. Did everything go as planned?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, langt ifra. Mens vi testet verktøyet, fant vi mange feil.",
+    "en": "No, far from it. While we were testing the tool, we found lots of bugs.",
+    "alt": [
+     "Nei, langt fra. Mens vi testet verktøyet, fant vi mange feil.",
+     "Nei, ikke i det hele tatt. Mens vi testet verktøyet, fant vi mange feil."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Det er jo normalt. Hva er resultatet nå?",
+    "en": "That's normal, though. What's the result now?"
+   },
+   {
+    "who": "Du",
+    "no": "Nå tar det bare tre dager, og i tillegg er kundene mer fornøyde.",
+    "en": "Now it only takes three days, and on top of that the customers are happier.",
+    "alt": [
+     "Nå tar det bare tre dager. I tillegg er kundene mer fornøyde.",
+     "Nå tar det bare tre dager, og i tillegg er kundene mer fornøyd."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Tre dager! Kan vi bruke det samme i avdelingen min også?",
+    "en": "Three days! Could we use the same thing in my department too?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje. La oss ta et møte neste uke, så kan jeg vise deg hvordan det fungerer.",
+    "en": "Maybe. Let's have a meeting next week, then I can show you how it works.",
+    "alt": [
+     "Kanskje. Vi kan ta et møte neste uke, så kan jeg vise deg hvordan det fungerer.",
+     "Kanskje. La oss ta et møte neste uke, så skal jeg vise deg hvordan det fungerer."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "First we …: Først + past verb + subject",
+   "pattern": "[X:Først] [V:past] [S] [rest]",
+   "map": "[X:Først] [V:så] [S:vi] [R:på hele prosessen]",
+   "example": {
+    "no": "Først så vi på hele prosessen.",
+    "en": "First we looked at the whole process."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "So we chose to …: Derfor valgte vi å …",
+   "pattern": "[X:Derfor] [V:valgte] [S:vi] [R:å + verb]",
+   "map": "[X:Derfor] [V:valgte] [S:vi] [R:å lage det selv]",
+   "example": {
+    "no": "Derfor valgte vi å lage det selv.",
+    "en": "So we chose to build it ourselves."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "While …, verb first: Mens …, fant vi …",
+   "pattern": "[C:Mens] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Mens] [S:vi] [V:testet] [O:verktøyet] | [V:fant] [S:vi] [O:mange feil]",
+   "example": {
+    "no": "Mens vi testet verktøyet, fant vi mange feil.",
+    "en": "While we were testing the tool, we found lots of bugs."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "a tool that …: som",
+   "pattern": "[S] [V] [O] | [C:som] [V] [rest]",
+   "map": "[S:Vi] [V:bygde] [O:et verktøy] | [C:som] [V:sender] [O:dokumentene] [R:automatisk]",
+   "example": {
+    "no": "Vi bygde et verktøy som sender dokumentene automatisk.",
+    "en": "We built a tool that sends the documents automatically."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "… because it wasn't …: fordi + ikke + verb",
+   "pattern": "[S] [V] [N:ikke] [O] | [C:fordi] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Vi] [V:kjøpte] [N:ikke] [O:systemet] | [C:fordi] [S:det] [N:ikke] [V:var] [R:godt nok]",
+   "example": {
+    "no": "Vi kjøpte ikke systemet, fordi det ikke var godt nok.",
+    "en": "We didn't buy the system because it wasn't good enough."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Først så vi på hele prosessen.",
+    "en": "First we looked at the whole process."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Ingen visste hvor lang tid det tok.",
+    "en": "Nobody knew how long it took."
+   }
+  },
+  {
+   "inf": "velge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor valgte vi å lage det selv.",
+    "en": "So we chose to build it ourselves."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Mens vi testet verktøyet, fant vi mange feil.",
+    "en": "While we were testing the tool, we found lots of bugs."
+   }
+  },
+  {
+   "inf": "bygge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi bygde et verktøy som sender dokumentene.",
+    "en": "We built a tool that sends the documents."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Verktøyet sender alle dokumentene automatisk.",
+    "en": "The tool sends all the documents automatically."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi kjøpte ikke systemet, fordi det var for dyrt.",
+    "en": "We didn't buy the system because it was too expensive."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Nå tar det bare tre dager.",
+    "en": "Now it only takes three days."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Kan vi bruke det samme verktøyet?",
+    "en": "Can we use the same tool?"
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg kan vise deg hvordan det fungerer.",
+    "en": "I can show you how it works."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "project",
+   "gender": "et",
+   "indef": "prosjekt",
+   "def": "prosjektet",
+   "plural": "prosjekter",
+   "plural_def": "prosjektene",
+   "good": "Prosjektet gikk bra."
+  },
+  {
+   "en": "process",
+   "gender": "en",
+   "indef": "prosess",
+   "def": "prosessen",
+   "plural": "prosesser",
+   "plural_def": "prosessene",
+   "good": "Prosessen tok to uker."
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": "Verktøyet er nytt."
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": null
+  },
+  {
+   "en": "mistake, bug, error",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "document",
+   "gender": "et",
+   "indef": "dokument",
+   "def": "dokumentet",
+   "plural": "dokumenter",
+   "plural_def": "dokumentene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": null
+  },
+  {
+   "en": "team",
+   "gender": "et",
+   "indef": "team",
+   "def": "teamet",
+   "plural": "team",
+   "plural_def": "teamene",
+   "good": "Teamet er lite."
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Løsningen er enkel."
+  },
+  {
+   "en": "challenge",
+   "gender": "ei",
+   "indef": "utfordring",
+   "def": "utfordringa",
+   "alt_gender": "en",
+   "def_alt": "utfordringen",
+   "plural": "utfordringer",
+   "plural_def": "utfordringene",
+   "good": null
+  },
+  {
+   "en": "phase, stage",
+   "gender": "en",
+   "indef": "fase",
+   "def": "fasen",
+   "plural": "faser",
+   "plural_def": "fasene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": null
+  },
+  {
+   "en": "test",
+   "gender": "en",
+   "indef": "test",
+   "def": "testen",
+   "plural": "tester",
+   "plural_def": "testene",
+   "good": null
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": null
+  },
+  {
+   "en": "leader, manager",
+   "gender": "en",
+   "indef": "leder",
+   "def": "lederen",
+   "plural": "ledere",
+   "plural_def": "lederne",
+   "good": null
+  },
+  {
+   "en": "price",
+   "gender": "en",
+   "indef": "pris",
+   "def": "prisen",
+   "plural": "priser",
+   "plural_def": "prisene",
+   "good": "Prisen er for høy."
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": null
+  },
+  {
+   "en": "time",
+   "gender": "ei",
+   "indef": "tid",
+   "def": "tida",
+   "alt_gender": "en",
+   "def_alt": "tiden",
+   "plural": "tider",
+   "plural_def": "tidene",
+   "good": null
+  },
+  {
+   "en": "automation",
+   "gender": "ei",
+   "indef": "automatisering",
+   "def": "automatiseringa",
+   "alt_gender": "en",
+   "def_alt": "automatiseringen",
+   "plural": "automatiseringer",
+   "plural_def": "automatiseringene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d80-01",
+   "type": "pick",
+   "prompt": "Derfor ___ å lage det selv.",
+   "en": "So we chose to build it ourselves.",
+   "options": [
+    "valgte vi",
+    "vi valgte",
+    "velgte vi"
+   ],
+   "answer": "valgte vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi valgte": "Derfor is in slot 1, so the verb comes next: Derfor valgte vi.",
+    "velgte vi": "velge is irregular: velge, velger, valgte, har valgt."
+   }
+  },
+  {
+   "id": "d80-02",
+   "type": "pick",
+   "prompt": "Mens vi testet verktøyet, ___ mange feil.",
+   "en": "While we were testing the tool, we found lots of bugs.",
+   "options": [
+    "fant vi",
+    "vi fant",
+    "vi finner"
+   ],
+   "answer": "fant vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi fant": "The whole mens-clause is slot 1, so the verb comes right after the comma: fant vi.",
+    "vi finner": "Wrong order and wrong tense: after the mens-clause the verb comes first, and it's past: fant vi."
+   }
+  },
+  {
+   "id": "d80-03",
+   "type": "pick",
+   "prompt": "Vi kjøpte ikke systemet, fordi det ___ godt nok.",
+   "en": "We didn't buy the system because it wasn't good enough.",
+   "options": [
+    "ikke var",
+    "var ikke"
+   ],
+   "answer": "ikke var",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "var ikke": "In a fordi-clause, ikke goes before the verb: fordi det ikke var."
+   }
+  },
+  {
+   "id": "d80-04",
+   "type": "pick",
+   "prompt": "Vi bygde et verktøy ___ sender dokumentene automatisk.",
+   "en": "We built a tool that sends the documents automatically.",
+   "options": [
+    "som",
+    "at",
+    "hvor"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "at introduces a statement (jeg tror at …). For 'that/which' pointing back to a noun, use som.",
+    "hvor": "hvor means 'where'. For a tool that does something, use som."
+   }
+  },
+  {
+   "id": "d80-05",
+   "type": "pick",
+   "prompt": "Vi bygde et ___ verktøy.",
+   "en": "We built a new tool.",
+   "options": [
+    "nytt",
+    "ny",
+    "nye"
+   ],
+   "answer": "nytt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ny": "Verktøy is an et-word, so the adjective gets -t: et nytt verktøy.",
+    "nye": "One tool, indefinite: et nytt verktøy. nye is for plurals or after den/det."
+   }
+  },
+  {
+   "id": "d80-06",
+   "type": "pick",
+   "prompt": "Det var dyrt. ___ gikk prosjektet bra.",
+   "en": "It was expensive. Still, the project went well.",
+   "options": [
+    "Likevel",
+    "Derfor",
+    "Fordi"
+   ],
+   "answer": "Likevel",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Derfor": "derfor means 'that's why'. The price isn't why it went well, so you need likevel ('still').",
+    "Fordi": "fordi (because) starts a clause with normal order, and the meaning is wrong. For 'still', use likevel."
+   }
+  },
+  {
+   "id": "d80-07",
+   "type": "build",
+   "en": "First we looked at the whole process.",
+   "tiles": [
+    "Først",
+    "så",
+    "vi",
+    "på",
+    "hele",
+    "prosessen",
+    "vi så"
+   ],
+   "answer": "Først så vi på hele prosessen.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [V:så] [S:vi] [R:på hele prosessen]"
+  },
+  {
+   "id": "d80-08",
+   "type": "build",
+   "en": "So we chose to build it ourselves.",
+   "tiles": [
+    "Derfor",
+    "valgte",
+    "vi",
+    "å",
+    "lage",
+    "det",
+    "selv",
+    "vi valgte"
+   ],
+   "answer": "Derfor valgte vi å lage det selv.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Derfor] [V:valgte] [S:vi] [R:å lage det selv]"
+  },
+  {
+   "id": "d80-09",
+   "type": "build",
+   "en": "While we were testing the tool, we found lots of bugs.",
+   "tiles": [
+    "Mens",
+    "vi",
+    "testet",
+    "verktøyet",
+    "fant",
+    "vi",
+    "mange",
+    "feil",
+    "vi fant"
+   ],
+   "answer": "Mens vi testet verktøyet, fant vi mange feil.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi fant mange feil mens vi testet verktøyet."
+   ],
+   "map": "[C:Mens] [S:vi] [V:testet] [O:verktøyet] | [V:fant] [S:vi] [O:mange feil]"
+  },
+  {
+   "id": "d80-10",
+   "type": "build",
+   "en": "We built a tool that sends the documents automatically.",
+   "tiles": [
+    "Vi",
+    "bygde",
+    "et",
+    "verktøy",
+    "som",
+    "sender",
+    "dokumentene",
+    "automatisk",
+    "at"
+   ],
+   "answer": "Vi bygde et verktøy som sender dokumentene automatisk.",
+   "rule_ids": [],
+   "map": "[S:Vi] [V:bygde] [O:et verktøy] | [C:som] [V:sender] [O:dokumentene] [R:automatisk]"
+  },
+  {
+   "id": "d80-11",
+   "type": "build",
+   "en": "Now it only takes three days.",
+   "tiles": [
+    "Nå",
+    "tar",
+    "det",
+    "bare",
+    "tre",
+    "dager",
+    "det tar"
+   ],
+   "answer": "Nå tar det bare tre dager.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Nå] [V:tar] [S:det] [R:bare tre dager]"
+  },
+  {
+   "id": "d80-12",
+   "type": "type",
+   "en": "It was too expensive. So we chose to build it ourselves.",
+   "answer": "Det var for dyrt. Derfor valgte vi å lage det selv.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det var altfor dyrt. Derfor valgte vi å lage det selv.",
+    "Det var for dyrt, så vi valgte å lage det selv."
+   ],
+   "cue": "Hvorfor kjøpte dere ikke bare et ferdig system?",
+   "cueEn": "Why didn't you just buy a ready-made system?"
+  },
+  {
+   "id": "d80-13",
+   "type": "type",
+   "en": "Then we tested the tool.",
+   "answer": "Deretter testet vi verktøyet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Så testet vi verktøyet.",
+    "Etterpå testet vi verktøyet."
+   ]
+  },
+  {
+   "id": "d80-14",
+   "type": "type",
+   "en": "In addition, the customers are happier.",
+   "answer": "I tillegg er kundene mer fornøyde.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "I tillegg er kundene mer fornøyd.",
+    "I tillegg er kundene gladere."
+   ]
+  },
+  {
+   "id": "d80-15",
+   "type": "type",
+   "en": "Nobody knew how long it took.",
+   "answer": "Ingen visste hvor lang tid det tok.",
+   "rule_ids": [],
+   "alt": [
+    "Ingen visste hvor lang tid den tok.",
+    "Ingen visste hvor lenge det tok."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Prosjektet vårt",
+  "role": "You are Jonas, a curious colleague from another department, chatting at lunch. You ask how the learner's team automated customer onboarding, step by step, and you challenge their choices (why not just buy a ready-made system? did it really work?). Use today's words and frames.",
+  "opening": "Jeg hørte at teamet ditt har automatisert onboardingen. Hva gjorde dere?",
+  "goals": [
+   "Tell the project in order with først, deretter and til slutt, in the past tense",
+   "Explain a choice with derfor (Derfor valgte vi …)",
+   "Say what went wrong, using mens (Mens vi testet …, fant vi …)",
+   "Defend the project when Jonas questions it, with likevel or fordi"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,772 @@
+{
+ "id": "day-98",
+ "day": 98,
+ "week": 14,
+ "title": "Repetisjon",
+ "en": "Review",
+ "scenario": {
+  "setting": "To end the week, Solveig runs a quick mock debate: Marte takes the other side on work, the environment, technology in school and integration.",
+  "lines": [
+   {
+    "who": "Solveig",
+    "no": "Siste dag denne uka! Vi tar en rask debatt om alle temaene. Marte er motstanderen din.",
+    "en": "Last day this week! We'll have a quick debate on all the topics. Marte is your opponent."
+   },
+   {
+    "who": "Du",
+    "no": "Greit, jeg er klar. Hvilket tema begynner vi med?",
+    "en": "Okay, I'm ready. Which topic do we start with?",
+    "alt": [
+     "Greit, jeg er klar. Hvilket tema starter vi med?",
+     "Ok, jeg er klar. Hvilket tema begynner vi med?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Arbeid og fritid. Jeg mener at hjemmekontor gjør folk mindre produktive.",
+    "en": "Work and leisure. I think working from home makes people less productive."
+   },
+   {
+    "who": "Du",
+    "no": "Det er jeg ikke enig i. Mange jobber faktisk bedre hjemme, fordi de ikke blir forstyrret hele tiden.",
+    "en": "I don't agree with that. Many people actually work better at home, because they don't get interrupted all the time.",
+    "alt": [
+     "Jeg er ikke enig i det. Mange jobber faktisk bedre hjemme, fordi de ikke blir forstyrret hele tiden.",
+     "Det er jeg uenig i. Mange jobber faktisk bedre hjemme, fordi de ikke blir forstyrret hele tiden."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men de mister kontakten med kollegene.",
+    "en": "But they lose touch with their colleagues."
+   },
+   {
+    "who": "Du",
+    "no": "Riktignok savner mange kollegene sine, men det kan løses med en eller to dager på kontoret.",
+    "en": "Admittedly many people miss their colleagues, but that can be solved with one or two days at the office.",
+    "alt": [
+     "Riktignok savner mange kollegene sine, men det kan man løse med en eller to dager på kontoret.",
+     "Riktignok savner mange kollegaene sine, men det kan løses med en eller to dager på kontoret."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Bra. Nå miljø. Marte, din tur.",
+    "en": "Good. Now the environment. Marte, your turn."
+   },
+   {
+    "who": "Marte",
+    "no": "Det hjelper ikke at Norge kutter utslipp. Landet er jo så lite.",
+    "en": "It doesn't help for Norway to cut emissions. The country is so small, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Selv om Norge er lite, har landet et ansvar. Dessuten kan Norge vise andre land at det er mulig.",
+    "en": "Even though Norway is small, the country has a responsibility. Besides, Norway can show other countries that it's possible.",
+    "alt": [
+     "Selv om Norge er et lite land, har det et ansvar. Dessuten kan Norge vise andre land at det er mulig.",
+     "Selv om Norge er lite, har landet et ansvar. Norge kan dessuten vise andre land at det er mulig."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Godt brukt «dessuten». Neste tema: teknologi i skolen.",
+    "en": "Good use of 'dessuten'. Next topic: technology in school."
+   },
+   {
+    "who": "Marte",
+    "no": "Elevene bør bruke datamaskin i alle fag. Det er framtiden.",
+    "en": "Pupils should use computers in every subject. That's the future."
+   },
+   {
+    "who": "Du",
+    "no": "Tja. Flere undersøkelser viser derimot at elever husker mer når de leser på papir.",
+    "en": "Well. On the other hand, several studies show that pupils remember more when they read on paper.",
+    "alt": [
+     "Tja. Derimot viser flere undersøkelser at elever husker mer når de leser på papir.",
+     "Tja. Flere undersøkelser viser derimot at elevene husker mer når de leser på papir."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Så du vil kaste alle datamaskinene?",
+    "en": "So you want to throw out all the computers?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det sa jeg ikke. Jeg mener bare at skjermen ikke bør erstatte bøkene helt.",
+    "en": "No, I didn't say that. I just think the screen shouldn't replace books completely.",
+    "alt": [
+     "Nei, det har jeg ikke sagt. Jeg mener bare at skjermen ikke bør erstatte bøkene helt.",
+     "Nei, det sa jeg ikke. Jeg mener bare at skjermen ikke bør erstatte bøkene fullstendig."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Siste tema: integrering. Hva er det viktigste, etter din mening?",
+    "en": "Last topic: integration. What matters most, in your opinion?"
+   },
+   {
+    "who": "Du",
+    "no": "Etter min mening er møteplasser viktigst. For eksempel kan dugnader og idrettslag skape kontakt mellom nye og gamle naboer.",
+    "en": "In my opinion, meeting places matter most. For example, community work days and sports clubs can bring new and old neighbours together.",
+    "alt": [
+     "Etter min mening er møteplasser det viktigste. For eksempel kan dugnader og idrettslag skape kontakt mellom nye og gamle naboer.",
+     "Etter min mening er møteplasser viktigst. Dugnader og idrettslag kan for eksempel skape kontakt mellom nye og gamle naboer."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Flott. Og til slutt: Hva har du lært denne uka?",
+    "en": "Great. And finally: what have you learned this week?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt har jeg lært å argumentere bedre. Derfor gleder jeg meg faktisk til Bergenstesten.",
+    "en": "All in all, I've learned to argue better. That's why I'm actually looking forward to the Bergen test.",
+    "alt": [
+     "Alt i alt har jeg lært å argumentere bedre, og derfor gleder jeg meg faktisk til Bergenstesten.",
+     "Alt i alt har jeg lært å argumentere bedre. Derfor ser jeg faktisk fram til Bergenstesten."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Admittedly …, but …: Riktignok + verb + subject",
+   "pattern": "[X:Riktignok] [V] [S] [rest] | [K:men] [S] [M] [V] [rest]",
+   "map": "[X:Riktignok] [V:savner] [S:mange] [O:kollegene sine] | [K:men] [S:det] [M:kan] [V:løses] [R:med kontordager]",
+   "example": {
+    "no": "Riktignok savner mange kollegene sine, men det kan løses med kontordager.",
+    "en": "Admittedly many miss their colleagues, but that can be solved with office days."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Even though …, verb first",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Selv om] [S:Norge] [V:er] [R:lite] | [V:har] [S:landet] [O:et ansvar]",
+   "example": {
+    "no": "Selv om Norge er lite, har landet et ansvar.",
+    "en": "Even though Norway is small, the country has a responsibility."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "at / fordi + ikke before the verb",
+   "pattern": "[S] [V] | [C:at / fordi] [S] [N:ikke] [M] [V] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:skjermen] [N:ikke] [M:bør] [V:erstatte] [O:bøkene]",
+   "example": {
+    "no": "Jeg mener at skjermen ikke bør erstatte bøkene.",
+    "en": "I think the screen shouldn't replace books."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "For example …: verb second",
+   "pattern": "[X:For eksempel] [M] [S] [V] [rest]",
+   "map": "[X:For eksempel] [M:kan] [S:dugnader] [V:skape] [O:kontakt]",
+   "example": {
+    "no": "For eksempel kan dugnader skape kontakt.",
+    "en": "For example, community work days can create contact."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "All in all, I have …: Alt i alt har jeg …",
+   "pattern": "[X:Alt i alt] [V:har] [S:jeg] [V:participle] [rest]",
+   "map": "[X:Alt i alt] [V:har] [S:jeg] [V:lært] [R:å argumentere bedre]",
+   "example": {
+    "no": "Alt i alt har jeg lært å argumentere bedre.",
+    "en": "All in all, I've learned to argue better."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "savne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Riktignok savner mange kollegene sine.",
+    "en": "Admittedly many people miss their colleagues."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Selv om Norge er lite, har landet et ansvar.",
+    "en": "Even though Norway is small, the country has a responsibility."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg mener at skjermen ikke bør erstatte bøkene.",
+    "en": "I think the screen shouldn't replace books."
+   }
+  },
+  {
+   "inf": "kreve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg mener at arbeidsgivere ikke bør kreve perfekt norsk.",
+    "en": "I think employers shouldn't demand perfect Norwegian."
+   }
+  },
+  {
+   "inf": "huske",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Elever husker mer fordi de ikke blir forstyrret.",
+    "en": "Pupils remember more because they don't get distracted."
+   }
+  },
+  {
+   "inf": "påvirke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "For eksempel kan avgifter påvirke hva folk velger.",
+    "en": "For example, taxes can affect what people choose."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Alt i alt har jeg lært mye denne uka.",
+    "en": "All in all, I've learned a lot this week."
+   }
+  },
+  {
+   "inf": "argumentere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Alt i alt har jeg argumentert godt for mitt syn.",
+    "en": "All in all, I've argued my view well."
+   }
+  },
+  {
+   "inf": "drøfte",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Alt i alt har jeg drøftet fem temaer.",
+    "en": "All in all, I've discussed five topics."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "working hours",
+   "gender": "en",
+   "indef": "arbeidstid",
+   "def": "arbeidstiden",
+   "plural": "arbeidstider",
+   "plural_def": "arbeidstidene",
+   "good": null
+  },
+  {
+   "en": "home office",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": "Hjemmekontoret mitt er lite."
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "survey, study",
+   "gender": "en",
+   "indef": "undersøkelse",
+   "def": "undersøkelsen",
+   "plural": "undersøkelser",
+   "plural_def": "undersøkelsene",
+   "good": "Undersøkelsen viser noe annet."
+  },
+  {
+   "en": "emission(s)",
+   "gender": "et",
+   "indef": "utslipp",
+   "def": "utslippet",
+   "plural": "utslipp",
+   "plural_def": "utslippene",
+   "good": null
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "tax, fee, duty",
+   "gender": "ei",
+   "indef": "avgift",
+   "def": "avgifta",
+   "alt_gender": "en",
+   "def_alt": "avgiften",
+   "plural": "avgifter",
+   "plural_def": "avgiftene",
+   "good": null
+  },
+  {
+   "en": "meeting place",
+   "gender": "en",
+   "indef": "møteplass",
+   "def": "møteplassen",
+   "plural": "møteplasser",
+   "plural_def": "møteplassene",
+   "good": null
+  },
+  {
+   "en": "voluntary community work day",
+   "gender": "en",
+   "indef": "dugnad",
+   "def": "dugnaden",
+   "plural": "dugnader",
+   "plural_def": "dugnadene",
+   "good": null
+  },
+  {
+   "en": "sports club",
+   "gender": "et",
+   "indef": "idrettslag",
+   "def": "idrettslaget",
+   "plural": "idrettslag",
+   "plural_def": "idrettslagene",
+   "good": null
+  },
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": null
+  },
+  {
+   "en": "vocational subject, trade",
+   "gender": "et",
+   "indef": "yrkesfag",
+   "def": "yrkesfaget",
+   "plural": "yrkesfag",
+   "plural_def": "yrkesfagene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": null
+  },
+  {
+   "en": "counterargument",
+   "gender": "et",
+   "indef": "motargument",
+   "def": "motargumentet",
+   "plural": "motargumenter",
+   "plural_def": "motargumentene",
+   "good": "Motargumentet er sterkt."
+  },
+  {
+   "en": "claim",
+   "gender": "en",
+   "indef": "påstand",
+   "def": "påstanden",
+   "plural": "påstander",
+   "plural_def": "påstandene",
+   "good": null
+  },
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  },
+  {
+   "en": "opponent",
+   "gender": "en",
+   "indef": "motstander",
+   "def": "motstanderen",
+   "plural": "motstandere",
+   "plural_def": "motstanderne",
+   "good": null
+  },
+  {
+   "en": "debate",
+   "gender": "en",
+   "indef": "debatt",
+   "def": "debatten",
+   "plural": "debatter",
+   "plural_def": "debattene",
+   "good": "Debatten ble livlig."
+  },
+  {
+   "en": "book",
+   "gender": "ei",
+   "indef": "bok",
+   "def": "boka",
+   "alt_gender": "en",
+   "def_alt": "boken",
+   "plural": "bøker",
+   "plural_def": "bøkene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d98-01",
+   "type": "pick",
+   "prompt": "Riktignok ___ kollegene sine, men det kan løses.",
+   "en": "Admittedly many people miss their colleagues, but it can be solved.",
+   "options": [
+    "savner mange",
+    "mange savner"
+   ],
+   "answer": "savner mange",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange savner": "Riktignok is in slot 1, so the verb comes next: Riktignok savner mange."
+   }
+  },
+  {
+   "id": "d98-02",
+   "type": "pick",
+   "prompt": "Selv om Norge er lite, ___ et ansvar.",
+   "en": "Even though Norway is small, the country has a responsibility.",
+   "options": [
+    "har landet",
+    "landet har"
+   ],
+   "answer": "har landet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "landet har": "The selv om-clause is slot 1, so the verb comes right after the comma: har landet."
+   }
+  },
+  {
+   "id": "d98-03",
+   "type": "pick",
+   "prompt": "Jeg mener at skjermen ___ erstatte bøkene.",
+   "en": "I think the screen shouldn't replace books.",
+   "options": [
+    "ikke bør",
+    "bør ikke"
+   ],
+   "answer": "ikke bør",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "bør ikke": "In an at-clause, ikke goes before the verb: at skjermen ikke bør."
+   }
+  },
+  {
+   "id": "d98-04",
+   "type": "pick",
+   "prompt": "Mange jobber bedre hjemme, fordi de ___ forstyrret.",
+   "en": "Many work better at home, because they don't get interrupted.",
+   "options": [
+    "ikke blir",
+    "blir ikke"
+   ],
+   "answer": "ikke blir",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "blir ikke": "In a fordi-clause, ikke goes before the verb: fordi de ikke blir."
+   }
+  },
+  {
+   "id": "d98-05",
+   "type": "pick",
+   "prompt": "Alt i alt ___ å argumentere bedre.",
+   "en": "All in all, I've learned to argue better.",
+   "options": [
+    "har jeg lært",
+    "jeg har lært"
+   ],
+   "answer": "har jeg lært",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg har lært": "Alt i alt is in slot 1, so the verb har comes before jeg."
+   }
+  },
+  {
+   "id": "d98-06",
+   "type": "pick",
+   "prompt": "Skjermen er nyttig. ___ husker elever mer når de leser på papir.",
+   "en": "The screen is useful. On the other hand, pupils remember more when they read on paper.",
+   "options": [
+    "Derimot",
+    "Derfor",
+    "For eksempel"
+   ],
+   "answer": "Derimot",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Derfor": "Derfor means 'that's why', but this sentence contrasts with the one before. Use derimot.",
+    "For eksempel": "This isn't an example of the screen being useful, it's a contrast: derimot."
+   }
+  },
+  {
+   "id": "d98-07",
+   "type": "build",
+   "en": "Admittedly many people miss their colleagues, but it can be solved.",
+   "tiles": [
+    "Riktignok",
+    "savner",
+    "mange",
+    "kollegene sine",
+    "men",
+    "det",
+    "kan",
+    "løses",
+    "mange savner"
+   ],
+   "answer": "Riktignok savner mange kollegene sine, men det kan løses.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d98-08",
+   "type": "build",
+   "en": "Even though Norway is small, the country has a responsibility.",
+   "tiles": [
+    "Selv om",
+    "Norge",
+    "er",
+    "lite",
+    "har",
+    "landet",
+    "et ansvar",
+    "landet har"
+   ],
+   "answer": "Selv om Norge er lite, har landet et ansvar.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Landet har et ansvar selv om Norge er lite."
+   ],
+   "map": "[C:Selv om] [S:Norge] [V:er] [R:lite] | [V:har] [S:landet] [O:et ansvar]"
+  },
+  {
+   "id": "d98-09",
+   "type": "build",
+   "en": "I just think the screen shouldn't replace books.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "bare",
+    "at",
+    "skjermen",
+    "ikke",
+    "bør",
+    "erstatte",
+    "bøkene",
+    "bør ikke"
+   ],
+   "answer": "Jeg mener bare at skjermen ikke bør erstatte bøkene.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d98-10",
+   "type": "build",
+   "en": "For example, sports clubs can create contact.",
+   "tiles": [
+    "For eksempel",
+    "kan",
+    "idrettslag",
+    "skape",
+    "kontakt",
+    "idrettslag kan"
+   ],
+   "answer": "For eksempel kan idrettslag skape kontakt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Idrettslag kan for eksempel skape kontakt."
+   ]
+  },
+  {
+   "id": "d98-11",
+   "type": "build",
+   "en": "All in all, I've learned to argue better.",
+   "tiles": [
+    "Alt i alt",
+    "har",
+    "jeg",
+    "lært",
+    "å argumentere",
+    "bedre",
+    "jeg har"
+   ],
+   "answer": "Alt i alt har jeg lært å argumentere bedre.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg har alt i alt lært å argumentere bedre."
+   ]
+  },
+  {
+   "id": "d98-12",
+   "type": "type",
+   "en": "I don't agree with that.",
+   "answer": "Det er jeg ikke enig i.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er ikke enig i det.",
+    "Det er jeg uenig i.",
+    "Jeg er uenig i det."
+   ],
+   "cue": "Hjemmekontor gjør folk mindre produktive.",
+   "cueEn": "Working from home makes people less productive."
+  },
+  {
+   "id": "d98-13",
+   "type": "type",
+   "en": "No, that's not what I mean.",
+   "answer": "Nei, det er ikke det jeg mener.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Nei, det mener jeg ikke.",
+    "Det er ikke det jeg mener."
+   ],
+   "cue": "Så du vil kaste alle datamaskinene?",
+   "cueEn": "So you want to throw out all the computers?"
+  },
+  {
+   "id": "d98-14",
+   "type": "type",
+   "en": "In my opinion, meeting places matter most.",
+   "answer": "Etter min mening er møteplasser viktigst.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Etter min mening er møteplasser det viktigste."
+   ]
+  },
+  {
+   "id": "d98-15",
+   "type": "type",
+   "en": "Besides, Norway can show that it's possible.",
+   "answer": "Dessuten kan Norge vise at det er mulig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Norge kan dessuten vise at det er mulig."
+   ]
+  },
+  {
+   "id": "d98-16",
+   "type": "type",
+   "en": "That's why I'm looking forward to the Bergen test.",
+   "answer": "Derfor gleder jeg meg til Bergenstesten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Derfor ser jeg fram til Bergenstesten.",
+    "Derfor ser jeg frem til Bergenstesten."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Debatt: hele uka",
+  "role": "You are Marte, the learner's study partner, in a mock debate covering the week's themes: work and leisure, technology, the environment, integration and education. Take the opposite side each time, switch topic after a few exchanges, and keep integration respectful and balanced. Clear, fairly formal Bokmål. Use today's words and frames.",
+  "opening": "Jeg starter: Hjemmekontor gjør folk mindre produktive. Enig?",
+  "goals": [
+   "Disagree politely and give a reason with fordi",
+   "Concede with «riktignok … men» or «selv om»",
+   "Counter with «derimot» or «likevel»",
+   "Give examples with «for eksempel» or «blant annet»",
+   "Close the debate with «alt i alt» and «derfor»"
+  ]
+ },
+ "reviewed": false
+}

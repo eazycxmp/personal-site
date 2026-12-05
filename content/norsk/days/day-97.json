@@ -1,0 +1,740 @@
+{
+ "id": "day-97",
+ "day": 97,
+ "week": 14,
+ "title": "Prøvetekst 2 (tidtatt)",
+ "en": "Practice text 2 (timed)",
+ "scenario": {
+  "setting": "You've just written a timed 45-minute practice essay on banning phones in schools, and your teacher Solveig goes through it with you.",
+  "lines": [
+   {
+    "who": "Solveig",
+    "no": "Tiden er ute! Du hadde førtifem minutter. Hvordan gikk det?",
+    "en": "Time's up! You had forty-five minutes. How did it go?"
+   },
+   {
+    "who": "Du",
+    "no": "Det gikk greit, men jeg rakk ikke å lese gjennom teksten før tiden var ute.",
+    "en": "It went okay, but I didn't have time to read through the text before time was up.",
+    "alt": [
+     "Det gikk bra, men jeg rakk ikke å lese gjennom teksten før tiden var ute.",
+     "Det gikk greit, men jeg rakk ikke å lese gjennom teksten."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Det er vanlig. Innledningen din er god. Du presenterer temaet og sier tydelig hva du mener.",
+    "en": "That's normal. Your introduction is good. You present the topic and say clearly what you think."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Jeg skrev at mobilforbud i skolen er en god idé, men ikke i alle situasjoner.",
+    "en": "Thanks. I wrote that a phone ban in schools is a good idea, but not in every situation.",
+    "alt": [
+     "Takk. Jeg skrev at mobilforbud på skolen er en god idé, men ikke i alle situasjoner.",
+     "Takk! Jeg skrev at mobilforbud i skolen er en god idé, men ikke i alle situasjoner."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Ja. Men i andre avsnitt har du en ordstillingsfeil. Du skrev «elevene konsentrerer seg bedre» rett etter «derfor».",
+    "en": "Yes. But in the second paragraph you have a word-order mistake. You wrote 'elevene konsentrerer seg bedre' right after 'derfor'."
+   },
+   {
+    "who": "Du",
+    "no": "Å ja, verbet skal stå på plass to. Det skal være «Derfor konsentrerer elevene seg bedre».",
+    "en": "Oh yes, the verb has to be in second place. It should be 'Derfor konsentrerer elevene seg bedre'.",
+    "alt": [
+     "Å ja, verbet skal stå på andre plass. Det skal være «Derfor konsentrerer elevene seg bedre».",
+     "Å ja, verbet må stå på plass to. Det skal være «Derfor konsentrerer elevene seg bedre»."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Riktig. Og etter «selv om mobilen er nyttig» skrev du «elevene bruker den ikke». Ser du feilen?",
+    "en": "Right. And after 'selv om mobilen er nyttig' you wrote 'elevene bruker den ikke'. Do you see the mistake?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, verbet må komme først etter bisetningen: «bruker elevene den ikke til skolearbeid».",
+    "en": "Yes, the verb has to come first after the subordinate clause: 'bruker elevene den ikke til skolearbeid'.",
+    "alt": [
+     "Ja, verbet skal komme først etter bisetningen: «bruker elevene den ikke til skolearbeid».",
+     "Ja, etter bisetningen må verbet komme først: «bruker elevene den ikke til skolearbeid»."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Bra. Argumentene dine er gode, men motargumentet er bare én setning. Det er for lite.",
+    "en": "Good. Your arguments are good, but the counterargument is just one sentence. That's too little."
+   },
+   {
+    "who": "Du",
+    "no": "Det er sant. Jeg burde ha skrevet mer om at mobilen kan være nyttig, for eksempel i matte.",
+    "en": "That's true. I should have written more about how the phone can be useful, for example in maths.",
+    "alt": [
+     "Det stemmer. Jeg burde ha skrevet mer om at mobilen kan være nyttig, for eksempel i matte.",
+     "Det er sant. Jeg burde ha skrevet mer om at mobilen kan være nyttig, for eksempel i matematikk."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Nettopp. Og avslutningen kom veldig brått. Hva skjedde der?",
+    "en": "Exactly. And the ending came very abruptly. What happened there?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg fikk dårlig tid. Neste gang skal jeg bruke fem minutter på en plan før jeg begynner å skrive.",
+    "en": "I ran short of time. Next time I'll spend five minutes on a plan before I start writing.",
+    "alt": [
+     "Jeg fikk dårlig tid. Neste gang skal jeg bruke fem minutter på å planlegge før jeg begynner å skrive.",
+     "Jeg fikk for dårlig tid. Neste gang skal jeg bruke fem minutter på en plan før jeg begynner å skrive."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Godt forslag. Hvis du planlegger, sparer du tid til slutt. Hvordan vil du avslutte nå?",
+    "en": "Good idea. If you plan, you save time at the end. How would you end it now?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at mobilen ikke hører hjemme i klasserommet, med mindre læreren bruker den i undervisningen.",
+    "en": "All in all, I think the phone doesn't belong in the classroom, unless the teacher uses it for teaching.",
+    "alt": [
+     "Alt i alt mener jeg at mobilen ikke hører hjemme i klasserommet, med mindre læreren bruker den i timen.",
+     "Alt i alt mener jeg at mobilen ikke hører hjemme i klasserommet med mindre læreren bruker den i undervisningen."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Perfekt. En sånn avslutning gir et godt inntrykk hos sensor.",
+    "en": "Perfect. An ending like that makes a good impression on the examiner."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "In this text I will …: I denne teksten skal jeg …",
+   "pattern": "[X:I denne teksten] [M:skal] [S:jeg] [V] [O]",
+   "map": "[X:I denne teksten] [M:skal] [S:jeg] [V:drøfte] [O:mobilforbud i skolen]",
+   "example": {
+    "no": "I denne teksten skal jeg drøfte mobilforbud i skolen.",
+    "en": "In this text I will discuss a phone ban in schools."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "After derfor, verb second: Derfor konsentrerer elevene seg",
+   "pattern": "[X:Derfor] [V] [S] [rest]",
+   "map": "[X:Derfor] [V:konsentrerer] [S:elevene] [R:seg bedre]",
+   "example": {
+    "no": "Derfor konsentrerer elevene seg bedre.",
+    "en": "That's why pupils concentrate better."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Selv om …, verb + subject + pronoun + ikke",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [V] [S] [O:den] [N:ikke] [rest]",
+   "map": "[C:Selv om] [S:mobilen] [V:er] [R:nyttig] | [V:bruker] [S:elevene] [O:den] [N:ikke] [R:til skolearbeid]",
+   "example": {
+    "no": "Selv om mobilen er nyttig, bruker elevene den ikke til skolearbeid.",
+    "en": "Even though the phone is useful, pupils don't use it for schoolwork."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Next time I will …: Neste gang + skal + jeg",
+   "pattern": "[X:Neste gang] [M:skal] [S:jeg] [V] [rest]",
+   "map": "[X:Neste gang] [M:skal] [S:jeg] [V:bruke] [R:fem minutter på en plan]",
+   "example": {
+    "no": "Neste gang skal jeg bruke fem minutter på en plan.",
+    "en": "Next time I'll spend five minutes on a plan."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I should have …: burde ha + participle",
+   "pattern": "[S] [M:burde] [V:ha + participle] [rest]",
+   "map": "[S:Jeg] [M:burde] [V:ha skrevet] [R:mer om motargumentet]",
+   "example": {
+    "no": "Jeg burde ha skrevet mer om motargumentet.",
+    "en": "I should have written more about the counterargument."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "drøfte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I denne teksten skal jeg drøfte mobilforbud i skolen.",
+    "en": "In this text I will discuss a phone ban in schools."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I denne teksten skal jeg forklare hvorfor jeg er for.",
+    "en": "In this text I will explain why I'm in favour."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg burde ha skrevet mer om motargumentet.",
+    "en": "I should have written more about the counterargument."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg burde ikke ha glemt konklusjonen.",
+    "en": "I shouldn't have forgotten the conclusion."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Neste gang skal jeg lese gjennom teksten.",
+    "en": "Next time I'll read through the text."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Neste gang skal jeg begynne med en plan.",
+    "en": "Next time I'll start with a plan."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selv om mobilen er nyttig, bruker elevene den ikke til skolearbeid.",
+    "en": "Even though the phone is useful, pupils don't use it for schoolwork."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor fikk jeg dårlig tid til slutt.",
+    "en": "That's why I ran short of time at the end."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor gikk det bedre denne gangen.",
+    "en": "That's why it went better this time."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "text",
+   "gender": "en",
+   "indef": "tekst",
+   "def": "teksten",
+   "plural": "tekster",
+   "plural_def": "tekstene",
+   "good": "Teksten er for kort."
+  },
+  {
+   "en": "task, assignment",
+   "gender": "ei",
+   "indef": "oppgave",
+   "def": "oppgava",
+   "alt_gender": "en",
+   "def_alt": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": "Les oppgava nøye."
+  },
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": "Innledninga er god."
+  },
+  {
+   "en": "ending, conclusion (of a text)",
+   "gender": "ei",
+   "indef": "avslutning",
+   "def": "avslutninga",
+   "alt_gender": "en",
+   "def_alt": "avslutningen",
+   "plural": "avslutninger",
+   "plural_def": "avslutningene",
+   "good": null
+  },
+  {
+   "en": "main part, body",
+   "gender": "en",
+   "indef": "hoveddel",
+   "def": "hoveddelen",
+   "plural": "hoveddeler",
+   "plural_def": "hoveddelene",
+   "good": null
+  },
+  {
+   "en": "paragraph",
+   "gender": "et",
+   "indef": "avsnitt",
+   "def": "avsnittet",
+   "plural": "avsnitt",
+   "plural_def": "avsnittene",
+   "good": "Skriv tre avsnitt."
+  },
+  {
+   "en": "sentence",
+   "gender": "ei",
+   "indef": "setning",
+   "def": "setninga",
+   "alt_gender": "en",
+   "def_alt": "setningen",
+   "plural": "setninger",
+   "plural_def": "setningene",
+   "good": null
+  },
+  {
+   "en": "linking word",
+   "gender": "et",
+   "indef": "bindeord",
+   "def": "bindeordet",
+   "plural": "bindeord",
+   "plural_def": "bindeordene",
+   "good": "Bruk flere bindeord."
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": "Feilen er lett å rette."
+  },
+  {
+   "en": "spelling",
+   "gender": "ei",
+   "indef": "rettskriving",
+   "def": "rettskrivinga",
+   "alt_gender": "en",
+   "def_alt": "rettskrivingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "vocabulary",
+   "gender": "et",
+   "indef": "ordforråd",
+   "def": "ordforrådet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ordforrådet ditt er stort."
+  },
+  {
+   "en": "feedback",
+   "gender": "ei",
+   "indef": "tilbakemelding",
+   "def": "tilbakemeldinga",
+   "alt_gender": "en",
+   "def_alt": "tilbakemeldingen",
+   "plural": "tilbakemeldinger",
+   "plural_def": "tilbakemeldingene",
+   "good": null
+  },
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  },
+  {
+   "en": "draft",
+   "gender": "et",
+   "indef": "utkast",
+   "def": "utkastet",
+   "plural": "utkast",
+   "plural_def": "utkastene",
+   "good": null
+  },
+  {
+   "en": "structure",
+   "gender": "en",
+   "indef": "struktur",
+   "def": "strukturen",
+   "plural": "strukturer",
+   "plural_def": "strukturene",
+   "good": "Strukturen er tydelig."
+  },
+  {
+   "en": "word order",
+   "gender": "ei",
+   "indef": "ordstilling",
+   "def": "ordstillinga",
+   "alt_gender": "en",
+   "def_alt": "ordstillingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "point of view",
+   "gender": "et",
+   "indef": "synspunkt",
+   "def": "synspunktet",
+   "plural": "synspunkter",
+   "plural_def": "synspunktene",
+   "good": null
+  },
+  {
+   "en": "examiner",
+   "gender": "en",
+   "indef": "sensor",
+   "def": "sensoren",
+   "plural": "sensorer",
+   "plural_def": "sensorene",
+   "good": null
+  },
+  {
+   "en": "phone ban",
+   "gender": "et",
+   "indef": "mobilforbud",
+   "def": "mobilforbudet",
+   "plural": "mobilforbud",
+   "plural_def": "mobilforbudene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d97-01",
+   "type": "pick",
+   "prompt": "Derfor ___ seg bedre.",
+   "en": "That's why pupils concentrate better.",
+   "options": [
+    "konsentrerer elevene",
+    "elevene konsentrerer"
+   ],
+   "answer": "konsentrerer elevene",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "elevene konsentrerer": "This is exactly the mistake from the essay. Derfor is in slot 1, so the verb comes next."
+   }
+  },
+  {
+   "id": "d97-02",
+   "type": "pick",
+   "prompt": "Selv om mobilen er nyttig, ___ til skolearbeid.",
+   "en": "Even though the phone is useful, pupils don't use it for schoolwork.",
+   "options": [
+    "bruker elevene den ikke",
+    "elevene bruker den ikke",
+    "bruker elevene ikke den"
+   ],
+   "answer": "bruker elevene den ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "elevene bruker den ikke": "The selv om-clause is slot 1, so the verb comes right after the comma: bruker elevene.",
+    "bruker elevene ikke den": "A short pronoun like den goes before ikke: bruker elevene den ikke."
+   }
+  },
+  {
+   "id": "d97-03",
+   "type": "pick",
+   "prompt": "I denne teksten ___ drøfte mobilforbud i skolen.",
+   "en": "In this text I will discuss a phone ban in schools.",
+   "options": [
+    "skal jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "I denne teksten is in slot 1, so the verb comes next: skal jeg."
+   }
+  },
+  {
+   "id": "d97-04",
+   "type": "pick",
+   "prompt": "Jeg mener at mobilen ___ hjemme i klasserommet.",
+   "en": "I think the phone doesn't belong in the classroom.",
+   "options": [
+    "ikke hører",
+    "hører ikke"
+   ],
+   "answer": "ikke hører",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "hører ikke": "In an at-clause, ikke goes before the verb: at mobilen ikke hører hjemme."
+   }
+  },
+  {
+   "id": "d97-05",
+   "type": "pick",
+   "prompt": "Jeg burde ha ___ mer om motargumentet.",
+   "en": "I should have written more about the counterargument.",
+   "options": [
+    "skrevet",
+    "skrev",
+    "skrive"
+   ],
+   "answer": "skrevet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "skrev": "After ha you need the participle: ha skrevet.",
+    "skrive": "After ha you need the participle, not the infinitive: ha skrevet."
+   }
+  },
+  {
+   "id": "d97-06",
+   "type": "pick",
+   "prompt": "Neste gang ___ bruke fem minutter på en plan.",
+   "en": "Next time I'll spend five minutes on a plan.",
+   "options": [
+    "skal jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "Neste gang is in slot 1, so the verb comes next: Neste gang skal jeg."
+   }
+  },
+  {
+   "id": "d97-07",
+   "type": "build",
+   "en": "In this text I will discuss a phone ban in schools.",
+   "tiles": [
+    "I denne teksten",
+    "skal",
+    "jeg",
+    "drøfte",
+    "mobilforbud",
+    "i skolen",
+    "jeg skal"
+   ],
+   "answer": "I denne teksten skal jeg drøfte mobilforbud i skolen.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg skal drøfte mobilforbud i skolen i denne teksten."
+   ],
+   "map": "[X:I denne teksten] [M:skal] [S:jeg] [V:drøfte] [O:mobilforbud i skolen]"
+  },
+  {
+   "id": "d97-08",
+   "type": "build",
+   "en": "That's why pupils concentrate better.",
+   "tiles": [
+    "Derfor",
+    "konsentrerer",
+    "elevene",
+    "seg",
+    "bedre",
+    "elevene konsentrerer"
+   ],
+   "answer": "Derfor konsentrerer elevene seg bedre.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Elevene konsentrerer seg derfor bedre."
+   ]
+  },
+  {
+   "id": "d97-09",
+   "type": "build",
+   "en": "Even though the phone is useful, pupils don't use it for schoolwork.",
+   "tiles": [
+    "Selv om",
+    "mobilen",
+    "er",
+    "nyttig",
+    "bruker",
+    "elevene",
+    "den",
+    "ikke",
+    "til skolearbeid",
+    "elevene bruker"
+   ],
+   "answer": "Selv om mobilen er nyttig, bruker elevene den ikke til skolearbeid.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[C:Selv om] [S:mobilen] [V:er] [R:nyttig] | [V:bruker] [S:elevene] [O:den] [N:ikke] [R:til skolearbeid]"
+  },
+  {
+   "id": "d97-10",
+   "type": "build",
+   "en": "I should have written more about the counterargument.",
+   "tiles": [
+    "Jeg",
+    "burde",
+    "ha",
+    "skrevet",
+    "mer",
+    "om motargumentet",
+    "skrev"
+   ],
+   "answer": "Jeg burde ha skrevet mer om motargumentet.",
+   "rule_ids": []
+  },
+  {
+   "id": "d97-11",
+   "type": "build",
+   "en": "I didn't have time to read through the text.",
+   "tiles": [
+    "Jeg",
+    "rakk",
+    "ikke",
+    "å lese",
+    "gjennom",
+    "teksten",
+    "ikke rakk"
+   ],
+   "answer": "Jeg rakk ikke å lese gjennom teksten.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d97-12",
+   "type": "type",
+   "en": "It went okay.",
+   "answer": "Det gikk greit.",
+   "rule_ids": [],
+   "alt": [
+    "Det gikk bra.",
+    "Det gikk ganske bra."
+   ],
+   "cue": "Hvordan gikk det?",
+   "cueEn": "How did it go?"
+  },
+  {
+   "id": "d97-13",
+   "type": "type",
+   "en": "The verb has to be in second place.",
+   "answer": "Verbet skal stå på plass to.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Verbet må stå på plass to.",
+    "Verbet skal stå på andre plass.",
+    "Verbet må stå på andre plass."
+   ]
+  },
+  {
+   "id": "d97-14",
+   "type": "type",
+   "en": "I ran short of time.",
+   "answer": "Jeg fikk dårlig tid.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg fikk for dårlig tid."
+   ],
+   "cue": "Avslutningen kom veldig brått. Hva skjedde?",
+   "cueEn": "The ending came very abruptly. What happened?"
+  },
+  {
+   "id": "d97-15",
+   "type": "type",
+   "en": "Next time I'll make a plan first.",
+   "answer": "Neste gang skal jeg lage en plan først.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Neste gang lager jeg en plan først.",
+    "Neste gang skal jeg først lage en plan."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Tilbakemelding på prøveteksten",
+  "role": "You are Solveig, the learner's Bergen test teacher, going through the timed practice essay they just wrote on banning phones in schools. Praise what works, point out V2 and ikke-placement mistakes by describing them (do not write the wrong sentence yourself), and ask how they would fix them and what they'll do differently next time. Clear, formal Bokmål. Use today's words and frames.",
+  "opening": "Tiden er ute! Hvordan synes du det gikk?",
+  "goals": [
+   "Describe how the timed writing went, in the past tense",
+   "Fix a V2 mistake out loud and explain the rule",
+   "Admit a weakness with «jeg burde ha …»",
+   "Make a plan with «neste gang skal jeg …»",
+   "Say your new conclusion with «alt i alt»"
+  ]
+ },
+ "reviewed": false
+}

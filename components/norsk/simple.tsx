@@ -17,6 +17,7 @@ import { WordSlots } from "./word-slots";
 import { mulberry32 } from "./engine";
 import type { Card } from "./content";
 import * as PL from "./plan";
+import { completeInterview, loadInterview, saveInterview } from "./interview";
 
 /** Nouns shown on the Words screen. */
 export const SIMPLE_WORDS = 6;
@@ -122,10 +123,12 @@ export function SimpleHome({
   onReview,
   onTalk,
   onCheckup,
+  onInterview,
   onFull,
 }: {
   due: number;
   onCheckup: () => void;
+  onInterview: () => void;
   onLesson: (day: D.Day) => void;
   onReview: () => void;
   onTalk: (day: D.Day) => void;
@@ -192,11 +195,12 @@ export function SimpleHome({
             </span>
           </button>
 
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
             {[
               { id: "simple-review", icon: "🔁", title: "Practise old words", sub: due ? `${due} ready to practise` : "Nothing to practise yet", on: onReview, off: due === 0 },
               { id: "simple-talk", icon: "💬", title: "Talk with your tutor", sub: talkDay.talk.title, on: () => onTalk(talkDay), day: talkDay.id, nb: true },
               { id: "simple-checkup", icon: "🩺", title: "Check-up", sub: "What should I work on?", on: onCheckup },
+              { id: "simple-interview", icon: "💼", title: "Job interview", sub: "Practise for an interview in Norwegian", on: onInterview },
             ].map((t) => (
               <button
                 key={t.id}
@@ -300,10 +304,13 @@ export function SimpleLesson({
   voice,
   stage,
   startAt = "listen",
+  track = "course",
   onFinish,
   onExit,
 }: {
   day: D.Day;
+  /** "interview": a job-interview lesson, outside the course (its own progress; you pick how to answer). */
+  track?: "course" | "interview";
   voice: Voice;
   stage: number;
   /** "talk" opens straight into the conversation (the home screen's Talk button). */
@@ -328,8 +335,8 @@ export function SimpleLesson({
   const finish = (talked: boolean) => {
     if (!finished.current && !talkOnly) {
       finished.current = true;
-      const p = loadDayProgress();
-      saveDayProgress(D.completeDay(DAYS, p, day.id, Date.now()));
+      if (track === "interview") saveInterview(completeInterview(loadInterview(), day.id, Date.now()));
+      else saveDayProgress(D.completeDay(DAYS, loadDayProgress(), day.id, Date.now()));
       onFinish(D.dayCards(day));
       tickHour("lesson");
     }
@@ -348,6 +355,7 @@ export function SimpleLesson({
     if (step === "listen") speak(lines[line].no);
   }, [step, line, lines, speak]);
 
+  const label = track === "interview" ? "Interview" : "Lesson";
   const heading = talkOnly ? "Talk with your tutor" : step === "done" ? "All done" : step === "ask-talk" ? "One more thing" : STEP_NAMES[at].heading;
 
   return (
@@ -357,7 +365,7 @@ export function SimpleLesson({
           ← Home
         </button>
         <span className="text-sm md:text-base text-[var(--color-ink-soft)] truncate" lang="nb">
-          Lesson {day.day} · {day.title}
+          {label} {day.day} · {day.title}
         </span>
       </div>
       <h2 className="text-3xl md:text-5xl font-medium tracking-tight mt-4 mb-5">{heading}</h2>
@@ -447,7 +455,7 @@ export function SimpleLesson({
 
           {step === "practice" && <BuildRound day={day} voice={voice} simple onDone={() => go("yourturn")} />}
 
-          {step === "yourturn" && <YourTurn day={day} voice={voice} onDone={() => go("ask-talk")} />}
+          {step === "yourturn" && <YourTurn day={day} voice={voice} choose={track === "interview"} onDone={() => go("ask-talk")} />}
 
           {step === "ask-talk" && (
             <section className={`${GLASS} p-6 md:p-10 text-center`} data-testid="simple-ask-talk">
@@ -481,9 +489,9 @@ export function SimpleLesson({
           {step === "done" && (
             <section className={`${GLASS} p-8 md:p-12 text-center`} data-testid="simple-done">
               <p className="text-6xl">🎉</p>
-              <p className="text-3xl md:text-4xl font-medium tracking-tight mt-3">{talkOnly ? "Godt jobbet!" : `Lesson ${day.day} done!`}</p>
+              <p className="text-3xl md:text-4xl font-medium tracking-tight mt-3">{talkOnly ? "Godt jobbet!" : `${label} ${day.day} done!`}</p>
               <p className="text-[var(--color-ink-soft)] md:text-lg mt-2">
-                {talkOnly ? "Well done." : "Bra jobbet! Come back tomorrow for the next one. The words from today come back for practice."}
+                {talkOnly ? "Well done." : track === "interview" ? "Bra jobbet! These answers now come back in Practise old words, so they stick." : "Bra jobbet! Come back tomorrow for the next one. The words from today come back for practice."}
               </p>
               <div className="mt-6 flex justify-center">
                 <button type="button" data-testid="simple-home-btn" onClick={onExit} className={PRIMARY}>
@@ -503,7 +511,9 @@ export function SimpleLesson({
                 <span className="block text-xl font-medium truncate" lang="nb">
                   {day.title}
                 </span>
-                <span className="block text-sm text-[var(--color-ink-soft)]">Lesson {day.day}</span>
+                <span className="block text-sm text-[var(--color-ink-soft)]">
+                  {label} {day.day}
+                </span>
               </span>
             </div>
             <div className="space-y-1">
@@ -520,12 +530,33 @@ export function SimpleLesson({
 
 /* ---------- your turn: the scene again, and you answer ---------- */
 
+/** The week the learner has reached in the course (for how hard "Your turn" starts outside the course). */
+function courseWeek(): number {
+  try {
+    return DAY_BY_ID.get(loadDayProgress().current)?.week ?? 1;
+  } catch {
+    return 1;
+  }
+}
+const MODE_SHORT: Record<G.Mode, string> = { pick: "Choose", build: "Build", write: "Write" };
+
 type Answered = { turn: G.Turn; verdict: "right" | "close" | "wrong"; given: string };
 
 /** The day's scene with you in it: the other person speaks, you answer each of your lines. */
-export function YourTurn({ day, voice, onDone }: { day: D.Day; voice: Voice; onDone: (right: number, total: number) => void }) {
+export function YourTurn({
+  day,
+  voice,
+  choose = false,
+  onDone,
+}: {
+  day: D.Day;
+  voice: Voice;
+  /** Let the learner pick how to answer (interview lessons); otherwise the course week decides. */
+  choose?: boolean;
+  onDone: (right: number, total: number) => void;
+}) {
   const ts = useMemo(() => G.turns(day), [day]);
-  const mode = G.modeFor(day.week);
+  const [mode, setMode] = useState<G.Mode>(() => (choose ? G.modeFor(courseWeek()) : G.modeFor(day.week)));
   const rng = useMemo(() => mulberry32((Math.random() * 2 ** 32) >>> 0), []);
   const [i, setI] = useState(0);
   const [done, setDone] = useState<Answered[]>([]);
@@ -568,6 +599,29 @@ export function YourTurn({ day, voice, onDone }: { day: D.Day; voice: Voice; onD
         <p className="text-[var(--color-ink-soft)] mt-1">
           This time you speak. You answer {ts.length} times. {G.MODE_LABEL[mode]}.
         </p>
+        {choose && (
+          <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="How do you want to answer?" data-testid="yourturn-modes">
+            <span className="text-sm text-[var(--color-ink-soft)]">Answer by:</span>
+            {(["pick", "build", "write"] as G.Mode[]).map((m) => (
+              <button
+                key={m}
+                type="button"
+                data-mode-choice={m}
+                aria-pressed={mode === m}
+                disabled={!!fb}
+                onClick={() => {
+                  setMode(m);
+                  setTyped("");
+                  setPlaced([]);
+                  setHint(false);
+                }}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium border disabled:opacity-50 ${mode === m ? "bg-[#0f1f3d] text-white border-[#0f1f3d]" : "bg-white border-white hover:border-[#2456c9]"}`}
+              >
+                {MODE_SHORT[m]}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {history.length > 0 && (

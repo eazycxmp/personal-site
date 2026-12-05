@@ -1,0 +1,722 @@
+{
+ "id": "day-92",
+ "day": 92,
+ "week": 14,
+ "title": "Tema: arbeid og fritid",
+ "en": "Topic: work and leisure",
+ "scenario": {
+  "setting": "In your Bergen test study group, your study partner Marte takes the opposite side: should Norway bring in a four-day working week?",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "I dag skal vi øve på å argumentere. Temaet er firedagersuke. Er du for eller mot?",
+    "en": "Today we're practising arguing. The topic is a four-day week. Are you for or against?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er for. Jeg mener at folk ikke trenger å jobbe fem dager for å gjøre en god jobb.",
+    "en": "I'm for it. I think people don't need to work five days to do a good job.",
+    "alt": [
+     "Jeg er for. Jeg mener at folk ikke må jobbe fem dager for å gjøre en god jobb.",
+     "Jeg er for den. Jeg mener at folk ikke trenger å jobbe fem dager for å gjøre en god jobb."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Da tar jeg den andre siden. Hvem skal betale for det? Bedriftene taper jo penger.",
+    "en": "Then I'll take the other side. Who's going to pay for it? Companies lose money, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Riktignok koster det noe i starten, men ansatte som er uthvilte, jobber mer effektivt.",
+    "en": "Admittedly it costs something at first, but employees who are well rested work more efficiently.",
+    "alt": [
+     "Riktignok koster det litt i starten, men uthvilte ansatte jobber mer effektivt.",
+     "Riktignok koster det noe i starten, men uthvilte ansatte jobber mer effektivt."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Kan du gi et eksempel? En påstand uten eksempel er svak.",
+    "en": "Can you give an example? A claim without an example is weak."
+   },
+   {
+    "who": "Du",
+    "no": "For eksempel har flere bedrifter prøvd det, og mange har fått lavere sykefravær.",
+    "en": "For example, several companies have tried it, and many have seen less sick leave.",
+    "alt": [
+     "For eksempel har flere bedrifter testet det, og mange har fått lavere sykefravær.",
+     "For eksempel har flere bedrifter prøvd det, og mange har fått mindre sykefravær."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men tenk på sykehus og skoler. Der kan man ikke bare jobbe mindre.",
+    "en": "But think about hospitals and schools. You can't just work less there."
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt poeng. Selv om det ikke passer for alle yrker, kan det fungere i mange bransjer.",
+    "en": "That's a good point. Even if it doesn't suit every profession, it can work in many industries.",
+    "alt": [
+     "Godt poeng. Selv om det ikke passer for alle yrker, kan det fungere i mange bransjer.",
+     "Det er et godt poeng. Selv om det ikke passer for alle yrker, kan det fungere mange steder."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Likevel er jeg redd for at folk bare får mer stress på fire dager.",
+    "en": "Still, I'm afraid people will just get more stress in four days."
+   },
+   {
+    "who": "Du",
+    "no": "Det forstår jeg. Derimot tror jeg at mer fritid gir bedre helse på lang sikt.",
+    "en": "I understand that. On the other hand, I think more free time gives better health in the long run.",
+    "alt": [
+     "Det skjønner jeg. Derimot tror jeg at mer fritid gir bedre helse på lang sikt.",
+     "Det forstår jeg. Derimot tror jeg at mer fritid gir bedre helse på sikt."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Godt. Nå har du gitt både argumenter og motargumenter. Hvordan vil du avslutte teksten?",
+    "en": "Good. Now you've given both arguments and counterarguments. How will you end the text?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at fordelene er større enn ulempene, og derfor bør vi prøve det.",
+    "en": "All in all, I think the advantages outweigh the drawbacks, and so we should try it.",
+    "alt": [
+     "Alt i alt mener jeg at fordelene er større enn ulempene. Derfor bør vi prøve det.",
+     "Alt i alt mener jeg at fordelene er større enn ulempene, så vi bør prøve det."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Fint! Men pass på at du ikke skriver «jeg synes» i hver eneste setning.",
+    "en": "Nice! But be careful not to write 'jeg synes' in every single sentence."
+   },
+   {
+    "who": "Du",
+    "no": "Godt tips. Jeg kan skrive «etter min mening» eller «jeg mener» i stedet.",
+    "en": "Good tip. I can write 'in my opinion' or 'I believe' instead.",
+    "alt": [
+     "Godt tips. I stedet kan jeg skrive «etter min mening» eller «jeg mener».",
+     "Takk for tipset. Jeg kan skrive «etter min mening» eller «jeg mener» i stedet."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Admittedly …, but …: Riktignok + verb + subject",
+   "pattern": "[X:Riktignok] [V] [S] [rest] | [K:men] [S] [V] [rest]",
+   "map": "[X:Riktignok] [V:koster] [S:det] [R:noe] | [K:men] [S:ansatte] [V:jobber] [R:mer effektivt]",
+   "example": {
+    "no": "Riktignok koster det noe, men ansatte jobber mer effektivt.",
+    "en": "Admittedly it costs something, but employees work more efficiently."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Even if … not …, then verb first",
+   "pattern": "[C:Selv om] [S] [N:ikke] [V] [rest] | [M] [S] [V] [rest]",
+   "map": "[C:Selv om] [S:det] [N:ikke] [V:passer] [R:for alle] | [M:kan] [S:det] [V:fungere] [R:mange steder]",
+   "example": {
+    "no": "Selv om det ikke passer for alle, kan det fungere mange steder.",
+    "en": "Even if it doesn't suit everyone, it can work in many places."
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I think that … not …: ikke before the verb",
+   "pattern": "[S:Jeg] [V:mener] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:folk] [N:ikke] [V:trenger] [R:å jobbe fem dager]",
+   "example": {
+    "no": "Jeg mener at folk ikke trenger å jobbe fem dager.",
+    "en": "I think people don't need to work five days."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "That's why … / All in all …: verb second",
+   "pattern": "[X:Derfor / Alt i alt] [V] [S] [rest]",
+   "map": "[X:Derfor] [M:bør] [S:vi] [V:prøve] [O:det]",
+   "example": {
+    "no": "Derfor bør vi prøve det.",
+    "en": "That's why we should try it."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg mener at jobben ikke bør styre hele livet.",
+    "en": "I think work shouldn't run your whole life."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Riktignok jobber vi mindre, men vi jobber smartere.",
+    "en": "Admittedly we work less, but we work smarter."
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Riktignok koster det noe i starten.",
+    "en": "Admittedly it costs something at first."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg mener at vi ikke trenger mer overtid.",
+    "en": "I think we don't need more overtime."
+   }
+  },
+  {
+   "inf": "passe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Selv om det ikke passer for alle, kan det fungere.",
+    "en": "Even if it doesn't suit everyone, it can work."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Derfor bør vi prøve det.",
+    "en": "That's why we should try it."
+   }
+  },
+  {
+   "inf": "argumentere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Derfor argumenterer jeg for en kortere arbeidsuke.",
+    "en": "That's why I'm arguing for a shorter working week."
+   }
+  },
+  {
+   "inf": "innrømme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg innrømmer at du har et poeng.",
+    "en": "I admit you have a point."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Alt i alt gir mer fritid bedre helse.",
+    "en": "All in all, more free time gives better health."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "working hours",
+   "gender": "en",
+   "indef": "arbeidstid",
+   "def": "arbeidstiden",
+   "plural": "arbeidstider",
+   "plural_def": "arbeidstidene",
+   "good": "Arbeidstiden er for lang."
+  },
+  {
+   "en": "free time, leisure",
+   "gender": "en",
+   "indef": "fritid",
+   "def": "fritiden",
+   "plural": null,
+   "plural_def": null,
+   "good": "Hva gjør du i fritiden?"
+  },
+  {
+   "en": "working week",
+   "gender": "ei",
+   "indef": "arbeidsuke",
+   "def": "arbeidsuka",
+   "alt_gender": "en",
+   "def_alt": "arbeidsuken",
+   "plural": "arbeidsuker",
+   "plural_def": "arbeidsukene",
+   "good": "Arbeidsuka er fem dager."
+  },
+  {
+   "en": "employer",
+   "gender": "en",
+   "indef": "arbeidsgiver",
+   "def": "arbeidsgiveren",
+   "plural": "arbeidsgivere",
+   "plural_def": "arbeidsgiverne",
+   "good": null
+  },
+  {
+   "en": "employee",
+   "gender": "en",
+   "indef": "arbeidstaker",
+   "def": "arbeidstakeren",
+   "plural": "arbeidstakere",
+   "plural_def": "arbeidstakerne",
+   "good": null
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": "Stresset tar aldri slutt."
+  },
+  {
+   "en": "balance",
+   "gender": "en",
+   "indef": "balanse",
+   "def": "balansen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Balansen mellom jobb og fritid er viktig."
+  },
+  {
+   "en": "health",
+   "gender": "ei",
+   "indef": "helse",
+   "def": "helsa",
+   "alt_gender": "en",
+   "def_alt": "helsen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Helsa er viktigere enn jobben."
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": null
+  },
+  {
+   "en": "hobby",
+   "gender": "en",
+   "indef": "hobby",
+   "def": "hobbyen",
+   "plural": "hobbyer",
+   "plural_def": "hobbyene",
+   "good": "Klatring er hobbyen min."
+  },
+  {
+   "en": "overtime",
+   "gender": "en",
+   "indef": "overtid",
+   "def": "overtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Det er et godt argument."
+  },
+  {
+   "en": "claim",
+   "gender": "en",
+   "indef": "påstand",
+   "def": "påstanden",
+   "plural": "påstander",
+   "plural_def": "påstandene",
+   "good": "Påstanden er svak."
+  },
+  {
+   "en": "counterargument",
+   "gender": "et",
+   "indef": "motargument",
+   "def": "motargumentet",
+   "plural": "motargumenter",
+   "plural_def": "motargumentene",
+   "good": null
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": "Vi fant et kompromiss."
+  },
+  {
+   "en": "home office",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "sick leave (absence)",
+   "gender": "et",
+   "indef": "sykefravær",
+   "def": "sykefraværet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Sykefraværet gikk ned."
+  },
+  {
+   "en": "company, business",
+   "gender": "en",
+   "indef": "bedrift",
+   "def": "bedriften",
+   "plural": "bedrifter",
+   "plural_def": "bedriftene",
+   "good": null
+  },
+  {
+   "en": "profession, occupation",
+   "gender": "et",
+   "indef": "yrke",
+   "def": "yrket",
+   "plural": "yrker",
+   "plural_def": "yrkene",
+   "good": "Hvilket yrke har du?"
+  }
+ ],
+ "drills": [
+  {
+   "id": "d92-01",
+   "type": "pick",
+   "prompt": "Riktignok ___ noe i starten, men det lønner seg.",
+   "en": "Admittedly it costs something at first, but it pays off.",
+   "options": [
+    "koster det",
+    "det koster"
+   ],
+   "answer": "koster det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det koster": "Riktignok is in slot 1, so the verb comes next: Riktignok koster det."
+   }
+  },
+  {
+   "id": "d92-02",
+   "type": "pick",
+   "prompt": "Selv om det ___ for alle, kan det fungere.",
+   "en": "Even if it doesn't suit everyone, it can work.",
+   "options": [
+    "ikke passer",
+    "passer ikke"
+   ],
+   "answer": "ikke passer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "passer ikke": "In a selv om-clause, ikke goes before the verb: selv om det ikke passer."
+   }
+  },
+  {
+   "id": "d92-03",
+   "type": "pick",
+   "prompt": "Selv om det ikke passer for alle, ___ fungere.",
+   "en": "Even if it doesn't suit everyone, it can work.",
+   "options": [
+    "kan det",
+    "det kan"
+   ],
+   "answer": "kan det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det kan": "The whole selv om-clause is slot 1, so the verb comes right after the comma: kan det."
+   }
+  },
+  {
+   "id": "d92-04",
+   "type": "pick",
+   "prompt": "Jeg mener at folk ___ å jobbe fem dager.",
+   "en": "I think people don't need to work five days.",
+   "options": [
+    "ikke trenger",
+    "trenger ikke"
+   ],
+   "answer": "ikke trenger",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "trenger ikke": "In an at-clause, ikke goes before the verb: at folk ikke trenger."
+   }
+  },
+  {
+   "id": "d92-05",
+   "type": "pick",
+   "prompt": "Alt i alt ___ at fordelene er større.",
+   "en": "All in all, I think the advantages are bigger.",
+   "options": [
+    "mener jeg",
+    "jeg mener"
+   ],
+   "answer": "mener jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg mener": "Alt i alt is in slot 1, so the verb comes next: Alt i alt mener jeg."
+   }
+  },
+  {
+   "id": "d92-06",
+   "type": "pick",
+   "prompt": "___ koster det noe, men ansatte jobber bedre.",
+   "en": "Admittedly it costs something, but employees work better.",
+   "options": [
+    "Riktignok",
+    "Derfor",
+    "Alt i alt"
+   ],
+   "answer": "Riktignok",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Derfor": "Derfor means 'that's why'. With men after it you need a concession: Riktignok … men.",
+    "Alt i alt": "Alt i alt means 'all in all' and belongs in the conclusion, not a concession."
+   }
+  },
+  {
+   "id": "d92-07",
+   "type": "build",
+   "en": "Admittedly it costs something, but employees work better.",
+   "tiles": [
+    "Riktignok",
+    "koster",
+    "det",
+    "noe",
+    "men",
+    "ansatte",
+    "jobber",
+    "bedre",
+    "det koster"
+   ],
+   "answer": "Riktignok koster det noe, men ansatte jobber bedre.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Riktignok] [V:koster] [S:det] [R:noe] | [K:men] [S:ansatte] [V:jobber] [R:bedre]"
+  },
+  {
+   "id": "d92-08",
+   "type": "build",
+   "en": "Even if it doesn't suit everyone, it can work.",
+   "tiles": [
+    "Selv om",
+    "det",
+    "ikke",
+    "passer",
+    "for alle",
+    "kan",
+    "det",
+    "fungere",
+    "passer ikke"
+   ],
+   "answer": "Selv om det ikke passer for alle, kan det fungere.",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "alt": [
+    "Det kan fungere selv om det ikke passer for alle."
+   ]
+  },
+  {
+   "id": "d92-09",
+   "type": "build",
+   "en": "That's why we should try it.",
+   "tiles": [
+    "Derfor",
+    "bør",
+    "vi",
+    "prøve",
+    "det",
+    "vi bør"
+   ],
+   "answer": "Derfor bør vi prøve det.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi bør derfor prøve det."
+   ]
+  },
+  {
+   "id": "d92-10",
+   "type": "build",
+   "en": "I think people don't need to work five days.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "at",
+    "folk",
+    "ikke",
+    "trenger",
+    "å jobbe",
+    "fem dager",
+    "trenger ikke"
+   ],
+   "answer": "Jeg mener at folk ikke trenger å jobbe fem dager.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:folk] [N:ikke] [V:trenger] [R:å jobbe fem dager]"
+  },
+  {
+   "id": "d92-11",
+   "type": "build",
+   "en": "Still, I'm afraid of more stress.",
+   "tiles": [
+    "Likevel",
+    "er",
+    "jeg",
+    "redd for",
+    "mer stress",
+    "jeg er"
+   ],
+   "answer": "Likevel er jeg redd for mer stress.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg er likevel redd for mer stress."
+   ]
+  },
+  {
+   "id": "d92-12",
+   "type": "type",
+   "en": "That's a good point.",
+   "answer": "Det er et godt poeng.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Godt poeng.",
+    "Det er et bra poeng."
+   ],
+   "cue": "Der kan man ikke bare jobbe mindre.",
+   "cueEn": "You can't just work less there."
+  },
+  {
+   "id": "d92-13",
+   "type": "type",
+   "en": "I understand that.",
+   "answer": "Det forstår jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det skjønner jeg.",
+    "Jeg forstår det.",
+    "Jeg skjønner det."
+   ],
+   "cue": "Jeg er redd for at folk får mer stress.",
+   "cueEn": "I'm afraid people will get more stress."
+  },
+  {
+   "id": "d92-14",
+   "type": "type",
+   "en": "In my opinion, free time is important.",
+   "answer": "Etter min mening er fritid viktig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Etter min mening er fritiden viktig."
+   ]
+  },
+  {
+   "id": "d92-15",
+   "type": "type",
+   "en": "All in all, I think the advantages are bigger.",
+   "answer": "Alt i alt mener jeg at fordelene er større.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Alt i alt tror jeg at fordelene er større.",
+    "Alt i alt mener jeg fordelene er større."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Firedagersuke: for eller mot?",
+  "role": "You are Marte, the learner's study partner preparing for the Bergen test. You argue against a four-day working week (cost for companies, hospitals and schools, more stress), always taking the opposite side to the learner. Speak clear, fairly formal Bokmål, like a friendly debate. Push back on every point and ask for examples. Use today's words and frames.",
+  "opening": "Jeg mener at en firedagersuke er en dårlig idé. Hva mener du?",
+  "goals": [
+   "State your position with «Jeg mener at …»",
+   "Concede a point with «riktignok … men»",
+   "Give a concrete example with «for eksempel»",
+   "Use «selv om» with ikke in the right place",
+   "Conclude with «alt i alt» and «derfor»"
+  ]
+ },
+ "reviewed": false
+}

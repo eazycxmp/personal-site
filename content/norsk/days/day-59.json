@@ -1,0 +1,730 @@
+{
+ "id": "day-59",
+ "day": 59,
+ "week": 9,
+ "title": "Automatisering og drift",
+ "en": "Automation and operations",
+ "scenario": {
+  "setting": "Over coffee, your cousin Ingrid, who works in accounting, asks what 'automating things' actually means.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Mamma sier at du automatiserer ting på jobben. Hva betyr det egentlig?",
+    "en": "Mum says you automate things at work. What does that actually mean?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg lager arbeidsflyter som gjør kjedelige oppgaver automatisk.",
+    "en": "I build workflows that do boring tasks automatically.",
+    "alt": [
+     "Jeg bygger arbeidsflyter som gjør kjedelige oppgaver automatisk.",
+     "Jeg lager arbeidsflyter som gjør kjedelige oppgaver av seg selv."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Kan du gi meg et eksempel?",
+    "en": "Can you give me an example?"
+   },
+   {
+    "who": "Du",
+    "no": "Når en kunde signerer en kontrakt, sender systemet en faktura av seg selv.",
+    "en": "When a customer signs a contract, the system sends an invoice by itself.",
+    "alt": [
+     "Når en kunde signerer en kontrakt, sender systemet en faktura automatisk.",
+     "Når en kunde skriver under på en kontrakt, sender systemet en faktura av seg selv."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Det gjør vi manuelt på regnskapsavdelingen. Det tar timer!",
+    "en": "We do that by hand in the accounting department. It takes hours!"
+   },
+   {
+    "who": "Du",
+    "no": "Akkurat. Før gjorde vi det også manuelt. Nå sparer vi ti timer i uka.",
+    "en": "Exactly. Before, we did it by hand too. Now we save ten hours a week.",
+    "alt": [
+     "Akkurat. Før gjorde vi det også manuelt. Nå sparer vi ti timer i uken.",
+     "Akkurat! Vi gjorde det også manuelt før. Nå sparer vi ti timer i uka."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Men hva skjer hvis noe går galt?",
+    "en": "But what happens if something goes wrong?"
+   },
+   {
+    "who": "Du",
+    "no": "Da får jeg et varsel, og så fikser jeg feilen.",
+    "en": "Then I get an alert, and then I fix the error.",
+    "alt": [
+     "Da får jeg et varsel, og så retter jeg feilen.",
+     "Da får jeg et varsel og fikser feilen."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Høres smart ut. Kan du hjelpe oss med det samme?",
+    "en": "Sounds smart. Can you help us with the same thing?"
+   },
+   {
+    "who": "Du",
+    "no": "Gjerne, men først må jeg forstå prosessen deres. Hvem sender fakturaene nå?",
+    "en": "Sure, but first I need to understand your process. Who sends the invoices now?",
+    "alt": [
+     "Gjerne, men først må jeg skjønne prosessen deres. Hvem sender fakturaene nå?",
+     "Gjerne! Men først må jeg forstå prosessen deres. Hvem sender fakturaene i dag?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Jeg og to kolleger. Men sjefen vår vil ikke endre noe.",
+    "en": "Me and two colleagues. But our boss doesn't want to change anything."
+   },
+   {
+    "who": "Du",
+    "no": "Da viser vi ham tallene. Hvis dere sparer tid, blir han nok interessert.",
+    "en": "Then we'll show him the numbers. If you save time, he'll probably get interested.",
+    "alt": [
+     "Da viser vi ham tallene. Hvis dere sparer tid, blir han sikkert interessert.",
+     "Da viser vi han tallene. Hvis dere sparer tid, blir han nok interessert."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Hun, faktisk. Sjefen vår er en dame.",
+    "en": "She, actually. Our boss is a woman."
+   },
+   {
+    "who": "Du",
+    "no": "Å, beklager! Da viser vi henne tallene i stedet.",
+    "en": "Oh, sorry! Then we'll show her the numbers instead.",
+    "alt": [
+     "Beklager! Da viser vi henne tallene i stedet.",
+     "Å, unnskyld! Da viser vi henne tallene i stedet."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "When …, the verb comes first",
+   "pattern": "[C:Når] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Når] [S:en kunde] [V:signerer] [O:en kontrakt] | [V:sender] [S:systemet] [O:en faktura]",
+   "example": {
+    "no": "Når en kunde signerer en kontrakt, sender systemet en faktura.",
+    "en": "When a customer signs a contract, the system sends an invoice."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Before / now: Nå sparer vi …",
+   "pattern": "[X:Før/Nå] [V] [S] [rest]",
+   "map": "[X:Nå] [V:sparer] [S:vi] [R:ti timer i uka]",
+   "example": {
+    "no": "Nå sparer vi ti timer i uka.",
+    "en": "Now we save ten hours a week."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If …, he'll …: Hvis …, blir han …",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V:blir] [S] [rest]",
+   "map": "[C:Hvis] [S:dere] [V:sparer] [O:tid] | [V:blir] [S:han] [R:nok interessert]",
+   "example": {
+    "no": "Hvis dere sparer tid, blir han nok interessert.",
+    "en": "If you save time, he'll probably get interested."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Show someone something: viser henne tallene",
+   "pattern": "[X] [V] [S] [O:ham/henne] [O]",
+   "map": "[X:Da] [V:viser] [S:vi] [O:henne] [O:tallene]",
+   "example": {
+    "no": "Da viser vi henne tallene.",
+    "en": "Then we'll show her the numbers."
+   },
+   "rule_ids": [
+    "pron-subj-obj",
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Doesn't want to: vil ikke + verb",
+   "pattern": "[S] [M:vil] [N:ikke] [V] [rest]",
+   "map": "[S:Sjefen vår] [M:vil] [N:ikke] [V:endre] [O:noe]",
+   "example": {
+    "no": "Sjefen vår vil ikke endre noe.",
+    "en": "Our boss doesn't want to change anything."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "automatisere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi har automatisert hele prosessen.",
+    "en": "We've automated the whole process."
+   }
+  },
+  {
+   "inf": "spare",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Nå sparer vi ti timer i uka.",
+    "en": "Now we save ten hours a week."
+   }
+  },
+  {
+   "inf": "fikse",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Så fikser jeg feilen.",
+    "en": "Then I fix the error."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Systemet sender en faktura.",
+    "en": "The system sends an invoice."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Da viser vi henne tallene.",
+    "en": "Then we'll show her the numbers."
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Sjefen vår vil ikke endre noe.",
+    "en": "Our boss doesn't want to change anything."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Først må jeg forstå prosessen.",
+    "en": "First I need to understand the process."
+   }
+  },
+  {
+   "inf": "lage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg lager arbeidsflyter.",
+    "en": "I build workflows."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Før gjorde vi det manuelt.",
+    "en": "Before, we did it by hand."
+   }
+  },
+  {
+   "inf": "skje",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva skjer hvis noe går galt?",
+    "en": "What happens if something goes wrong?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "workflow",
+   "gender": "en",
+   "indef": "arbeidsflyt",
+   "def": "arbeidsflyten",
+   "plural": "arbeidsflyter",
+   "plural_def": "arbeidsflytene",
+   "good": null
+  },
+  {
+   "en": "invoice",
+   "gender": "en",
+   "indef": "faktura",
+   "def": "fakturaen",
+   "plural": "fakturaer",
+   "plural_def": "fakturaene",
+   "good": null
+  },
+  {
+   "en": "alert, notice",
+   "gender": "et",
+   "indef": "varsel",
+   "def": "varselet",
+   "plural": "varsler",
+   "plural_def": "varslene",
+   "good": null
+  },
+  {
+   "en": "error, mistake, bug",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": "Feilen er fikset."
+  },
+  {
+   "en": "process",
+   "gender": "en",
+   "indef": "prosess",
+   "def": "prosessen",
+   "plural": "prosesser",
+   "plural_def": "prosessene",
+   "good": null
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": "Systemet er automatisk."
+  },
+  {
+   "en": "automation",
+   "gender": "ei",
+   "indef": "automatisering",
+   "def": "automatiseringa",
+   "alt_gender": "en",
+   "def_alt": "automatiseringen",
+   "plural": "automatiseringer",
+   "plural_def": "automatiseringene",
+   "good": null
+  },
+  {
+   "en": "accounts, accounting",
+   "gender": "et",
+   "indef": "regnskap",
+   "def": "regnskapet",
+   "plural": "regnskap",
+   "plural_def": "regnskapene",
+   "good": null
+  },
+  {
+   "en": "hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": null
+  },
+  {
+   "en": "routine",
+   "gender": "en",
+   "indef": "rutine",
+   "def": "rutinen",
+   "plural": "rutiner",
+   "plural_def": "rutinene",
+   "good": null
+  },
+  {
+   "en": "form (to fill in)",
+   "gender": "et",
+   "indef": "skjema",
+   "def": "skjemaet",
+   "plural": "skjemaer",
+   "plural_def": "skjemaene",
+   "good": null
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": "Verktøyet er nyttig."
+  },
+  {
+   "en": "access",
+   "gender": "en",
+   "indef": "tilgang",
+   "def": "tilgangen",
+   "plural": "tilganger",
+   "plural_def": "tilgangene",
+   "good": null
+  },
+  {
+   "en": "integration",
+   "gender": "en",
+   "indef": "integrasjon",
+   "def": "integrasjonen",
+   "plural": "integrasjoner",
+   "plural_def": "integrasjonene",
+   "good": null
+  },
+  {
+   "en": "database",
+   "gender": "en",
+   "indef": "database",
+   "def": "databasen",
+   "plural": "databaser",
+   "plural_def": "databasene",
+   "good": null
+  },
+  {
+   "en": "robot",
+   "gender": "en",
+   "indef": "robot",
+   "def": "roboten",
+   "plural": "roboter",
+   "plural_def": "robotene",
+   "good": null
+  },
+  {
+   "en": "code",
+   "gender": "en",
+   "indef": "kode",
+   "def": "koden",
+   "plural": "koder",
+   "plural_def": "kodene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Løsninga er enkel."
+  },
+  {
+   "en": "task",
+   "gender": "ei",
+   "indef": "oppgave",
+   "def": "oppgava",
+   "alt_gender": "en",
+   "def_alt": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d59-01",
+   "type": "pick",
+   "prompt": "Når en kunde signerer, ___ en faktura.",
+   "en": "When a customer signs, the system sends an invoice.",
+   "options": [
+    "sender systemet",
+    "systemet sender"
+   ],
+   "answer": "sender systemet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "systemet sender": "The whole når-clause is slot 1, so the verb comes right after the comma: sender systemet."
+   }
+  },
+  {
+   "id": "d59-02",
+   "type": "pick",
+   "prompt": "Da viser vi ___ tallene.",
+   "en": "Then we'll show her the numbers.",
+   "options": [
+    "henne",
+    "hun",
+    "hennes"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "hun is the subject form. She receives (is shown) the numbers, so: henne.",
+    "hennes": "hennes means 'her' as in 'hers / her (thing)'. Here you need the object form henne."
+   }
+  },
+  {
+   "id": "d59-03",
+   "type": "pick",
+   "prompt": "Sjefen vår ___ endre noe.",
+   "en": "Our boss doesn't want to change anything.",
+   "options": [
+    "vil ikke",
+    "ikke vil",
+    "blir ikke"
+   ],
+   "answer": "vil ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke vil": "In a main clause, ikke comes after the first verb: vil ikke endre.",
+    "blir ikke": "blir can't have another verb after it. 'Doesn't want to' is vil ikke."
+   }
+  },
+  {
+   "id": "d59-04",
+   "type": "pick",
+   "prompt": "Hvis dere sparer tid, ___ interessert.",
+   "en": "If you save time, he'll get interested.",
+   "options": [
+    "blir han",
+    "han blir"
+   ],
+   "answer": "blir han",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "han blir": "The whole hvis-clause is slot 1, so the verb comes right after the comma: blir han."
+   }
+  },
+  {
+   "id": "d59-05",
+   "type": "pick",
+   "prompt": "I morgen ___ fikse feilen.",
+   "en": "Tomorrow I'm going to fix the bug.",
+   "options": [
+    "skal jeg",
+    "blir jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "blir jeg": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb.",
+    "jeg skal": "I morgen is in slot 1, so the verb (skal) comes next, then jeg."
+   }
+  },
+  {
+   "id": "d59-06",
+   "type": "pick",
+   "prompt": "Systemet er ___.",
+   "en": "The system is automatic.",
+   "options": [
+    "automatisk",
+    "automatiskt",
+    "automatiske"
+   ],
+   "answer": "automatisk",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "automatiskt": "Adjectives ending in -isk never add -t: et automatisk system, systemet er automatisk.",
+    "automatiske": "-e is for plurals or after den/det. One system: automatisk."
+   }
+  },
+  {
+   "id": "d59-07",
+   "type": "build",
+   "en": "When a customer signs a contract, the system sends an invoice.",
+   "tiles": [
+    "Når",
+    "en kunde",
+    "signerer",
+    "en kontrakt",
+    "sender",
+    "systemet",
+    "en faktura",
+    "systemet sender"
+   ],
+   "answer": "Når en kunde signerer en kontrakt, sender systemet en faktura.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Systemet sender en faktura når en kunde signerer en kontrakt."
+   ],
+   "map": "[C:Når] [S:en kunde] [V:signerer] [O:en kontrakt] | [V:sender] [S:systemet] [O:en faktura]"
+  },
+  {
+   "id": "d59-08",
+   "type": "build",
+   "en": "Now we save ten hours a week.",
+   "tiles": [
+    "Nå",
+    "sparer",
+    "vi",
+    "ti timer",
+    "i uka",
+    "vi sparer"
+   ],
+   "answer": "Nå sparer vi ti timer i uka.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi sparer ti timer i uka nå."
+   ],
+   "map": "[X:Nå] [V:sparer] [S:vi] [R:ti timer i uka]"
+  },
+  {
+   "id": "d59-09",
+   "type": "build",
+   "en": "Then we'll show her the numbers.",
+   "tiles": [
+    "Da",
+    "viser",
+    "vi",
+    "henne",
+    "tallene",
+    "hun"
+   ],
+   "answer": "Da viser vi henne tallene.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:Da] [V:viser] [S:vi] [O:henne] [O:tallene]"
+  },
+  {
+   "id": "d59-10",
+   "type": "build",
+   "en": "Our boss doesn't want to change anything.",
+   "tiles": [
+    "Sjefen vår",
+    "vil",
+    "ikke",
+    "endre",
+    "noe",
+    "blir"
+   ],
+   "answer": "Sjefen vår vil ikke endre noe.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Sjefen vår] [M:vil] [N:ikke] [V:endre] [O:noe]"
+  },
+  {
+   "id": "d59-11",
+   "type": "type",
+   "en": "Can you give me an example?",
+   "answer": "Kan du gi meg et eksempel?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Kan du gi meg et eksempel på det?"
+   ]
+  },
+  {
+   "id": "d59-12",
+   "type": "type",
+   "en": "Then I get an alert, and then I fix the error.",
+   "answer": "Da får jeg et varsel, og så fikser jeg feilen.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da får jeg et varsel, og så retter jeg feilen.",
+    "Da får jeg et varsel og fikser feilen."
+   ],
+   "cue": "Men hva skjer hvis noe går galt?",
+   "cueEn": "But what happens if something goes wrong?"
+  },
+  {
+   "id": "d59-13",
+   "type": "type",
+   "en": "Oh, sorry! Then we'll show her the numbers instead.",
+   "answer": "Å, beklager! Da viser vi henne tallene i stedet.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Beklager! Da viser vi henne tallene i stedet.",
+    "Å, unnskyld! Da viser vi henne tallene i stedet."
+   ],
+   "cue": "Hun, faktisk. Sjefen vår er en dame.",
+   "cueEn": "She, actually. Our boss is a woman."
+  },
+  {
+   "id": "d59-14",
+   "type": "type",
+   "en": "Before, we did it manually too.",
+   "answer": "Før gjorde vi det også manuelt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi gjorde det også manuelt før.",
+    "Før gjorde vi det manuelt, vi også."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Kaffe med Ingrid",
+  "role": "You are Ingrid, the learner's cousin, who works in an accounting department where everything is still done by hand. Curious but a bit skeptical: ask for concrete examples, ask what happens when things go wrong, and mention your boss who doesn't like change. Use today's words and frames.",
+  "opening": "Hva betyr det egentlig at du automatiserer ting?",
+  "goals": [
+   "Give a concrete example starting with Når …, with the verb first after the comma",
+   "Say what you do when something goes wrong",
+   "Offer to help her team, using an object pronoun (deg, dere, ham, henne)",
+   "Say what will happen if her boss sees the numbers (Hvis …, blir …)"
+  ]
+ },
+ "reviewed": false
+}

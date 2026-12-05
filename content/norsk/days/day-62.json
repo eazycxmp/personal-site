@@ -1,0 +1,718 @@
+{
+ "id": "day-62",
+ "day": 62,
+ "week": 9,
+ "title": "Lunsj og dugnad på jobb",
+ "en": "Lunch and dugnad at work",
+ "scenario": {
+  "setting": "At lunch in the Oslo office canteen, your colleague Marte explains Norwegian lunch habits and invites you to Friday's office dugnad.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Har du ikke med matpakke? Det er jo veldig norsk!",
+    "en": "Haven't you brought a packed lunch? That's very Norwegian, you know!"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg kjøper lunsj i kantina. Hjemme spiser jeg ofte ved pulten.",
+    "en": "No, I buy lunch in the canteen. Back home I often eat at my desk.",
+    "alt": [
+     "Nei, jeg kjøper lunsj i kantinen. Hjemme spiser jeg ofte ved pulten.",
+     "Nei, jeg kjøper lunsj i kantina. Hjemme spiser jeg ofte foran skjermen."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Ved pulten? Her spiser alle sammen klokka halv tolv.",
+    "en": "At your desk? Here everybody eats together at half past eleven."
+   },
+   {
+    "who": "Du",
+    "no": "Halv tolv? Er ikke det litt tidlig for lunsj?",
+    "en": "Half past eleven? Isn't that a bit early for lunch?",
+    "alt": [
+     "Halv tolv? Er det ikke litt tidlig for lunsj?",
+     "Halv tolv? Er ikke det litt tidlig til lunsj?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Vi begynner klokka åtte, vet du. Og lunsjen tar bare en halvtime.",
+    "en": "We start at eight, you know. And lunch only takes half an hour."
+   },
+   {
+    "who": "Du",
+    "no": "Det liker jeg. Da blir det tid til en kaffe etterpå.",
+    "en": "I like that. Then there'll be time for a coffee afterwards.",
+    "alt": [
+     "Det liker jeg. Da blir det tid til kaffe etterpå.",
+     "Det liker jeg! Da blir det tid til en kaffe etterpå."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Forresten, på fredag har vi dugnad på kontoret. Blir du med?",
+    "en": "By the way, on Friday we're having a dugnad at the office. Are you joining?"
+   },
+   {
+    "who": "Du",
+    "no": "Dugnad på jobben? Jeg trodde dugnad var noe man gjorde i borettslaget.",
+    "en": "A dugnad at work? I thought dugnad was something you did in your housing co-op.",
+    "alt": [
+     "Dugnad på jobben? Jeg trodde dugnad var noe man gjør i borettslaget.",
+     "Dugnad på jobb? Jeg trodde dugnad var noe man gjorde i borettslaget."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Haha, nei. Vi skal rydde lageret og male møterommet. Etterpå blir det pizza.",
+    "en": "Haha, no. We're going to clear out the storeroom and paint the meeting room. Afterwards there'll be pizza."
+   },
+   {
+    "who": "Du",
+    "no": "Høres gøy ut, men jeg skal fly hjem på fredag.",
+    "en": "Sounds fun, but I'm flying home on Friday.",
+    "alt": [
+     "Det høres gøy ut, men jeg skal fly hjem på fredag.",
+     "Høres gøy ut, men jeg flyr hjem på fredag."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Å nei! Når går flyet ditt?",
+    "en": "Oh no! When does your flight leave?"
+   },
+   {
+    "who": "Du",
+    "no": "Klokka seks om kvelden, så jeg kan hjelpe dere om morgenen.",
+    "en": "At six in the evening, so I can help you all in the morning.",
+    "alt": [
+     "Klokken seks om kvelden, så jeg kan hjelpe dere om morgenen.",
+     "Klokka seks om kvelden, så jeg kan hjelpe dere på formiddagen."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Perfekt! Da skriver jeg deg opp til malingen.",
+    "en": "Perfect! Then I'll sign you up for the painting."
+   },
+   {
+    "who": "Du",
+    "no": "Greit, men jeg vil ikke ha maling på den nye jakka mi!",
+    "en": "OK, but I don't want paint on my new jacket!",
+    "alt": [
+     "Greit, men jeg vil ikke ha maling på den nye jakken min!",
+     "Greit, men jeg vil ikke få maling på den nye jakka mi!",
+     "Ok, men jeg vil ikke ha maling på den nye jakka mi!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Fronted object: Det liker jeg",
+   "pattern": "[X:Det] [V] [S]",
+   "map": "[X:Det] [V:liker] [S:jeg]",
+   "example": {
+    "no": "Det liker jeg.",
+    "en": "I like that."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "There'll be …: Etterpå blir det …",
+   "pattern": "[X] [V:blir] [S:det] [rest]",
+   "map": "[X:Etterpå] [V:blir] [S:det] [R:pizza]",
+   "example": {
+    "no": "Etterpå blir det pizza.",
+    "en": "Afterwards there'll be pizza."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Are you coming along? Blir du med?",
+   "pattern": "[V:Blir] [S:du] [R:med]?",
+   "map": "[V:Blir] [S:du] [R:med på fredag]",
+   "example": {
+    "no": "Blir du med på fredag?",
+    "en": "Are you coming along on Friday?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "We're going to …: Vi skal …",
+   "pattern": "[S] [M:skal] [V] [O] [K:og] [V] [O]",
+   "map": "[S:Vi] [M:skal] [V:rydde] [O:lageret] [K:og] [V:male] [O:møterommet]",
+   "example": {
+    "no": "Vi skal rydde lageret og male møterommet.",
+    "en": "We're going to clear out the storeroom and paint the meeting room."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Don't want: vil ikke ha …",
+   "pattern": "[S] [M:vil] [N:ikke] [V:ha] [O] [rest]",
+   "map": "[S:Jeg] [M:vil] [N:ikke] [V:ha] [O:maling] [R:på den nye jakka mi]",
+   "example": {
+    "no": "Jeg vil ikke ha maling på den nye jakka mi!",
+    "en": "I don't want paint on my new jacket!"
+   },
+   "rule_ids": [
+    "ikke",
+    "double-def"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg kjøper lunsj i kantina.",
+    "en": "I buy lunch in the canteen."
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hjemme spiser jeg ved pulten.",
+    "en": "Back home I eat at my desk."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi begynner klokka åtte.",
+    "en": "We start at eight."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det liker jeg.",
+    "en": "I like that."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Etterpå blir det pizza.",
+    "en": "Afterwards there'll be pizza."
+   }
+  },
+  {
+   "inf": "rydde",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi skal rydde lageret.",
+    "en": "We're going to clear out the storeroom."
+   }
+  },
+  {
+   "inf": "male",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi skal male møterommet.",
+    "en": "We're going to paint the meeting room."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kan hjelpe dere om morgenen.",
+    "en": "I can help you all in the morning."
+   }
+  },
+  {
+   "inf": "planlegge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvem planlegger dugnaden?",
+    "en": "Who's planning the dugnad?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg trodde dugnad var noe annet.",
+    "en": "I thought dugnad was something else."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "packed lunch",
+   "gender": "ei",
+   "indef": "matpakke",
+   "def": "matpakka",
+   "alt_gender": "en",
+   "def_alt": "matpakken",
+   "plural": "matpakker",
+   "plural_def": "matpakkene",
+   "good": "Matpakka er i sekken."
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": "Lunsjen er klokka halv tolv."
+  },
+  {
+   "en": "canteen",
+   "gender": "ei",
+   "indef": "kantine",
+   "def": "kantina",
+   "alt_gender": "en",
+   "def_alt": "kantinen",
+   "plural": "kantiner",
+   "plural_def": "kantinene",
+   "good": null
+  },
+  {
+   "en": "desk",
+   "gender": "en",
+   "indef": "pult",
+   "def": "pulten",
+   "plural": "pulter",
+   "plural_def": "pultene",
+   "good": null
+  },
+  {
+   "en": "half hour",
+   "gender": "en",
+   "indef": "halvtime",
+   "def": "halvtimen",
+   "plural": "halvtimer",
+   "plural_def": "halvtimene",
+   "good": null
+  },
+  {
+   "en": "coffee",
+   "gender": "en",
+   "indef": "kaffe",
+   "def": "kaffen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kaffen er varm."
+  },
+  {
+   "en": "voluntary group work (dugnad)",
+   "gender": "en",
+   "indef": "dugnad",
+   "def": "dugnaden",
+   "plural": "dugnader",
+   "plural_def": "dugnadene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": "Kontoret er stort."
+  },
+  {
+   "en": "storeroom, warehouse",
+   "gender": "et",
+   "indef": "lager",
+   "def": "lageret",
+   "plural": "lagre",
+   "plural_def": "lagrene",
+   "good": null
+  },
+  {
+   "en": "meeting room",
+   "gender": "et",
+   "indef": "møterom",
+   "def": "møterommet",
+   "plural": "møterom",
+   "plural_def": "møterommene",
+   "good": null
+  },
+  {
+   "en": "pizza",
+   "gender": "en",
+   "indef": "pizza",
+   "def": "pizzaen",
+   "plural": "pizzaer",
+   "plural_def": "pizzaene",
+   "good": null
+  },
+  {
+   "en": "paint",
+   "gender": "ei",
+   "indef": "maling",
+   "def": "malinga",
+   "alt_gender": "en",
+   "def_alt": "malingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "jacket",
+   "gender": "ei",
+   "indef": "jakke",
+   "def": "jakka",
+   "alt_gender": "en",
+   "def_alt": "jakken",
+   "plural": "jakker",
+   "plural_def": "jakkene",
+   "good": "Jakka er ny."
+  },
+  {
+   "en": "plane, flight",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": null
+  },
+  {
+   "en": "housing co-op",
+   "gender": "et",
+   "indef": "borettslag",
+   "def": "borettslaget",
+   "plural": "borettslag",
+   "plural_def": "borettslagene",
+   "good": null
+  },
+  {
+   "en": "slice of bread",
+   "gender": "ei",
+   "indef": "brødskive",
+   "def": "brødskiva",
+   "alt_gender": "en",
+   "def_alt": "brødskiven",
+   "plural": "brødskiver",
+   "plural_def": "brødskivene",
+   "good": null
+  },
+  {
+   "en": "sandwich topping",
+   "gender": "et",
+   "indef": "pålegg",
+   "def": "pålegget",
+   "plural": "pålegg",
+   "plural_def": "påleggene",
+   "good": null
+  },
+  {
+   "en": "cheese",
+   "gender": "en",
+   "indef": "ost",
+   "def": "osten",
+   "plural": "oster",
+   "plural_def": "ostene",
+   "good": null
+  },
+  {
+   "en": "kitchen",
+   "gender": "et",
+   "indef": "kjøkken",
+   "def": "kjøkkenet",
+   "plural": "kjøkken",
+   "plural_def": "kjøkkenene",
+   "good": null
+  },
+  {
+   "en": "dishwasher",
+   "gender": "en",
+   "indef": "oppvaskmaskin",
+   "def": "oppvaskmaskinen",
+   "plural": "oppvaskmaskiner",
+   "plural_def": "oppvaskmaskinene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d62-01",
+   "type": "pick",
+   "prompt": "Det ___.",
+   "en": "I like that.",
+   "options": [
+    "liker jeg",
+    "jeg liker"
+   ],
+   "answer": "liker jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg liker": "Det is in slot 1 (fronted object), so the verb comes next: Det liker jeg."
+   }
+  },
+  {
+   "id": "d62-02",
+   "type": "pick",
+   "prompt": "Etterpå ___ pizza.",
+   "en": "Afterwards there'll be pizza.",
+   "options": [
+    "blir det",
+    "det blir",
+    "skal det"
+   ],
+   "answer": "blir det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det blir": "Etterpå is in slot 1, so the verb comes next: Etterpå blir det …",
+    "skal det": "skal needs another verb after it (skal det være …). 'There'll be' is simply blir det."
+   }
+  },
+  {
+   "id": "d62-03",
+   "type": "pick",
+   "prompt": "På fredag ___ fly hjem.",
+   "en": "On Friday I'm flying home (it's booked).",
+   "options": [
+    "skal jeg",
+    "jeg skal",
+    "blir jeg"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "På fredag is in slot 1, so the verb (skal) comes next, then jeg.",
+    "blir jeg": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb."
+   }
+  },
+  {
+   "id": "d62-04",
+   "type": "pick",
+   "prompt": "Jeg kan hjelpe ___ om morgenen.",
+   "en": "I can help you all in the morning.",
+   "options": [
+    "dere",
+    "de",
+    "dem"
+   ],
+   "answer": "dere",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "de": "de means 'they'. 'You' to several people is dere, and it stays dere as an object.",
+    "dem": "dem means 'them'. 'You all' is dere."
+   }
+  },
+  {
+   "id": "d62-05",
+   "type": "pick",
+   "prompt": "den ___ jakka mi",
+   "en": "my new jacket",
+   "options": [
+    "nye",
+    "ny",
+    "nytt"
+   ],
+   "answer": "nye",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "ny": "After den, the adjective always takes -e: den nye jakka.",
+    "nytt": "After den, always -e, never -t: den nye jakka."
+   }
+  },
+  {
+   "id": "d62-06",
+   "type": "pick",
+   "prompt": "Jeg ___ ha maling på jakka.",
+   "en": "I don't want paint on my jacket.",
+   "options": [
+    "vil ikke",
+    "ikke vil",
+    "skal ikke"
+   ],
+   "answer": "vil ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke vil": "In a main clause, ikke comes after the first verb: vil ikke.",
+    "skal ikke": "skal ikke means 'I'm not going to / I mustn't'. 'Don't want' is vil ikke."
+   }
+  },
+  {
+   "id": "d62-07",
+   "type": "build",
+   "en": "I like that.",
+   "tiles": [
+    "Det",
+    "liker",
+    "jeg",
+    "jeg liker",
+    "meg"
+   ],
+   "answer": "Det liker jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg liker det."
+   ],
+   "map": "[X:Det] [V:liker] [S:jeg]"
+  },
+  {
+   "id": "d62-08",
+   "type": "build",
+   "en": "Are you coming along on Friday?",
+   "tiles": [
+    "Blir",
+    "du",
+    "med",
+    "på fredag",
+    "deg"
+   ],
+   "answer": "Blir du med på fredag?",
+   "rule_ids": [],
+   "map": "[V:Blir] [S:du] [R:med på fredag]"
+  },
+  {
+   "id": "d62-09",
+   "type": "build",
+   "en": "We're going to clear out the storeroom and paint the meeting room.",
+   "tiles": [
+    "Vi",
+    "skal",
+    "rydde",
+    "lageret",
+    "og",
+    "male",
+    "møterommet",
+    "maler"
+   ],
+   "answer": "Vi skal rydde lageret og male møterommet.",
+   "rule_ids": [],
+   "map": "[S:Vi] [M:skal] [V:rydde] [O:lageret] [K:og] [V:male] [O:møterommet]"
+  },
+  {
+   "id": "d62-10",
+   "type": "build",
+   "en": "Then there'll be time for a coffee afterwards.",
+   "tiles": [
+    "Da",
+    "blir",
+    "det",
+    "tid",
+    "til",
+    "en kaffe",
+    "etterpå",
+    "det blir"
+   ],
+   "answer": "Da blir det tid til en kaffe etterpå.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:blir] [S:det] [R:tid til en kaffe etterpå]"
+  },
+  {
+   "id": "d62-11",
+   "type": "type",
+   "en": "No, I buy lunch in the canteen.",
+   "answer": "Nei, jeg kjøper lunsj i kantina.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, jeg kjøper lunsj i kantinen.",
+    "Nei, jeg kjøper lunsj i kantina i dag."
+   ],
+   "cue": "Har du ikke med matpakke?",
+   "cueEn": "Haven't you brought a packed lunch?"
+  },
+  {
+   "id": "d62-12",
+   "type": "type",
+   "en": "Isn't that a bit early for lunch?",
+   "answer": "Er ikke det litt tidlig for lunsj?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Er det ikke litt tidlig for lunsj?",
+    "Er ikke det litt tidlig til lunsj?"
+   ]
+  },
+  {
+   "id": "d62-13",
+   "type": "type",
+   "en": "Sounds fun, but I'm flying home on Friday.",
+   "answer": "Høres gøy ut, men jeg skal fly hjem på fredag.",
+   "rule_ids": [],
+   "alt": [
+    "Det høres gøy ut, men jeg skal fly hjem på fredag.",
+    "Høres gøy ut, men jeg flyr hjem på fredag."
+   ]
+  },
+  {
+   "id": "d62-14",
+   "type": "type",
+   "en": "Are you coming along?",
+   "answer": "Blir du med?",
+   "rule_ids": [],
+   "alt": [
+    "Vil du bli med?",
+    "Skal du være med?",
+    "Blir du med, da?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Lunsj i kantina",
+  "role": "You are Marte, the learner's colleague at the Oslo office, having lunch together in the canteen. Chatty and proud of Norwegian lunch habits (matpakke, lunch at half past eleven), and you're organising Friday's office dugnad. Use today's words and frames.",
+  "opening": "Har du ikke med matpakke i dag?",
+  "goals": [
+   "Compare lunch habits at home and in Norway, putting something first (Hjemme spiser jeg …)",
+   "React to the early lunch time with a polite question (Er ikke det …?)",
+   "Turn down part of the invitation because of a plan (Jeg skal …), and offer what you can do instead",
+   "Say what you don't want (vil ikke …), with a little joke"
+  ]
+ },
+ "reviewed": false
+}

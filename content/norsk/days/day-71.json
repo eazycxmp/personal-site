@@ -1,0 +1,733 @@
+{
+ "id": "day-71",
+ "day": 71,
+ "week": 11,
+ "title": "E-post: hei og hilsen",
+ "en": "Emails: greetings and sign-offs",
+ "scenario": {
+  "setting": "Your Norwegian colleague Marte helps you write your first work email in Norwegian, to a new salesperson in the Oslo office.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Så du skal skrive din første e-post på norsk? Hvem skal du skrive til?",
+    "en": "So you're going to write your first email in Norwegian? Who are you writing to?"
+   },
+   {
+    "who": "Du",
+    "no": "Til Kristian, den nye selgeren i Oslo. Skal jeg begynne med Kjære Kristian?",
+    "en": "To Kristian, the new salesperson in Oslo. Should I start with Dear Kristian?",
+    "alt": [
+     "Til Kristian, den nye selgeren i Oslo. Bør jeg begynne med Kjære Kristian?",
+     "Kristian, den nye selgeren i Oslo. Skal jeg begynne med Kjære Kristian?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Nei, det er litt for høytidelig. På jobb skriver vi bare «Hei Kristian».",
+    "en": "No, that's a bit too formal. At work we just write \"Hei Kristian\"."
+   },
+   {
+    "who": "Du",
+    "no": "Ok. Men hva med De? Jeg har lest at man bruker De til folk man ikke kjenner.",
+    "en": "OK. But what about De? I've read that you use De with people you don't know.",
+    "alt": [
+     "Ok. Men hva med De? Jeg har lest at man sier De til folk man ikke kjenner.",
+     "Ok, men hva med De? Jeg har lest at man bruker De til folk man ikke kjenner."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Det er veldig gammeldags. Vi sier du til alle, også til kunder og sjefen.",
+    "en": "That's very old-fashioned. We say du to everyone, even customers and the boss."
+   },
+   {
+    "who": "Du",
+    "no": "Greit. Da skriver jeg: Hei Kristian! Jeg er den nye kollegaen din i USA.",
+    "en": "OK. Then I'll write: Hi Kristian! I'm your new colleague in the US.",
+    "alt": [
+     "Greit. Da skriver jeg: Hei Kristian! Jeg er din nye kollega i USA.",
+     "Ok. Da skriver jeg: Hei Kristian! Jeg er den nye kollegaen din i USA."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Fint. Skriv også litt om hva du jobber med.",
+    "en": "Good. Write a bit about what you work on, too."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg jobber med automatisering, og jeg gleder meg til å samarbeide med teamet i Oslo.",
+    "en": "I work on automation, and I'm looking forward to working with the team in Oslo.",
+    "alt": [
+     "Jeg jobber med automatisering, og jeg gleder meg til å jobbe med teamet i Oslo.",
+     "Jeg jobber med automatisering og gleder meg til å samarbeide med teamet i Oslo."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Bra! Og hvordan vil du avslutte?",
+    "en": "Good! And how do you want to sign off?"
+   },
+   {
+    "who": "Du",
+    "no": "Med vennlig hilsen? Eller er det også for formelt?",
+    "en": "Kind regards? Or is that too formal as well?",
+    "alt": [
+     "Med vennlig hilsen? Eller er det for formelt?",
+     "Med vennlig hilsen? Eller er det også litt for formelt?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Det går fint i en første e-post. Mange skriver bare «Mvh» eller «Hilsen».",
+    "en": "That's fine in a first email. Lots of people just write \"Mvh\" or \"Hilsen\"."
+   },
+   {
+    "who": "Du",
+    "no": "Da skriver jeg Hilsen og navnet mitt. Kan du lese gjennom e-posten før jeg sender den?",
+    "en": "Then I'll write Hilsen and my name. Can you read through the email before I send it?",
+    "alt": [
+     "Da skriver jeg Hilsen og navnet mitt. Kan du lese e-posten før jeg sender den?",
+     "Da skriver jeg Hilsen og navnet mitt. Kan du se over e-posten før jeg sender den?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Klart! Den er kjempefin. Bare send den.",
+    "en": "Sure! It's really good. Just send it."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk! Da er den første e-posten min på norsk sendt.",
+    "en": "Thanks so much! Then my first email in Norwegian is sent.",
+    "alt": [
+     "Tusen takk! Nå er den første e-posten min på norsk sendt.",
+     "Tusen takk! Da er min første e-post på norsk sendt."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Then I'll write …: Da skriver jeg …",
+   "pattern": "[X:Da] [V] [S] [O]",
+   "map": "[X:Da] [V:skriver] [S:jeg] [O:Hilsen og navnet mitt]",
+   "example": {
+    "no": "Da skriver jeg Hilsen og navnet mitt.",
+    "en": "Then I'll write Hilsen and my name."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "your new colleague: den nye kollegaen din",
+   "pattern": "[S] [V:er] [R:den + adj-e + noun-en + din]",
+   "map": "[S:Jeg] [V:er] [R:den nye kollegaen din]",
+   "example": {
+    "no": "Jeg er den nye kollegaen din.",
+    "en": "I'm your new colleague."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "du to everyone: Vi sier du til alle",
+   "pattern": "[S] [V:sier] [O:du] [R:til …]",
+   "map": "[S:Vi] [V:sier] [O:du] [R:til alle]",
+   "example": {
+    "no": "Vi sier du til alle, også til kunder.",
+    "en": "We say du to everyone, even to customers."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "I'm looking forward to …: Jeg gleder meg til å …",
+   "pattern": "[S] [V:gleder] [R:meg til å + verb]",
+   "map": "[S:Jeg] [V:gleder] [R:meg til å samarbeide med dere]",
+   "example": {
+    "no": "Jeg gleder meg til å samarbeide med dere.",
+    "en": "I'm looking forward to working with you."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "before I send it: før jeg sender den",
+   "pattern": "[M:Kan] [S:du] [V] [R] | [C:før] [S] [V] [O]",
+   "map": "[M:Kan] [S:du] [V:lese] [R:gjennom e-posten] | [C:før] [S:jeg] [V:sender] [O:den]",
+   "example": {
+    "no": "Kan du lese gjennom e-posten før jeg sender den?",
+    "en": "Can you read through the email before I send it?"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "skrive",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "På jobb skriver vi bare «Hei».",
+    "en": "At work we just write \"Hei\"."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Bare send den!",
+    "en": "Just send it!"
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Kan du lese gjennom e-posten?",
+    "en": "Can you read through the email?"
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Ingen bruker De lenger.",
+    "en": "Nobody uses De any more."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi sier du til sjefen også.",
+    "en": "We say du to the boss too."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg jobber med automatisering.",
+    "en": "I work on automation."
+   }
+  },
+  {
+   "inf": "hilse",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hils Kristian fra meg!",
+    "en": "Say hi to Kristian from me!"
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Begynn med «Hei» og navnet.",
+    "en": "Start with \"Hei\" and the name."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg lærte at man skulle bruke De.",
+    "en": "I learned that you were supposed to use De."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": "E-posten er kort."
+  },
+  {
+   "en": "greeting, regards",
+   "gender": "en",
+   "indef": "hilsen",
+   "def": "hilsenen",
+   "plural": "hilsener",
+   "plural_def": "hilsenene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": "Kollegaen min er hyggelig."
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "name",
+   "gender": "et",
+   "indef": "navn",
+   "def": "navnet",
+   "plural": "navn",
+   "plural_def": "navnene",
+   "good": null
+  },
+  {
+   "en": "subject line",
+   "gender": "et",
+   "indef": "emnefelt",
+   "def": "emnefeltet",
+   "plural": "emnefelt",
+   "plural_def": "emnefeltene",
+   "good": null
+  },
+  {
+   "en": "inbox",
+   "gender": "en",
+   "indef": "innboks",
+   "def": "innboksen",
+   "plural": "innbokser",
+   "plural_def": "innboksene",
+   "good": "Innboksen er full."
+  },
+  {
+   "en": "address",
+   "gender": "ei",
+   "indef": "adresse",
+   "def": "adressa",
+   "alt_gender": "en",
+   "def_alt": "adressen",
+   "plural": "adresser",
+   "plural_def": "adressene",
+   "good": null
+  },
+  {
+   "en": "signature",
+   "gender": "en",
+   "indef": "signatur",
+   "def": "signaturen",
+   "plural": "signaturer",
+   "plural_def": "signaturene",
+   "good": null
+  },
+  {
+   "en": "(job) title",
+   "gender": "en",
+   "indef": "tittel",
+   "def": "tittelen",
+   "plural": "titler",
+   "plural_def": "titlene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": "Kontoret er stort."
+  },
+  {
+   "en": "salesperson",
+   "gender": "en",
+   "indef": "selger",
+   "def": "selgeren",
+   "plural": "selgere",
+   "plural_def": "selgerne",
+   "good": null
+  },
+  {
+   "en": "tone",
+   "gender": "en",
+   "indef": "tone",
+   "def": "tonen",
+   "plural": "toner",
+   "plural_def": "tonene",
+   "good": "Tonen er vennlig."
+  },
+  {
+   "en": "answer, reply",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "draft",
+   "gender": "et",
+   "indef": "utkast",
+   "def": "utkastet",
+   "plural": "utkast",
+   "plural_def": "utkastene",
+   "good": null
+  },
+  {
+   "en": "typo",
+   "gender": "en",
+   "indef": "skrivefeil",
+   "def": "skrivefeilen",
+   "plural": "skrivefeil",
+   "plural_def": "skrivefeilene",
+   "good": null
+  },
+  {
+   "en": "message",
+   "gender": "ei",
+   "indef": "melding",
+   "def": "meldinga",
+   "alt_gender": "en",
+   "def_alt": "meldingen",
+   "plural": "meldinger",
+   "plural_def": "meldingene",
+   "good": null
+  },
+  {
+   "en": "time zone",
+   "gender": "ei",
+   "indef": "tidssone",
+   "def": "tidssona",
+   "alt_gender": "en",
+   "def_alt": "tidssonen",
+   "plural": "tidssoner",
+   "plural_def": "tidssonene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d71-01",
+   "type": "pick",
+   "prompt": "___ Kristian,",
+   "en": "Opening a work email to a colleague",
+   "options": [
+    "Hei",
+    "Kjære",
+    "Til"
+   ],
+   "answer": "Hei",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Kjære": "Kjære ('Dear') feels ceremonial or very personal in Norwegian. At work, Hei + name is normal, even to people you've never met.",
+    "Til": "Til means 'to'. It isn't a greeting. Start with Hei + name."
+   }
+  },
+  {
+   "id": "d71-02",
+   "type": "pick",
+   "prompt": "Takk for at ___ tok kontakt.",
+   "en": "Thanks for getting in touch. (to one customer)",
+   "options": [
+    "du",
+    "De",
+    "dere"
+   ],
+   "answer": "du",
+   "rule_ids": [],
+   "wrong_notes": {
+    "De": "De as a polite 'you' is old-fashioned and can sound stiff or odd. Norwegians say du, even to customers.",
+    "dere": "dere is 'you' plural. Writing to one person, use du."
+   }
+  },
+  {
+   "id": "d71-03",
+   "type": "pick",
+   "prompt": "Jeg er ___ nye kollegaen din.",
+   "en": "I'm your new colleague.",
+   "options": [
+    "den",
+    "det",
+    "en"
+   ],
+   "answer": "den",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "det": "kollega is an en-word, so den: den nye kollegaen.",
+    "en": "With an adjective and the -en ending, you need den in front: den nye kollegaen."
+   }
+  },
+  {
+   "id": "d71-04",
+   "type": "pick",
+   "prompt": "Takk for et ___ svar!",
+   "en": "Thanks for a quick reply!",
+   "options": [
+    "raskt",
+    "rask",
+    "raske"
+   ],
+   "answer": "raskt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "rask": "svar is an et-word, so the adjective takes -t: et raskt svar.",
+    "raske": "One reply, no 'the': no -e. et raskt svar."
+   }
+  },
+  {
+   "id": "d71-05",
+   "type": "pick",
+   "prompt": "Ha en fin dag! ___",
+   "en": "Signing off a first email to a colleague",
+   "options": [
+    "Mvh",
+    "Klem",
+    "Kjære"
+   ],
+   "answer": "Mvh",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Klem": "Klem ('hug') is for family and close friends, not a first work email.",
+    "Kjære": "Kjære ('Dear') opens a letter. It doesn't sign one off."
+   }
+  },
+  {
+   "id": "d71-06",
+   "type": "pick",
+   "prompt": "Da ___ Hilsen og navnet mitt.",
+   "en": "Then I'll write Hilsen and my name.",
+   "options": [
+    "skriver jeg",
+    "jeg skriver"
+   ],
+   "answer": "skriver jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skriver": "Da is in slot 1, so the verb comes next: Da skriver jeg."
+   }
+  },
+  {
+   "id": "d71-07",
+   "type": "pick",
+   "prompt": "E-posten er litt for ___.",
+   "en": "The email is a bit too formal.",
+   "options": [
+    "formell",
+    "formelt",
+    "formelle"
+   ],
+   "answer": "formell",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "formelt": "e-post is an en-word: e-posten er formell. (-t is for et-words.)",
+    "formelle": "One email, not a plural: formell."
+   }
+  },
+  {
+   "id": "d71-08",
+   "type": "build",
+   "en": "I'm your new colleague in the US.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "den",
+    "nye",
+    "kollegaen",
+    "din",
+    "i USA",
+    "ny"
+   ],
+   "answer": "Jeg er den nye kollegaen din i USA.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[S:Jeg] [V:er] [R:den nye kollegaen din i USA]"
+  },
+  {
+   "id": "d71-09",
+   "type": "build",
+   "en": "Then I'll write Hilsen and my name.",
+   "tiles": [
+    "Da",
+    "skriver",
+    "jeg",
+    "Hilsen",
+    "og",
+    "navnet mitt",
+    "jeg skriver"
+   ],
+   "answer": "Da skriver jeg Hilsen og navnet mitt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:skriver] [S:jeg] [O:Hilsen og navnet mitt]"
+  },
+  {
+   "id": "d71-10",
+   "type": "build",
+   "en": "We say du to everyone, even to customers.",
+   "tiles": [
+    "Vi",
+    "sier",
+    "du",
+    "til alle",
+    "også",
+    "til kunder",
+    "De"
+   ],
+   "answer": "Vi sier du til alle, også til kunder.",
+   "rule_ids": [],
+   "map": "[S:Vi] [V:sier] [O:du] [R:til alle, også til kunder]"
+  },
+  {
+   "id": "d71-11",
+   "type": "build",
+   "en": "Can you read through the email before I send it?",
+   "tiles": [
+    "Kan",
+    "du",
+    "lese",
+    "gjennom",
+    "e-posten",
+    "før",
+    "jeg",
+    "sender",
+    "den",
+    "sender jeg"
+   ],
+   "answer": "Kan du lese gjennom e-posten før jeg sender den?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:du] [V:lese] [R:gjennom e-posten] | [C:før] [S:jeg] [V:sender] [O:den]"
+  },
+  {
+   "id": "d71-12",
+   "type": "build",
+   "en": "I'm looking forward to working with you.",
+   "tiles": [
+    "Jeg",
+    "gleder meg",
+    "til å",
+    "samarbeide",
+    "med",
+    "dere",
+    "glad"
+   ],
+   "answer": "Jeg gleder meg til å samarbeide med dere.",
+   "rule_ids": []
+  },
+  {
+   "id": "d71-13",
+   "type": "type",
+   "en": "That's a bit too formal.",
+   "answer": "Det er litt for formelt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er litt for høytidelig.",
+    "Det er litt formelt."
+   ]
+  },
+  {
+   "id": "d71-14",
+   "type": "type",
+   "en": "Lots of people just write Mvh.",
+   "answer": "Mange skriver bare Mvh.",
+   "rule_ids": [],
+   "alt": [
+    "Mange skriver bare mvh.",
+    "Mange skriver bare «Mvh»."
+   ]
+  },
+  {
+   "id": "d71-15",
+   "type": "type",
+   "en": "Kind regards? Or is that too formal?",
+   "answer": "Med vennlig hilsen? Eller er det for formelt?",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Med vennlig hilsen? Eller er det litt for formelt?",
+    "Med vennlig hilsen? Eller er det også for formelt?"
+   ],
+   "cue": "Og hvordan vil du avslutte?",
+   "cueEn": "And how do you want to sign off?"
+  },
+  {
+   "id": "d71-16",
+   "type": "type",
+   "en": "We say du to everyone.",
+   "answer": "Vi sier du til alle.",
+   "rule_ids": [],
+   "alt": [
+    "Vi bruker du til alle."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Første e-post",
+  "role": "You are Marte, a friendly colleague in the Oslo office, helping the learner write their first work email in Norwegian. Gently correct their register: no De, no Kjære; Hei + name to open, Mvh or Hilsen to close. Speak natural, relaxed Bokmål. Use today's words and frames.",
+  "opening": "Så du skal skrive din første e-post på norsk? Hvem skal du skrive til?",
+  "goals": [
+   "Say who the email is for, using den + adjective (den nye …)",
+   "Ask whether you should use De, and react to the answer",
+   "Write a two-line introduction of yourself (Jeg er den nye kollegaen din …)",
+   "Choose a sign-off and ask Marte to read the email before you send it"
+  ]
+ },
+ "reviewed": false
+}

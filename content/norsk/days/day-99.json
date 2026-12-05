@@ -1,0 +1,724 @@
+{
+ "id": "day-99",
+ "day": 99,
+ "week": 15,
+ "title": "Lytte: nyheter",
+ "en": "Listening: the news",
+ "scenario": {
+  "setting": "Your tutor Ingrid plays a short radio news item and asks you to retell it and give your opinion, just like in the oral test.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Nå spiller jeg et kort nyhetsinnslag fra radioen. Lytt godt etter.",
+    "en": "Now I'll play a short news item from the radio. Listen carefully."
+   },
+   {
+    "who": "Radio",
+    "no": "Bystyret i Bergen har vedtatt at sentrum skal bli bilfritt innen to år. Ordføreren er fornøyd, men mange butikkeiere er bekymret.",
+    "en": "Bergen city council has decided that the city centre will be car-free within two years. The mayor is pleased, but many shop owners are worried."
+   },
+   {
+    "who": "Ingrid",
+    "no": "Kan du fortelle med egne ord hva innslaget handlet om?",
+    "en": "Can you tell me in your own words what the item was about?"
+   },
+   {
+    "who": "Du",
+    "no": "Det handlet om at sentrum i Bergen skal bli bilfritt innen to år.",
+    "en": "It was about the centre of Bergen becoming car-free within two years.",
+    "alt": [
+     "Innslaget handlet om at sentrum i Bergen skal bli bilfritt innen to år.",
+     "Det handlet om at sentrum skal bli bilfritt innen to år."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Bra. Og hvem er ikke så fornøyd med det?",
+    "en": "Good. And who isn't so happy about it?"
+   },
+   {
+    "who": "Du",
+    "no": "Mange butikkeiere er bekymret, fordi de tror at færre kunder vil komme.",
+    "en": "Many shop owners are worried, because they think fewer customers will come.",
+    "alt": [
+     "Mange butikkeiere er bekymret fordi de tror at det kommer færre kunder.",
+     "Mange butikkeiere er bekymret, fordi de tror færre kunder vil komme."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Riktig. Hva synes du selv om vedtaket?",
+    "en": "Right. What do you think of the decision yourself?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er en god idé, selv om det kan bli vanskelig for butikkene.",
+    "en": "I think it's a good idea, even though it may be hard for the shops.",
+    "alt": [
+     "Jeg synes at det er en god idé, selv om det kan bli vanskelig for butikkene.",
+     "Jeg synes det er en god idé, selv om det kan bli tøft for butikkene."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Men hva med folk som bor utenfor byen og ikke har buss i nærheten?",
+    "en": "But what about people who live outside the city and don't have a bus nearby?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt poeng. Kanskje kommunen bør sette inn flere busser først.",
+    "en": "That's a good point. Maybe the city should put on more buses first.",
+    "alt": [
+     "Det er et godt poeng. Kommunen bør kanskje sette inn flere busser først.",
+     "Det er et bra poeng. Kanskje kommunen bør sette inn flere busser først."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Hørte du hvorfor ordføreren er så fornøyd?",
+    "en": "Did you hear why the mayor is so pleased?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det fikk jeg ikke helt med meg. Kan du spille det en gang til?",
+    "en": "No, I didn't quite catch that. Can you play it one more time?",
+    "alt": [
+     "Nei, jeg fikk det ikke helt med meg. Kan du spille det en gang til?",
+     "Nei, det fikk jeg ikke helt med meg. Kan du spille det igjen?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Selvfølgelig. Hun sier at byen blir renere og tryggere uten biler. Er du enig?",
+    "en": "Of course. She says the city will be cleaner and safer without cars. Do you agree?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, delvis. Byen blir nok tryggere, men jeg er ikke sikker på at den blir renere.",
+    "en": "Yes, partly. The city will probably be safer, but I'm not sure it'll be cleaner.",
+    "alt": [
+     "Delvis. Byen blir nok tryggere, men jeg er ikke sikker på at den blir renere.",
+     "Ja, delvis. Byen blir sikkert tryggere, men jeg er ikke sikker på at den blir renere."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Godt svar! Du gjenfortalte innslaget, sa hva du mente og var delvis uenig. Det er akkurat det sensor vil høre.",
+    "en": "Good answer! You retold the item, said what you thought and partly disagreed. That's exactly what the examiner wants to hear."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "It was about …: Det handlet om at …",
+   "pattern": "[S:Det] [V:handlet] [R:om] | [C:at] [S] [V] [rest]",
+   "map": "[S:Det] [V:handlet] [R:om] | [C:at] [S:sentrum] [M:skal] [V:bli] [R:bilfritt]",
+   "example": {
+    "no": "Det handlet om at sentrum skal bli bilfritt.",
+    "en": "It was about the centre becoming car-free."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I think …, even though …: selv om",
+   "pattern": "[S:Jeg] [V:synes] [rest] | [C:selv om] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] [R:det er en god idé] | [C:selv om] [S:det] [M:kan] [V:bli] [R:vanskelig]",
+   "example": {
+    "no": "Jeg synes det er en god idé, selv om det kan bli vanskelig.",
+    "en": "I think it's a good idea, even though it may be hard."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "That I didn't catch: Det + verb + jeg + ikke",
+   "pattern": "[X:Det] [V] [S:jeg] [N:ikke] [rest]",
+   "map": "[X:Det] [V:fikk] [S:jeg] [N:ikke] [R:helt med meg]",
+   "example": {
+    "no": "Det fikk jeg ikke helt med meg.",
+    "en": "I didn't quite catch that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Not sure that …: Jeg er ikke sikker på at …",
+   "pattern": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S:den] [V:blir] [R:renere]",
+   "example": {
+    "no": "Jeg er ikke sikker på at den blir renere.",
+    "en": "I'm not sure it'll be cleaner."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lytte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Lytt godt etter, og fortell hva du hørte.",
+    "en": "Listen carefully, and tell me what you heard."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hørte du hva ordføreren sa?",
+    "en": "Did you hear what the mayor said?"
+   }
+  },
+  {
+   "inf": "handle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Innslaget handlet om trafikk i sentrum.",
+    "en": "The item was about traffic in the centre."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du fortelle med egne ord hva det handlet om?",
+    "en": "Can you tell me in your own words what it was about?"
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg synes det er en god idé.",
+    "en": "I think it's a good idea."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "B",
+    "D"
+   ],
+   "example": {
+    "no": "De tror at færre kunder vil komme.",
+    "en": "They think fewer customers will come."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det fikk jeg ikke helt med meg.",
+    "en": "I didn't quite catch that."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan du spille det en gang til?",
+    "en": "Can you play it one more time?"
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Byen blir nok tryggere uten biler.",
+    "en": "The city will probably be safer without cars."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "news item, segment",
+   "gender": "et",
+   "indef": "innslag",
+   "def": "innslaget",
+   "plural": "innslag",
+   "plural_def": "innslagene",
+   "good": "Innslaget var kort."
+  },
+  {
+   "en": "radio",
+   "gender": "en",
+   "indef": "radio",
+   "def": "radioen",
+   "plural": "radioer",
+   "plural_def": "radioene",
+   "good": null
+  },
+  {
+   "en": "news broadcast",
+   "gender": "ei",
+   "indef": "nyhetssending",
+   "def": "nyhetssendinga",
+   "alt_gender": "en",
+   "def_alt": "nyhetssendingen",
+   "plural": "nyhetssendinger",
+   "plural_def": "nyhetssendingene",
+   "good": null
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": "Avisa skriver mye om saken."
+  },
+  {
+   "en": "headline",
+   "gender": "ei",
+   "indef": "overskrift",
+   "def": "overskrifta",
+   "alt_gender": "en",
+   "def_alt": "overskriften",
+   "plural": "overskrifter",
+   "plural_def": "overskriftene",
+   "good": null
+  },
+  {
+   "en": "journalist",
+   "gender": "en",
+   "indef": "journalist",
+   "def": "journalisten",
+   "plural": "journalister",
+   "plural_def": "journalistene",
+   "good": null
+  },
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": null
+  },
+  {
+   "en": "matter, story, issue",
+   "gender": "ei",
+   "indef": "sak",
+   "def": "saka",
+   "alt_gender": "en",
+   "def_alt": "saken",
+   "plural": "saker",
+   "plural_def": "sakene",
+   "good": "Saken er viktig for mange."
+  },
+  {
+   "en": "city council",
+   "gender": "et",
+   "indef": "bystyre",
+   "def": "bystyret",
+   "plural": "bystyrer",
+   "plural_def": "bystyrene",
+   "good": null
+  },
+  {
+   "en": "mayor",
+   "gender": "en",
+   "indef": "ordfører",
+   "def": "ordføreren",
+   "plural": "ordførere",
+   "plural_def": "ordførerne",
+   "good": "Ordføreren er fornøyd."
+  },
+  {
+   "en": "municipality",
+   "gender": "en",
+   "indef": "kommune",
+   "def": "kommunen",
+   "plural": "kommuner",
+   "plural_def": "kommunene",
+   "good": null
+  },
+  {
+   "en": "decision (formal)",
+   "gender": "et",
+   "indef": "vedtak",
+   "def": "vedtaket",
+   "plural": "vedtak",
+   "plural_def": "vedtakene",
+   "good": null
+  },
+  {
+   "en": "resident",
+   "gender": "en",
+   "indef": "innbygger",
+   "def": "innbyggeren",
+   "plural": "innbyggere",
+   "plural_def": "innbyggerne",
+   "good": null
+  },
+  {
+   "en": "shop owner",
+   "gender": "en",
+   "indef": "butikkeier",
+   "def": "butikkeieren",
+   "plural": "butikkeiere",
+   "plural_def": "butikkeierne",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": "Bussen er sen."
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": null
+  },
+  {
+   "en": "traffic",
+   "gender": "en",
+   "indef": "trafikk",
+   "def": "trafikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Trafikken er verst om morgenen."
+  },
+  {
+   "en": "point (in an argument)",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "opinion; meaning",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": "Hva er din mening?"
+  }
+ ],
+ "drills": [
+  {
+   "id": "d99-01",
+   "type": "pick",
+   "prompt": "Det ___ ikke helt med meg.",
+   "en": "I didn't quite catch that.",
+   "options": [
+    "fikk jeg",
+    "jeg fikk"
+   ],
+   "answer": "fikk jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg fikk": "Det is in slot 1, so the verb comes next: Det fikk jeg ikke helt med meg."
+   }
+  },
+  {
+   "id": "d99-02",
+   "type": "pick",
+   "prompt": "Hun sa at hun ___ fornøyd.",
+   "en": "She said she wasn't pleased.",
+   "options": [
+    "ikke var",
+    "var ikke"
+   ],
+   "answer": "ikke var",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "var ikke": "In an at-clause, ikke goes before the verb: at hun ikke var."
+   }
+  },
+  {
+   "id": "d99-03",
+   "type": "pick",
+   "prompt": "Det handlet om ___ sentrum skal bli bilfritt.",
+   "en": "It was about the centre becoming car-free.",
+   "options": [
+    "at",
+    "som",
+    "hvis"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "som": "som points back to a noun (the man who …). A whole statement follows here, so: om at …",
+    "hvis": "hvis means 'if'. You're retelling what it was about: om at …"
+   }
+  },
+  {
+   "id": "d99-04",
+   "type": "pick",
+   "prompt": "Jeg synes det er en god idé, ___ det kan bli vanskelig.",
+   "en": "I think it's a good idea, even though it may be hard.",
+   "options": [
+    "selv om",
+    "fordi",
+    "hvis"
+   ],
+   "answer": "selv om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "fordi": "fordi gives a reason (because). Here it's a concession: selv om (even though).",
+    "hvis": "hvis is 'if'. You mean 'even though': selv om."
+   }
+  },
+  {
+   "id": "d99-05",
+   "type": "pick",
+   "prompt": "Butikkeierne er ikke ___.",
+   "en": "The shop owners aren't pleased.",
+   "options": [
+    "fornøyde",
+    "fornøyd"
+   ],
+   "answer": "fornøyde",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fornøyd": "Several shop owners, so the adjective is plural: fornøyde."
+   }
+  },
+  {
+   "id": "d99-06",
+   "type": "pick",
+   "prompt": "Hva synes du ___ vedtaket?",
+   "en": "What do you think of the decision?",
+   "options": [
+    "om",
+    "på",
+    "av"
+   ],
+   "answer": "om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "på": "It's always synes om: Hva synes du om …?",
+    "av": "It's always synes om, never av."
+   }
+  },
+  {
+   "id": "d99-07",
+   "type": "build",
+   "en": "It was about the centre becoming car-free.",
+   "tiles": [
+    "Det",
+    "handlet",
+    "om",
+    "at",
+    "sentrum",
+    "skal",
+    "bli",
+    "bilfritt",
+    "som"
+   ],
+   "answer": "Det handlet om at sentrum skal bli bilfritt.",
+   "rule_ids": [],
+   "map": "[S:Det] [V:handlet] [R:om] | [C:at] [S:sentrum] [M:skal] [V:bli] [R:bilfritt]"
+  },
+  {
+   "id": "d99-08",
+   "type": "build",
+   "en": "I didn't quite catch that.",
+   "tiles": [
+    "Det",
+    "fikk",
+    "jeg",
+    "ikke",
+    "helt",
+    "med meg",
+    "jeg fikk"
+   ],
+   "answer": "Det fikk jeg ikke helt med meg.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg fikk det ikke helt med meg."
+   ],
+   "map": "[X:Det] [V:fikk] [S:jeg] [N:ikke] [R:helt med meg]"
+  },
+  {
+   "id": "d99-09",
+   "type": "build",
+   "en": "I'm not sure it'll be cleaner.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "sikker",
+    "på",
+    "at",
+    "den",
+    "blir",
+    "renere",
+    "ren"
+   ],
+   "answer": "Jeg er ikke sikker på at den blir renere.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d99-10",
+   "type": "build",
+   "en": "Then the city should put on more buses.",
+   "tiles": [
+    "Da",
+    "bør",
+    "kommunen",
+    "sette",
+    "inn",
+    "flere",
+    "busser",
+    "kommunen bør"
+   ],
+   "answer": "Da bør kommunen sette inn flere busser.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [M:bør] [S:kommunen] [V:sette] [R:inn flere busser]"
+  },
+  {
+   "id": "d99-11",
+   "type": "build",
+   "en": "They're worried because the customers won't come.",
+   "tiles": [
+    "De",
+    "er",
+    "bekymret",
+    "fordi",
+    "kundene",
+    "ikke",
+    "kommer",
+    "kommer ikke"
+   ],
+   "answer": "De er bekymret fordi kundene ikke kommer.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d99-12",
+   "type": "type",
+   "en": "Can you play it one more time?",
+   "answer": "Kan du spille det en gang til?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du spille det igjen?",
+    "Kan du spille det én gang til?"
+   ]
+  },
+  {
+   "id": "d99-13",
+   "type": "type",
+   "en": "That's a good point.",
+   "answer": "Det er et godt poeng.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er et bra poeng."
+   ]
+  },
+  {
+   "id": "d99-14",
+   "type": "type",
+   "en": "I think it's a good idea.",
+   "answer": "Jeg synes det er en god idé.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes at det er en god idé.",
+    "Jeg synes det er en bra idé."
+   ],
+   "cue": "Hva synes du om vedtaket?",
+   "cueEn": "What do you think of the decision?"
+  },
+  {
+   "id": "d99-15",
+   "type": "type",
+   "en": "The mayor is pleased, but many are worried.",
+   "answer": "Ordføreren er fornøyd, men mange er bekymret.",
+   "rule_ids": [],
+   "alt": [
+    "Ordføreren er fornøyd, men mange er bekymra."
+   ]
+  },
+  {
+   "id": "d99-16",
+   "type": "type",
+   "en": "What was the item about?",
+   "answer": "Hva handlet innslaget om?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva handla innslaget om?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Nyheter på radioen",
+  "role": "You are Ingrid, the learner's Norwegian tutor, running a listening exercise for the Bergen test. Start by 'playing' a short news item (read 2–3 sentences of a made-up local news story aloud), then ask the learner to retell it, give an opinion and defend it. Push back once with a counter-argument. Clear, natural spoken Bokmål. Use today's words and frames.",
+  "opening": "Nå leser jeg et kort nyhetsinnslag. Lytt godt etter: Kommunen vil legge ned to busslinjer for å spare penger. Mange innbyggere er sinte.",
+  "goals": [
+   "Retell the news item in your own words (Det handlet om at …)",
+   "Ask her to repeat a part you didn't catch",
+   "Give your opinion with a concession (selv om …)",
+   "Answer her counter-argument: agree with part of it, but keep your point"
+  ]
+ },
+ "reviewed": false
+}

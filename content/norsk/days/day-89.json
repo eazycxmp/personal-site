@@ -1,0 +1,762 @@
+{
+ "id": "day-89",
+ "day": 89,
+ "week": 13,
+ "title": "Konklusjon",
+ "en": "Conclusion",
+ "scenario": {
+  "setting": "Back to the working-from-home text: your tutor helps you write a conclusion that ties it all together.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Nå mangler bare konklusjonen. Hva skal en god konklusjon inneholde?",
+    "en": "Now only the conclusion is missing. What should a good conclusion contain?"
+   },
+   {
+    "who": "Du",
+    "no": "Den skal oppsummere de viktigste argumentene og gjenta tesen med andre ord.",
+    "en": "It should sum up the most important arguments and repeat the thesis in other words.",
+    "alt": [
+     "Den bør oppsummere de viktigste argumentene og gjenta tesen med andre ord.",
+     "Den skal oppsummere de viktigste argumentene og gjenta tesen med nye ord."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Og hva skal den ikke gjøre?",
+    "en": "Right. And what should it not do?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tror at man ikke skal komme med nye argumenter i konklusjonen.",
+    "en": "I think you shouldn't bring up new arguments in the conclusion.",
+    "alt": [
+     "Jeg tror at man ikke bør komme med nye argumenter i konklusjonen.",
+     "Jeg tror at man ikke skal ta med nye argumenter i konklusjonen."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Helt riktig. Hvordan vil du begynne?",
+    "en": "Exactly right. How will you begin?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at fordelene ved hjemmekontor er større enn ulempene.",
+    "en": "All in all, I think the advantages of working from home are greater than the drawbacks.",
+    "alt": [
+     "Alt i alt mener jeg at fordelene med hjemmekontor er større enn ulempene.",
+     "Til slutt vil jeg si at fordelene ved hjemmekontor er større enn ulempene."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra start. Men i innledningen skrev du at det ikke passer for alle. Hvor ble det av?",
+    "en": "Good start. But in the introduction you wrote that it doesn't suit everyone. What happened to that?"
+   },
+   {
+    "who": "Du",
+    "no": "Du har rett. Jeg kan legge til at det likevel ikke passer for alle arbeidstakere.",
+    "en": "You're right. I can add that it still doesn't suit all employees.",
+    "alt": [
+     "Du har rett. Jeg kan legge til at det likevel ikke passer for alle.",
+     "Du har helt rett. Jeg kan legge til at det likevel ikke passer for alle arbeidstakere."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fint. En god avslutning ser ofte framover. Har du et forslag?",
+    "en": "Nice. A good ending often looks ahead. Do you have a suggestion?"
+   },
+   {
+    "who": "Du",
+    "no": "Derfor bør arbeidsgivere tilby en kombinasjon av hjemmekontor og dager på kontoret.",
+    "en": "Therefore employers should offer a combination of working from home and days at the office.",
+    "alt": [
+     "Derfor bør arbeidsgiverne tilby en kombinasjon av hjemmekontor og dager på kontoret.",
+     "Derfor bør arbeidsgivere tilby en kombinasjon av hjemmekontor og kontordager."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt forslag. Men i utkastet ditt skrev du «derfor jeg mener». Ser du feilen?",
+    "en": "Good suggestion. But in your draft you wrote 'derfor jeg mener'. Do you see the mistake?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, verbet må stå rett etter «derfor», så det skal være «derfor mener jeg».",
+    "en": "Yes, the verb has to come right after 'derfor', so it should be 'derfor mener jeg'.",
+    "alt": [
+     "Ja, verbet må komme rett etter «derfor», så det skal være «derfor mener jeg».",
+     "Ja, verbet skal stå rett etter «derfor», så det må være «derfor mener jeg»."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Nettopp. Hvor lang bør konklusjonen være, sammenlignet med resten?",
+    "en": "Exactly. How long should the conclusion be, compared with the rest?"
+   },
+   {
+    "who": "Du",
+    "no": "Den bør være omtrent like lang som innledningen, altså ganske kort.",
+    "en": "It should be about as long as the introduction, so fairly short.",
+    "alt": [
+     "Den bør være omtrent like lang som innledningen, altså ganske kort og presis.",
+     "Den skal være omtrent like lang som innledningen, altså ganske kort."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Supert. Les den siste setningen høyt for meg nå.",
+    "en": "Great. Read the last sentence out loud for me now."
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at hjemmekontor er positivt, selv om det ikke passer for alle.",
+    "en": "All in all, I think working from home is positive, even though it doesn't suit everyone.",
+    "alt": [
+     "Alt i alt mener jeg at hjemmekontor er positivt, selv om det ikke passer for alle arbeidstakere.",
+     "Alt i alt mener jeg at hjemmekontor er bra, selv om det ikke passer for alle."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "All in all …: Alt i alt + verb + subject",
+   "pattern": "[X:Alt i alt] [V] [S] | [C:at] [S] [V] [rest]",
+   "map": "[X:Alt i alt] [V:mener] [S:jeg] | [C:at] [S:fordelene] [V:er] [R:større enn ulempene]",
+   "example": {
+    "no": "Alt i alt mener jeg at fordelene er større enn ulempene.",
+    "en": "All in all, I think the advantages are greater than the drawbacks."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Therefore … should …: Derfor + verb + subject",
+   "pattern": "[X:Derfor] [M:bør] [S] [V] [rest]",
+   "map": "[X:Derfor] [M:bør] [S:arbeidsgivere] [V:tilby] [O:en kombinasjon]",
+   "example": {
+    "no": "Derfor bør arbeidsgivere tilby en kombinasjon.",
+    "en": "Therefore employers should offer a combination."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I think you shouldn't …",
+   "pattern": "[S] [V:tror] | [C:at] [S] [N:ikke] [M] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] | [C:at] [S:man] [N:ikke] [M:skal] [V:komme] [R:med nye argumenter]",
+   "example": {
+    "no": "Jeg tror at man ikke skal komme med nye argumenter.",
+    "en": "I think you shouldn't bring up new arguments."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "…that it still doesn't …: likevel ikke",
+   "pattern": "[S] [M] [V] | [C:at] [S] [R:likevel] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [M:kan] [V:legge til] | [C:at] [S:det] [R:likevel] [N:ikke] [V:passer] [R:for alle]",
+   "example": {
+    "no": "Jeg kan legge til at det likevel ikke passer for alle.",
+    "en": "I can add that it still doesn't suit everyone."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Finally, I want to say that …",
+   "pattern": "[X:Til slutt] [M:vil] [S:jeg] [V:si] | [C:at] [S] [V] [rest]",
+   "map": "[X:Til slutt] [M:vil] [S:jeg] [V:si] | [C:at] [S:hjemmekontor] [V:er] [R:positivt]",
+   "example": {
+    "no": "Til slutt vil jeg si at hjemmekontor er positivt.",
+    "en": "Finally, I want to say that working from home is positive."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Konklusjonen skal oppsummere argumentene.",
+    "en": "The conclusion should sum up the arguments."
+   }
+  },
+  {
+   "inf": "konkludere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg konkluderer med at fordelene er størst.",
+    "en": "I conclude that the advantages are the greatest."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg kan legge til en setning.",
+    "en": "I can add a sentence."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Til slutt vil jeg si at det er positivt.",
+    "en": "Finally, I want to say that it's positive."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Derfor mener jeg at hjemmekontor er positivt.",
+    "en": "That's why I think working from home is positive."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tror ikke det er lurt.",
+    "en": "I don't think that's wise."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Ikke kom med nye argumenter i konklusjonen.",
+    "en": "Don't bring up new arguments in the conclusion."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Les den siste setningen høyt.",
+    "en": "Read the last sentence out loud."
+   }
+  },
+  {
+   "inf": "burde",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor bør arbeidsgivere være fleksible.",
+    "en": "Therefore employers should be flexible."
+   }
+  },
+  {
+   "inf": "passe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det passer likevel ikke for alle.",
+    "en": "It still doesn't suit everyone."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": "Konklusjonen bør være kort."
+  },
+  {
+   "en": "ending",
+   "gender": "ei",
+   "indef": "avslutning",
+   "def": "avslutninga",
+   "alt_gender": "en",
+   "def_alt": "avslutningen",
+   "plural": "avslutninger",
+   "plural_def": "avslutningene",
+   "good": null
+  },
+  {
+   "en": "summary",
+   "gender": "ei",
+   "indef": "oppsummering",
+   "def": "oppsummeringa",
+   "alt_gender": "en",
+   "def_alt": "oppsummeringen",
+   "plural": "oppsummeringer",
+   "plural_def": "oppsummeringene",
+   "good": null
+  },
+  {
+   "en": "combination",
+   "gender": "en",
+   "indef": "kombinasjon",
+   "def": "kombinasjonen",
+   "plural": "kombinasjoner",
+   "plural_def": "kombinasjonene",
+   "good": null
+  },
+  {
+   "en": "draft",
+   "gender": "et",
+   "indef": "utkast",
+   "def": "utkastet",
+   "plural": "utkast",
+   "plural_def": "utkastene",
+   "good": "Utkastet har noen feil."
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": "Ser du feilen?"
+  },
+  {
+   "en": "suggestion, proposal",
+   "gender": "et",
+   "indef": "forslag",
+   "def": "forslaget",
+   "plural": "forslag",
+   "plural_def": "forslagene",
+   "good": "Det er et godt forslag."
+  },
+  {
+   "en": "main point",
+   "gender": "et",
+   "indef": "hovedpoeng",
+   "def": "hovedpoenget",
+   "plural": "hovedpoeng",
+   "plural_def": "hovedpoengene",
+   "good": null
+  },
+  {
+   "en": "summary, abstract",
+   "gender": "et",
+   "indef": "sammendrag",
+   "def": "sammendraget",
+   "plural": "sammendrag",
+   "plural_def": "sammendragene",
+   "good": null
+  },
+  {
+   "en": "whole",
+   "gender": "en",
+   "indef": "helhet",
+   "def": "helheten",
+   "plural": "helheter",
+   "plural_def": "helhetene",
+   "good": "Teksten må henge sammen som en helhet."
+  },
+  {
+   "en": "length",
+   "gender": "en",
+   "indef": "lengde",
+   "def": "lengden",
+   "plural": "lengder",
+   "plural_def": "lengdene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": null
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": null
+  },
+  {
+   "en": "workplace",
+   "gender": "en",
+   "indef": "arbeidsplass",
+   "def": "arbeidsplassen",
+   "plural": "arbeidsplasser",
+   "plural_def": "arbeidsplassene",
+   "good": null
+  },
+  {
+   "en": "arrangement, scheme",
+   "gender": "ei",
+   "indef": "ordning",
+   "def": "ordninga",
+   "alt_gender": "en",
+   "def_alt": "ordningen",
+   "plural": "ordninger",
+   "plural_def": "ordningene",
+   "good": "En fleksibel ordning passer for mange."
+  },
+  {
+   "en": "repetition",
+   "gender": "en",
+   "indef": "gjentakelse",
+   "def": "gjentakelsen",
+   "plural": "gjentakelser",
+   "plural_def": "gjentakelsene",
+   "good": null
+  },
+  {
+   "en": "thought",
+   "gender": "en",
+   "indef": "tanke",
+   "def": "tanken",
+   "plural": "tanker",
+   "plural_def": "tankene",
+   "good": null
+  },
+  {
+   "en": "overview",
+   "gender": "en",
+   "indef": "oversikt",
+   "def": "oversikten",
+   "plural": "oversikter",
+   "plural_def": "oversiktene",
+   "good": null
+  },
+  {
+   "en": "recommendation",
+   "gender": "ei",
+   "indef": "anbefaling",
+   "def": "anbefalinga",
+   "alt_gender": "en",
+   "def_alt": "anbefalingen",
+   "plural": "anbefalinger",
+   "plural_def": "anbefalingene",
+   "good": null
+  },
+  {
+   "en": "impression",
+   "gender": "et",
+   "indef": "inntrykk",
+   "def": "inntrykket",
+   "plural": "inntrykk",
+   "plural_def": "inntrykkene",
+   "good": "Slutten gir et godt inntrykk."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d89-01",
+   "type": "pick",
+   "prompt": "Alt i alt ___ at fordelene er større.",
+   "en": "All in all, I think the advantages are greater.",
+   "options": [
+    "mener jeg",
+    "jeg mener"
+   ],
+   "answer": "mener jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg mener": "Alt i alt is slot 1, so the verb comes next: Alt i alt mener jeg."
+   }
+  },
+  {
+   "id": "d89-02",
+   "type": "pick",
+   "prompt": "Derfor ___ tilby en kombinasjon.",
+   "en": "Therefore employers should offer a combination.",
+   "options": [
+    "bør arbeidsgivere",
+    "arbeidsgivere bør"
+   ],
+   "answer": "bør arbeidsgivere",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "arbeidsgivere bør": "Derfor in slot 1 pushes the verb to slot 2: Derfor bør arbeidsgivere."
+   }
+  },
+  {
+   "id": "d89-03",
+   "type": "pick",
+   "prompt": "Jeg tror at man ___ komme med nye argumenter.",
+   "en": "I think you shouldn't bring up new arguments.",
+   "options": [
+    "ikke skal",
+    "skal ikke"
+   ],
+   "answer": "ikke skal",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "skal ikke": "It's an at-clause, so ikke goes before the verb: at man ikke skal."
+   }
+  },
+  {
+   "id": "d89-04",
+   "type": "pick",
+   "prompt": "Jeg kan legge til at det likevel ___ for alle.",
+   "en": "I can add that it still doesn't suit everyone.",
+   "options": [
+    "ikke passer",
+    "passer ikke"
+   ],
+   "answer": "ikke passer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "passer ikke": "In the at-clause both likevel and ikke come before the verb: at det likevel ikke passer."
+   }
+  },
+  {
+   "id": "d89-05",
+   "type": "pick",
+   "prompt": "Fordelene er ___ enn ulempene.",
+   "en": "The advantages are greater than the drawbacks.",
+   "options": [
+    "større",
+    "stor",
+    "størst"
+   ],
+   "answer": "større",
+   "rule_ids": [],
+   "wrong_notes": {
+    "stor": "With enn you need the comparative: større enn.",
+    "størst": "størst is 'greatest'. Comparing two things with enn: større."
+   }
+  },
+  {
+   "id": "d89-06",
+   "type": "pick",
+   "prompt": "Konklusjonen bør være like lang ___ innledningen.",
+   "en": "The conclusion should be as long as the introduction.",
+   "options": [
+    "som",
+    "enn",
+    "av"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "enn": "enn follows a comparative (lengre enn). After like … use som.",
+    "av": "av doesn't compare anything. like lang som = as long as."
+   }
+  },
+  {
+   "id": "d89-07",
+   "type": "pick",
+   "prompt": "Hvor ble det ___?",
+   "en": "What happened to it? (Where did it go?)",
+   "options": [
+    "av",
+    "til",
+    "med"
+   ],
+   "answer": "av",
+   "rule_ids": [],
+   "wrong_notes": {
+    "til": "The fixed phrase is Hvor ble det av? ('where did it go?').",
+    "med": "Hvor ble det med? isn't Norwegian. The fixed phrase is Hvor ble det av?"
+   }
+  },
+  {
+   "id": "d89-08",
+   "type": "build",
+   "en": "All in all, I think the advantages are greater than the drawbacks.",
+   "tiles": [
+    "Alt i alt",
+    "mener",
+    "jeg",
+    "at",
+    "fordelene",
+    "er",
+    "større",
+    "enn",
+    "ulempene",
+    "jeg mener",
+    "som"
+   ],
+   "answer": "Alt i alt mener jeg at fordelene er større enn ulempene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Alt i alt] [V:mener] [S:jeg] | [C:at] [S:fordelene] [V:er] [R:større enn ulempene]"
+  },
+  {
+   "id": "d89-09",
+   "type": "build",
+   "en": "Therefore employers should offer a combination.",
+   "tiles": [
+    "Derfor",
+    "bør",
+    "arbeidsgivere",
+    "tilby",
+    "en kombinasjon",
+    "arbeidsgivere bør"
+   ],
+   "answer": "Derfor bør arbeidsgivere tilby en kombinasjon.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d89-10",
+   "type": "build",
+   "en": "You shouldn't bring up new arguments in the conclusion.",
+   "tiles": [
+    "Man",
+    "skal",
+    "ikke",
+    "komme med",
+    "nye argumenter",
+    "i konklusjonen",
+    "ikke skal"
+   ],
+   "answer": "Man skal ikke komme med nye argumenter i konklusjonen.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "I konklusjonen skal man ikke komme med nye argumenter."
+   ]
+  },
+  {
+   "id": "d89-11",
+   "type": "build",
+   "en": "Finally, I want to say that it doesn't suit everyone.",
+   "tiles": [
+    "Til slutt",
+    "vil",
+    "jeg",
+    "si",
+    "at",
+    "det",
+    "ikke",
+    "passer",
+    "for alle",
+    "jeg vil",
+    "passer ikke"
+   ],
+   "answer": "Til slutt vil jeg si at det ikke passer for alle.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "d89-12",
+   "type": "type",
+   "en": "It should sum up the most important arguments.",
+   "answer": "Den skal oppsummere de viktigste argumentene.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "alt": [
+    "Den bør oppsummere de viktigste argumentene."
+   ],
+   "cue": "Hva skal en god konklusjon inneholde?",
+   "cueEn": "What should a good conclusion contain?"
+  },
+  {
+   "id": "d89-13",
+   "type": "type",
+   "en": "You're right.",
+   "answer": "Du har rett.",
+   "rule_ids": [],
+   "alt": [
+    "Du har helt rett."
+   ]
+  },
+  {
+   "id": "d89-14",
+   "type": "type",
+   "en": "That's why I think working from home is positive.",
+   "answer": "Derfor mener jeg at hjemmekontor er positivt.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "alt": [
+    "Derfor mener jeg hjemmekontor er positivt."
+   ]
+  },
+  {
+   "id": "d89-15",
+   "type": "type",
+   "en": "It should be fairly short.",
+   "answer": "Den bør være ganske kort.",
+   "rule_ids": [],
+   "alt": [
+    "Den skal være ganske kort."
+   ]
+  },
+  {
+   "id": "d89-16",
+   "type": "type",
+   "en": "I'll read the last sentence out loud.",
+   "answer": "Jeg leser den siste setningen høyt.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "alt": [
+    "Jeg skal lese den siste setningen høyt.",
+    "Jeg leser siste setning høyt."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Konklusjonen",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). Today you finish the working-from-home text with a conclusion. Ask what a conclusion should and shouldn't do, point out a word-order slip («derfor jeg mener») for the learner to fix, and ask for a forward-looking final sentence. Use today's words and frames.",
+  "opening": "Nå mangler bare konklusjonen. Hva skal en god konklusjon inneholde?",
+  "goals": [
+   "Say what a conclusion should and shouldn't contain",
+   "Start your conclusion with «Alt i alt» or «Til slutt» and get the V2 order right",
+   "Fix a word-order mistake the tutor points out",
+   "End with a recommendation using «Derfor bør …»"
+  ]
+ },
+ "reviewed": false
+}

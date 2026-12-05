@@ -1,0 +1,824 @@
+{
+ "id": "day-109",
+ "day": 109,
+ "week": 16,
+ "title": "Mock: muntlig",
+ "en": "Mock test: speaking",
+ "scenario": {
+  "setting": "A full exam-style oral mock: the examiner asks about you, then gives you a topic and pushes you to defend your opinion.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Velkommen. Kan du først fortelle litt om deg selv?",
+    "en": "Welcome. Could you first tell me a bit about yourself?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er amerikaner, men jeg har mye familie her i Norge.",
+    "en": "I'm American, but I have a lot of family here in Norway.",
+    "alt": [
+     "Jeg er amerikaner, men jeg har mye familie i Norge.",
+     "Jeg er fra USA, men jeg har mye familie her i Norge."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Og hva jobber du med?",
+    "en": "And what do you do for work?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg jobber med salg og automatisering i et amerikansk teknologiselskap.",
+    "en": "I work with sales and automation at an American tech company.",
+    "alt": [
+     "Jeg jobber med salg og automatisering i et amerikansk IT-selskap.",
+     "Jeg jobber med salg og automatisering i et amerikansk teknologifirma."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Interessant. Hvorfor bestemte du deg for å lære norsk?",
+    "en": "Interesting. Why did you decide to learn Norwegian?"
+   },
+   {
+    "who": "Du",
+    "no": "Fordi jeg ville snakke med familien min på norsk, ikke bare på engelsk.",
+    "en": "Because I wanted to talk to my family in Norwegian, not just in English.",
+    "alt": [
+     "Fordi jeg ville snakke norsk med familien min, ikke bare engelsk.",
+     "Jeg ville snakke med familien min på norsk, ikke bare på engelsk."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Da går vi over til temaet. Noen mener at alle bør jobbe fire dager i uka. Hva synes du?",
+    "en": "Then let's move on to the topic. Some people think everyone should work four days a week. What do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er en god idé, fordi folk blir mer motiverte når de er uthvilte.",
+    "en": "I think it's a good idea, because people get more motivated when they're well rested.",
+    "alt": [
+     "Jeg synes at det er en god idé, fordi folk blir mer motiverte når de er uthvilte.",
+     "Jeg synes det er en god idé fordi folk blir mer motiverte når de er uthvilte."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Men blir ikke bedriftene mindre produktive da?",
+    "en": "But don't companies become less productive then?"
+   },
+   {
+    "who": "Du",
+    "no": "Ikke nødvendigvis. Hvis folk jobber mer effektivt, kan de gjøre like mye på fire dager.",
+    "en": "Not necessarily. If people work more efficiently, they can get as much done in four days.",
+    "alt": [
+     "Ikke nødvendigvis. Hvis folk jobber mer effektivt, kan de få gjort like mye på fire dager.",
+     "Nei, ikke nødvendigvis. Hvis folk jobber mer effektivt, kan de gjøre like mye på fire dager."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Har du et eksempel fra din egen jobb?",
+    "en": "Do you have an example from your own job?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, i fjor automatiserte vi mange oppgaver, så teamet sparte flere timer hver uke.",
+    "en": "Yes, last year we automated a lot of tasks, so the team saved several hours every week.",
+    "alt": [
+     "Ja. I fjor automatiserte vi mange oppgaver, så teamet sparte flere timer hver uke.",
+     "Ja, i fjor automatiserte vi mange oppgaver, så teamet sparte mange timer hver uke."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Men passer en firedagersuke for alle yrker? Hva med sykepleiere, for eksempel?",
+    "en": "But does a four-day week suit every profession? What about nurses, for example?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt poeng. Selv om det fungerer for oss, er det vanskeligere på et sykehus.",
+    "en": "That's a good point. Even if it works for us, it's harder in a hospital.",
+    "alt": [
+     "Det er et godt poeng. Selv om det fungerer for oss, er det vanskeligere på sykehus.",
+     "Godt poeng. Selv om det fungerer for oss, er det vanskeligere på et sykehus."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Så hva er konklusjonen din?",
+    "en": "So what's your conclusion?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tror at det bør være fleksibelt, så hver arbeidsplass kan velge selv.",
+    "en": "I think it should be flexible, so each workplace can choose for itself.",
+    "alt": [
+     "Jeg tror det bør være fleksibelt, så hver arbeidsplass kan velge selv.",
+     "Jeg mener at det bør være fleksibelt, så hver arbeidsplass kan velge selv."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Takk, det var alt. Du argumenterte godt og svarte utfyllende.",
+    "en": "Thank you, that's all. You argued well and gave full answers."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk. Jeg var litt nervøs i starten, men det gikk bedre etter hvert.",
+    "en": "Thank you so much. I was a bit nervous at the start, but it got better as we went on.",
+    "alt": [
+     "Tusen takk. Jeg var litt nervøs i begynnelsen, men det gikk bedre etter hvert.",
+     "Takk! Jeg var litt nervøs i starten, men det gikk bedre etter hvert."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Because I wanted … (answering why)",
+   "pattern": "[C:Fordi] [S] [M] [V] [rest]",
+   "map": "[C:Fordi] [S:jeg] [M:ville] [V:snakke] [R:med familien min på norsk]",
+   "example": {
+    "no": "Fordi jeg ville snakke med familien min på norsk.",
+    "en": "Because I wanted to talk to my family in Norwegian."
+   },
+   "rule_ids": [
+    "noun-forms"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "If people work more efficiently, they can …",
+   "pattern": "[C:Hvis] [S] [V] [R:adverb] | [M] [S] [V] [rest]",
+   "map": "[C:Hvis] [S:folk] [V:jobber] [R:mer effektivt] | [M:kan] [S:de] [V:gjøre] [R:like mye]",
+   "example": {
+    "no": "Hvis folk jobber mer effektivt, kan de gjøre like mye.",
+    "en": "If people work more efficiently, they can get as much done."
+   },
+   "rule_ids": [
+    "v2",
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Last year we …: time first, then verb",
+   "pattern": "[X:I fjor] [V] [S] [O]",
+   "map": "[X:I fjor] [V:automatiserte] [S:vi] [O:mange oppgaver]",
+   "example": {
+    "no": "I fjor automatiserte vi mange oppgaver.",
+    "en": "Last year we automated a lot of tasks."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Even if …, it's …",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Selv om] [S:det] [V:fungerer] [R:for oss] | [V:er] [S:det] [R:vanskeligere på et sykehus]",
+   "example": {
+    "no": "Selv om det fungerer for oss, er det vanskeligere på et sykehus.",
+    "en": "Even if it works for us, it's harder in a hospital."
+   },
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Don't … ? Blir ikke …?",
+   "pattern": "[V] [N:ikke] [S] [rest]?",
+   "map": "[V:Blir] [N:ikke] [S:bedriftene] [R:mindre produktive]",
+   "example": {
+    "no": "Blir ikke bedriftene mindre produktive?",
+    "en": "Don't companies become less productive?"
+   },
+   "rule_ids": [
+    "ikke",
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du fortelle litt om deg selv?",
+    "en": "Could you tell me a bit about yourself?"
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvis folk jobber mer effektivt, kan de gjøre like mye.",
+    "en": "If people work more efficiently, they can get as much done."
+   }
+  },
+  {
+   "inf": "bestemme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvorfor bestemte du deg for å lære norsk?",
+    "en": "Why did you decide to learn Norwegian?"
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Fordi jeg ville snakke med familien min.",
+    "en": "Because I wanted to talk to my family."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg synes det er en god idé.",
+    "en": "I think it's a good idea."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Blir ikke bedriftene mindre produktive?",
+    "en": "Don't companies become less productive?"
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "De kan gjøre like mye på fire dager.",
+    "en": "They can get as much done in four days."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg tror at det bør være fleksibelt.",
+    "en": "I think it should be flexible."
+   }
+  },
+  {
+   "inf": "argumentere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du argumenterte godt.",
+    "en": "You argued well."
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hun svarte utfyllende på alle spørsmålene.",
+    "en": "She gave full answers to all the questions."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "examiner",
+   "gender": "en",
+   "indef": "sensor",
+   "def": "sensoren",
+   "plural": "sensorer",
+   "plural_def": "sensorene",
+   "good": null
+  },
+  {
+   "en": "exam",
+   "gender": "en",
+   "indef": "eksamen",
+   "def": "eksamenen",
+   "plural": "eksamener",
+   "plural_def": "eksamenene",
+   "good": "Eksamenen var lang."
+  },
+  {
+   "en": "profession, occupation",
+   "gender": "et",
+   "indef": "yrke",
+   "def": "yrket",
+   "plural": "yrker",
+   "plural_def": "yrkene",
+   "good": null
+  },
+  {
+   "en": "company, business",
+   "gender": "en",
+   "indef": "bedrift",
+   "def": "bedriften",
+   "plural": "bedrifter",
+   "plural_def": "bedriftene",
+   "good": null
+  },
+  {
+   "en": "workplace",
+   "gender": "en",
+   "indef": "arbeidsplass",
+   "def": "arbeidsplassen",
+   "plural": "arbeidsplasser",
+   "plural_def": "arbeidsplassene",
+   "good": null
+  },
+  {
+   "en": "hospital",
+   "gender": "et",
+   "indef": "sykehus",
+   "def": "sykehuset",
+   "plural": "sykehus",
+   "plural_def": "sykehusene",
+   "good": null
+  },
+  {
+   "en": "nurse",
+   "gender": "en",
+   "indef": "sykepleier",
+   "def": "sykepleieren",
+   "plural": "sykepleiere",
+   "plural_def": "sykepleierne",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": "Uka var lang."
+  },
+  {
+   "en": "hour; lesson",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Ideen er god."
+  },
+  {
+   "en": "company (firm)",
+   "gender": "et",
+   "indef": "selskap",
+   "def": "selskapet",
+   "plural": "selskaper",
+   "plural_def": "selskapene",
+   "good": null
+  },
+  {
+   "en": "sales",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": null
+  },
+  {
+   "en": "start",
+   "gender": "en",
+   "indef": "start",
+   "def": "starten",
+   "plural": "starter",
+   "plural_def": "startene",
+   "good": null
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": "Familien er stor."
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": null
+  },
+  {
+   "en": "weekend",
+   "gender": "ei",
+   "indef": "helg",
+   "def": "helga",
+   "alt_gender": "en",
+   "def_alt": "helgen",
+   "plural": "helger",
+   "plural_def": "helgene",
+   "good": null
+  },
+  {
+   "en": "productivity",
+   "gender": "en",
+   "indef": "produktivitet",
+   "def": "produktiviteten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "motivation",
+   "gender": "en",
+   "indef": "motivasjon",
+   "def": "motivasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "experience",
+   "gender": "en",
+   "indef": "opplevelse",
+   "def": "opplevelsen",
+   "plural": "opplevelser",
+   "plural_def": "opplevelsene",
+   "good": null
+  },
+  {
+   "en": "effect",
+   "gender": "en",
+   "indef": "effekt",
+   "def": "effekten",
+   "plural": "effekter",
+   "plural_def": "effektene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d109-01",
+   "type": "pick",
+   "prompt": "I fjor ___ mange oppgaver.",
+   "en": "Last year we automated a lot of tasks.",
+   "options": [
+    "automatiserte vi",
+    "vi automatiserte"
+   ],
+   "answer": "automatiserte vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi automatiserte": "I fjor is in slot 1, so the verb comes next: I fjor automatiserte vi."
+   }
+  },
+  {
+   "id": "d109-02",
+   "type": "pick",
+   "prompt": "Hvis folk jobber mer ___, kan de gjøre like mye.",
+   "en": "If people work more efficiently, they can get as much done.",
+   "options": [
+    "effektivt",
+    "effektiv",
+    "effektive"
+   ],
+   "answer": "effektivt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "effektiv": "It describes how they work (an action), so it's the adverb, with -t: jobber effektivt.",
+    "effektive": "It describes the working, not the people: the adverb form is effektivt."
+   }
+  },
+  {
+   "id": "d109-03",
+   "type": "pick",
+   "prompt": "Folk blir mer motiverte når de er ___.",
+   "en": "People get more motivated when they're well rested.",
+   "options": [
+    "uthvilte",
+    "uthvilt"
+   ],
+   "answer": "uthvilte",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "uthvilt": "De (folk) is plural, so the adjective takes -e: uthvilte."
+   }
+  },
+  {
+   "id": "d109-04",
+   "type": "pick",
+   "prompt": "Det er vanskeligere ___ et sykehus.",
+   "en": "It's harder in a hospital.",
+   "options": [
+    "på",
+    "i",
+    "hos"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Sykehus is a på-place: på sykehuset, på et sykehus.",
+    "hos": "hos is for people (hos legen), not places."
+   }
+  },
+  {
+   "id": "d109-05",
+   "type": "pick",
+   "prompt": "Kan du fortelle litt om ___ selv?",
+   "en": "Could you tell me a bit about yourself?",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "After a preposition (om), use the object form: om deg selv."
+   }
+  },
+  {
+   "id": "d109-06",
+   "type": "pick",
+   "prompt": "den ___ uka",
+   "en": "the short week",
+   "options": [
+    "korte",
+    "kort"
+   ],
+   "answer": "korte",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "kort": "After den, the adjective always takes -e: den korte uka."
+   }
+  },
+  {
+   "id": "d109-07",
+   "type": "pick",
+   "prompt": "Mange ___ jobber om natta.",
+   "en": "Many nurses work at night.",
+   "options": [
+    "sykepleiere",
+    "sykepleier",
+    "sykepleierne"
+   ],
+   "answer": "sykepleiere",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "sykepleier": "More than one nurse: nouns ending in -er take -e: sykepleiere.",
+    "sykepleierne": "That's 'the nurses'. Here it's nurses in general: mange sykepleiere."
+   }
+  },
+  {
+   "id": "d109-08",
+   "type": "pick",
+   "prompt": "Det er bra fordi folk ___ så slitne.",
+   "en": "It's good because people don't get so tired.",
+   "options": [
+    "ikke blir",
+    "blir ikke"
+   ],
+   "answer": "ikke blir",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "blir ikke": "In a fordi-clause, ikke goes before the verb: fordi folk ikke blir."
+   }
+  },
+  {
+   "id": "d109-09",
+   "type": "build",
+   "en": "Last year we automated a lot of tasks.",
+   "tiles": [
+    "I fjor",
+    "automatiserte",
+    "vi",
+    "mange",
+    "oppgaver",
+    "vi automatiserte"
+   ],
+   "answer": "I fjor automatiserte vi mange oppgaver.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi automatiserte mange oppgaver i fjor."
+   ],
+   "map": "[X:I fjor] [V:automatiserte] [S:vi] [O:mange oppgaver]"
+  },
+  {
+   "id": "d109-10",
+   "type": "build",
+   "en": "Even if it works for us, it's harder in a hospital.",
+   "tiles": [
+    "Selv om",
+    "det",
+    "fungerer",
+    "for oss",
+    "er",
+    "det",
+    "vanskeligere",
+    "på",
+    "et sykehus",
+    "i",
+    "det er"
+   ],
+   "answer": "Selv om det fungerer for oss, er det vanskeligere på et sykehus.",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "map": "[C:Selv om] [S:det] [V:fungerer] [R:for oss] | [V:er] [S:det] [R:vanskeligere på et sykehus]"
+  },
+  {
+   "id": "d109-11",
+   "type": "build",
+   "en": "Don't companies become less productive then?",
+   "tiles": [
+    "Blir",
+    "ikke",
+    "bedriftene",
+    "mindre",
+    "produktive",
+    "da",
+    "produktiv"
+   ],
+   "answer": "Blir ikke bedriftene mindre produktive da?",
+   "rule_ids": [
+    "ikke",
+    "adj-agree"
+   ],
+   "map": "[V:Blir] [N:ikke] [S:bedriftene] [R:mindre produktive da]"
+  },
+  {
+   "id": "d109-12",
+   "type": "build",
+   "en": "Because I wanted to talk to my family in Norwegian.",
+   "tiles": [
+    "Fordi",
+    "jeg",
+    "ville",
+    "snakke",
+    "med",
+    "familien",
+    "min",
+    "på norsk",
+    "familie",
+    "mitt"
+   ],
+   "answer": "Fordi jeg ville snakke med familien min på norsk.",
+   "rule_ids": [
+    "noun-forms"
+   ]
+  },
+  {
+   "id": "d109-13",
+   "type": "build",
+   "en": "I think it's a good idea.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "at",
+    "det",
+    "er",
+    "en",
+    "god",
+    "idé",
+    "godt"
+   ],
+   "answer": "Jeg synes det er en god idé.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg synes at det er en god idé."
+   ]
+  },
+  {
+   "id": "d109-14",
+   "type": "type",
+   "en": "I'm American, but I have a lot of family in Norway.",
+   "answer": "Jeg er amerikaner, men jeg har mye familie i Norge.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er amerikansk, men jeg har mye familie i Norge.",
+    "Jeg er fra USA, men jeg har mye familie i Norge."
+   ],
+   "cue": "Kan du fortelle litt om deg selv?",
+   "cueEn": "Could you tell me a bit about yourself?"
+  },
+  {
+   "id": "d109-15",
+   "type": "type",
+   "en": "That's a good point.",
+   "answer": "Det er et godt poeng.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det var et godt poeng.",
+    "Godt poeng."
+   ]
+  },
+  {
+   "id": "d109-16",
+   "type": "type",
+   "en": "I was nervous at the start.",
+   "answer": "Jeg var nervøs i starten.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg var nervøs i begynnelsen.",
+    "I starten var jeg nervøs."
+   ]
+  },
+  {
+   "id": "d109-17",
+   "type": "type",
+   "en": "It got better as it went on.",
+   "answer": "Det gikk bedre etter hvert.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Etter hvert gikk det bedre."
+   ]
+  },
+  {
+   "id": "d109-18",
+   "type": "type",
+   "en": "I think each workplace should choose for itself.",
+   "answer": "Jeg tror at hver arbeidsplass bør velge selv.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror hver arbeidsplass bør velge selv.",
+    "Jeg mener at hver arbeidsplass bør velge selv."
+   ],
+   "cue": "Hva er konklusjonen din?",
+   "cueEn": "What's your conclusion?"
+  }
+ ],
+ "talk": {
+  "title": "Muntlig prøve",
+  "role": "You are the examiner (sensor) in an oral exam at the level of the Bergen test. Polite but neutral. First ask two or three questions about the candidate (background, work, why they learn Norwegian), then introduce a debate topic such as a four-day working week, ask their opinion, and challenge it with counterarguments and follow-ups. Do not help or correct them during the exam. Natural Bokmål at normal speed. Use today's words and frames.",
+  "opening": "Velkommen. Kan du først fortelle litt om deg selv?",
+  "goals": [
+   "Introduce yourself and your work in a few full sentences",
+   "Give an opinion on the topic and back it with fordi",
+   "Answer a counterargument without just agreeing",
+   "Give a concrete example from your own life, in the past tense",
+   "Finish with a clear conclusion"
+  ]
+ },
+ "reviewed": false
+}

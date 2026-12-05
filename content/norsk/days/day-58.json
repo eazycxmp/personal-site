@@ -1,0 +1,724 @@
+{
+ "id": "day-58",
+ "day": 58,
+ "week": 9,
+ "title": "GTM og salg",
+ "en": "Go-to-market and sales",
+ "scenario": {
+  "setting": "On your first visit to the Oslo office, your new colleague Marte asks how the go-to-market team works.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Hei! Du er fra GTM-teamet i USA, ikke sant? Hva står GTM for?",
+    "en": "Hi! You're from the GTM team in the US, right? What does GTM stand for?"
+   },
+   {
+    "who": "Du",
+    "no": "Go-to-market. Det er alt vi gjør for å få produktet ut til kundene.",
+    "en": "Go-to-market. It's everything we do to get the product out to customers.",
+    "alt": [
+     "Go-to-market. Det er alt vi gjør for å få produktet ut til kunder.",
+     "Go-to-market. Det er alt vi gjør for å få produktet ut til kundene våre."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Så både markedsføring og salg?",
+    "en": "So both marketing and sales?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, og kundeservice. Jeg ser på hele pipelinen, fra lead til kunde.",
+    "en": "Yes, and customer service. I look at the whole pipeline, from lead to customer.",
+    "alt": [
+     "Ja, og kundestøtte. Jeg ser på hele pipelinen, fra lead til kunde.",
+     "Ja, og kundeservice. Jeg følger hele pipelinen, fra lead til kunde."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Hvor kommer leadsene fra?",
+    "en": "Where do the leads come from?"
+   },
+   {
+    "who": "Du",
+    "no": "De fleste kommer fra nettsiden vår. Noen får vi fra messer og arrangementer.",
+    "en": "Most come from our website. Some we get from trade fairs and events.",
+    "alt": [
+     "De fleste kommer fra nettsida vår. Noen får vi fra messer og arrangementer.",
+     "De fleste kommer fra nettsiden vår, og noen får vi fra messer og arrangementer."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Og hvem bestemmer hvilke leads selgerne skal ringe?",
+    "en": "And who decides which leads the salespeople should call?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi gir dem en score i CRM-systemet. Selgerne ringer de beste først.",
+    "en": "We give them a score in the CRM system. The salespeople call the best ones first.",
+    "alt": [
+     "Vi gir dem poeng i CRM-systemet. Selgerne ringer de beste først.",
+     "Vi gir dem en score i CRM-systemet, og selgerne ringer de beste først."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men er ikke det litt kaldt? Vi her i Oslo liker å bli kjent med kundene.",
+    "en": "But isn't that a bit cold? We here in Oslo like getting to know the customers."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skjønner hva du mener, men tallene hjelper oss å prioritere.",
+    "en": "I see what you mean, but the numbers help us prioritize.",
+    "alt": [
+     "Jeg forstår hva du mener, men tallene hjelper oss å prioritere.",
+     "Jeg skjønner hva du mener, men tallene hjelper oss med å prioritere."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Greit nok. Hvordan går salget i år, da?",
+    "en": "Fair enough. So how are sales going this year?"
+   },
+   {
+    "who": "Du",
+    "no": "Bra! Vi har nådd målet for tredje kvartal. Fjerde kvartal blir tøffere.",
+    "en": "Good! We've hit the target for Q3. Q4 will be tougher.",
+    "alt": [
+     "Bra! Vi har nådd målet for tredje kvartal, men fjerde kvartal blir tøffere.",
+     "Bra! Vi nådde målet for tredje kvartal. Fjerde kvartal blir tøffere."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Hvorfor det?",
+    "en": "Why's that?"
+   },
+   {
+    "who": "Du",
+    "no": "Fordi vi skal lansere et nytt produkt, og kundene vil se resultater først.",
+    "en": "Because we're going to launch a new product, and customers want to see results first.",
+    "alt": [
+     "Fordi vi skal lansere et nytt produkt, og kundene vil se resultater før de kjøper.",
+     "Vi skal lansere et nytt produkt, og kundene vil se resultater først."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Most … come from …",
+   "pattern": "[S:De fleste] [V:kommer] [R:fra …]",
+   "map": "[S:De fleste] [V:kommer] [R:fra nettsiden vår]",
+   "example": {
+    "no": "De fleste kommer fra nettsiden vår.",
+    "en": "Most come from our website."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Fronted object: Noen får vi …",
+   "pattern": "[X] [V] [S] [rest]",
+   "map": "[X:Noen] [V:får] [S:vi] [R:fra messer]",
+   "example": {
+    "no": "Noen får vi fra messer.",
+    "en": "Some we get from trade fairs."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Will be + adjective: … blir tøffere",
+   "pattern": "[S] [V:blir] [R:adjective]",
+   "map": "[S:Fjerde kvartal] [V:blir] [R:tøffere]",
+   "example": {
+    "no": "Fjerde kvartal blir tøffere.",
+    "en": "Q4 will be tougher."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Because we're going to: fordi … skal",
+   "pattern": "[S] [V] [R] | [C:fordi] [S] [M:skal] [V] [O]",
+   "map": "[S:Det] [V:blir] [R:travelt] | [C:fordi] [S:vi] [M:skal] [V:lansere] [O:et nytt produkt]",
+   "example": {
+    "no": "Det blir travelt fordi vi skal lansere et nytt produkt.",
+    "en": "It'll be busy because we're launching a new product."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Help us: object pronoun",
+   "pattern": "[S] [V] [O:oss/dem] [R:å + verb]",
+   "map": "[S:Tallene] [V:hjelper] [O:oss] [R:å prioritere]",
+   "example": {
+    "no": "Tallene hjelper oss å prioritere.",
+    "en": "The numbers help us prioritize."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "komme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "De fleste kommer fra nettsiden vår.",
+    "en": "Most come from our website."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Noen får vi fra messer.",
+    "en": "Some we get from trade fairs."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi gir dem en score.",
+    "en": "We give them a score."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Selgerne ringer de beste først.",
+    "en": "The salespeople call the best ones first."
+   }
+  },
+  {
+   "inf": "selge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi skal selge mer neste år.",
+    "en": "We're going to sell more next year."
+   }
+  },
+  {
+   "inf": "bestemme",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvem bestemmer det?",
+    "en": "Who decides that?"
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Tallene hjelper oss å prioritere.",
+    "en": "The numbers help us prioritize."
+   }
+  },
+  {
+   "inf": "nå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi har nådd målet.",
+    "en": "We've hit the target."
+   }
+  },
+  {
+   "inf": "oppdatere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Selgerne oppdaterer CRM-systemet hver dag.",
+    "en": "The salespeople update the CRM system every day."
+   }
+  },
+  {
+   "inf": "skulle",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi skal lansere et nytt produkt.",
+    "en": "We're going to launch a new product."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "marketing",
+   "gender": "ei",
+   "indef": "markedsføring",
+   "def": "markedsføringa",
+   "alt_gender": "en",
+   "def_alt": "markedsføringen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "product",
+   "gender": "et",
+   "indef": "produkt",
+   "def": "produktet",
+   "plural": "produkter",
+   "plural_def": "produktene",
+   "good": "Produktet er nytt."
+  },
+  {
+   "en": "market",
+   "gender": "et",
+   "indef": "marked",
+   "def": "markedet",
+   "plural": "markeder",
+   "plural_def": "markedene",
+   "good": null
+  },
+  {
+   "en": "website",
+   "gender": "ei",
+   "indef": "nettside",
+   "def": "nettsida",
+   "alt_gender": "en",
+   "def_alt": "nettsiden",
+   "plural": "nettsider",
+   "plural_def": "nettsidene",
+   "good": null
+  },
+  {
+   "en": "campaign",
+   "gender": "en",
+   "indef": "kampanje",
+   "def": "kampanjen",
+   "plural": "kampanjer",
+   "plural_def": "kampanjene",
+   "good": null
+  },
+  {
+   "en": "event",
+   "gender": "et",
+   "indef": "arrangement",
+   "def": "arrangementet",
+   "plural": "arrangementer",
+   "plural_def": "arrangementene",
+   "good": null
+  },
+  {
+   "en": "goal, target",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": "Målet er høyt."
+  },
+  {
+   "en": "number, figure",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": "Tallene er gode."
+  },
+  {
+   "en": "quarter (of a year)",
+   "gender": "et",
+   "indef": "kvartal",
+   "def": "kvartalet",
+   "plural": "kvartaler",
+   "plural_def": "kvartalene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "agreement, meeting (booked)",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "offer, quote",
+   "gender": "et",
+   "indef": "tilbud",
+   "def": "tilbudet",
+   "plural": "tilbud",
+   "plural_def": "tilbudene",
+   "good": null
+  },
+  {
+   "en": "contract",
+   "gender": "en",
+   "indef": "kontrakt",
+   "def": "kontrakten",
+   "plural": "kontrakter",
+   "plural_def": "kontraktene",
+   "good": null
+  },
+  {
+   "en": "price",
+   "gender": "en",
+   "indef": "pris",
+   "def": "prisen",
+   "plural": "priser",
+   "plural_def": "prisene",
+   "good": "Prisen er for høy."
+  },
+  {
+   "en": "competitor",
+   "gender": "en",
+   "indef": "konkurrent",
+   "def": "konkurrenten",
+   "plural": "konkurrenter",
+   "plural_def": "konkurrentene",
+   "good": null
+  },
+  {
+   "en": "budget",
+   "gender": "et",
+   "indef": "budsjett",
+   "def": "budsjettet",
+   "plural": "budsjetter",
+   "plural_def": "budsjettene",
+   "good": null
+  },
+  {
+   "en": "strategy",
+   "gender": "en",
+   "indef": "strategi",
+   "def": "strategien",
+   "plural": "strategier",
+   "plural_def": "strategiene",
+   "good": null
+  },
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": null
+  },
+  {
+   "en": "industry, sector",
+   "gender": "en",
+   "indef": "bransje",
+   "def": "bransjen",
+   "plural": "bransjer",
+   "plural_def": "bransjene",
+   "good": null
+  },
+  {
+   "en": "discount",
+   "gender": "en",
+   "indef": "rabatt",
+   "def": "rabatten",
+   "plural": "rabatter",
+   "plural_def": "rabattene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d58-01",
+   "type": "pick",
+   "prompt": "Noen ___ fra messer.",
+   "en": "Some we get from trade fairs.",
+   "options": [
+    "får vi",
+    "vi får"
+   ],
+   "answer": "får vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi får": "Noen is in slot 1, so the verb comes next: Noen får vi …"
+   }
+  },
+  {
+   "id": "d58-02",
+   "type": "pick",
+   "prompt": "Fjerde kvartal ___ tøffere.",
+   "en": "Q4 will be tougher.",
+   "options": [
+    "blir",
+    "vil",
+    "skal"
+   ],
+   "answer": "blir",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vil": "vil means 'wants to'. A quarter doesn't want anything: Fjerde kvartal blir tøffere.",
+    "skal": "skal is for plans people make. For 'will be' + an adjective, use blir."
+   }
+  },
+  {
+   "id": "d58-03",
+   "type": "pick",
+   "prompt": "Vi ___ lansere et nytt produkt i januar.",
+   "en": "We're going to launch a new product in January.",
+   "options": [
+    "skal",
+    "blir",
+    "vil"
+   ],
+   "answer": "skal",
+   "rule_ids": [],
+   "wrong_notes": {
+    "blir": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb.",
+    "vil": "vil means 'want to'. For something already decided or booked, Norwegians say skal."
+   }
+  },
+  {
+   "id": "d58-04",
+   "type": "pick",
+   "prompt": "Tallene hjelper ___ å prioritere.",
+   "en": "The numbers help us prioritize.",
+   "options": [
+    "oss",
+    "vi",
+    "vår"
+   ],
+   "answer": "oss",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "vi": "vi is the subject form. 'Us' after the verb (receiving the help) is oss.",
+    "vår": "vår means 'our'. You need the object form oss."
+   }
+  },
+  {
+   "id": "d58-05",
+   "type": "pick",
+   "prompt": "Vi gir ___ en score.",
+   "en": "We give them a score.",
+   "options": [
+    "dem",
+    "de"
+   ],
+   "answer": "dem",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "de": "de is 'they' (the subject). The leads receive the score, so: dem."
+   }
+  },
+  {
+   "id": "d58-06",
+   "type": "pick",
+   "prompt": "Hvordan ___ i år?",
+   "en": "How are sales going this year?",
+   "options": [
+    "går salget",
+    "salget går"
+   ],
+   "answer": "går salget",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "salget går": "Hvordan is in slot 1, so the verb comes next: Hvordan går salget?"
+   }
+  },
+  {
+   "id": "d58-07",
+   "type": "pick",
+   "prompt": "et ___ produkt",
+   "en": "a new product",
+   "options": [
+    "nytt",
+    "ny",
+    "nye"
+   ],
+   "answer": "nytt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ny": "Produkt is an et-word, so the adjective takes -t: et nytt produkt.",
+    "nye": "nye is for plurals or after den/det. For 'a new' et-word: et nytt produkt."
+   }
+  },
+  {
+   "id": "d58-08",
+   "type": "build",
+   "en": "Most come from our website.",
+   "tiles": [
+    "De fleste",
+    "kommer",
+    "fra",
+    "nettsiden",
+    "vår",
+    "våre"
+   ],
+   "answer": "De fleste kommer fra nettsiden vår.",
+   "rule_ids": [],
+   "map": "[S:De fleste] [V:kommer] [R:fra nettsiden vår]"
+  },
+  {
+   "id": "d58-09",
+   "type": "build",
+   "en": "Some we get from trade fairs.",
+   "tiles": [
+    "Noen",
+    "får",
+    "vi",
+    "fra",
+    "messer",
+    "vi får"
+   ],
+   "answer": "Noen får vi fra messer.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi får noen fra messer."
+   ],
+   "map": "[X:Noen] [V:får] [S:vi] [R:fra messer]"
+  },
+  {
+   "id": "d58-10",
+   "type": "build",
+   "en": "The numbers help us prioritize.",
+   "tiles": [
+    "Tallene",
+    "hjelper",
+    "oss",
+    "å",
+    "prioritere",
+    "vi"
+   ],
+   "answer": "Tallene hjelper oss å prioritere.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[S:Tallene] [V:hjelper] [O:oss] [R:å prioritere]"
+  },
+  {
+   "id": "d58-11",
+   "type": "build",
+   "en": "It'll be busy because we're launching a new product.",
+   "tiles": [
+    "Det",
+    "blir",
+    "travelt",
+    "fordi",
+    "vi",
+    "skal",
+    "lansere",
+    "et",
+    "nytt",
+    "produkt",
+    "vil"
+   ],
+   "answer": "Det blir travelt fordi vi skal lansere et nytt produkt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "map": "[S:Det] [V:blir] [R:travelt] | [C:fordi] [S:vi] [M:skal] [V:lansere] [O:et nytt produkt]"
+  },
+  {
+   "id": "d58-12",
+   "type": "type",
+   "en": "What does GTM stand for?",
+   "answer": "Hva står GTM for?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva betyr GTM?"
+   ]
+  },
+  {
+   "id": "d58-13",
+   "type": "type",
+   "en": "Most come from our website.",
+   "answer": "De fleste kommer fra nettsiden vår.",
+   "rule_ids": [],
+   "alt": [
+    "De fleste kommer fra nettsida vår.",
+    "De fleste kommer fra hjemmesiden vår."
+   ],
+   "cue": "Hvor kommer leadsene fra?",
+   "cueEn": "Where do the leads come from?"
+  },
+  {
+   "id": "d58-14",
+   "type": "type",
+   "en": "I see what you mean, but the numbers help us.",
+   "answer": "Jeg skjønner hva du mener, men tallene hjelper oss.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Jeg forstår hva du mener, men tallene hjelper oss."
+   ]
+  },
+  {
+   "id": "d58-15",
+   "type": "type",
+   "en": "Q4 will be tougher.",
+   "answer": "Fjerde kvartal blir tøffere.",
+   "rule_ids": [],
+   "alt": [
+    "Fjerde kvartal blir vanskeligere.",
+    "Q4 blir tøffere."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Ny kollega i Oslo",
+  "role": "You are Marte, a friendly but direct colleague at the Oslo office who works with customer relations and has never worked in GTM. You ask follow-up questions and gently push back on 'American', data-driven ways of selling. Use today's words and frames.",
+  "opening": "Hei! Hva står GTM for, egentlig?",
+  "goals": [
+   "Explain what GTM covers in your own words",
+   "Say where leads come from, putting something other than the subject first (Noen får vi …)",
+   "Answer her pushback politely: Jeg skjønner hva du mener, men …",
+   "Say how next quarter will be (blir) and what the team is going to do (skal), with a reason (fordi)"
+  ]
+ },
+ "reviewed": false
+}

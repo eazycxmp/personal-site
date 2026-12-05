@@ -1,0 +1,737 @@
+{
+ "id": "day-72",
+ "day": 72,
+ "week": 11,
+ "title": "Be om noe",
+ "en": "Asking for something",
+ "scenario": {
+  "setting": "You need sales figures from Jonas in finance for a report, and you sort it out with him by email.",
+  "lines": [
+   {
+    "who": "Jonas",
+    "no": "Hei! Jeg så at du prøvde å ringe meg. Var det noe du lurte på?",
+    "en": "Hi! I saw you tried to call me. Was there something you wanted to ask?"
+   },
+   {
+    "who": "Du",
+    "no": "Hei Jonas! Ja, jeg lurer på om du kunne sende meg salgstallene for oktober.",
+    "en": "Hi Jonas! Yes, I was wondering if you could send me the sales figures for October.",
+    "alt": [
+     "Hei Jonas! Ja, jeg lurte på om du kunne sende meg salgstallene for oktober.",
+     "Hei Jonas! Ja, jeg lurer på om du kan sende meg salgstallene for oktober."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Klart. Trenger du alle tallene, eller bare for Norge?",
+    "en": "Sure. Do you need all the figures, or just for Norway?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare for Norge, takk. Jeg trenger dem til den månedlige rapporten.",
+    "en": "Just for Norway, thanks. I need them for the monthly report.",
+    "alt": [
+     "Bare for Norge, takk. Jeg trenger dem til den månedlige rapporten min.",
+     "Bare Norge, takk. Jeg trenger dem til den månedlige rapporten."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Når trenger du dem? Jeg har mye å gjøre denne uka.",
+    "en": "When do you need them? I've got a lot on this week."
+   },
+   {
+    "who": "Du",
+    "no": "Det hadde vært fint om jeg kunne få dem innen torsdag, hvis det går.",
+    "en": "It would be great if I could have them by Thursday, if that works.",
+    "alt": [
+     "Det hadde vært fint om jeg kunne få dem innen torsdag, om mulig.",
+     "Det hadde vært fint om jeg kunne få dem innen torsdag, om det går."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Torsdag blir vanskelig. Går det bra med fredag morgen?",
+    "en": "Thursday will be tricky. Is Friday morning OK?"
+   },
+   {
+    "who": "Du",
+    "no": "Fredag morgen går fint, men da må jeg ha dem før ti, fordi møtet starter halv elleve.",
+    "en": "Friday morning is fine, but then I need them before ten, because the meeting starts at half ten.",
+    "alt": [
+     "Fredag morgen går bra, men da må jeg ha dem før ti, fordi møtet starter halv elleve.",
+     "Fredag morgen går fint, men da må jeg ha dem før klokka ti, fordi møtet starter halv elleve."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Det skal jeg klare. Vil du ha dem i et regneark eller i en e-post?",
+    "en": "I'll manage that. Do you want them in a spreadsheet or in an email?"
+   },
+   {
+    "who": "Du",
+    "no": "Et regneark er best. Kan du også legge ved tallene fra forrige måned?",
+    "en": "A spreadsheet is best. Could you also attach the figures from last month?",
+    "alt": [
+     "Regneark er best. Kan du også legge ved tallene fra forrige måned?",
+     "Et regneark er best. Kan du legge ved tallene fra forrige måned også?"
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Det er greit. Men hvorfor spør du meg? Tallene ligger jo i systemet.",
+    "en": "That's fine. But why are you asking me? The figures are in the system, you know."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har ikke tilgang til det systemet ennå. Jeg har bedt om tilgang, men jeg har ikke fått svar.",
+    "en": "I don't have access to that system yet. I've asked for access, but I haven't had a reply.",
+    "alt": [
+     "Jeg har ikke tilgang til systemet ennå. Jeg har bedt om tilgang, men jeg har ikke fått svar.",
+     "Jeg har ikke tilgang til det systemet ennå. Jeg har bedt om tilgang, men har ikke fått svar."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Typisk. Jeg sender en melding til IT for deg.",
+    "en": "Typical. I'll send IT a message for you."
+   },
+   {
+    "who": "Du",
+    "no": "Så hyggelig av deg! Tusen takk for hjelpen, og beklager at det haster.",
+    "en": "That's so nice of you! Thanks a lot for the help, and sorry that it's urgent.",
+    "alt": [
+     "Så snilt av deg! Tusen takk for hjelpen, og beklager at det haster.",
+     "Så hyggelig av deg! Takk for hjelpen, og beklager at det haster."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Ingen problem. Ha en fin dag!",
+    "en": "No problem. Have a nice day!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I was wondering if you could …: Jeg lurer på om du kunne …",
+   "pattern": "[S] [V:lurer] [R:på] | [C:om] [S] [M:kunne] [V] [O]",
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:du] [M:kunne] [V:sende] [O:meg tallene]",
+   "example": {
+    "no": "Jeg lurer på om du kunne sende meg tallene.",
+    "en": "I was wondering if you could send me the figures."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "It would be great if …: Det hadde vært fint om …",
+   "pattern": "[S:Det] [V:hadde vært] [R:fint] | [C:om] [S] [M:kunne] [V] [rest]",
+   "map": "[S:Det] [V:hadde vært] [R:fint] | [C:om] [S:jeg] [M:kunne] [V:få] [O:dem] [R:innen torsdag]",
+   "example": {
+    "no": "Det hadde vært fint om jeg kunne få dem innen torsdag.",
+    "en": "It would be great if I could have them by Thursday."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "the monthly report: den månedlige rapporten",
+   "pattern": "[S] [V] [O] [R:til den + adj-e + noun-en]",
+   "map": "[S:Jeg] [V:trenger] [O:dem] [R:til den månedlige rapporten]",
+   "example": {
+    "no": "Jeg trenger dem til den månedlige rapporten.",
+    "en": "I need them for the monthly report."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Could you also attach …? legge ved",
+   "pattern": "[M:Kan] [S:du] [R:også] [V:legge ved] [O]",
+   "map": "[M:Kan] [S:du] [R:også] [V:legge ved] [O:tallene fra forrige måned]",
+   "example": {
+    "no": "Kan du også legge ved tallene fra forrige måned?",
+    "en": "Could you also attach the figures from last month?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "I haven't had a reply: har ikke fått",
+   "pattern": "[S] [V:har] [N:ikke] [V:fått] [O]",
+   "map": "[S:Jeg] [V:har] [N:ikke] [V:fått] [O:svar]",
+   "example": {
+    "no": "Jeg har ikke fått svar.",
+    "en": "I haven't had a reply."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lure",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg lurer på om du har tid.",
+    "en": "I was wondering if you have time."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kunne du sende meg tallene?",
+    "en": "Could you send me the figures?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg trenger dem til rapporten.",
+    "en": "I need them for the report."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Har du fått svar?",
+    "en": "Have you had a reply?"
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg har lagt ved regnearket.",
+    "en": "I've attached the spreadsheet."
+   }
+  },
+  {
+   "inf": "be",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg har bedt om tilgang.",
+    "en": "I've asked for access."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Takk for at du hjelper meg!",
+    "en": "Thanks for helping me!"
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det hadde vært fint.",
+    "en": "That would be great."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg prøvde å ringe deg.",
+    "en": "I tried to call you."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "figure, number",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": "Tallene er klare."
+  },
+  {
+   "en": "spreadsheet",
+   "gender": "et",
+   "indef": "regneark",
+   "def": "regnearket",
+   "plural": "regneark",
+   "plural_def": "regnearkene",
+   "good": null
+  },
+  {
+   "en": "copy",
+   "gender": "en",
+   "indef": "kopi",
+   "def": "kopien",
+   "plural": "kopier",
+   "plural_def": "kopiene",
+   "good": null
+  },
+  {
+   "en": "access",
+   "gender": "en",
+   "indef": "tilgang",
+   "def": "tilgangen",
+   "plural": "tilganger",
+   "plural_def": "tilgangene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": "Fristen er fredag."
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": null
+  },
+  {
+   "en": "month",
+   "gender": "en",
+   "indef": "måned",
+   "def": "måneden",
+   "plural": "måneder",
+   "plural_def": "månedene",
+   "good": null
+  },
+  {
+   "en": "request",
+   "gender": "en",
+   "indef": "forespørsel",
+   "def": "forespørselen",
+   "plural": "forespørsler",
+   "plural_def": "forespørslene",
+   "good": null
+  },
+  {
+   "en": "help",
+   "gender": "en",
+   "indef": "hjelp",
+   "def": "hjelpen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Takk for hjelpen!"
+  },
+  {
+   "en": "favour",
+   "gender": "en",
+   "indef": "tjeneste",
+   "def": "tjenesten",
+   "plural": "tjenester",
+   "plural_def": "tjenestene",
+   "good": "Kan du gjøre meg en tjeneste?"
+  },
+  {
+   "en": "table (of data)",
+   "gender": "en",
+   "indef": "tabell",
+   "def": "tabellen",
+   "plural": "tabeller",
+   "plural_def": "tabellene",
+   "good": null
+  },
+  {
+   "en": "column",
+   "gender": "en",
+   "indef": "kolonne",
+   "def": "kolonnen",
+   "plural": "kolonner",
+   "plural_def": "kolonnene",
+   "good": null
+  },
+  {
+   "en": "supplier",
+   "gender": "en",
+   "indef": "leverandør",
+   "def": "leverandøren",
+   "plural": "leverandører",
+   "plural_def": "leverandørene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": "Uka har vært travel."
+  },
+  {
+   "en": "sale, sales",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": null
+  },
+  {
+   "en": "point in time",
+   "gender": "et",
+   "indef": "tidspunkt",
+   "def": "tidspunktet",
+   "plural": "tidspunkter",
+   "plural_def": "tidspunktene",
+   "good": null
+  },
+  {
+   "en": "document",
+   "gender": "et",
+   "indef": "dokument",
+   "def": "dokumentet",
+   "plural": "dokumenter",
+   "plural_def": "dokumentene",
+   "good": null
+  },
+  {
+   "en": "folder",
+   "gender": "ei",
+   "indef": "mappe",
+   "def": "mappa",
+   "alt_gender": "en",
+   "def_alt": "mappen",
+   "plural": "mapper",
+   "plural_def": "mappene",
+   "good": null
+  },
+  {
+   "en": "calendar",
+   "gender": "en",
+   "indef": "kalender",
+   "def": "kalenderen",
+   "plural": "kalendere",
+   "plural_def": "kalenderne",
+   "good": "Kalenderen min er full."
+  },
+  {
+   "en": "budget",
+   "gender": "et",
+   "indef": "budsjett",
+   "def": "budsjettet",
+   "plural": "budsjetter",
+   "plural_def": "budsjettene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d72-01",
+   "type": "pick",
+   "prompt": "___ du sende meg tallene?",
+   "en": "Could you send me the figures? (a favour)",
+   "options": [
+    "Kunne",
+    "Skal",
+    "Må"
+   ],
+   "answer": "Kunne",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Skal": "Skal du sende … asks about his plans ('Are you going to send…?'), not for a favour.",
+    "Må": "Må du … asks 'Do you have to…?'. To ask politely, use Kan or Kunne."
+   }
+  },
+  {
+   "id": "d72-02",
+   "type": "pick",
+   "prompt": "Det hadde vært fint ___ jeg kunne få dem innen torsdag.",
+   "en": "It would be great if I could have them by Thursday.",
+   "options": [
+    "om",
+    "at",
+    "fordi"
+   ],
+   "answer": "om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "After det hadde vært fint, you need 'if': om (or hvis).",
+    "fordi": "fordi means 'because'. You need om, 'if'."
+   }
+  },
+  {
+   "id": "d72-03",
+   "type": "pick",
+   "prompt": "Jeg trenger dem til ___ månedlige rapporten.",
+   "en": "I need them for the monthly report.",
+   "options": [
+    "den",
+    "det",
+    "de"
+   ],
+   "answer": "den",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "det": "rapport is an en-word: den månedlige rapporten.",
+    "de": "de is for plurals. One report: den."
+   }
+  },
+  {
+   "id": "d72-04",
+   "type": "pick",
+   "prompt": "Jeg har ___ svar.",
+   "en": "I haven't had a reply.",
+   "options": [
+    "ikke fått",
+    "fått ikke"
+   ],
+   "answer": "ikke fått",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "fått ikke": "ikke goes after the first verb (har) and before the second: har ikke fått."
+   }
+  },
+  {
+   "id": "d72-05",
+   "type": "pick",
+   "prompt": "Regnearket er ___.",
+   "en": "The spreadsheet is ready.",
+   "options": [
+    "klart",
+    "klar",
+    "klare"
+   ],
+   "answer": "klart",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "klar": "regneark is an et-word: regnearket er klart.",
+    "klare": "One spreadsheet, not a plural: klart."
+   }
+  },
+  {
+   "id": "d72-06",
+   "type": "pick",
+   "prompt": "To a busy colleague: ___",
+   "en": "Asking a colleague for figures",
+   "options": [
+    "Kan du sende meg tallene innen fredag?",
+    "Jeg krever tallene innen fredag.",
+    "De må sende meg tallene innen fredag."
+   ],
+   "answer": "Kan du sende meg tallene innen fredag?",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Jeg krever tallene innen fredag.": "Jeg krever means 'I demand'. That sounds aggressive to a colleague.",
+    "De må sende meg tallene innen fredag.": "De is an outdated polite 'you', and må turns it into an order."
+   }
+  },
+  {
+   "id": "d72-07",
+   "type": "pick",
+   "prompt": "Innen fredag ___ dem.",
+   "en": "I'll send them by Friday.",
+   "options": [
+    "sender jeg",
+    "jeg sender"
+   ],
+   "answer": "sender jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg sender": "Innen fredag is in slot 1, so the verb comes next: Innen fredag sender jeg dem."
+   }
+  },
+  {
+   "id": "d72-08",
+   "type": "build",
+   "en": "I was wondering if you could send me the figures.",
+   "tiles": [
+    "Jeg",
+    "lurer på",
+    "om",
+    "du",
+    "kunne",
+    "sende",
+    "meg",
+    "tallene",
+    "kan du"
+   ],
+   "answer": "Jeg lurer på om du kunne sende meg tallene.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:du] [M:kunne] [V:sende] [O:meg tallene]"
+  },
+  {
+   "id": "d72-09",
+   "type": "build",
+   "en": "It would be great if I could have them by Thursday.",
+   "tiles": [
+    "Det",
+    "hadde vært",
+    "fint",
+    "om",
+    "jeg",
+    "kunne",
+    "få",
+    "dem",
+    "innen torsdag",
+    "de"
+   ],
+   "answer": "Det hadde vært fint om jeg kunne få dem innen torsdag.",
+   "rule_ids": []
+  },
+  {
+   "id": "d72-10",
+   "type": "build",
+   "en": "I need them for the monthly report.",
+   "tiles": [
+    "Jeg",
+    "trenger",
+    "dem",
+    "til",
+    "den",
+    "månedlige",
+    "rapporten",
+    "månedlig"
+   ],
+   "answer": "Jeg trenger dem til den månedlige rapporten.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[S:Jeg] [V:trenger] [O:dem] [R:til den månedlige rapporten]"
+  },
+  {
+   "id": "d72-11",
+   "type": "build",
+   "en": "I haven't got access to the system yet.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "ikke",
+    "fått",
+    "tilgang",
+    "til",
+    "systemet",
+    "ennå",
+    "fått ikke"
+   ],
+   "answer": "Jeg har ikke fått tilgang til systemet ennå.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:har] [N:ikke] [V:fått] [O:tilgang] [R:til systemet ennå]"
+  },
+  {
+   "id": "d72-12",
+   "type": "build",
+   "en": "Could you also attach the figures from last month?",
+   "tiles": [
+    "Kan",
+    "du",
+    "også",
+    "legge ved",
+    "tallene",
+    "fra",
+    "forrige",
+    "måned",
+    "legger"
+   ],
+   "answer": "Kan du også legge ved tallene fra forrige måned?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du legge ved tallene fra forrige måned også?"
+   ]
+  },
+  {
+   "id": "d72-13",
+   "type": "type",
+   "en": "Sorry that it's urgent.",
+   "answer": "Beklager at det haster.",
+   "rule_ids": [],
+   "alt": [
+    "Beklager at dette haster."
+   ]
+  },
+  {
+   "id": "d72-14",
+   "type": "type",
+   "en": "Thanks a lot for the help!",
+   "answer": "Tusen takk for hjelpen!",
+   "rule_ids": [],
+   "alt": [
+    "Takk for hjelpen!",
+    "Mange takk for hjelpen!"
+   ]
+  },
+  {
+   "id": "d72-15",
+   "type": "type",
+   "en": "By Thursday, if that works.",
+   "answer": "Innen torsdag, hvis det går.",
+   "rule_ids": [],
+   "alt": [
+    "Innen torsdag, om det går.",
+    "Innen torsdag hvis det går."
+   ],
+   "cue": "Når trenger du dem?",
+   "cueEn": "When do you need them?"
+  },
+  {
+   "id": "d72-16",
+   "type": "type",
+   "en": "That's so nice of you!",
+   "answer": "Så hyggelig av deg!",
+   "rule_ids": [],
+   "alt": [
+    "Så snilt av deg!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Be Jonas om tall",
+  "role": "You are Jonas from finance, writing back by email to the learner, who needs figures for a report. You're friendly but busy: push the deadline back a day and ask why they need the figures. Write short, natural work emails in Bokmål, with du. Use today's words and frames.",
+  "opening": "Hei! Jeg så at du prøvde å ringe meg. Var det noe du lurte på?",
+  "goals": [
+   "Ask politely with Jeg lurer på om … or Det hadde vært fint om …",
+   "Give a deadline and a reason with fordi",
+   "Accept a later deadline, but add a condition",
+   "Explain what you haven't got yet (har ikke fått …)",
+   "Thank him and apologise that it's urgent"
+  ]
+ },
+ "reviewed": false
+}

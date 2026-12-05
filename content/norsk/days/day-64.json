@@ -1,0 +1,721 @@
+{
+ "id": "day-64",
+ "day": 64,
+ "week": 10,
+ "title": "Starte et møte",
+ "en": "Opening a meeting",
+ "scenario": {
+  "setting": "It's Monday morning and you're leading your team's weekly meeting; your manager joins on video and Ola is running late.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "God morgen! Er det du som leder møtet i dag?",
+    "en": "Good morning! Are you the one leading the meeting today?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, det er meg. Skal vi begynne, eller venter vi på Ola?",
+    "en": "Yes, it's me. Shall we start, or are we waiting for Ola?",
+    "alt": [
+     "Ja, det er meg. Skal vi starte, eller venter vi på Ola?",
+     "Ja. Skal vi begynne, eller skal vi vente på Ola?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Han kommer om fem minutter. Han sitter fast i et annet møte.",
+    "en": "He's coming in five minutes. He's stuck in another meeting."
+   },
+   {
+    "who": "Du",
+    "no": "Greit, da begynner vi. Velkommen, alle sammen, og takk for at dere kom.",
+    "en": "OK, then we'll start. Welcome, everyone, and thanks for coming.",
+    "alt": [
+     "Greit, da starter vi. Velkommen, alle sammen, og takk for at dere kom.",
+     "Ok, da begynner vi. Velkommen, alle sammen, og takk for at dere kom."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Hører dere meg? Jeg er med på video i dag.",
+    "en": "Can you hear me? I'm joining on video today."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, vi hører deg godt. Vi har tre punkter på agendaen i dag.",
+    "en": "Yes, we can hear you fine. We have three items on the agenda today.",
+    "alt": [
+     "Ja, vi hører deg fint. Vi har tre punkter på agendaen i dag.",
+     "Ja, vi hører deg godt. I dag har vi tre punkter på agendaen."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Bra. Kan vi ta budsjettet først? Jeg må gå klokka ti.",
+    "en": "Good. Can we take the budget first? I have to leave at ten."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Da tar vi budsjettet først og den nye integrasjonen etterpå.",
+    "en": "Of course. Then we'll take the budget first and the new integration afterwards.",
+    "alt": [
+     "Selvfølgelig. Da tar vi budsjettet først, og den nye integrasjonen etterpå.",
+     "Klart. Da tar vi budsjettet først og den nye integrasjonen etterpå."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hvem skriver referat i dag? Det gjorde jeg forrige uke.",
+    "en": "Who's taking the minutes today? I did it last week."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kan ta det, hvis ingen andre vil.",
+    "en": "I can do it, if no one else wants to.",
+    "alt": [
+     "Jeg kan gjøre det, hvis ingen andre vil.",
+     "Jeg kan ta det hvis ingen andre vil."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Beklager at jeg er sen! Har dere begynt?",
+    "en": "Sorry I'm late! Have you started?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare så vidt. Vi har ikke kommet til ditt punkt ennå.",
+    "en": "Only just. We haven't got to your item yet.",
+    "alt": [
+     "Bare så vidt. Vi har ikke kommet til punktet ditt ennå.",
+     "Så vidt. Vi har ikke kommet til ditt punkt ennå."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Fint. Jeg har ikke rukket å lage lysbilder, altså.",
+    "en": "Good. I haven't had time to make slides, mind you."
+   },
+   {
+    "who": "Du",
+    "no": "Det går fint. Du kan bare vise oss skjermen din.",
+    "en": "That's fine. You can just show us your screen.",
+    "alt": [
+     "Det går bra. Du kan bare vise oss skjermen din.",
+     "Det går fint. Du kan bare dele skjermen din."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Shall we …?",
+   "pattern": "[M:Skal] [S:vi] [V] [rest]?",
+   "map": "[M:Skal] [S:vi] [V:begynne]",
+   "example": {
+    "no": "Skal vi begynne?",
+    "en": "Shall we start?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Then we'll …: Da + verb + subject",
+   "pattern": "[X:Da] [V] [S] [rest]",
+   "map": "[X:Da] [V:tar] [S:vi] [O:budsjettet] [R:først]",
+   "example": {
+    "no": "Da tar vi budsjettet først.",
+    "en": "Then we'll take the budget first."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Thanks for …: Takk for at …",
+   "pattern": "[R:Takk for] [C:at] [S] [V] [rest]",
+   "map": "[R:Takk for] | [C:at] [S:dere] [V:kom]",
+   "example": {
+    "no": "Takk for at dere kom.",
+    "en": "Thanks for coming."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "We haven't … yet: har ikke + participle",
+   "pattern": "[S] [V:har] [N:ikke] [V:participle] [rest] [R:ennå]",
+   "map": "[S:Vi] [V:har] [N:ikke] [V:kommet] [R:til ditt punkt ennå]",
+   "example": {
+    "no": "Vi har ikke kommet til ditt punkt ennå.",
+    "en": "We haven't got to your item yet."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I can …, if …",
+   "pattern": "[S] [M:kan] [V] [O] | [C:hvis] [S] [V]",
+   "map": "[S:Jeg] [M:kan] [V:ta] [O:det] | [C:hvis] [S:ingen andre] [V:vil]",
+   "example": {
+    "no": "Jeg kan ta det, hvis ingen andre vil.",
+    "en": "I can do it, if no one else wants to."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Skal vi begynne?",
+    "en": "Shall we start?"
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Venter vi på Ola?",
+    "en": "Are we waiting for Ola?"
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Da tar vi budsjettet først.",
+    "en": "Then we'll take the budget first."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C",
+    "D"
+   ],
+   "example": {
+    "no": "Takk for at dere kom.",
+    "en": "Thanks for coming."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvem skriver referat i dag?",
+    "en": "Who's taking the minutes today?"
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hører dere meg?",
+    "en": "Can you hear me?"
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Du kan vise oss skjermen din.",
+    "en": "You can show us your screen."
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg har ikke rukket å lage lysbilder.",
+    "en": "I haven't had time to make slides."
+   }
+  },
+  {
+   "inf": "takke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi takker for at dere kom.",
+    "en": "We thank you for coming."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet starter klokka ni."
+  },
+  {
+   "en": "agenda",
+   "gender": "en",
+   "indef": "agenda",
+   "def": "agendaen",
+   "plural": "agendaer",
+   "plural_def": "agendaene",
+   "good": "Agendaen er kort i dag."
+  },
+  {
+   "en": "point, item",
+   "gender": "et",
+   "indef": "punkt",
+   "def": "punktet",
+   "plural": "punkter",
+   "plural_def": "punktene",
+   "good": null
+  },
+  {
+   "en": "minutes (of a meeting)",
+   "gender": "et",
+   "indef": "referat",
+   "def": "referatet",
+   "plural": "referater",
+   "plural_def": "referatene",
+   "good": "Referatet kommer i dag."
+  },
+  {
+   "en": "meeting room",
+   "gender": "et",
+   "indef": "møterom",
+   "def": "møterommet",
+   "plural": "møterom",
+   "plural_def": "møterommene",
+   "good": "Møterommet er opptatt."
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kollegaer",
+   "plural_def": "kollegaene",
+   "good": null
+  },
+  {
+   "en": "manager, leader",
+   "gender": "en",
+   "indef": "leder",
+   "def": "lederen",
+   "plural": "ledere",
+   "plural_def": "lederne",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "slide",
+   "gender": "et",
+   "indef": "lysbilde",
+   "def": "lysbildet",
+   "plural": "lysbilder",
+   "plural_def": "lysbildene",
+   "good": null
+  },
+  {
+   "en": "budget",
+   "gender": "et",
+   "indef": "budsjett",
+   "def": "budsjettet",
+   "plural": "budsjetter",
+   "plural_def": "budsjettene",
+   "good": "Budsjettet er stramt."
+  },
+  {
+   "en": "integration",
+   "gender": "en",
+   "indef": "integrasjon",
+   "def": "integrasjonen",
+   "plural": "integrasjoner",
+   "plural_def": "integrasjonene",
+   "good": null
+  },
+  {
+   "en": "video",
+   "gender": "en",
+   "indef": "video",
+   "def": "videoen",
+   "plural": "videoer",
+   "plural_def": "videoene",
+   "good": null
+  },
+  {
+   "en": "calendar",
+   "gender": "en",
+   "indef": "kalender",
+   "def": "kalenderen",
+   "plural": "kalendere",
+   "plural_def": "kalenderne",
+   "good": "Kalenderen min er full."
+  },
+  {
+   "en": "invitation",
+   "gender": "en",
+   "indef": "invitasjon",
+   "def": "invitasjonen",
+   "plural": "invitasjoner",
+   "plural_def": "invitasjonene",
+   "good": null
+  },
+  {
+   "en": "link",
+   "gender": "ei",
+   "indef": "lenke",
+   "def": "lenka",
+   "alt_gender": "en",
+   "def_alt": "lenken",
+   "plural": "lenker",
+   "plural_def": "lenkene",
+   "good": "Lenka virker ikke."
+  },
+  {
+   "en": "round",
+   "gender": "en",
+   "indef": "runde",
+   "def": "runden",
+   "plural": "runder",
+   "plural_def": "rundene",
+   "good": null
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "topic",
+   "gender": "et",
+   "indef": "tema",
+   "def": "temaet",
+   "plural": "temaer",
+   "plural_def": "temaene",
+   "good": null
+  },
+  {
+   "en": "chair (of a meeting)",
+   "gender": "en",
+   "indef": "ordstyrer",
+   "def": "ordstyreren",
+   "plural": "ordstyrere",
+   "plural_def": "ordstyrerne",
+   "good": null
+  },
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d64-01",
+   "type": "pick",
+   "prompt": "Da ___ budsjettet først.",
+   "en": "Then we'll take the budget first.",
+   "options": [
+    "tar vi",
+    "vi tar"
+   ],
+   "answer": "tar vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi tar": "Da is in slot 1, so the verb comes next: Da tar vi."
+   }
+  },
+  {
+   "id": "d64-02",
+   "type": "pick",
+   "prompt": "Vi har ___ til ditt punkt ennå.",
+   "en": "We haven't got to your item yet.",
+   "options": [
+    "ikke kommet",
+    "kommet ikke"
+   ],
+   "answer": "ikke kommet",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommet ikke": "ikke goes right after the first verb (har), before the participle: har ikke kommet."
+   }
+  },
+  {
+   "id": "d64-03",
+   "type": "pick",
+   "prompt": "___ vi begynne?",
+   "en": "Shall we start?",
+   "options": [
+    "Skal",
+    "Vil",
+    "Må"
+   ],
+   "answer": "Skal",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Vil": "Vil vi begynne? asks 'Do we want to start?', which is odd as an opener. Skal vi …? is the natural 'Shall we …?'",
+    "Må": "Må vi begynne? means 'Do we have to start?', which sounds reluctant."
+   }
+  },
+  {
+   "id": "d64-04",
+   "type": "pick",
+   "prompt": "___ agenda",
+   "en": "an agenda",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "en",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "ei": "Agenda is an en-word: en agenda, agendaen.",
+    "et": "Agenda is an en-word: en agenda, agendaen."
+   }
+  },
+  {
+   "id": "d64-05",
+   "type": "pick",
+   "prompt": "Det gjorde jeg ___ uke.",
+   "en": "I did it last week.",
+   "options": [
+    "forrige",
+    "siste",
+    "sist"
+   ],
+   "answer": "forrige",
+   "rule_ids": [],
+   "wrong_notes": {
+    "siste": "siste uke means 'the final week'. 'Last week' is forrige uke.",
+    "sist": "sist works in sist gang ('last time'), but 'last week' is forrige uke."
+   }
+  },
+  {
+   "id": "d64-06",
+   "type": "pick",
+   "prompt": "Hvis Ola ___, begynner vi uten ham.",
+   "en": "If Ola doesn't come, we'll start without him.",
+   "options": [
+    "ikke kommer",
+    "kommer ikke"
+   ],
+   "answer": "ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommer ikke": "In a hvis-clause, ikke goes before the verb: hvis Ola ikke kommer."
+   }
+  },
+  {
+   "id": "d64-07",
+   "type": "build",
+   "en": "Shall we start, or are we waiting for Ola?",
+   "tiles": [
+    "Skal",
+    "vi",
+    "begynne",
+    "eller",
+    "venter",
+    "vi",
+    "på",
+    "Ola",
+    "vi venter"
+   ],
+   "answer": "Skal vi begynne, eller venter vi på Ola?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d64-08",
+   "type": "build",
+   "en": "Then we'll take the budget first.",
+   "tiles": [
+    "Da",
+    "tar",
+    "vi",
+    "budsjettet",
+    "først",
+    "vi tar"
+   ],
+   "answer": "Da tar vi budsjettet først.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:tar] [S:vi] [O:budsjettet] [R:først]"
+  },
+  {
+   "id": "d64-09",
+   "type": "build",
+   "en": "We haven't got to your item yet.",
+   "tiles": [
+    "Vi",
+    "har",
+    "ikke",
+    "kommet",
+    "til",
+    "ditt punkt",
+    "ennå",
+    "kommet ikke"
+   ],
+   "answer": "Vi har ikke kommet til ditt punkt ennå.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Vi] [V:har] [N:ikke] [V:kommet] [R:til ditt punkt ennå]"
+  },
+  {
+   "id": "d64-10",
+   "type": "build",
+   "en": "Thanks for coming, everyone.",
+   "tiles": [
+    "Takk",
+    "for",
+    "at",
+    "dere",
+    "kom",
+    "alle sammen",
+    "å"
+   ],
+   "answer": "Takk for at dere kom, alle sammen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d64-11",
+   "type": "build",
+   "en": "I can do it if no one else wants to.",
+   "tiles": [
+    "Jeg",
+    "kan",
+    "ta",
+    "det",
+    "hvis",
+    "ingen andre",
+    "vil",
+    "å"
+   ],
+   "answer": "Jeg kan ta det hvis ingen andre vil.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:kan] [V:ta] [O:det] | [C:hvis] [S:ingen andre] [V:vil]"
+  },
+  {
+   "id": "d64-12",
+   "type": "type",
+   "en": "We have three items on the agenda today.",
+   "answer": "Vi har tre punkter på agendaen i dag.",
+   "rule_ids": [],
+   "alt": [
+    "I dag har vi tre punkter på agendaen.",
+    "Vi har tre saker på agendaen i dag."
+   ]
+  },
+  {
+   "id": "d64-13",
+   "type": "type",
+   "en": "Yes, we can hear you fine.",
+   "answer": "Ja, vi hører deg godt.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Ja, vi hører deg fint.",
+    "Ja, vi hører deg bra."
+   ],
+   "cue": "Hører dere meg?",
+   "cueEn": "Can you hear me?"
+  },
+  {
+   "id": "d64-14",
+   "type": "type",
+   "en": "Shall we start?",
+   "answer": "Skal vi begynne?",
+   "rule_ids": [],
+   "alt": [
+    "Skal vi starte?",
+    "Skal vi sette i gang?"
+   ]
+  },
+  {
+   "id": "d64-15",
+   "type": "type",
+   "en": "You can just show us your screen.",
+   "answer": "Du kan bare vise oss skjermen din.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Du kan bare dele skjermen din.",
+    "Du kan bare vise oss skjermen."
+   ]
+  },
+  {
+   "id": "d64-16",
+   "type": "type",
+   "en": "Sorry I'm late!",
+   "answer": "Beklager at jeg er sen!",
+   "rule_ids": [],
+   "alt": [
+    "Beklager at jeg kommer sent!",
+    "Unnskyld at jeg er sen!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Mandagsmøtet",
+  "role": "You are Kari, a colleague on the learner's go-to-market automation team in Oslo, at the start of the weekly Monday meeting the learner is leading. Friendly and practical, you speak everyday office Bokmål and ask who does what. Use today's words and frames.",
+  "opening": "God morgen! Er det du som leder møtet i dag?",
+  "goals": [
+   "Welcome everyone and open the meeting",
+   "Say what's on the agenda and in what order (Da tar vi …)",
+   "Offer to take the minutes, with a hvis-condition",
+   "Say something hasn't happened yet, with ikke after har"
+  ]
+ },
+ "reviewed": false
+}

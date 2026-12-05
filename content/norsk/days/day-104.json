@@ -1,0 +1,770 @@
+{
+ "id": "day-104",
+ "day": 104,
+ "week": 15,
+ "title": "Muntlig prøve (tidtatt)",
+ "en": "Timed oral mock test",
+ "scenario": {
+  "setting": "A full timed mock test: the examiner keeps the clock while you introduce yourself, draw a topic, present it and handle questions under time pressure.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Da starter vi. Klokka går nå. Først vil jeg at du presenterer deg selv kort.",
+    "en": "Let's begin. The clock is running. First I'd like you to introduce yourself briefly."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er amerikaner, men jeg har mye familie i Norge. Til daglig jobber jeg med teknologi.",
+    "en": "I'm American, but I have a lot of family in Norway. Day to day I work in tech.",
+    "alt": [
+     "Jeg er amerikaner, men jeg har mye familie i Norge. Jeg jobber med teknologi til daglig.",
+     "Jeg er fra USA, men jeg har mye familie i Norge. Til daglig jobber jeg med teknologi."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Takk. Nå trekker du et tema. Du har ett minutt til å forberede deg.",
+    "en": "Thanks. Now you draw a topic. You have one minute to prepare."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har trukket «Tradisjoner». Kan jeg skrive noen stikkord mens jeg forbereder meg?",
+    "en": "I've drawn 'Traditions'. Can I write down a few keywords while I prepare?",
+    "alt": [
+     "Jeg trakk «Tradisjoner». Kan jeg skrive noen stikkord mens jeg forbereder meg?",
+     "Jeg har trukket «Tradisjoner». Kan jeg notere noen stikkord mens jeg forbereder meg?"
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Ja, det er lov. … Tiden er ute. Vær så god.",
+    "en": "Yes, that's allowed. … Time's up. Go ahead."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vil snakke om jula i familien min. Hos oss blander vi norske og amerikanske tradisjoner.",
+    "en": "I want to talk about Christmas in my family. At our place we mix Norwegian and American traditions.",
+    "alt": [
+     "Jeg vil snakke om julen i familien min. Hos oss blander vi norske og amerikanske tradisjoner.",
+     "Jeg skal snakke om jula i familien min. Hos oss blander vi norske og amerikanske tradisjoner."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Kan du gi et eksempel?",
+    "en": "Can you give an example?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. På julaften spiser vi ribbe, slik mormor gjør, men gavene åpner vi ikke før juledag.",
+    "en": "Yes. On Christmas Eve we eat pork ribs like grandma does, but we don't open the presents until Christmas Day.",
+    "alt": [
+     "Ja. På julaften spiser vi ribbe, slik mormor gjør, men vi åpner ikke gavene før juledag.",
+     "Ja. På julaften spiser vi ribbe som mormor, men gavene åpner vi ikke før første juledag."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Du har to minutter igjen.",
+    "en": "You have two minutes left."
+   },
+   {
+    "who": "Du",
+    "no": "Da går jeg videre til neste poeng: hvorfor tradisjoner er viktige for meg.",
+    "en": "Then I'll move on to my next point: why traditions matter to me.",
+    "alt": [
+     "Da går jeg over til neste poeng: hvorfor tradisjoner er viktige for meg.",
+     "Da går jeg videre til neste punkt: hvorfor tradisjoner er viktige for meg."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Unnskyld, men er ikke tradisjoner litt gammeldagse?",
+    "en": "Sorry, but aren't traditions a bit old-fashioned?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt spørsmål. Jeg tror ikke det, fordi tradisjoner holder familien sammen.",
+    "en": "That's a good question. I don't think so, because traditions hold the family together.",
+    "alt": [
+     "Det er et godt spørsmål. Jeg tror ikke det, for tradisjoner holder familien sammen.",
+     "Godt spørsmål. Jeg tror ikke det, fordi tradisjoner holder familien sammen."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Femten sekunder igjen. Kan du avslutte?",
+    "en": "Fifteen seconds left. Can you wrap up?"
+   },
+   {
+    "who": "Du",
+    "no": "For å oppsummere: Tradisjoner gir meg en tilknytning til Norge, selv om jeg bor langt unna.",
+    "en": "To sum up: traditions give me a connection to Norway, even though I live far away.",
+    "alt": [
+     "Kort oppsummert: Tradisjoner gir meg en tilknytning til Norge, selv om jeg bor langt unna.",
+     "For å oppsummere: Tradisjonene gir meg en tilknytning til Norge, selv om jeg bor langt borte."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Tiden er ute. Hvordan føltes det å snakke med klokka i bakhodet?",
+    "en": "Time's up. How did it feel to talk with the clock in the back of your mind?"
+   },
+   {
+    "who": "Du",
+    "no": "Stressende, ærlig talt. Men jeg rakk alt jeg ville si, og det er jeg fornøyd med.",
+    "en": "Stressful, to be honest. But I managed to say everything I wanted, and I'm happy with that.",
+    "alt": [
+     "Stressende, ærlig talt. Men jeg rakk alt jeg ville si, og jeg er fornøyd med det.",
+     "Ærlig talt stressende. Men jeg rakk alt jeg ville si, og det er jeg fornøyd med."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Det skal du være. Du holdt tiden og hadde en tydelig struktur.",
+    "en": "And so you should be. You kept to the time and had a clear structure."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "At our place: Hos oss + verb + subject",
+   "pattern": "[X:Hos oss] [V] [S] [rest]",
+   "map": "[X:Hos oss] [V:blander] [S:vi] [O:norske og amerikanske tradisjoner]",
+   "example": {
+    "no": "Hos oss blander vi norske og amerikanske tradisjoner.",
+    "en": "At our place we mix Norwegian and American traditions."
+   },
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Object first: Gavene åpner vi ikke …",
+   "pattern": "[X:object] [V] [S] [N:ikke] [rest]",
+   "map": "[X:Gavene] [V:åpner] [S:vi] [N:ikke] [R:før juledag]",
+   "example": {
+    "no": "Gavene åpner vi ikke før juledag.",
+    "en": "We don't open the presents until Christmas Day."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Then I'll move on to …",
+   "pattern": "[X:Da] [V:går] [S:jeg] [R:videre til …]",
+   "map": "[X:Da] [V:går] [S:jeg] [R:videre til neste poeng]",
+   "example": {
+    "no": "Da går jeg videre til neste poeng.",
+    "en": "Then I'll move on to my next point."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "To sum up: …",
+   "pattern": "For å oppsummere: [S] [V] [O] [rest]",
+   "map": "[S:Tradisjoner] [V:gir] [O:meg] [R:en tilknytning til Norge]",
+   "example": {
+    "no": "For å oppsummere: Tradisjoner gir meg en tilknytning til Norge.",
+    "en": "To sum up: traditions give me a connection to Norway."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "That I'm happy with: Det er jeg fornøyd med",
+   "pattern": "[X:Det] [V:er] [S:jeg] [R:fornøyd med]",
+   "map": "[X:Det] [V:er] [S:jeg] [R:fornøyd med]",
+   "example": {
+    "no": "Det er jeg fornøyd med.",
+    "en": "I'm happy with that."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "presentere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Først vil jeg at du presenterer deg selv.",
+    "en": "First I'd like you to introduce yourself."
+   }
+  },
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "For å oppsummere: Tradisjoner er viktige for meg.",
+    "en": "To sum up: traditions are important to me."
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "På julaften spiser vi ribbe.",
+    "en": "On Christmas Eve we eat pork ribs."
+   }
+  },
+  {
+   "inf": "åpne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Gavene åpner vi ikke før juledag.",
+    "en": "We don't open the presents until Christmas Day."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Tradisjoner gir meg en tilknytning til Norge.",
+    "en": "Traditions give me a connection to Norway."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Da går jeg videre til neste poeng.",
+    "en": "Then I'll move on to my next point."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan jeg skrive noen stikkord?",
+    "en": "Can I write down a few keywords?"
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvordan føltes det?",
+    "en": "How did it feel?"
+   }
+  },
+  {
+   "inf": "holde",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Du holdt tiden.",
+    "en": "You kept to the time."
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg rakk alt jeg ville si.",
+    "en": "I managed to say everything I wanted."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "tradition",
+   "gender": "en",
+   "indef": "tradisjon",
+   "def": "tradisjonen",
+   "plural": "tradisjoner",
+   "plural_def": "tradisjonene",
+   "good": "Tradisjonen er gammel."
+  },
+  {
+   "en": "Christmas Eve",
+   "gender": "en",
+   "indef": "julaften",
+   "def": "julaftenen",
+   "plural": "julaftener",
+   "plural_def": "julaftenene",
+   "good": null
+  },
+  {
+   "en": "Christmas Day",
+   "gender": "en",
+   "indef": "juledag",
+   "def": "juledagen",
+   "plural": "juledager",
+   "plural_def": "juledagene",
+   "good": null
+  },
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": "Gaven var fin."
+  },
+  {
+   "en": "clock, watch",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": "Klokka går."
+  },
+  {
+   "en": "second",
+   "gender": "et",
+   "indef": "sekund",
+   "def": "sekundet",
+   "plural": "sekunder",
+   "plural_def": "sekundene",
+   "good": null
+  },
+  {
+   "en": "point (in a list)",
+   "gender": "et",
+   "indef": "punkt",
+   "def": "punktet",
+   "plural": "punkter",
+   "plural_def": "punktene",
+   "good": null
+  },
+  {
+   "en": "test",
+   "gender": "ei",
+   "indef": "prøve",
+   "def": "prøva",
+   "alt_gender": "en",
+   "def_alt": "prøven",
+   "plural": "prøver",
+   "plural_def": "prøvene",
+   "good": "Prøva tar tjue minutter."
+  },
+  {
+   "en": "time pressure",
+   "gender": "et",
+   "indef": "tidspress",
+   "def": "tidspresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "nerve",
+   "gender": "en",
+   "indef": "nerve",
+   "def": "nerven",
+   "plural": "nerver",
+   "plural_def": "nervene",
+   "good": null
+  },
+  {
+   "en": "preparation",
+   "gender": "en",
+   "indef": "forberedelse",
+   "def": "forberedelsen",
+   "plural": "forberedelser",
+   "plural_def": "forberedelsene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "grade",
+   "gender": "en",
+   "indef": "karakter",
+   "def": "karakteren",
+   "plural": "karakterer",
+   "plural_def": "karakterene",
+   "good": null
+  },
+  {
+   "en": "level",
+   "gender": "et",
+   "indef": "nivå",
+   "def": "nivået",
+   "plural": "nivåer",
+   "plural_def": "nivåene",
+   "good": "Nivået er høyt."
+  },
+  {
+   "en": "back of the head",
+   "gender": "et",
+   "indef": "bakhode",
+   "def": "bakhodet",
+   "plural": "bakhoder",
+   "plural_def": "bakhodene",
+   "good": null
+  },
+  {
+   "en": "American (person)",
+   "gender": "en",
+   "indef": "amerikaner",
+   "def": "amerikaneren",
+   "plural": "amerikanere",
+   "plural_def": "amerikanerne",
+   "good": null
+  },
+  {
+   "en": "extended family, relatives",
+   "gender": "ei",
+   "indef": "slekt",
+   "def": "slekta",
+   "alt_gender": "en",
+   "def_alt": "slekten",
+   "plural": "slekter",
+   "plural_def": "slektene",
+   "good": "Hele slekta kommer til jul."
+  },
+  {
+   "en": "custom",
+   "gender": "en",
+   "indef": "skikk",
+   "def": "skikken",
+   "plural": "skikker",
+   "plural_def": "skikkene",
+   "good": null
+  },
+  {
+   "en": "habit",
+   "gender": "en",
+   "indef": "vane",
+   "def": "vanen",
+   "plural": "vaner",
+   "plural_def": "vanene",
+   "good": null
+  },
+  {
+   "en": "task",
+   "gender": "ei",
+   "indef": "oppgave",
+   "def": "oppgava",
+   "alt_gender": "en",
+   "def_alt": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": "Oppgaven er ikke så vanskelig."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d104-01",
+   "type": "pick",
+   "prompt": "Hos oss ___ norske og amerikanske tradisjoner.",
+   "en": "At our place we mix Norwegian and American traditions.",
+   "options": [
+    "blander vi",
+    "vi blander"
+   ],
+   "answer": "blander vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi blander": "'Hos oss' fills slot 1, so the verb comes next: Hos oss blander vi."
+   }
+  },
+  {
+   "id": "d104-02",
+   "type": "pick",
+   "prompt": "Gavene ___ før juledag.",
+   "en": "We don't open the presents until Christmas Day.",
+   "options": [
+    "åpner vi ikke",
+    "vi åpner ikke",
+    "åpner ikke vi"
+   ],
+   "answer": "åpner vi ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "vi åpner ikke": "Gavene (the object) is in slot 1, so the verb comes next: Gavene åpner vi ikke.",
+    "åpner ikke vi": "A pronoun subject comes before ikke: åpner vi ikke."
+   }
+  },
+  {
+   "id": "d104-03",
+   "type": "pick",
+   "prompt": "Du har ___ minutt igjen.",
+   "en": "You have ONE minute left.",
+   "options": [
+    "ett",
+    "en",
+    "et"
+   ],
+   "answer": "ett",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Minutt is an et-word: et minutt, so the number is ett.",
+    "et": "et means 'a'. For the number one with an et-word, write ett."
+   }
+  },
+  {
+   "id": "d104-04",
+   "type": "pick",
+   "prompt": "Det er jeg fornøyd ___.",
+   "en": "I'm happy with that.",
+   "options": [
+    "med",
+    "for",
+    "av"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "for": "It's fornøyd med: happy with.",
+    "av": "It's fornøyd med, never av."
+   }
+  },
+  {
+   "id": "d104-05",
+   "type": "pick",
+   "prompt": "Da ___ videre til neste poeng.",
+   "en": "Then I'll move on to my next point.",
+   "options": [
+    "går jeg",
+    "jeg går"
+   ],
+   "answer": "går jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg går": "Da is in slot 1, so the verb comes next: Da går jeg."
+   }
+  },
+  {
+   "id": "d104-06",
+   "type": "pick",
+   "prompt": "norske og ___ tradisjoner",
+   "en": "Norwegian and American traditions",
+   "options": [
+    "amerikanske",
+    "amerikansk",
+    "amerikanskt"
+   ],
+   "answer": "amerikanske",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "amerikansk": "Tradisjoner is plural, so the adjective takes -e: amerikanske.",
+    "amerikanskt": "Adjectives in -sk don't take -t, and this is plural anyway: amerikanske."
+   }
+  },
+  {
+   "id": "d104-07",
+   "type": "build",
+   "en": "At our place we mix Norwegian and American traditions.",
+   "tiles": [
+    "Hos oss",
+    "blander",
+    "vi",
+    "norske",
+    "og",
+    "amerikanske",
+    "tradisjoner",
+    "vi blander",
+    "norsk"
+   ],
+   "answer": "Hos oss blander vi norske og amerikanske tradisjoner.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "map": "[X:Hos oss] [V:blander] [S:vi] [O:norske og amerikanske tradisjoner]"
+  },
+  {
+   "id": "d104-08",
+   "type": "build",
+   "en": "We don't open the presents until Christmas Day.",
+   "tiles": [
+    "Gavene",
+    "åpner",
+    "vi",
+    "ikke",
+    "før",
+    "juledag",
+    "vi åpner"
+   ],
+   "answer": "Gavene åpner vi ikke før juledag.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Vi åpner ikke gavene før juledag."
+   ],
+   "map": "[X:Gavene] [V:åpner] [S:vi] [N:ikke] [R:før juledag]"
+  },
+  {
+   "id": "d104-09",
+   "type": "build",
+   "en": "Then I'll move on to my next point.",
+   "tiles": [
+    "Da",
+    "går",
+    "jeg",
+    "videre",
+    "til",
+    "neste",
+    "poeng",
+    "jeg går"
+   ],
+   "answer": "Da går jeg videre til neste poeng.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d104-10",
+   "type": "build",
+   "en": "I'm happy with that.",
+   "tiles": [
+    "Det",
+    "er",
+    "jeg",
+    "fornøyd",
+    "med",
+    "jeg er",
+    "for"
+   ],
+   "answer": "Det er jeg fornøyd med.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg er fornøyd med det."
+   ]
+  },
+  {
+   "id": "d104-11",
+   "type": "build",
+   "en": "Can I write down a few keywords?",
+   "tiles": [
+    "Kan",
+    "jeg",
+    "skrive",
+    "noen",
+    "stikkord",
+    "skriver"
+   ],
+   "answer": "Kan jeg skrive noen stikkord?",
+   "rule_ids": []
+  },
+  {
+   "id": "d104-12",
+   "type": "type",
+   "en": "Traditions give me a connection to Norway.",
+   "answer": "Tradisjoner gir meg en tilknytning til Norge.",
+   "rule_ids": [],
+   "alt": [
+    "Tradisjonene gir meg en tilknytning til Norge."
+   ]
+  },
+  {
+   "id": "d104-13",
+   "type": "type",
+   "en": "Yes. To sum up: traditions are important to me.",
+   "answer": "Ja. For å oppsummere: Tradisjoner er viktige for meg.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Ja. Kort oppsummert: Tradisjoner er viktige for meg.",
+    "For å oppsummere: Tradisjoner er viktige for meg."
+   ],
+   "cue": "Femten sekunder igjen. Kan du avslutte?",
+   "cueEn": "Fifteen seconds left. Can you wrap up?"
+  },
+  {
+   "id": "d104-14",
+   "type": "type",
+   "en": "I don't think so.",
+   "answer": "Jeg tror ikke det.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Det tror jeg ikke."
+   ]
+  },
+  {
+   "id": "d104-15",
+   "type": "type",
+   "en": "Stressful, to be honest.",
+   "answer": "Stressende, ærlig talt.",
+   "rule_ids": [],
+   "alt": [
+    "Ærlig talt, stressende."
+   ]
+  },
+  {
+   "id": "d104-16",
+   "type": "type",
+   "en": "Day to day I work in tech.",
+   "answer": "Til daglig jobber jeg med teknologi.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg jobber med teknologi til daglig."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Muntlig prøve på tid",
+  "role": "You are Sensor, running a timed mock of the Bergen test's oral part. Keep it structured: ask the learner to introduce themselves briefly, give them a topic (traditions, work, nature or health), then let them present while you call out time ('Du har to minutter igjen', 'Femten sekunder igjen'), interrupt once with a challenging question, and ask them to wrap up. End by asking how it felt. Neutral, professional spoken Bokmål. Use today's words and frames.",
+  "opening": "Da starter vi. Klokka går nå. Først vil jeg at du presenterer deg selv kort.",
+  "goals": [
+   "Introduce yourself in two or three sentences",
+   "Present a topic with a clear structure and at least one example",
+   "Answer the interruption, then move on (Da går jeg videre til …)",
+   "Wrap up in one sentence when time is almost up (For å oppsummere: …)"
+  ]
+ },
+ "reviewed": false
+}

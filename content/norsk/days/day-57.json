@@ -1,0 +1,738 @@
+{
+ "id": "day-57",
+ "day": 57,
+ "week": 9,
+ "title": "Hva jobber du med?",
+ "en": "What do you do for work?",
+ "scenario": {
+  "setting": "At a family dinner, your skeptical uncle Geir wants to know what you actually do all day.",
+  "lines": [
+   {
+    "who": "Onkel Geir",
+    "no": "Tanta di sier at du jobber med data i USA. Hva gjør du egentlig?",
+    "en": "Your aunt says you work with data in the US. What do you actually do?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg jobber med salg og drift i et teknologiselskap.",
+    "en": "I work in sales and operations at a tech company.",
+    "alt": [
+     "Jeg jobber med salg og drift i et teknologifirma.",
+     "Jeg jobber i et teknologiselskap, med salg og drift.",
+     "Jeg jobber med salg og drift i et IT-selskap."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Så du er selger? Ringer du folk hele dagen?",
+    "en": "So you're a salesperson? Do you call people all day?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg selger ikke selv. Jeg hjelper selgerne med å jobbe smartere.",
+    "en": "No, I don't sell myself. I help the salespeople work smarter.",
+    "alt": [
+     "Nei, jeg selger ikke selv. Jeg hjelper selgerne å jobbe smartere.",
+     "Nei, jeg selger ikke selv, men jeg hjelper selgerne med å jobbe smartere."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Jobbe smartere? Det sier alle konsulenter. Hva betyr det i praksis?",
+    "en": "Work smarter? All consultants say that. What does it mean in practice?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi har et CRM-system med alle kundene våre. Jeg sørger for at dataene er riktige.",
+    "en": "We have a CRM system with all our customers. I make sure the data is correct.",
+    "alt": [
+     "Vi har et CRM-system med alle kundene. Jeg sørger for at dataene er riktige.",
+     "Vi har et CRM-system med alle kundene våre, og jeg sørger for at dataene er riktige."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Et CRM-system? Er ikke det bare et stort regneark?",
+    "en": "A CRM system? Isn't that just a big spreadsheet?"
+   },
+   {
+    "who": "Du",
+    "no": "Litt, ja! Men jeg automatiserer også ting, så selgerne slipper kjedelig arbeid.",
+    "en": "A bit, yes! But I also automate things, so the salespeople are spared boring work.",
+    "alt": [
+     "Litt, ja! Men jeg automatiserer også ting, så selgerne slipper kjedelige oppgaver.",
+     "Litt, ja. Men jeg automatiserer også ting, så selgerne slipper kjedelig arbeid."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Automatiserer? Blir ikke folk arbeidsledige da?",
+    "en": "Automate? Don't people end up out of work then?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, de får mer tid til kundene. Ingen vil legge inn data hele dagen.",
+    "en": "No, they get more time for the customers. Nobody wants to type in data all day.",
+    "alt": [
+     "Nei, de får mer tid til kundene. Ingen vil skrive inn data hele dagen.",
+     "Nei, de får mer tid til kundene, for ingen vil legge inn data hele dagen."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Hm. Og hva vil du gjøre om fem år?",
+    "en": "Hm. And what do you want to do in five years?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vil bli leder for et driftsteam. Kanskje i Norge!",
+    "en": "I want to become the leader of an operations team. Maybe in Norway!",
+    "alt": [
+     "Jeg vil bli leder for et driftsteam, kanskje i Norge!",
+     "Jeg vil bli sjef for et driftsteam. Kanskje i Norge!",
+     "Om fem år vil jeg bli leder for et driftsteam. Kanskje i Norge!"
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "I Norge? Da blir tanta di glad. Men du må forklare jobben bedre enn dette.",
+    "en": "In Norway? Then your aunt will be happy. But you'll have to explain the job better than this."
+   },
+   {
+    "who": "Du",
+    "no": "Skal jeg tegne det på en serviett? Jeg skal prøve å forklare det enkelt.",
+    "en": "Shall I draw it on a napkin? I'll try to explain it simply.",
+    "alt": [
+     "Skal jeg tegne det på en serviett? Jeg skal prøve å forklare det enklere.",
+     "Skal jeg tegne det på en serviett? Jeg skal forsøke å forklare det enkelt."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I work with …: Jeg jobber med …",
+   "pattern": "[S:Jeg] [V:jobber] [R:med + field]",
+   "map": "[S:Jeg] [V:jobber] [R:med salg og drift]",
+   "example": {
+    "no": "Jeg jobber med salg og drift.",
+    "en": "I work in sales and operations."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Want to: vil + verb",
+   "pattern": "[S] [M:vil] [V] [rest]",
+   "map": "[S:Jeg] [M:vil] [V:bli] [R:leder for et driftsteam]",
+   "example": {
+    "no": "Jeg vil bli leder for et driftsteam.",
+    "en": "I want to become the leader of an operations team."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Will be: Da blir …",
+   "pattern": "[X] [V:blir] [S] [rest]",
+   "map": "[X:Da] [V:blir] [S:tanta di] [R:glad]",
+   "example": {
+    "no": "Da blir tanta di glad.",
+    "en": "Then your aunt will be happy."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Going to (plan): skal + verb",
+   "pattern": "[S] [M:skal] [V] [rest]",
+   "map": "[S:Jeg] [M:skal] [V:prøve] [R:å forklare det enkelt]",
+   "example": {
+    "no": "Jeg skal prøve å forklare det enkelt.",
+    "en": "I'll try to explain it simply."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Help them: object pronoun",
+   "pattern": "[S] [V] [O:meg/deg/ham/henne/oss/dem] [rest]",
+   "map": "[S:Jeg] [V:hjelper] [O:dem] [R:med å jobbe smartere]",
+   "example": {
+    "no": "Jeg hjelper dem med å jobbe smartere.",
+    "en": "I help them work smarter."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg jobber med salg og drift.",
+    "en": "I work in sales and operations."
+   }
+  },
+  {
+   "inf": "selge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg selger ikke selv.",
+    "en": "I don't sell myself."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg hjelper dem med å jobbe smartere.",
+    "en": "I help them work smarter."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "A",
+    "E"
+   ],
+   "example": {
+    "no": "Jeg automatiserer kjedelige oppgaver.",
+    "en": "I automate boring tasks."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Da blir tanta di glad.",
+    "en": "Then your aunt will be happy."
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Ingen vil legge inn data hele dagen.",
+    "en": "Nobody wants to type in data all day."
+   }
+  },
+  {
+   "inf": "skulle",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg skal prøve å forklare det.",
+    "en": "I'll try to explain it."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du må forklare jobben bedre.",
+    "en": "You have to explain the job better."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Ringer du folk hele dagen?",
+    "en": "Do you call people all day?"
+   }
+  },
+  {
+   "inf": "tegne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Skal jeg tegne det på en serviett?",
+    "en": "Shall I draw it on a napkin?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": "Jobben er spennende."
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": "Kunden er fornøyd."
+  },
+  {
+   "en": "salesperson",
+   "gender": "en",
+   "indef": "selger",
+   "def": "selgeren",
+   "plural": "selgere",
+   "plural_def": "selgerne",
+   "good": null
+  },
+  {
+   "en": "sale, sales",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": "Salget går bra."
+  },
+  {
+   "en": "operations",
+   "gender": "en",
+   "indef": "drift",
+   "def": "driften",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": "Systemet er nytt."
+  },
+  {
+   "en": "spreadsheet",
+   "gender": "et",
+   "indef": "regneark",
+   "def": "regnearket",
+   "plural": "regneark",
+   "plural_def": "regnearkene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  },
+  {
+   "en": "leader, manager",
+   "gender": "en",
+   "indef": "leder",
+   "def": "lederen",
+   "plural": "ledere",
+   "plural_def": "lederne",
+   "good": null
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": "Sjefen er grei."
+  },
+  {
+   "en": "company, firm",
+   "gender": "et",
+   "indef": "firma",
+   "def": "firmaet",
+   "plural": "firmaer",
+   "plural_def": "firmaene",
+   "good": null
+  },
+  {
+   "en": "company (business)",
+   "gender": "et",
+   "indef": "selskap",
+   "def": "selskapet",
+   "plural": "selskaper",
+   "plural_def": "selskapene",
+   "good": null
+  },
+  {
+   "en": "profession",
+   "gender": "et",
+   "indef": "yrke",
+   "def": "yrket",
+   "plural": "yrker",
+   "plural_def": "yrkene",
+   "good": null
+  },
+  {
+   "en": "task",
+   "gender": "ei",
+   "indef": "oppgave",
+   "def": "oppgava",
+   "alt_gender": "en",
+   "def_alt": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": "Oppgava er kjedelig."
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": null
+  },
+  {
+   "en": "position, job title",
+   "gender": "ei",
+   "indef": "stilling",
+   "def": "stillinga",
+   "alt_gender": "en",
+   "def_alt": "stillingen",
+   "plural": "stillinger",
+   "plural_def": "stillingene",
+   "good": null
+  },
+  {
+   "en": "work (a piece of)",
+   "gender": "et",
+   "indef": "arbeid",
+   "def": "arbeidet",
+   "plural": "arbeider",
+   "plural_def": "arbeidene",
+   "good": "Arbeidet er ferdig."
+  },
+  {
+   "en": "uncle",
+   "gender": "en",
+   "indef": "onkel",
+   "def": "onkelen",
+   "plural": "onkler",
+   "plural_def": "onklene",
+   "good": null
+  },
+  {
+   "en": "napkin",
+   "gender": "en",
+   "indef": "serviett",
+   "def": "servietten",
+   "plural": "servietter",
+   "plural_def": "serviettene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d57-01",
+   "type": "pick",
+   "prompt": "Jeg ___ bli leder om fem år.",
+   "en": "I want to become a leader in five years.",
+   "options": [
+    "vil",
+    "skal",
+    "blir"
+   ],
+   "answer": "vil",
+   "rule_ids": [],
+   "wrong_notes": {
+    "skal": "skal is a plan or arrangement ('I'm going to'). For a wish or ambition, use vil.",
+    "blir": "blir can't have another verb after it. 'Want to become' is vil bli."
+   }
+  },
+  {
+   "id": "d57-02",
+   "type": "pick",
+   "prompt": "Da ___ tanta di glad.",
+   "en": "Then your aunt will be happy.",
+   "options": [
+    "blir",
+    "vil",
+    "skal"
+   ],
+   "answer": "blir",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vil": "vil means 'wants to'. For how someone will feel, use blir: Da blir hun glad.",
+    "skal": "skal is for plans people make. Nobody plans to be happy: Da blir hun glad."
+   }
+  },
+  {
+   "id": "d57-03",
+   "type": "pick",
+   "prompt": "Jeg hjelper ___ med å jobbe smartere.",
+   "en": "I help them work smarter.",
+   "options": [
+    "dem",
+    "de",
+    "deres"
+   ],
+   "answer": "dem",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "de": "de is the subject form ('they'). They receive the help, so use dem.",
+    "deres": "deres means 'their'. Here you need the object form dem."
+   }
+  },
+  {
+   "id": "d57-04",
+   "type": "pick",
+   "prompt": "Om fem år ___ leder.",
+   "en": "In five years I want to be a leader.",
+   "options": [
+    "vil jeg bli",
+    "jeg vil bli",
+    "vil bli jeg"
+   ],
+   "answer": "vil jeg bli",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg vil bli": "Om fem år is in slot 1, so the verb (vil) comes next, then jeg.",
+    "vil bli jeg": "The subject goes right after the first verb: vil jeg bli."
+   }
+  },
+  {
+   "id": "d57-05",
+   "type": "pick",
+   "prompt": "Nei, jeg ___ selv.",
+   "en": "No, I don't sell myself.",
+   "options": [
+    "selger ikke",
+    "ikke selger"
+   ],
+   "answer": "selger ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke selger": "In a main clause, ikke comes after the verb: jeg selger ikke."
+   }
+  },
+  {
+   "id": "d57-06",
+   "type": "pick",
+   "prompt": "___ CRM-system",
+   "en": "a CRM system",
+   "options": [
+    "et",
+    "en",
+    "ei"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "System is an et-word: et system, systemet. So et CRM-system.",
+    "ei": "System is an et-word: et system, systemet. So et CRM-system."
+   }
+  },
+  {
+   "id": "d57-07",
+   "type": "build",
+   "en": "I work in sales and operations.",
+   "tiles": [
+    "Jeg",
+    "jobber",
+    "med",
+    "salg",
+    "og",
+    "drift",
+    "jobbe"
+   ],
+   "answer": "Jeg jobber med salg og drift.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:jobber] [R:med salg og drift]"
+  },
+  {
+   "id": "d57-08",
+   "type": "build",
+   "en": "I want to become a leader.",
+   "tiles": [
+    "Jeg",
+    "vil",
+    "bli",
+    "leder",
+    "blir",
+    "skal"
+   ],
+   "answer": "Jeg vil bli leder.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:vil] [V:bli] [R:leder]"
+  },
+  {
+   "id": "d57-09",
+   "type": "build",
+   "en": "Then your aunt will be happy.",
+   "tiles": [
+    "Da",
+    "blir",
+    "tanta di",
+    "glad",
+    "vil"
+   ],
+   "answer": "Da blir tanta di glad.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:blir] [S:tanta di] [R:glad]"
+  },
+  {
+   "id": "d57-10",
+   "type": "build",
+   "en": "I help them work smarter.",
+   "tiles": [
+    "Jeg",
+    "hjelper",
+    "dem",
+    "med å",
+    "jobbe",
+    "smartere",
+    "de"
+   ],
+   "answer": "Jeg hjelper dem med å jobbe smartere.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[S:Jeg] [V:hjelper] [O:dem] [R:med å jobbe smartere]"
+  },
+  {
+   "id": "d57-11",
+   "type": "build",
+   "en": "I'll try to explain it simply.",
+   "tiles": [
+    "Jeg",
+    "skal",
+    "prøve",
+    "å",
+    "forklare",
+    "det",
+    "enkelt",
+    "blir"
+   ],
+   "answer": "Jeg skal prøve å forklare det enkelt.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:skal] [V:prøve] [R:å forklare det enkelt]"
+  },
+  {
+   "id": "d57-12",
+   "type": "type",
+   "en": "What do you actually do?",
+   "answer": "Hva gjør du egentlig?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva er det du egentlig gjør?",
+    "Hva gjør du egentlig på jobben?"
+   ]
+  },
+  {
+   "id": "d57-13",
+   "type": "type",
+   "en": "I work in sales at a tech company.",
+   "answer": "Jeg jobber med salg i et teknologiselskap.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg jobber med salg i et teknologifirma.",
+    "Jeg jobber med salg i et IT-selskap.",
+    "Jeg jobber med salg i et techselskap."
+   ]
+  },
+  {
+   "id": "d57-14",
+   "type": "type",
+   "en": "I want to become a leader. Maybe in Norway!",
+   "answer": "Jeg vil bli leder. Kanskje i Norge!",
+   "rule_ids": [],
+   "alt": [
+    "Jeg vil bli leder, kanskje i Norge!",
+    "Jeg vil bli sjef. Kanskje i Norge!"
+   ],
+   "cue": "Hva vil du gjøre om fem år?",
+   "cueEn": "What do you want to do in five years?"
+  },
+  {
+   "id": "d57-15",
+   "type": "type",
+   "en": "Nobody wants to type in data all day.",
+   "answer": "Ingen vil legge inn data hele dagen.",
+   "rule_ids": [],
+   "alt": [
+    "Ingen vil skrive inn data hele dagen.",
+    "Ingen vil legge inn data hele dagen lang."
+   ]
+  },
+  {
+   "id": "d57-16",
+   "type": "type",
+   "en": "Isn't that just a big spreadsheet?",
+   "answer": "Er ikke det bare et stort regneark?",
+   "rule_ids": [
+    "ikke",
+    "adj-agree"
+   ],
+   "alt": [
+    "Er det ikke bare et stort regneark?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Onkel Geir lurer",
+  "role": "You are Onkel Geir, the learner's skeptical uncle at a family dinner. Down-to-earth and a bit teasing, you don't trust buzzwords and keep asking 'but what do you actually DO?' in plain, everyday Bokmål. Use today's words and frames.",
+  "opening": "Hva gjør du egentlig på jobben?",
+  "goals": [
+   "Say what field you work in (Jeg jobber med …)",
+   "Explain who you help and how, with an object pronoun (dem, henne, oss)",
+   "Answer his worry about automation with a reason",
+   "Say what you want to do in the future with vil, and what you're going to do next with skal"
+  ]
+ },
+ "reviewed": false
+}

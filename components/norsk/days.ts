@@ -84,7 +84,9 @@ export function sceneLines(week: number): [number, number] {
 export function validateDay(d: Day, ctx: DayContext): string[] {
   const e: string[] = [];
   const at = (s: string) => e.push(`${d.id}: ${s}`);
-  if (!/^day-\d{2}$/.test(d.id) || d.id !== `day-${String(d.day).padStart(2, "0")}`) at("id must be day-NN and match `day`");
+  // Course days are day-NN; the job-interview lessons (outside the course) are iv-NN.
+  const prefix = d.id.startsWith("iv-") ? "iv" : "day";
+  if (!/^(day|iv)-\d{2,3}$/.test(d.id) || d.id !== `${prefix}-${String(d.day).padStart(2, "0")}`) at("id must be day-NN (or iv-NN) and match `day`");
   const [lo, hi] = sceneLines(d.week);
   if (d.scenario.lines.length < lo || d.scenario.lines.length > hi) at(`scenario has ${d.scenario.lines.length} lines (${lo}–${hi} in week ${d.week})`);
   if (d.frames.length < 3 || d.frames.length > 5) at(`${d.frames.length} frames (3–5)`);

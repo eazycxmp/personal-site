@@ -1,0 +1,742 @@
+{
+ "id": "day-102",
+ "day": 102,
+ "week": 15,
+ "title": "Oppfølgingsspørsmål",
+ "en": "Follow-up questions",
+ "scenario": {
+  "setting": "After your presentation on friluftsliv (outdoor life), the examiner asks follow-up questions, and some of them are hard.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Takk for presentasjonen. Jeg har noen oppfølgingsspørsmål. Hvorfor tror du friluftsliv er så viktig for nordmenn?",
+    "en": "Thanks for the presentation. I have a few follow-up questions. Why do you think outdoor life is so important to Norwegians?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt spørsmål. Jeg tror det henger sammen med naturen og allemannsretten.",
+    "en": "That's a good question. I think it has to do with the nature and the right to roam.",
+    "alt": [
+     "Det er et godt spørsmål. Jeg tror det har med naturen og allemannsretten å gjøre.",
+     "Godt spørsmål. Jeg tror det henger sammen med naturen og allemannsretten."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Kan du utdype det?",
+    "en": "Can you say more about that?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Alle kan gå på tur hvor de vil, selv om de ikke eier jorda.",
+    "en": "Yes. Everyone can go hiking wherever they want, even if they don't own the land.",
+    "alt": [
+     "Ja. Alle kan gå på tur hvor de vil, selv om de ikke eier jorden.",
+     "Ja. Alle kan gå tur der de vil, selv om de ikke eier jorda."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Mener du at en slik ordning burde innføres i andre land også, for eksempel der du kommer fra?",
+    "en": "Do you think an arrangement like that should be introduced in other countries too, for example where you're from?"
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, kan du gjenta spørsmålet? Jeg fikk ikke med meg det siste.",
+    "en": "Sorry, can you repeat the question? I didn't catch the last part.",
+    "alt": [
+     "Beklager, kan du gjenta spørsmålet? Jeg fikk ikke med meg det siste.",
+     "Unnskyld, kan du si det en gang til? Jeg fikk ikke med meg det siste."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Selvfølgelig. Synes du at USA burde ha noe lignende?",
+    "en": "Of course. Do you think the US should have something similar?"
+   },
+   {
+    "who": "Du",
+    "no": "Hvis jeg forstår deg riktig, spør du om USA burde ha allemannsrett?",
+    "en": "If I understand you correctly, you're asking whether the US should have a right to roam?",
+    "alt": [
+     "Hvis jeg forstår riktig, spør du om USA burde ha allemannsrett?",
+     "Hvis jeg har forstått deg riktig, spør du om USA burde ha allemannsrett?"
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Ja, nettopp.",
+    "en": "Yes, exactly."
+   },
+   {
+    "who": "Du",
+    "no": "La meg tenke litt. Jeg tror ikke det er så enkelt, fordi mye av jorda der er privat.",
+    "en": "Let me think for a moment. I don't think it's that simple, because a lot of the land there is private.",
+    "alt": [
+     "La meg tenke litt. Jeg tror ikke at det er så enkelt, fordi mye av jorda der er privat.",
+     "La meg tenke et øyeblikk. Jeg tror ikke det er så enkelt, fordi mye av jorda der er privat."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Men burde ikke naturen være for alle?",
+    "en": "But shouldn't nature be for everyone?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, i prinsippet. Men jeg tror at mange grunneiere ville protestere.",
+    "en": "Yes, in principle. But I think a lot of landowners would protest.",
+    "alt": [
+     "Jo, i prinsippet. Men jeg tror mange grunneiere ville protestere.",
+     "Jo, i teorien. Men jeg tror at mange grunneiere ville protestere."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Interessant. Til slutt: Hva betyr friluftsliv for deg personlig?",
+    "en": "Interesting. Finally: what does outdoor life mean to you personally?"
+   },
+   {
+    "who": "Du",
+    "no": "For meg betyr det klatring. Når jeg klatrer, tenker jeg ikke på jobben i det hele tatt.",
+    "en": "For me it means climbing. When I'm climbing, I don't think about work at all.",
+    "alt": [
+     "For meg er det klatring. Når jeg klatrer, tenker jeg ikke på jobben i det hele tatt.",
+     "For meg betyr det klatring. Når jeg klatrer, tenker jeg ikke på jobb i det hele tatt."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Takk. Du taklet spørsmålene veldig godt, også de vanskelige.",
+    "en": "Thank you. You handled the questions very well, even the hard ones."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Good question. I think …",
+   "pattern": "Det er et godt spørsmål. [S:Jeg] [V:tror] | [C:(at)] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] | [S:det] [V:henger] [R:sammen med naturen]",
+   "example": {
+    "no": "Det er et godt spørsmål. Jeg tror det henger sammen med naturen.",
+    "en": "That's a good question. I think it has to do with nature."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Can you repeat …?",
+   "pattern": "[M:Kan] [S:du] [V:gjenta] [O]?",
+   "map": "[M:Kan] [S:du] [V:gjenta] [O:spørsmålet]",
+   "example": {
+    "no": "Kan du gjenta spørsmålet?",
+    "en": "Can you repeat the question?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "If I understand you correctly, …",
+   "pattern": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om …]",
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om USA burde ha allemannsrett]",
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, spør du om USA burde ha allemannsrett?",
+    "en": "If I understand you correctly, you're asking whether the US should have a right to roam?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I don't think …: Jeg tror ikke …",
+   "pattern": "[S:Jeg] [V:tror] [N:ikke] | [S] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] [N:ikke] | [S:det] [V:er] [R:så enkelt]",
+   "example": {
+    "no": "Jeg tror ikke det er så enkelt.",
+    "en": "I don't think it's that simple."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "even if … not: selv om + subject + ikke + verb",
+   "pattern": "[S] [V] [rest] | [C:selv om] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Alle] [M:kan] [V:gå] [R:på tur] | [C:selv om] [S:de] [N:ikke] [V:eier] [O:jorda]",
+   "example": {
+    "no": "Alle kan gå på tur, selv om de ikke eier jorda.",
+    "en": "Everyone can go hiking, even if they don't own the land."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "tro",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg tror ikke det er så enkelt.",
+    "en": "I don't think it's that simple."
+   }
+  },
+  {
+   "inf": "gjenta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan du gjenta spørsmålet?",
+    "en": "Can you repeat the question?"
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, spør du om noe annet.",
+    "en": "If I understand you correctly, you're asking about something else."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Sensor spurte om friluftsliv.",
+    "en": "The examiner asked about outdoor life."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "La meg tenke litt.",
+    "en": "Let me think for a moment."
+   }
+  },
+  {
+   "inf": "henge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det henger sammen med naturen.",
+    "en": "It has to do with nature."
+   }
+  },
+  {
+   "inf": "eie",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Mange eier ikke jorda de går på.",
+    "en": "Many don't own the land they walk on."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva mener du med det?",
+    "en": "What do you mean by that?"
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Når jeg klatrer, tenker jeg ikke på jobben.",
+    "en": "When I'm climbing, I don't think about work."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Det er et godt spørsmål."
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": "Svaret var kort, men godt."
+  },
+  {
+   "en": "outdoor life",
+   "gender": "et",
+   "indef": "friluftsliv",
+   "def": "friluftslivet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Friluftsliv er viktig for mange nordmenn."
+  },
+  {
+   "en": "right to roam",
+   "gender": "en",
+   "indef": "allemannsrett",
+   "def": "allemannsretten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "nature",
+   "gender": "en",
+   "indef": "natur",
+   "def": "naturen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Naturen i Norge er vakker."
+  },
+  {
+   "en": "land, earth, soil",
+   "gender": "ei",
+   "indef": "jord",
+   "def": "jorda",
+   "alt_gender": "en",
+   "def_alt": "jorden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "landowner",
+   "gender": "en",
+   "indef": "grunneier",
+   "def": "grunneieren",
+   "plural": "grunneiere",
+   "plural_def": "grunneierne",
+   "good": null
+  },
+  {
+   "en": "principle",
+   "gender": "et",
+   "indef": "prinsipp",
+   "def": "prinsippet",
+   "plural": "prinsipper",
+   "plural_def": "prinsippene",
+   "good": null
+  },
+  {
+   "en": "everyday life",
+   "gender": "en",
+   "indef": "hverdag",
+   "def": "hverdagen",
+   "plural": "hverdager",
+   "plural_def": "hverdagene",
+   "good": null
+  },
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen tok fem timer."
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": null
+  },
+  {
+   "en": "forest",
+   "gender": "en",
+   "indef": "skog",
+   "def": "skogen",
+   "plural": "skoger",
+   "plural_def": "skogene",
+   "good": null
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta ligger ved sjøen."
+  },
+  {
+   "en": "climbing",
+   "gender": "ei",
+   "indef": "klatring",
+   "def": "klatringa",
+   "alt_gender": "en",
+   "def_alt": "klatringen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "examiner",
+   "gender": "en",
+   "indef": "sensor",
+   "def": "sensoren",
+   "plural": "sensorer",
+   "plural_def": "sensorene",
+   "good": "Sensoren var hyggelig."
+  },
+  {
+   "en": "exam",
+   "gender": "en",
+   "indef": "eksamen",
+   "def": "eksamenen",
+   "plural": "eksamener",
+   "plural_def": "eksamenene",
+   "good": null
+  },
+  {
+   "en": "country, land",
+   "gender": "et",
+   "indef": "land",
+   "def": "landet",
+   "plural": "land",
+   "plural_def": "landene",
+   "good": null
+  },
+  {
+   "en": "property",
+   "gender": "en",
+   "indef": "eiendom",
+   "def": "eiendommen",
+   "plural": "eiendommer",
+   "plural_def": "eiendommene",
+   "good": null
+  },
+  {
+   "en": "tent",
+   "gender": "et",
+   "indef": "telt",
+   "def": "teltet",
+   "plural": "telt",
+   "plural_def": "teltene",
+   "good": null
+  },
+  {
+   "en": "break, pause",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d102-01",
+   "type": "pick",
+   "prompt": "Hvis jeg forstår deg riktig, ___ om USA burde ha allemannsrett?",
+   "en": "If I understand you correctly, you're asking whether the US should have a right to roam?",
+   "options": [
+    "spør du",
+    "du spør"
+   ],
+   "answer": "spør du",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "du spør": "The whole hvis-clause is slot 1, so the verb comes right after the comma: spør du."
+   }
+  },
+  {
+   "id": "d102-02",
+   "type": "pick",
+   "prompt": "Alle kan gå på tur, selv om de ___ jorda.",
+   "en": "Everyone can go hiking, even if they don't own the land.",
+   "options": [
+    "ikke eier",
+    "eier ikke"
+   ],
+   "answer": "ikke eier",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "eier ikke": "In a selv om-clause, ikke goes before the verb: selv om de ikke eier."
+   }
+  },
+  {
+   "id": "d102-03",
+   "type": "pick",
+   "prompt": "Kan du ___ spørsmålet?",
+   "en": "Can you repeat the question?",
+   "options": [
+    "gjenta",
+    "gjentar",
+    "gjentok"
+   ],
+   "answer": "gjenta",
+   "rule_ids": [],
+   "wrong_notes": {
+    "gjentar": "After kan, use the infinitive: kan du gjenta.",
+    "gjentok": "That's the past. After kan, use the infinitive: gjenta."
+   }
+  },
+  {
+   "id": "d102-04",
+   "type": "pick",
+   "prompt": "Burde ikke naturen være for alle? — ___, i prinsippet.",
+   "en": "Shouldn't nature be for everyone? — Yes, in principle.",
+   "options": [
+    "Jo",
+    "Ja"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "To say yes to a negative question (Burde ikke …?), use jo."
+   }
+  },
+  {
+   "id": "d102-05",
+   "type": "pick",
+   "prompt": "Når jeg klatrer, ___ ikke på jobben.",
+   "en": "When I'm climbing, I don't think about work.",
+   "options": [
+    "tenker jeg",
+    "jeg tenker"
+   ],
+   "answer": "tenker jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg tenker": "The når-clause is slot 1, so the verb comes right after the comma: tenker jeg."
+   }
+  },
+  {
+   "id": "d102-06",
+   "type": "pick",
+   "prompt": "Det er et ___ spørsmål.",
+   "en": "That's a good question.",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Spørsmål is an et-word, so the adjective takes -t: et godt spørsmål.",
+    "gode": "One question, indefinite: et godt spørsmål. (-e is for plural or after den/det.)"
+   }
+  },
+  {
+   "id": "d102-07",
+   "type": "build",
+   "en": "That's a good question. I think it has to do with nature.",
+   "tiles": [
+    "Det",
+    "er",
+    "et",
+    "godt",
+    "spørsmål",
+    "Jeg",
+    "tror",
+    "det",
+    "henger sammen",
+    "med",
+    "naturen",
+    "god"
+   ],
+   "answer": "Det er et godt spørsmål. Jeg tror det henger sammen med naturen.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d102-08",
+   "type": "build",
+   "en": "If I understand you correctly, you're asking about the right to roam.",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "forstår",
+    "deg",
+    "riktig",
+    "spør",
+    "du",
+    "om",
+    "allemannsretten",
+    "du spør"
+   ],
+   "answer": "Hvis jeg forstår deg riktig, spør du om allemannsretten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om allemannsretten]"
+  },
+  {
+   "id": "d102-09",
+   "type": "build",
+   "en": "I don't think it's that simple.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "ikke",
+    "at",
+    "det",
+    "er",
+    "så",
+    "enkelt",
+    "enkel"
+   ],
+   "answer": "Jeg tror ikke det er så enkelt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke at det er så enkelt."
+   ]
+  },
+  {
+   "id": "d102-10",
+   "type": "build",
+   "en": "Everyone can go hiking, even if they don't own the land.",
+   "tiles": [
+    "Alle",
+    "kan",
+    "gå",
+    "på tur",
+    "selv om",
+    "de",
+    "ikke",
+    "eier",
+    "jorda",
+    "eier ikke"
+   ],
+   "answer": "Alle kan gå på tur, selv om de ikke eier jorda.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Alle] [M:kan] [V:gå] [R:på tur] | [C:selv om] [S:de] [N:ikke] [V:eier] [O:jorda]"
+  },
+  {
+   "id": "d102-11",
+   "type": "build",
+   "en": "Sorry, can you repeat the question?",
+   "tiles": [
+    "Unnskyld",
+    "kan",
+    "du",
+    "gjenta",
+    "spørsmålet",
+    "gjentar"
+   ],
+   "answer": "Unnskyld, kan du gjenta spørsmålet?",
+   "rule_ids": []
+  },
+  {
+   "id": "d102-12",
+   "type": "type",
+   "en": "Let me think for a moment.",
+   "answer": "La meg tenke litt.",
+   "rule_ids": [],
+   "alt": [
+    "La meg tenke et øyeblikk.",
+    "La meg tenke litt på det."
+   ]
+  },
+  {
+   "id": "d102-13",
+   "type": "type",
+   "en": "For me it means climbing.",
+   "answer": "For meg betyr det klatring.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "For meg er det klatring.",
+    "Det betyr klatring for meg."
+   ],
+   "cue": "Hva betyr friluftsliv for deg?",
+   "cueEn": "What does outdoor life mean to you?"
+  },
+  {
+   "id": "d102-14",
+   "type": "type",
+   "en": "I didn't catch the last word.",
+   "answer": "Jeg fikk ikke med meg det siste ordet.",
+   "rule_ids": [
+    "ikke",
+    "double-def"
+   ],
+   "alt": [
+    "Jeg fikk ikke med meg siste ordet.",
+    "Det siste ordet fikk jeg ikke med meg."
+   ]
+  },
+  {
+   "id": "d102-15",
+   "type": "type",
+   "en": "Can you say it another way?",
+   "answer": "Kan du si det på en annen måte?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du forklare det på en annen måte?"
+   ]
+  },
+  {
+   "id": "d102-16",
+   "type": "type",
+   "en": "A lot of landowners would protest.",
+   "answer": "Mange grunneiere ville protestere.",
+   "rule_ids": [],
+   "alt": [
+    "Mange grunneiere ville ha protestert."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Spørsmål etter presentasjonen",
+  "role": "You are Sensor, an examiner at the Bergen test. The learner has just given a presentation on outdoor life (friluftsliv) or a topic they name. Ask 4–6 follow-up questions that get harder: ask them to elaborate, ask for their opinion, ask one long or unclear question so they must ask you to repeat or rephrase, and push back once. Neutral, professional spoken Bokmål. Use today's words and frames.",
+  "opening": "Takk for presentasjonen. Jeg har noen oppfølgingsspørsmål. Hvorfor tror du friluftsliv er så viktig for nordmenn?",
+  "goals": [
+   "Buy time politely before answering (Det er et godt spørsmål. Jeg tror …)",
+   "Ask the examiner to repeat or rephrase a question",
+   "Check that you understood with 'Hvis jeg forstår deg riktig, …'",
+   "Disagree with part of a claim and give a reason (Jeg tror ikke … fordi …)"
+  ]
+ },
+ "reviewed": false
+}

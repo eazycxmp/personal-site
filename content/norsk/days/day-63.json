@@ -1,0 +1,783 @@
+{
+ "id": "day-63",
+ "day": 63,
+ "week": 9,
+ "title": "Repetisjon",
+ "en": "Review: my job",
+ "scenario": {
+  "setting": "At the family Christmas party, Onkel Geir is back with more questions about your job, and cousin Ingrid joins in.",
+  "lines": [
+   {
+    "who": "Onkel Geir",
+    "no": "Nå, har du lært å forklare jobben din på norsk?",
+    "en": "So, have you learned to explain your job in Norwegian?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal prøve! Jeg jobber med salg og drift, og jeg automatiserer arbeidsflyter.",
+    "en": "I'll try! I work in sales and operations, and I automate workflows.",
+    "alt": [
+     "Jeg skal prøve! Jeg jobber med salg og drift og automatiserer arbeidsflyter.",
+     "Jeg skal prøve. Jeg jobber med salg og drift, og jeg automatiserer arbeidsflyter."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Arbeidsflyter? Si det så en gammel mann skjønner det.",
+    "en": "Workflows? Say it so an old man understands."
+   },
+   {
+    "who": "Du",
+    "no": "Når selgerne får en ny kunde, gjør systemet resten av jobben.",
+    "en": "When the salespeople get a new customer, the system does the rest of the work.",
+    "alt": [
+     "Når selgerne får en ny kunde, gjør systemet resten.",
+     "Når selgerne får en ny kunde, gjør systemet resten av arbeidet."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Det stemmer. Nå sparer vi fem timer i uka på regnskapsavdelingen.",
+    "en": "That's right. Now we save five hours a week in the accounting department."
+   },
+   {
+    "who": "Du",
+    "no": "Og sjefen deres ble interessert da vi viste henne tallene.",
+    "en": "And your boss got interested when we showed her the numbers.",
+    "alt": [
+     "Sjefen deres ble interessert da vi viste henne tallene.",
+     "Og sjefen deres ble interessert da vi viste henne tallene!"
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Imponerende. Men liker du kollegene dine?",
+    "en": "Impressive. But do you like your colleagues?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, de er kjempegreie. Sjefen vår gir oss mye frihet.",
+    "en": "Yes, they're really nice. Our boss gives us a lot of freedom.",
+    "alt": [
+     "Ja, de er veldig greie. Sjefen vår gir oss mye frihet.",
+     "Ja, de er kjempehyggelige. Sjefen vår gir oss mye frihet."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Og hva skjer på jobben neste år?",
+    "en": "And what's happening at work next year?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi skal lansere et nytt produkt, så det blir et travelt år.",
+    "en": "We're going to launch a new product, so it'll be a busy year.",
+    "alt": [
+     "Vi skal lansere et nytt produkt, så det blir et hektisk år.",
+     "Vi skal lansere et nytt produkt. Det blir et travelt år."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Og du? Vil du fortsatt flytte til Norge?",
+    "en": "And you? Do you still want to move to Norway?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg vil gjerne jobbe på kontoret i Oslo om et par år.",
+    "en": "Yes, I'd love to work at the Oslo office in a couple of years.",
+    "alt": [
+     "Ja, om et par år vil jeg gjerne jobbe på kontoret i Oslo.",
+     "Ja, jeg vil gjerne jobbe på Oslo-kontoret om et par år."
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Da må du begynne med matpakke og lunsj klokka halv tolv!",
+    "en": "Then you'll have to start with packed lunches and lunch at half past eleven!"
+   },
+   {
+    "who": "Du",
+    "no": "Det har jeg allerede prøvd. Og jeg har vært på dugnad også!",
+    "en": "I've already tried that. And I've been to a dugnad too!",
+    "alt": [
+     "Det har jeg allerede prøvd, og jeg har vært på dugnad også!",
+     "Jeg har allerede prøvd det. Og jeg har vært på dugnad også!"
+    ]
+   },
+   {
+    "who": "Onkel Geir",
+    "no": "Da blir du snart norsk. Men hva gjør du egentlig hele dagen?",
+    "en": "Then you'll soon be Norwegian. But what do you actually do all day?"
+   },
+   {
+    "who": "Du",
+    "no": "Onkel Geir! Nå har jeg forklart det tre ganger.",
+    "en": "Uncle Geir! I've explained it three times now.",
+    "alt": [
+     "Onkel Geir! Jeg har forklart det tre ganger nå.",
+     "Onkel! Nå har jeg forklart det tre ganger."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Plan or wish: skal vs vil",
+   "pattern": "[S] [M:skal/vil] [V] [rest]",
+   "map": "[S:Vi] [M:skal] [V:lansere] [O:et nytt produkt]",
+   "example": {
+    "no": "Vi skal lansere et nytt produkt.",
+    "en": "We're going to launch a new product."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "…, so it'll be …: så det blir",
+   "pattern": "[S] [M] [V] [O] | [K:så] [S:det] [V:blir] [rest]",
+   "map": "[S:Vi] [M:skal] [V:lansere] [O:et nytt produkt] | [K:så] [S:det] [V:blir] [O:et travelt år]",
+   "example": {
+    "no": "Vi skal lansere et nytt produkt, så det blir et travelt år.",
+    "en": "We're going to launch a new product, so it'll be a busy year."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "When …, the verb comes first",
+   "pattern": "[C:Når] [S] [V] [O] | [V] [S] [O]",
+   "map": "[C:Når] [S:selgerne] [V:får] [O:en ny kunde] | [V:gjør] [S:systemet] [O:resten av jobben]",
+   "example": {
+    "no": "Når selgerne får en ny kunde, gjør systemet resten av jobben.",
+    "en": "When the salespeople get a new customer, the system does the rest of the work."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Object pronouns: gir oss, viste henne",
+   "pattern": "[S] [V] [O:oss/henne/dem] [O]",
+   "map": "[S:Sjefen vår] [V:gir] [O:oss] [O:mye frihet]",
+   "example": {
+    "no": "Sjefen vår gir oss mye frihet.",
+    "en": "Our boss gives us a lot of freedom."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Fronted: Det har jeg allerede prøvd",
+   "pattern": "[X:Det] [V:har] [S] [R:allerede] [V:participle]",
+   "map": "[X:Det] [V:har] [S:jeg] [R:allerede] [V:prøvd]",
+   "example": {
+    "no": "Det har jeg allerede prøvd.",
+    "en": "I've already tried that."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg vil gjerne jobbe i Oslo.",
+    "en": "I'd love to work in Oslo."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg automatiserer arbeidsflyter.",
+    "en": "I automate workflows."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Nå har jeg forklart det tre ganger.",
+    "en": "I've explained it three times now."
+   }
+  },
+  {
+   "inf": "spare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Nå sparer vi fem timer i uka.",
+    "en": "Now we save five hours a week."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi viste henne tallene.",
+    "en": "We showed her the numbers."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Sjefen vår gir oss mye frihet.",
+    "en": "Our boss gives us a lot of freedom."
+   }
+  },
+  {
+   "inf": "skulle",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Vi skal lansere et nytt produkt.",
+    "en": "We're going to launch a new product."
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du fortsatt flytte til Norge?",
+    "en": "Do you still want to move to Norway?"
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det blir et travelt år.",
+    "en": "It'll be a busy year."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Det har jeg allerede prøvd.",
+    "en": "I've already tried that."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "salesperson",
+   "gender": "en",
+   "indef": "selger",
+   "def": "selgeren",
+   "plural": "selgere",
+   "plural_def": "selgerne",
+   "good": "Selgeren er flink."
+  },
+  {
+   "en": "sale, sales",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": null
+  },
+  {
+   "en": "operations",
+   "gender": "en",
+   "indef": "drift",
+   "def": "driften",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": null
+  },
+  {
+   "en": "workflow",
+   "gender": "en",
+   "indef": "arbeidsflyt",
+   "def": "arbeidsflyten",
+   "plural": "arbeidsflyter",
+   "plural_def": "arbeidsflytene",
+   "good": null
+  },
+  {
+   "en": "accounts, accounting",
+   "gender": "et",
+   "indef": "regnskap",
+   "def": "regnskapet",
+   "plural": "regnskap",
+   "plural_def": "regnskapene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": "Sjefen er grei."
+  },
+  {
+   "en": "freedom",
+   "gender": "en",
+   "indef": "frihet",
+   "def": "friheten",
+   "plural": "friheter",
+   "plural_def": "frihetene",
+   "good": null
+  },
+  {
+   "en": "product",
+   "gender": "et",
+   "indef": "produkt",
+   "def": "produktet",
+   "plural": "produkter",
+   "plural_def": "produktene",
+   "good": "Produktet er nytt."
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "packed lunch",
+   "gender": "ei",
+   "indef": "matpakke",
+   "def": "matpakka",
+   "alt_gender": "en",
+   "def_alt": "matpakken",
+   "plural": "matpakker",
+   "plural_def": "matpakkene",
+   "good": null
+  },
+  {
+   "en": "voluntary group work (dugnad)",
+   "gender": "en",
+   "indef": "dugnad",
+   "def": "dugnaden",
+   "plural": "dugnader",
+   "plural_def": "dugnadene",
+   "good": null
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": null
+  },
+  {
+   "en": "number, figure",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": "Tallene er gode."
+  },
+  {
+   "en": "office Christmas party",
+   "gender": "et",
+   "indef": "julebord",
+   "def": "julebordet",
+   "plural": "julebord",
+   "plural_def": "julebordene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d63-01",
+   "type": "pick",
+   "prompt": "Vi ___ lansere et nytt produkt i mars.",
+   "en": "We're going to launch a new product in March (it's planned).",
+   "options": [
+    "skal",
+    "vil",
+    "blir"
+   ],
+   "answer": "skal",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vil": "vil means 'want to'. For something already decided or booked, Norwegians say skal.",
+    "blir": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb."
+   }
+  },
+  {
+   "id": "d63-02",
+   "type": "pick",
+   "prompt": "Jeg ___ gjerne jobbe i Oslo.",
+   "en": "I'd love to work in Oslo.",
+   "options": [
+    "vil",
+    "skal",
+    "blir"
+   ],
+   "answer": "vil",
+   "rule_ids": [],
+   "wrong_notes": {
+    "skal": "skal is for something decided. A wish is vil gjerne: 'I'd love to'.",
+    "blir": "blir can't have another verb (jobbe) after it. 'I'd love to' is vil gjerne."
+   }
+  },
+  {
+   "id": "d63-03",
+   "type": "pick",
+   "prompt": "Det ___ et travelt år.",
+   "en": "It'll be a busy year.",
+   "options": [
+    "blir",
+    "vil",
+    "skal"
+   ],
+   "answer": "blir",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vil": "vil means 'wants to'. A year doesn't want anything: Det blir et travelt år.",
+    "skal": "skal is for plans people make. For 'it will be', use blir."
+   }
+  },
+  {
+   "id": "d63-04",
+   "type": "pick",
+   "prompt": "Når selgerne får en ny kunde, ___ resten.",
+   "en": "When the salespeople get a new customer, the system does the rest.",
+   "options": [
+    "gjør systemet",
+    "systemet gjør"
+   ],
+   "answer": "gjør systemet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "systemet gjør": "The whole når-clause is slot 1, so the verb comes right after the comma: gjør systemet."
+   }
+  },
+  {
+   "id": "d63-05",
+   "type": "pick",
+   "prompt": "Sjefen vår gir ___ mye frihet.",
+   "en": "Our boss gives us a lot of freedom.",
+   "options": [
+    "oss",
+    "vi"
+   ],
+   "answer": "oss",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "vi": "vi is the subject form. We receive the freedom, so: oss."
+   }
+  },
+  {
+   "id": "d63-06",
+   "type": "pick",
+   "prompt": "Vi viste ___ tallene.",
+   "en": "We showed her the numbers.",
+   "options": [
+    "henne",
+    "hun",
+    "hennes"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "hun is the subject form. She is shown the numbers, so: henne.",
+    "hennes": "hennes means 'her (thing)'. You need the object form henne."
+   }
+  },
+  {
+   "id": "d63-07",
+   "type": "pick",
+   "prompt": "Det har jeg allerede ___.",
+   "en": "I've already tried that.",
+   "options": [
+    "prøvd",
+    "prøvde",
+    "prøve"
+   ],
+   "answer": "prøvd",
+   "rule_ids": [],
+   "wrong_notes": {
+    "prøvde": "prøvde is the simple past. After har, use the perfect form: har prøvd.",
+    "prøve": "prøve is the infinitive. After har, use the perfect form: har prøvd."
+   }
+  },
+  {
+   "id": "d63-08",
+   "type": "pick",
+   "prompt": "et ___ år",
+   "en": "a busy year",
+   "options": [
+    "travelt",
+    "travel",
+    "travle"
+   ],
+   "answer": "travelt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "travel": "År is an et-word, so the adjective takes -t: et travelt år.",
+    "travle": "travle is for plurals or after den/det. 'A busy' et-word: et travelt år."
+   }
+  },
+  {
+   "id": "d63-09",
+   "type": "build",
+   "en": "We're going to launch a new product, so it'll be a busy year.",
+   "tiles": [
+    "Vi",
+    "skal",
+    "lansere",
+    "et nytt produkt",
+    "så",
+    "det",
+    "blir",
+    "et travelt år",
+    "vil"
+   ],
+   "answer": "Vi skal lansere et nytt produkt, så det blir et travelt år.",
+   "rule_ids": [],
+   "map": "[S:Vi] [M:skal] [V:lansere] [O:et nytt produkt] | [K:så] [S:det] [V:blir] [O:et travelt år]"
+  },
+  {
+   "id": "d63-10",
+   "type": "build",
+   "en": "When the salespeople get a new customer, the system does the rest.",
+   "tiles": [
+    "Når",
+    "selgerne",
+    "får",
+    "en ny kunde",
+    "gjør",
+    "systemet",
+    "resten",
+    "systemet gjør"
+   ],
+   "answer": "Når selgerne får en ny kunde, gjør systemet resten.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Systemet gjør resten når selgerne får en ny kunde."
+   ],
+   "map": "[C:Når] [S:selgerne] [V:får] [O:en ny kunde] | [V:gjør] [S:systemet] [O:resten]"
+  },
+  {
+   "id": "d63-11",
+   "type": "build",
+   "en": "I've already tried that.",
+   "tiles": [
+    "Det",
+    "har",
+    "jeg",
+    "allerede",
+    "prøvd",
+    "prøvde"
+   ],
+   "answer": "Det har jeg allerede prøvd.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg har allerede prøvd det."
+   ],
+   "map": "[X:Det] [V:har] [S:jeg] [R:allerede] [V:prøvd]"
+  },
+  {
+   "id": "d63-12",
+   "type": "build",
+   "en": "Our boss gives us a lot of freedom.",
+   "tiles": [
+    "Sjefen vår",
+    "gir",
+    "oss",
+    "mye",
+    "frihet",
+    "vi"
+   ],
+   "answer": "Sjefen vår gir oss mye frihet.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[S:Sjefen vår] [V:gir] [O:oss] [O:mye frihet]"
+  },
+  {
+   "id": "d63-13",
+   "type": "build",
+   "en": "I'd love to work at the Oslo office.",
+   "tiles": [
+    "Jeg",
+    "vil",
+    "gjerne",
+    "jobbe",
+    "på kontoret",
+    "i Oslo",
+    "skal"
+   ],
+   "answer": "Jeg vil gjerne jobbe på kontoret i Oslo.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [M:vil] [R:gjerne] [V:jobbe] [R:på kontoret i Oslo]"
+  },
+  {
+   "id": "d63-14",
+   "type": "type",
+   "en": "I work in sales and operations, and I automate workflows.",
+   "answer": "Jeg jobber med salg og drift, og jeg automatiserer arbeidsflyter.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg jobber med salg og drift og automatiserer arbeidsflyter.",
+    "Jeg jobber med salg og drift, og så automatiserer jeg arbeidsflyter."
+   ],
+   "cue": "Hva jobber du med?",
+   "cueEn": "What do you do for work?"
+  },
+  {
+   "id": "d63-15",
+   "type": "type",
+   "en": "They're really nice.",
+   "answer": "De er kjempegreie.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "De er veldig greie.",
+    "De er kjempehyggelige.",
+    "De er veldig hyggelige."
+   ]
+  },
+  {
+   "id": "d63-16",
+   "type": "type",
+   "en": "Do you still want to move to Norway?",
+   "answer": "Vil du fortsatt flytte til Norge?",
+   "rule_ids": [],
+   "alt": [
+    "Vil du fremdeles flytte til Norge?",
+    "Vil du ennå flytte til Norge?"
+   ]
+  },
+  {
+   "id": "d63-17",
+   "type": "type",
+   "en": "I've explained it three times now!",
+   "answer": "Nå har jeg forklart det tre ganger!",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg har forklart det tre ganger nå!"
+   ],
+   "cue": "Men hva gjør du egentlig hele dagen?",
+   "cueEn": "But what do you actually do all day?"
+  }
+ ],
+ "talk": {
+  "title": "Jobbprat i jula",
+  "role": "You are Onkel Geir at the family Christmas party, still teasing and skeptical about the learner's job, while cousin Ingrid sometimes chimes in on the learner's side. Ask about the job, the colleagues, plans for next year and moving to Norway. Use this week's words and frames.",
+  "opening": "Nå, har du lært å forklare jobben din på norsk?",
+  "goals": [
+   "Explain your job in two or three sentences a skeptic understands",
+   "Describe your team and boss with the right pronouns (de, hun, oss)",
+   "Say what the company is going to do next year (skal) and how the year will be (blir)",
+   "Say what you want for your own future (vil gjerne …)",
+   "Push back politely when he still doesn't get it"
+  ]
+ },
+ "reviewed": false
+}

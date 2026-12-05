@@ -1,0 +1,770 @@
+{
+ "id": "day-75",
+ "day": 75,
+ "week": 11,
+ "title": "Rapport og status",
+ "en": "Reports and status updates",
+ "scenario": {
+  "setting": "Your manager Hilde asks on Teams for a status update on your automation project, and follows up with questions.",
+  "lines": [
+   {
+    "who": "Hilde",
+    "no": "Hei! Kan du sende meg en kort status på automatiseringsprosjektet før fredag?",
+    "en": "Hi! Can you send me a short status update on the automation project before Friday?"
+   },
+   {
+    "who": "Du",
+    "no": "Klart. Kort oppsummert: Vi er i rute, og den første versjonen er klar til testing.",
+    "en": "Sure. In short: we're on track, and the first version is ready for testing.",
+    "alt": [
+     "Klart! Kort oppsummert: Vi er i rute, og den første versjonen er klar til testing.",
+     "Klart. Kort sagt: Vi er i rute, og den første versjonen er klar til testing."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Flott! Hva har dere gjort denne uka?",
+    "en": "Great! What have you done this week?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi har koblet sammen de to systemene og testet med ekte data. Det gikk bedre enn ventet.",
+    "en": "We've connected the two systems and tested with real data. It went better than expected.",
+    "alt": [
+     "Vi har koblet sammen de to systemene og testet med ekte data. Det gikk bedre enn forventet.",
+     "Vi har koblet sammen systemene og testet med ekte data. Det gikk bedre enn ventet."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Høres bra ut. Er det noen risikoer jeg bør vite om?",
+    "en": "Sounds good. Are there any risks I should know about?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, én: Vi venter fortsatt på tilgang fra IT. Hvis vi ikke får den innen tirsdag, blir vi forsinket.",
+    "en": "Yes, one: we're still waiting for access from IT. If we don't get it by Tuesday, we'll be delayed.",
+    "alt": [
+     "Ja, én: Vi venter fortsatt på tilgang fra IT. Hvis vi ikke får tilgang innen tirsdag, blir vi forsinket.",
+     "Ja, en: Vi venter fortsatt på tilgang fra IT. Hvis vi ikke får den innen tirsdag, blir vi forsinket."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Hvor mye forsinket? Ledergruppen vil ha lanseringen før jul.",
+    "en": "Delayed by how much? The management team wants the launch before Christmas."
+   },
+   {
+    "who": "Du",
+    "no": "Sannsynligvis en uke. Men lanseringen før jul er ikke i fare, siden vi har litt luft i planen.",
+    "en": "Probably a week. But the launch before Christmas isn't at risk, since we have a bit of slack in the plan.",
+    "alt": [
+     "Sannsynligvis en uke. Men lanseringen før jul er ikke i fare, fordi vi har litt luft i planen.",
+     "Trolig en uke. Men lanseringen før jul er ikke i fare, siden vi har litt luft i planen."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Bra. Kan jeg hjelpe med noe? Jeg kan purre på IT.",
+    "en": "Good. Can I help with anything? I can chase IT."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, gjerne! Det hadde hjulpet mye. Jeg har sendt dem to e-poster uten å få svar.",
+    "en": "Yes, please! That would help a lot. I've sent them two emails without getting a reply.",
+    "alt": [
+     "Ja takk! Det hadde hjulpet mye. Jeg har sendt dem to e-poster uten å få svar.",
+     "Ja, gjerne! Det hadde hjulpet mye. Jeg har sendt to e-poster til dem uten å få svar."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Jeg ringer dem i dag. Hva er neste steg for dere?",
+    "en": "I'll call them today. What's the next step for you?"
+   },
+   {
+    "who": "Du",
+    "no": "Neste uke skal vi teste med salgsteamet og samle inn tilbakemeldinger.",
+    "en": "Next week we'll test with the sales team and collect feedback.",
+    "alt": [
+     "Neste uke skal vi teste med salgsteamet og samle tilbakemeldinger.",
+     "Vi skal teste med salgsteamet neste uke og samle inn tilbakemeldinger."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Supert. Kan du skrive dette i statusrapporten, så sender jeg den videre?",
+    "en": "Great. Can you put this in the status report, and I'll pass it on?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Jeg oppdaterer rapporten i dag og sender den til deg i morgen tidlig.",
+    "en": "Yes. I'll update the report today and send it to you first thing tomorrow.",
+    "alt": [
+     "Ja. Jeg oppdaterer rapporten i dag og sender deg den i morgen tidlig.",
+     "Ja! Jeg oppdaterer rapporten i dag og sender den til deg i morgen tidlig."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Perfekt. Godt jobbet, alle sammen!",
+    "en": "Perfect. Well done, everyone!"
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Jeg skal gi beskjed til teamet.",
+    "en": "Thanks! I'll pass that on to the team.",
+    "alt": [
+     "Takk! Jeg skal si det til teamet.",
+     "Tusen takk! Jeg skal gi beskjed til teamet."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "We're on track: Vi er i rute",
+   "pattern": "[S] [V:er] [R:i rute]",
+   "map": "[S:Vi] [V:er] [R:i rute]",
+   "example": {
+    "no": "Vi er i rute.",
+    "en": "We're on track."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "the first version: den første versjonen",
+   "pattern": "[S:den + første + noun-en] [V] [rest]",
+   "map": "[S:Den første versjonen] [V:er] [R:klar til testing]",
+   "example": {
+    "no": "Den første versjonen er klar til testing.",
+    "en": "The first version is ready for testing."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If we don't …, we'll be …: Hvis vi ikke …, blir vi …",
+   "pattern": "[C:Hvis] [S] [N:ikke] [V] [O] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:vi] [N:ikke] [V:får] [O:den] | [V:blir] [S:vi] [R:forsinket]",
+   "example": {
+    "no": "Hvis vi ikke får den, blir vi forsinket.",
+    "en": "If we don't get it, we'll be delayed."
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Next week we'll …: Neste uke skal vi …",
+   "pattern": "[X:Neste uke] [M:skal] [S] [V] [rest]",
+   "map": "[X:Neste uke] [M:skal] [S:vi] [V:teste] [R:med salgsteamet]",
+   "example": {
+    "no": "Neste uke skal vi teste med salgsteamet.",
+    "en": "Next week we'll test with the sales team."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "We've done …: Vi har + past participle",
+   "pattern": "[S] [V:har] [V:participle] [O]",
+   "map": "[S:Vi] [V:har] [V:testet] [R:med ekte data]",
+   "example": {
+    "no": "Vi har testet med ekte data.",
+    "en": "We've tested with real data."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "oppdatere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg oppdaterer rapporten i dag.",
+    "en": "I'll update the report today."
+   }
+  },
+  {
+   "inf": "teste",
+   "frames": [
+    "D",
+    "E"
+   ],
+   "example": {
+    "no": "Vi har testet med ekte data.",
+    "en": "We've tested with real data."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg sender den til deg i morgen.",
+    "en": "I'll send it to you tomorrow."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hva har dere gjort denne uka?",
+    "en": "What have you done this week?"
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi venter fortsatt på tilgang.",
+    "en": "We're still waiting for access."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis vi ikke får svar, blir vi forsinket.",
+    "en": "If we don't get a reply, we'll be delayed."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi blir nok en uke forsinket.",
+    "en": "We'll probably be a week late."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det hadde hjulpet mye.",
+    "en": "That would help a lot."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg ringer dem i dag.",
+    "en": "I'll call them today."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Kan du skrive dette i rapporten?",
+    "en": "Can you put this in the report?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "project",
+   "gender": "et",
+   "indef": "prosjekt",
+   "def": "prosjektet",
+   "plural": "prosjekter",
+   "plural_def": "prosjektene",
+   "good": "Prosjektet er i rute."
+  },
+  {
+   "en": "version",
+   "gender": "en",
+   "indef": "versjon",
+   "def": "versjonen",
+   "plural": "versjoner",
+   "plural_def": "versjonene",
+   "good": null
+  },
+  {
+   "en": "risk",
+   "gender": "en",
+   "indef": "risiko",
+   "def": "risikoen",
+   "plural": "risikoer",
+   "plural_def": "risikoene",
+   "good": null
+  },
+  {
+   "en": "launch",
+   "gender": "ei",
+   "indef": "lansering",
+   "def": "lanseringa",
+   "alt_gender": "en",
+   "def_alt": "lanseringen",
+   "plural": "lanseringer",
+   "plural_def": "lanseringene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "step",
+   "gender": "et",
+   "indef": "steg",
+   "def": "steget",
+   "plural": "steg",
+   "plural_def": "stegene",
+   "good": null
+  },
+  {
+   "en": "feedback",
+   "gender": "ei",
+   "indef": "tilbakemelding",
+   "def": "tilbakemeldinga",
+   "alt_gender": "en",
+   "def_alt": "tilbakemeldingen",
+   "plural": "tilbakemeldinger",
+   "plural_def": "tilbakemeldingene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": "Rapporten er klar."
+  },
+  {
+   "en": "management team",
+   "gender": "ei",
+   "indef": "ledergruppe",
+   "def": "ledergruppa",
+   "alt_gender": "en",
+   "def_alt": "ledergruppen",
+   "plural": "ledergrupper",
+   "plural_def": "ledergruppene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": "Resultatene er gode."
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": null
+  },
+  {
+   "en": "quarter",
+   "gender": "et",
+   "indef": "kvartal",
+   "def": "kvartalet",
+   "plural": "kvartaler",
+   "plural_def": "kvartalene",
+   "good": null
+  },
+  {
+   "en": "overview",
+   "gender": "en",
+   "indef": "oversikt",
+   "def": "oversikten",
+   "plural": "oversikter",
+   "plural_def": "oversiktene",
+   "good": null
+  },
+  {
+   "en": "test",
+   "gender": "en",
+   "indef": "test",
+   "def": "testen",
+   "plural": "tester",
+   "plural_def": "testene",
+   "good": null
+  },
+  {
+   "en": "summary",
+   "gender": "ei",
+   "indef": "oppsummering",
+   "def": "oppsummeringa",
+   "alt_gender": "en",
+   "def_alt": "oppsummeringen",
+   "plural": "oppsummeringer",
+   "plural_def": "oppsummeringene",
+   "good": null
+  },
+  {
+   "en": "schedule",
+   "gender": "en",
+   "indef": "tidsplan",
+   "def": "tidsplanen",
+   "plural": "tidsplaner",
+   "plural_def": "tidsplanene",
+   "good": null
+  },
+  {
+   "en": "priority",
+   "gender": "en",
+   "indef": "prioritet",
+   "def": "prioriteten",
+   "plural": "prioriteter",
+   "plural_def": "prioritetene",
+   "good": null
+  },
+  {
+   "en": "milestone",
+   "gender": "en",
+   "indef": "milepæl",
+   "def": "milepælen",
+   "plural": "milepæler",
+   "plural_def": "milepælene",
+   "good": null
+  },
+  {
+   "en": "delivery (of work)",
+   "gender": "en",
+   "indef": "leveranse",
+   "def": "leveransen",
+   "plural": "leveranser",
+   "plural_def": "leveransene",
+   "good": null
+  },
+  {
+   "en": "point, item",
+   "gender": "et",
+   "indef": "punkt",
+   "def": "punktet",
+   "plural": "punkter",
+   "plural_def": "punktene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d75-01",
+   "type": "pick",
+   "prompt": "___ første versjonen er klar.",
+   "en": "The first version is ready.",
+   "options": [
+    "Den",
+    "Det",
+    "De"
+   ],
+   "answer": "Den",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "Det": "versjon is an en-word: den første versjonen.",
+    "De": "De is for plurals. One version: den første versjonen."
+   }
+  },
+  {
+   "id": "d75-02",
+   "type": "pick",
+   "prompt": "Hvis vi ___ den innen tirsdag, blir vi forsinket.",
+   "en": "If we don't get it by Tuesday, we'll be delayed.",
+   "options": [
+    "ikke får",
+    "får ikke"
+   ],
+   "answer": "ikke får",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "får ikke": "In a hvis-clause, ikke goes before the verb: hvis vi ikke får."
+   }
+  },
+  {
+   "id": "d75-03",
+   "type": "pick",
+   "prompt": "Hvis vi ikke får den innen tirsdag, ___ forsinket.",
+   "en": "If we don't get it by Tuesday, we'll be delayed.",
+   "options": [
+    "blir vi",
+    "vi blir"
+   ],
+   "answer": "blir vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi blir": "The whole hvis-clause is slot 1, so the verb comes right after the comma: blir vi."
+   }
+  },
+  {
+   "id": "d75-04",
+   "type": "pick",
+   "prompt": "Neste uke ___ med salgsteamet.",
+   "en": "Next week we'll test with the sales team.",
+   "options": [
+    "skal vi teste",
+    "vi skal teste"
+   ],
+   "answer": "skal vi teste",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi skal teste": "Neste uke is in slot 1, so the verb comes next: Neste uke skal vi teste."
+   }
+  },
+  {
+   "id": "d75-05",
+   "type": "pick",
+   "prompt": "Resultatene er ___.",
+   "en": "The results are good.",
+   "options": [
+    "gode",
+    "godt",
+    "god"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "resultatene is plural, so the adjective takes -e: gode.",
+    "god": "Plural needs -e: Resultatene er gode."
+   }
+  },
+  {
+   "id": "d75-06",
+   "type": "pick",
+   "prompt": "Kan du ___ på IT?",
+   "en": "Could you chase IT? (to your manager)",
+   "options": [
+    "purre",
+    "mase",
+    "kreve"
+   ],
+   "answer": "purre",
+   "rule_ids": [],
+   "wrong_notes": {
+    "mase": "mase på means 'nag'. It's what children do, and it sounds negative in a status update.",
+    "kreve": "kreve means 'demand', and it doesn't take på. Purre på is the normal word for chasing someone politely."
+   }
+  },
+  {
+   "id": "d75-07",
+   "type": "pick",
+   "prompt": "Det gikk ___ enn ventet.",
+   "en": "It went better than expected.",
+   "options": [
+    "bedre",
+    "bra",
+    "godt"
+   ],
+   "answer": "bedre",
+   "rule_ids": [],
+   "wrong_notes": {
+    "bra": "enn ('than') needs a comparative: bedre enn ventet.",
+    "godt": "enn ('than') needs a comparative: bedre enn ventet."
+   }
+  },
+  {
+   "id": "d75-08",
+   "type": "build",
+   "en": "We're on track, and the first version is ready.",
+   "tiles": [
+    "Vi",
+    "er",
+    "i rute",
+    "og",
+    "den",
+    "første",
+    "versjonen",
+    "er",
+    "klar",
+    "det"
+   ],
+   "answer": "Vi er i rute, og den første versjonen er klar.",
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "d75-09",
+   "type": "build",
+   "en": "If we don't get access by Tuesday, we'll be delayed.",
+   "tiles": [
+    "Hvis",
+    "vi",
+    "ikke",
+    "får",
+    "tilgang",
+    "innen tirsdag",
+    "blir",
+    "vi",
+    "forsinket",
+    "vi blir"
+   ],
+   "answer": "Hvis vi ikke får tilgang innen tirsdag, blir vi forsinket.",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "alt": [
+    "Vi blir forsinket hvis vi ikke får tilgang innen tirsdag."
+   ],
+   "map": "[C:Hvis] [S:vi] [N:ikke] [V:får] [O:tilgang] [R:innen tirsdag] | [V:blir] [S:vi] [R:forsinket]"
+  },
+  {
+   "id": "d75-10",
+   "type": "build",
+   "en": "Next week we'll test with the sales team.",
+   "tiles": [
+    "Neste uke",
+    "skal",
+    "vi",
+    "teste",
+    "med",
+    "salgsteamet",
+    "vi skal"
+   ],
+   "answer": "Neste uke skal vi teste med salgsteamet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi skal teste med salgsteamet neste uke."
+   ],
+   "map": "[X:Neste uke] [M:skal] [S:vi] [V:teste] [R:med salgsteamet]"
+  },
+  {
+   "id": "d75-11",
+   "type": "build",
+   "en": "I've sent them two emails without getting a reply.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "sendt",
+    "dem",
+    "to",
+    "e-poster",
+    "uten",
+    "å",
+    "få",
+    "svar",
+    "de"
+   ],
+   "answer": "Jeg har sendt dem to e-poster uten å få svar.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d75-12",
+   "type": "build",
+   "en": "The launch before Christmas isn't at risk.",
+   "tiles": [
+    "Lanseringen",
+    "før jul",
+    "er",
+    "ikke",
+    "i fare",
+    "ikke er"
+   ],
+   "answer": "Lanseringen før jul er ikke i fare.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d75-13",
+   "type": "type",
+   "en": "We're on track.",
+   "answer": "Vi er i rute.",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d75-14",
+   "type": "type",
+   "en": "It went better than expected.",
+   "answer": "Det gikk bedre enn ventet.",
+   "rule_ids": [],
+   "alt": [
+    "Det gikk bedre enn forventet."
+   ]
+  },
+  {
+   "id": "d75-15",
+   "type": "type",
+   "en": "Next week we'll test with the sales team.",
+   "answer": "Neste uke skal vi teste med salgsteamet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi skal teste med salgsteamet neste uke."
+   ],
+   "cue": "Hva er neste steg for dere?",
+   "cueEn": "What's the next step for you?"
+  },
+  {
+   "id": "d75-16",
+   "type": "type",
+   "en": "Well done, everyone!",
+   "answer": "Godt jobbet, alle sammen!",
+   "rule_ids": [],
+   "alt": [
+    "Bra jobbet, alle sammen!",
+    "Godt jobba, alle sammen!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Status til Hilde",
+  "role": "You are Hilde, the learner's manager, asking for a status update on Teams. Friendly and direct; ask about progress, risks and the deadline, and push a little on whether the launch is at risk. Write short work messages in natural Bokmål. Use today's words and frames.",
+  "opening": "Hei! Kan du sende meg en kort status på automatiseringsprosjektet før fredag?",
+  "goals": [
+   "Give a short status: on track or behind (den første versjonen …)",
+   "Say what the team has done, in the perfect tense",
+   "Name a risk with a hvis-clause (Hvis vi ikke …, blir vi …)",
+   "Say what the next step is (Neste uke skal vi …)",
+   "Accept her offer of help"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,715 @@
+{
+ "id": "day-95",
+ "day": 95,
+ "week": 14,
+ "title": "Tema: integrering",
+ "en": "Topic: integration",
+ "scenario": {
+  "setting": "Your teacher Solveig gives you an essay question on integration: what matters most, language or work? She takes the side of work.",
+  "lines": [
+   {
+    "who": "Solveig",
+    "no": "Dagens tema er integrering. Spørsmålet er: Hva er viktigst, språk eller arbeid? Jeg sier arbeid.",
+    "en": "Today's topic is integration. The question is: what matters most, language or work? I say work."
+   },
+   {
+    "who": "Du",
+    "no": "Da tar jeg språket. Uten norsk er det vanskelig å forstå samfunnet og bli kjent med folk.",
+    "en": "Then I'll take language. Without Norwegian it's hard to understand society and get to know people.",
+    "alt": [
+     "Da velger jeg språket. Uten norsk er det vanskelig å forstå samfunnet og bli kjent med folk.",
+     "Da tar jeg språket. Uten norsk er det vanskelig å forstå samfunnet og å bli kjent med folk."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Men mange lærer norsk raskest på jobben, sammen med kolleger. Er ikke det et godt argument?",
+    "en": "But many people learn Norwegian fastest at work, together with colleagues. Isn't that a good argument?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det stemmer. Riktignok lærer man mye på jobben, men først må man få en jobb.",
+    "en": "Yes, that's true. Admittedly you learn a lot at work, but first you have to get a job.",
+    "alt": [
+     "Jo, det stemmer. Riktignok lærer man mye på jobben, men man må først få en jobb.",
+     "Jo, det er et godt argument. Riktignok lærer man mye på jobben, men først må man få en jobb."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Og der stopper det ofte. Mange arbeidsgivere krever veldig godt norsk, selv for enkle jobber.",
+    "en": "And that's often where it stops. Many employers demand very good Norwegian, even for simple jobs."
+   },
+   {
+    "who": "Du",
+    "no": "Nettopp. Derfor mener jeg at arbeidsgivere ikke bør kreve perfekt norsk når jobben ikke trenger det.",
+    "en": "Exactly. That's why I think employers shouldn't demand perfect Norwegian when the job doesn't need it.",
+    "alt": [
+     "Nettopp. Derfor mener jeg at arbeidsgiverne ikke bør kreve perfekt norsk når jobben ikke krever det.",
+     "Akkurat. Derfor mener jeg at arbeidsgivere ikke bør kreve perfekt norsk når jobben ikke trenger det."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Interessant. Da er du kanskje mer enig med meg enn du trodde?",
+    "en": "Interesting. So maybe you agree with me more than you thought?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje litt. Selv om språket er viktig, bør folk ikke vente med å jobbe til de snakker flytende.",
+    "en": "Maybe a little. Even though the language is important, people shouldn't wait to work until they're fluent.",
+    "alt": [
+     "Kanskje litt. Selv om språket er viktig, bør ikke folk vente med å jobbe til de snakker flytende.",
+     "Kanskje litt. Selv om språket er viktig, bør folk ikke vente med å jobbe til de kan flytende norsk."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Integrering handler vel ikke bare om språk og arbeid? Hva med fritiden?",
+    "en": "Surely integration isn't only about language and work? What about free time?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, absolutt ikke. Blant annet er idrettslag og frivillige organisasjoner gode steder å bli kjent med naboer.",
+    "en": "No, absolutely not. Among other things, sports clubs and volunteer organisations are good places to get to know neighbours.",
+    "alt": [
+     "Nei, absolutt ikke. Idrettslag og frivillige organisasjoner er blant annet gode steder å bli kjent med naboer.",
+     "Nei, absolutt ikke. Blant annet er idrettslag og frivillige organisasjoner gode steder å bli kjent med naboene."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Men integrering går begge veier. Har ikke nordmenn også et ansvar?",
+    "en": "But integration goes both ways. Don't Norwegians have a responsibility too?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det har de. Det er viktig at alle blir invitert inn, og at ingen føler seg utenfor.",
+    "en": "Yes, they do. It's important that everyone gets invited in, and that nobody feels left out.",
+    "alt": [
+     "Jo, det har de. Det er viktig at alle blir inkludert, og at ingen føler seg utenfor.",
+     "Jo, det har de. Det er viktig at alle blir invitert inn og at ingen føler seg utenfor."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Godt sagt. Hvordan vil du konkludere?",
+    "en": "Well said. How will you conclude?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt trenger vi både språk og arbeid. Derfor bør norskkurs og jobb kombineres fra første dag.",
+    "en": "All in all, we need both language and work. That's why Norwegian classes and work should be combined from day one.",
+    "alt": [
+     "Alt i alt trenger man både språk og arbeid. Derfor bør norskkurs og jobb kombineres fra første dag.",
+     "Alt i alt trenger vi både språk og arbeid. Derfor bør norskkurs og arbeid kombineres fra første dag."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "In my opinion …: Etter min mening + verb + subject",
+   "pattern": "[X:Etter min mening] [V] [S] [rest]",
+   "map": "[X:Etter min mening] [V:er] [S:språket] [R:viktigst]",
+   "example": {
+    "no": "Etter min mening er språket viktigst.",
+    "en": "In my opinion, language matters most."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Admittedly …, but first …",
+   "pattern": "[X:Riktignok] [V] [S] [rest] | [K:men] [X:først] [M] [S] [V] [rest]",
+   "map": "[X:Riktignok] [V:lærer] [S:man] [R:mye på jobben] | [K:men] [X:først] [M:må] [S:man] [V:få] [O:en jobb]",
+   "example": {
+    "no": "Riktignok lærer man mye på jobben, men først må man få en jobb.",
+    "en": "Admittedly you learn a lot at work, but first you have to get a job."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "It's important that … not …",
+   "pattern": "[S:Det] [V:er] [R:viktig] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:viktig] | [C:at] [S:arbeidsgivere] [N:ikke] [V:krever] [O:perfekt norsk]",
+   "example": {
+    "no": "Det er viktig at arbeidsgivere ikke krever perfekt norsk.",
+    "en": "It's important that employers don't demand perfect Norwegian."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Even though …, … should not …",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [M] [S] [N:ikke] [V] [rest]",
+   "map": "[C:Selv om] [S:språket] [V:er] [R:viktig] | [M:bør] [S:folk] [N:ikke] [V:vente] [R:med å jobbe]",
+   "example": {
+    "no": "Selv om språket er viktig, bør folk ikke vente med å jobbe.",
+    "en": "Even though the language is important, people shouldn't wait to work."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lære",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Riktignok lærer man mye på jobben.",
+    "en": "Admittedly you learn a lot at work."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Men først må man få en jobb.",
+    "en": "But first you have to get a job."
+   }
+  },
+  {
+   "inf": "kreve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er viktig at arbeidsgivere ikke krever perfekt norsk.",
+    "en": "It's important that employers don't demand perfect Norwegian."
+   }
+  },
+  {
+   "inf": "invitere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er viktig at vi inviterer nye naboer på kaffe.",
+    "en": "It's important that we invite new neighbours for coffee."
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er viktig at ingen føler seg utenfor.",
+    "en": "It's important that nobody feels left out."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Selv om språket er viktig, bør folk ikke vente med å jobbe.",
+    "en": "Even though the language is important, people shouldn't wait to work."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Etter min mening hjelper frivillige organisasjoner mye.",
+    "en": "In my opinion, volunteer organisations help a lot."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Selv om hun ikke snakker flytende, gjør hun en god jobb.",
+    "en": "Even though she isn't fluent, she does a good job."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Etter min mening blir integreringen lettere med en jobb.",
+    "en": "In my opinion, integration gets easier with a job."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "integration",
+   "gender": "ei",
+   "indef": "integrering",
+   "def": "integreringa",
+   "alt_gender": "en",
+   "def_alt": "integreringen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Integreringa går begge veier."
+  },
+  {
+   "en": "immigrant",
+   "gender": "en",
+   "indef": "innvandrer",
+   "def": "innvandreren",
+   "plural": "innvandrere",
+   "plural_def": "innvandrerne",
+   "good": null
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Språket er nøkkelen."
+  },
+  {
+   "en": "culture",
+   "gender": "en",
+   "indef": "kultur",
+   "def": "kulturen",
+   "plural": "kulturer",
+   "plural_def": "kulturene",
+   "good": null
+  },
+  {
+   "en": "neighbour",
+   "gender": "en",
+   "indef": "nabo",
+   "def": "naboen",
+   "plural": "naboer",
+   "plural_def": "naboene",
+   "good": "Naboen min er ny i Norge."
+  },
+  {
+   "en": "community, fellowship",
+   "gender": "et",
+   "indef": "fellesskap",
+   "def": "fellesskapet",
+   "plural": "fellesskap",
+   "plural_def": "fellesskapene",
+   "good": "Alle trenger et fellesskap."
+  },
+  {
+   "en": "diversity",
+   "gender": "et",
+   "indef": "mangfold",
+   "def": "mangfoldet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "background",
+   "gender": "en",
+   "indef": "bakgrunn",
+   "def": "bakgrunnen",
+   "plural": "bakgrunner",
+   "plural_def": "bakgrunnene",
+   "good": null
+  },
+  {
+   "en": "Norwegian course",
+   "gender": "et",
+   "indef": "norskkurs",
+   "def": "norskkurset",
+   "plural": "norskkurs",
+   "plural_def": "norskkursene",
+   "good": "Norskkurset er gratis."
+  },
+  {
+   "en": "labour market",
+   "gender": "et",
+   "indef": "arbeidsmarked",
+   "def": "arbeidsmarkedet",
+   "plural": "arbeidsmarkeder",
+   "plural_def": "arbeidsmarkedene",
+   "good": null
+  },
+  {
+   "en": "prejudice",
+   "gender": "en",
+   "indef": "fordom",
+   "def": "fordommen",
+   "plural": "fordommer",
+   "plural_def": "fordommene",
+   "good": null
+  },
+  {
+   "en": "tradition",
+   "gender": "en",
+   "indef": "tradisjon",
+   "def": "tradisjonen",
+   "plural": "tradisjoner",
+   "plural_def": "tradisjonene",
+   "good": null
+  },
+  {
+   "en": "voluntary community work day",
+   "gender": "en",
+   "indef": "dugnad",
+   "def": "dugnaden",
+   "plural": "dugnader",
+   "plural_def": "dugnadene",
+   "good": "Dugnaden starter klokka ti."
+  },
+  {
+   "en": "association, club",
+   "gender": "ei",
+   "indef": "forening",
+   "def": "foreninga",
+   "alt_gender": "en",
+   "def_alt": "foreningen",
+   "plural": "foreninger",
+   "plural_def": "foreningene",
+   "good": null
+  },
+  {
+   "en": "sports club",
+   "gender": "et",
+   "indef": "idrettslag",
+   "def": "idrettslaget",
+   "plural": "idrettslag",
+   "plural_def": "idrettslagene",
+   "good": null
+  },
+  {
+   "en": "challenge",
+   "gender": "ei",
+   "indef": "utfordring",
+   "def": "utfordringa",
+   "alt_gender": "en",
+   "def_alt": "utfordringen",
+   "plural": "utfordringer",
+   "plural_def": "utfordringene",
+   "good": "Det er en stor utfordring."
+  },
+  {
+   "en": "opportunity, possibility",
+   "gender": "en",
+   "indef": "mulighet",
+   "def": "muligheten",
+   "plural": "muligheter",
+   "plural_def": "mulighetene",
+   "good": null
+  },
+  {
+   "en": "respect",
+   "gender": "en",
+   "indef": "respekt",
+   "def": "respekten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "meeting place",
+   "gender": "en",
+   "indef": "møteplass",
+   "def": "møteplassen",
+   "plural": "møteplasser",
+   "plural_def": "møteplassene",
+   "good": null
+  },
+  {
+   "en": "newcomer",
+   "gender": "en",
+   "indef": "nykommer",
+   "def": "nykommeren",
+   "plural": "nykommere",
+   "plural_def": "nykommerne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d95-01",
+   "type": "pick",
+   "prompt": "Etter min mening ___ viktigst.",
+   "en": "In my opinion, language matters most.",
+   "options": [
+    "er språket",
+    "språket er"
+   ],
+   "answer": "er språket",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "språket er": "Etter min mening is in slot 1, so the verb comes next: Etter min mening er språket."
+   }
+  },
+  {
+   "id": "d95-02",
+   "type": "pick",
+   "prompt": "Riktignok lærer man mye på jobben, men først ___ en jobb.",
+   "en": "Admittedly you learn a lot at work, but first you have to get a job.",
+   "options": [
+    "må man få",
+    "man må få"
+   ],
+   "answer": "må man få",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "man må få": "After men, først takes slot 1, so the verb comes next: først må man."
+   }
+  },
+  {
+   "id": "d95-03",
+   "type": "pick",
+   "prompt": "Det er viktig at arbeidsgivere ___ perfekt norsk.",
+   "en": "It's important that employers don't demand perfect Norwegian.",
+   "options": [
+    "ikke krever",
+    "krever ikke"
+   ],
+   "answer": "ikke krever",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "krever ikke": "In an at-clause, ikke goes before the verb: at arbeidsgivere ikke krever."
+   }
+  },
+  {
+   "id": "d95-04",
+   "type": "pick",
+   "prompt": "Selv om språket er viktig, ___ med å jobbe.",
+   "en": "Even though the language is important, people shouldn't wait to work.",
+   "options": [
+    "bør folk ikke vente",
+    "folk bør ikke vente",
+    "bør folk vente ikke"
+   ],
+   "answer": "bør folk ikke vente",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "folk bør ikke vente": "The selv om-clause is slot 1, so the verb bør comes right after the comma.",
+    "bør folk vente ikke": "ikke comes right after the subject, before the main verb: bør folk ikke vente."
+   }
+  },
+  {
+   "id": "d95-05",
+   "type": "pick",
+   "prompt": "«Har ikke nordmenn også et ansvar?» – «___, det har de.»",
+   "en": "'Don't Norwegians have a responsibility too?' – 'Yes, they do.'",
+   "options": [
+    "Jo",
+    "Ja"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "The question has ikke in it, so 'yes' is jo."
+   }
+  },
+  {
+   "id": "d95-06",
+   "type": "pick",
+   "prompt": "Idrettslag er ___ steder å bli kjent med folk.",
+   "en": "Sports clubs are good places to get to know people.",
+   "options": [
+    "gode",
+    "godt",
+    "god"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "-t is for one et-word. steder is plural, so it's gode.",
+    "god": "steder is plural, so the adjective takes -e: gode steder."
+   }
+  },
+  {
+   "id": "d95-07",
+   "type": "build",
+   "en": "In my opinion, language matters most.",
+   "tiles": [
+    "Etter min mening",
+    "er",
+    "språket",
+    "viktigst",
+    "språket er"
+   ],
+   "answer": "Etter min mening er språket viktigst.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Språket er viktigst etter min mening."
+   ],
+   "map": "[X:Etter min mening] [V:er] [S:språket] [R:viktigst]"
+  },
+  {
+   "id": "d95-08",
+   "type": "build",
+   "en": "It's important that nobody feels left out.",
+   "tiles": [
+    "Det",
+    "er",
+    "viktig",
+    "at",
+    "ingen",
+    "føler",
+    "seg",
+    "utenfor",
+    "føler ikke"
+   ],
+   "answer": "Det er viktig at ingen føler seg utenfor.",
+   "rule_ids": []
+  },
+  {
+   "id": "d95-09",
+   "type": "build",
+   "en": "Even though the language is important, people shouldn't wait to work.",
+   "tiles": [
+    "Selv om",
+    "språket",
+    "er",
+    "viktig",
+    "bør",
+    "folk",
+    "ikke",
+    "vente",
+    "med å jobbe",
+    "folk bør"
+   ],
+   "answer": "Selv om språket er viktig, bør folk ikke vente med å jobbe.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Folk bør ikke vente med å jobbe selv om språket er viktig."
+   ]
+  },
+  {
+   "id": "d95-10",
+   "type": "build",
+   "en": "Employers shouldn't demand perfect Norwegian.",
+   "tiles": [
+    "Arbeidsgivere",
+    "bør",
+    "ikke",
+    "kreve",
+    "perfekt norsk",
+    "kreve ikke"
+   ],
+   "answer": "Arbeidsgivere bør ikke kreve perfekt norsk.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d95-11",
+   "type": "build",
+   "en": "First you have to get a job.",
+   "tiles": [
+    "Først",
+    "må",
+    "man",
+    "få",
+    "en jobb",
+    "man må"
+   ],
+   "answer": "Først må man få en jobb.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Man må først få en jobb."
+   ]
+  },
+  {
+   "id": "d95-12",
+   "type": "type",
+   "en": "Yes, they do.",
+   "answer": "Jo, det har de.",
+   "rule_ids": [],
+   "alt": [
+    "Jo, det gjør de."
+   ],
+   "cue": "Har ikke nordmenn også et ansvar?",
+   "cueEn": "Don't Norwegians have a responsibility too?"
+  },
+  {
+   "id": "d95-13",
+   "type": "type",
+   "en": "Then I'll take language.",
+   "answer": "Da tar jeg språket.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da velger jeg språket."
+   ],
+   "cue": "Jeg sier arbeid.",
+   "cueEn": "I say work."
+  },
+  {
+   "id": "d95-14",
+   "type": "type",
+   "en": "Integration goes both ways.",
+   "answer": "Integrering går begge veier.",
+   "rule_ids": [],
+   "alt": [
+    "Integreringen går begge veier.",
+    "Integreringa går begge veier."
+   ]
+  },
+  {
+   "id": "d95-15",
+   "type": "type",
+   "en": "All in all, we need both language and work.",
+   "answer": "Alt i alt trenger vi både språk og arbeid.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Alt i alt trenger man både språk og arbeid.",
+    "Alt i alt trenger vi både språk og jobb."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Språk eller arbeid først?",
+  "role": "You are Solveig, the learner's Bergen test teacher. You argue that work matters more than language for integration, and you raise fair points on both sides. Keep the discussion balanced and respectful: talk about systems, employers and communities, never stereotype any group. Clear, formal Bokmål. Use today's words and frames.",
+  "opening": "Jeg mener at arbeid er det viktigste for god integrering. Hva mener du?",
+  "goals": [
+   "Take a clear position with «etter min mening»",
+   "Concede a strong point with «riktignok … men»",
+   "Use «Det er viktig at … ikke …» with ikke before the verb",
+   "Describe integration as a two-way responsibility, respectfully",
+   "Conclude with «alt i alt» and «derfor»"
+  ]
+ },
+ "reviewed": false
+}

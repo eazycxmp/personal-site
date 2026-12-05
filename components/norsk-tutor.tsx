@@ -13,6 +13,8 @@ import { DAYS } from "./norsk/day-data";
 import { dayCards, type Day } from "./norsk/days";
 import { SimpleHome, SimpleLesson, SOFT_BG } from "./norsk/simple";
 import { Checkup } from "./norsk/checkup-view";
+import { Interview } from "./norsk/interview-view";
+import { MOCK } from "./norsk/interview";
 
 const STORE_KEY = "norsk:v1";
 const PREF_SPEAK = "norsk:speak";
@@ -1254,7 +1256,9 @@ export function NorskTutor() {
   const [uiReady, setUiReady] = useState(false);
   /** The soft look: the simple view, or a lesson / check-up opened from it. */
   const soft = uiReady && ui === "simple";
-  const [simpleLesson, setSimpleLesson] = useState<{ day: Day; startAt: "listen" | "talk"; key: number } | null>(null);
+  const [simpleLesson, setSimpleLesson] = useState<{ day: Day; startAt: "listen" | "talk"; key: number; track?: "course" | "interview" } | null>(null);
+  /** The job-interview corner is open (lessons opened from it come back to it). */
+  const [interview, setInterview] = useState(false);
   const [checkup, setCheckup] = useState<number | null>(null);
   useEffect(() => {
     try {
@@ -1270,6 +1274,7 @@ export function NorskTutor() {
     setUiState(v);
     setSimpleLesson(null);
     setCheckup(null);
+    setInterview(false);
     setView({ kind: "home" });
     try {
       localStorage.setItem(PREF_UI, v);
@@ -1434,14 +1439,14 @@ export function NorskTutor() {
         <div className="relative">
           {/* ---------- top bar ---------- */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); setSimpleLesson(null); setCheckup(null); }} className="flex items-center gap-3 text-left">
+            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); setSimpleLesson(null); setCheckup(null); setInterview(false); }} className="flex items-center gap-3 text-left">
               <span className={`w-11 h-11 rounded-2xl backdrop-blur flex items-center justify-center text-2xl ${soft ? "bg-[#0f1f3d] shadow-lg" : "bg-white/15 shadow-inner"}`}>🇳🇴</span>
               <span>
                 <span className="block text-lg font-semibold leading-tight">Norsk</span>
                 <span className={`block text-xs ${soft ? "text-[var(--color-ink-soft)]" : "text-white/70"}`}>Din personlige lærer</span>
               </span>
             </button>
-            {ui === "full" && view.kind === "home" && !checkup && !simpleLesson && (
+            {ui === "full" && view.kind === "home" && !checkup && !simpleLesson && !interview && (
               <button type="button" data-testid="full-checkup" onClick={() => setCheckup(Date.now())} className="order-last sm:order-none rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-sm font-semibold">
                 🩺 Check-up
               </button>
@@ -1470,7 +1475,7 @@ export function NorskTutor() {
           </div>
 
           {/* Home only: the browser can report its voices late, and a notice appearing mid-lesson would shift the page. */}
-          {speech.hasVoice === false && view.kind === "home" && ui === "simple" && !simpleLesson && !checkup && (
+          {speech.hasVoice === false && view.kind === "home" && ui === "simple" && !simpleLesson && !checkup && !interview && (
             <div className="mb-5 rounded-2xl bg-white/60 border border-white backdrop-blur px-4 py-3 text-[var(--color-ink-soft)]" data-testid="no-voice">
               🔇 This device has no Norwegian voice, so you won&apos;t hear the words. You can still read along.
             </div>
@@ -1510,7 +1515,7 @@ export function NorskTutor() {
             </Panel>
           )}
 
-          {view.kind === "home" && uiReady && (ui === "simple" || simpleLesson || checkup) && (
+          {view.kind === "home" && uiReady && (ui === "simple" || simpleLesson || checkup || interview) && (
             <div className={ui === "simple" ? "" : "rounded-[28px] p-3 sm:p-5 md:p-6"} style={ui === "simple" ? undefined : { background: SOFT_BG }}>
               {checkup && !simpleLesson ? (
                 <Checkup
@@ -1531,11 +1536,23 @@ export function NorskTutor() {
                   key={simpleLesson.key}
                   day={simpleLesson.day}
                   startAt={simpleLesson.startAt}
+                  track={simpleLesson.track}
                   voice={speech}
                   stage={stageReached}
                   onFinish={addDayCards}
                   onExit={() => {
                     setSimpleLesson(null);
+                    setNow(Date.now());
+                    scrollTop();
+                  }}
+                />
+              ) : interview ? (
+                <Interview
+                  voice={speech}
+                  onLesson={(day) => setSimpleLesson({ day, startAt: "listen", key: Date.now(), track: "interview" })}
+                  onMock={() => setSimpleLesson({ day: MOCK, startAt: "talk", key: Date.now(), track: "interview" })}
+                  onExit={() => {
+                    setInterview(false);
                     setNow(Date.now());
                     scrollTop();
                   }}
@@ -1547,13 +1564,17 @@ export function NorskTutor() {
                   onTalk={(day) => setSimpleLesson({ day, startAt: "talk", key: Date.now() })}
                   onReview={() => startReview(reviewBatch(due), "Practise old words")}
                   onCheckup={() => setCheckup(Date.now())}
+                  onInterview={() => {
+                    setInterview(true);
+                    scrollTop();
+                  }}
                   onFull={() => setUi("full")}
                 />
               )}
             </div>
           )}
 
-          {view.kind === "home" && uiReady && ui === "full" && !simpleLesson && !checkup && (
+          {view.kind === "home" && uiReady && ui === "full" && !simpleLesson && !checkup && !interview && (
             <>
               {/* ---------- tabs ---------- */}
               <div className="grid grid-cols-4 md:grid-cols-7 gap-1 md:gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">

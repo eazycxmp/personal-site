@@ -1,0 +1,740 @@
+{
+ "id": "day-100",
+ "day": 100,
+ "week": 15,
+ "title": "Uttale: tonelag og trykk",
+ "en": "Pronunciation: word tones and stress",
+ "scenario": {
+  "setting": "Ingrid works on your pronunciation before the oral test: the two word tones (tonelag) and where the stress (trykk) falls.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "I dag skal vi jobbe med uttale. Si ordet «bønder», er du snill.",
+    "en": "Today we're working on pronunciation. Say the word 'bønder' (farmers), please."
+   },
+   {
+    "who": "Du",
+    "no": "Bønder. Var det riktig, eller hørtes det amerikansk ut?",
+    "en": "Bønder. Was that right, or did it sound American?",
+    "alt": [
+     "Bønder. Var det riktig, eller hørtes det engelsk ut?",
+     "Bønder. Var det riktig, eller låt det amerikansk?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Nesten. Men du sa egentlig «bønner», med tonelag to. Det er bønner man spiser.",
+    "en": "Almost. But you actually said 'bønner' (beans), with tone 2. Those are beans you eat. (In most of Norway bønder and bønner sound almost alike; only the word tone tells them apart.)"
+   },
+   {
+    "who": "Du",
+    "no": "Så ordene høres nesten like ut, og det er bare tonen som er forskjellig?",
+    "en": "So the words sound almost the same, and it's only the tone that's different?",
+    "alt": [
+     "Så ordene høres nesten like ut, og det er bare tonelaget som er forskjellig?",
+     "Så ordene høres nesten like ut, og bare tonen er forskjellig?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Akkurat. Tonelag én er en enkel tone, mens tonelag to går ned og så opp igjen.",
+    "en": "Exactly. Tone 1 is a single, simple tone, while tone 2 dips and then rises again: the 'sing-song' you hear in Norwegian."
+   },
+   {
+    "who": "Du",
+    "no": "Det er vanskelig, fordi vi ikke har tonelag på engelsk. Hvordan kan jeg øve på det?",
+    "en": "That's hard, because we don't have word tones in English. How can I practise it?",
+    "alt": [
+     "Det er vanskelig fordi vi ikke har tonelag på engelsk. Hvordan kan jeg øve på det?",
+     "Det er vanskelig, fordi engelsk ikke har tonelag. Hvordan kan jeg øve på det?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Lytt og etterlign. Men vet du hva? Trykket er faktisk viktigere enn tonelaget.",
+    "en": "Listen and imitate. But you know what? Stress is actually more important than word tone."
+   },
+   {
+    "who": "Du",
+    "no": "Virkelig? Jeg trodde at nordmenn ikke forstod meg hvis tonen var feil.",
+    "en": "Really? I thought Norwegians didn't understand me if the tone was wrong.",
+    "alt": [
+     "Virkelig? Jeg trodde at nordmenn ikke forsto meg hvis tonen var feil.",
+     "Virkelig? Jeg trodde nordmenn ikke forsto meg hvis tonen var feil."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Som regel skjønner vi det ut fra sammenhengen. Men feil trykk gjør det mye vanskeligere. Si «restaurant».",
+    "en": "Usually we get it from the context. But the wrong stress makes it much harder. Say 'restaurant'."
+   },
+   {
+    "who": "Du",
+    "no": "Restaurant, med trykk på siste stavelse, ikke på den første som på engelsk?",
+    "en": "Restaurant, with the stress on the last syllable, not on the first like in English?",
+    "alt": [
+     "Restaurant, med trykket på siste stavelse, ikke på den første som på engelsk?",
+     "Restaurant, med trykk på siste stavelse, ikke på første som på engelsk?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Riktig. Mange fremmedord har trykket på slutten: universitet, telefon, presentasjon.",
+    "en": "Right. Many loanwords have the stress at the end: universiTET, teleFON, presentaSJON."
+   },
+   {
+    "who": "Du",
+    "no": "Det er nyttig å vite, fordi jeg må si «presentasjon» mange ganger på testen.",
+    "en": "That's useful to know, because I'll have to say 'presentasjon' many times in the test.",
+    "alt": [
+     "Det er nyttig å vite, for jeg må si «presentasjon» mange ganger på testen.",
+     "Det er godt å vite, fordi jeg må si «presentasjon» mange ganger på testen."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Og i uttrykk som «gi opp» er det det lille ordet som får trykket: gi OPP.",
+    "en": "And in phrases like 'gi opp' (give up), it's the little word that gets the stress: gi OPP."
+   },
+   {
+    "who": "Du",
+    "no": "Så hvis jeg sier «jeg gir ikke opp», skal trykket ligge på «opp»?",
+    "en": "So if I say 'I'm not giving up', the stress should be on 'opp'?",
+    "alt": [
+     "Så hvis jeg sier at jeg ikke gir opp, skal trykket ligge på «opp»?",
+     "Så når jeg sier «jeg gir ikke opp», skal trykket ligge på «opp»?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Nettopp. Og det passer bra, for du gir jo aldri opp!",
+    "en": "Exactly. And that suits you, because you never give up!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Stress on …: trykk på … stavelse",
+   "pattern": "[S] [V:har] [R:trykk på … stavelse]",
+   "map": "[S:Restaurant] [V:har] [R:trykk på siste stavelse]",
+   "example": {
+    "no": "Restaurant har trykk på siste stavelse.",
+    "en": "Restaurant is stressed on the last syllable."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "It sounded …: Det hørtes … ut",
+   "pattern": "[S:Det] [V:hørtes] [R:adjective + ut]",
+   "map": "[S:Det] [V:hørtes] [R:amerikansk ut]",
+   "example": {
+    "no": "Det hørtes amerikansk ut.",
+    "en": "It sounded American."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "because … not: fordi + subject + ikke + verb",
+   "pattern": "[S] [V] [rest] | [C:fordi] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:vanskelig] | [C:fordi] [S:vi] [N:ikke] [V:har] [R:tonelag på engelsk]",
+   "example": {
+    "no": "Det er vanskelig, fordi vi ikke har tonelag på engelsk.",
+    "en": "It's hard, because we don't have word tones in English."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "It's only … that …: Det er bare … som …",
+   "pattern": "[S:Det] [V:er] [R:bare …] | [C:som] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:bare tonen] | [C:som] [V:er] [R:forskjellig]",
+   "example": {
+    "no": "Det er bare tonen som er forskjellig.",
+    "en": "It's only the tone that's different."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "If …, verb comes first",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:tonen] [V:er] [R:feil] | [V:forstår] [S:de] [O:meg] [R:likevel]",
+   "example": {
+    "no": "Hvis tonen er feil, forstår de meg likevel.",
+    "en": "If the tone is wrong, they understand me anyway."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "uttale",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvordan uttaler man «restaurant» på norsk?",
+    "en": "How do you pronounce 'restaurant' in Norwegian?"
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Si ordet «bønder», er du snill.",
+    "en": "Say the word 'bønder', please."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det hørtes amerikansk ut.",
+    "en": "It sounded American."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvordan kan jeg øve på tonelag?",
+    "en": "How can I practise word tones?"
+   }
+  },
+  {
+   "inf": "lytte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Lytt og si det etter meg.",
+    "en": "Listen and repeat after me."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg trodde at tonen var viktigst.",
+    "en": "I thought the tone was most important."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvis tonen er feil, forstår de meg likevel.",
+    "en": "If the tone is wrong, they understand me anyway."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi skjønner det ut fra sammenhengen.",
+    "en": "We get it from the context."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg gir ikke opp.",
+    "en": "I'm not giving up."
+   }
+  },
+  {
+   "inf": "ligge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Trykket ligger på siste stavelse.",
+    "en": "The stress is on the last syllable."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "pronunciation",
+   "gender": "en",
+   "indef": "uttale",
+   "def": "uttalen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Uttalen din er tydelig."
+  },
+  {
+   "en": "word tone",
+   "gender": "et",
+   "indef": "tonelag",
+   "def": "tonelaget",
+   "plural": "tonelag",
+   "plural_def": "tonelagene",
+   "good": null
+  },
+  {
+   "en": "stress (on a syllable)",
+   "gender": "et",
+   "indef": "trykk",
+   "def": "trykket",
+   "plural": "trykk",
+   "plural_def": "trykkene",
+   "good": "Trykket ligger på første stavelse."
+  },
+  {
+   "en": "tone",
+   "gender": "en",
+   "indef": "tone",
+   "def": "tonen",
+   "plural": "toner",
+   "plural_def": "tonene",
+   "good": null
+  },
+  {
+   "en": "syllable",
+   "gender": "en",
+   "indef": "stavelse",
+   "def": "stavelsen",
+   "plural": "stavelser",
+   "plural_def": "stavelsene",
+   "good": null
+  },
+  {
+   "en": "word",
+   "gender": "et",
+   "indef": "ord",
+   "def": "ordet",
+   "plural": "ord",
+   "plural_def": "ordene",
+   "good": null
+  },
+  {
+   "en": "farmer",
+   "gender": "en",
+   "indef": "bonde",
+   "def": "bonden",
+   "plural": "bønder",
+   "plural_def": "bøndene",
+   "good": null
+  },
+  {
+   "en": "bean",
+   "gender": "ei",
+   "indef": "bønne",
+   "def": "bønna",
+   "alt_gender": "en",
+   "def_alt": "bønnen",
+   "plural": "bønner",
+   "plural_def": "bønnene",
+   "good": null
+  },
+  {
+   "en": "accent",
+   "gender": "en",
+   "indef": "aksent",
+   "def": "aksenten",
+   "plural": "aksenter",
+   "plural_def": "aksentene",
+   "good": "Aksenten din er sjarmerende."
+  },
+  {
+   "en": "dialect",
+   "gender": "en",
+   "indef": "dialekt",
+   "def": "dialekten",
+   "plural": "dialekter",
+   "plural_def": "dialektene",
+   "good": null
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": null
+  },
+  {
+   "en": "vowel",
+   "gender": "en",
+   "indef": "vokal",
+   "def": "vokalen",
+   "plural": "vokaler",
+   "plural_def": "vokalene",
+   "good": null
+  },
+  {
+   "en": "consonant",
+   "gender": "en",
+   "indef": "konsonant",
+   "def": "konsonanten",
+   "plural": "konsonanter",
+   "plural_def": "konsonantene",
+   "good": null
+  },
+  {
+   "en": "loanword, foreign word",
+   "gender": "et",
+   "indef": "fremmedord",
+   "def": "fremmedordet",
+   "plural": "fremmedord",
+   "plural_def": "fremmedordene",
+   "good": null
+  },
+  {
+   "en": "expression, phrase",
+   "gender": "et",
+   "indef": "uttrykk",
+   "def": "uttrykket",
+   "plural": "uttrykk",
+   "plural_def": "uttrykkene",
+   "good": null
+  },
+  {
+   "en": "context, connection",
+   "gender": "en",
+   "indef": "sammenheng",
+   "def": "sammenhengen",
+   "plural": "sammenhenger",
+   "plural_def": "sammenhengene",
+   "good": null
+  },
+  {
+   "en": "melody, tune",
+   "gender": "en",
+   "indef": "melodi",
+   "def": "melodien",
+   "plural": "melodier",
+   "plural_def": "melodiene",
+   "good": "Norsk har en fin melodi."
+  },
+  {
+   "en": "recording",
+   "gender": "et",
+   "indef": "opptak",
+   "def": "opptaket",
+   "plural": "opptak",
+   "plural_def": "opptakene",
+   "good": null
+  },
+  {
+   "en": "sentence",
+   "gender": "ei",
+   "indef": "setning",
+   "def": "setninga",
+   "alt_gender": "en",
+   "def_alt": "setningen",
+   "plural": "setninger",
+   "plural_def": "setningene",
+   "good": null
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": "Det er ingen stor feil."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d100-01",
+   "type": "pick",
+   "prompt": "Restaurant har trykk på ___ stavelse.",
+   "en": "Restaurant is stressed on the last syllable.",
+   "options": [
+    "siste",
+    "første"
+   ],
+   "answer": "siste",
+   "rule_ids": [],
+   "wrong_notes": {
+    "første": "Unlike English, many loanwords (restaurant, telefon, universitet) are stressed at the end."
+   }
+  },
+  {
+   "id": "d100-02",
+   "type": "pick",
+   "prompt": "Det som skiller «bønder» og «bønner», er ___.",
+   "en": "What tells bønder (farmers) and bønner (beans) apart is …",
+   "options": [
+    "tonelaget",
+    "trykket",
+    "vokalen"
+   ],
+   "answer": "tonelaget",
+   "rule_ids": [],
+   "wrong_notes": {
+    "trykket": "Both are stressed on the first syllable. It's the word tone (single vs. double) that differs.",
+    "vokalen": "The vowel is the same ø. The word tone is what differs."
+   }
+  },
+  {
+   "id": "d100-03",
+   "type": "pick",
+   "prompt": "Det er vanskelig, fordi vi ___ tonelag på engelsk.",
+   "en": "It's hard, because we don't have word tones in English.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "In a fordi-clause, ikke goes before the verb: fordi vi ikke har."
+   }
+  },
+  {
+   "id": "d100-04",
+   "type": "pick",
+   "prompt": "Det ___ amerikansk ut.",
+   "en": "It sounded American.",
+   "options": [
+    "hørtes",
+    "hørte",
+    "høres"
+   ],
+   "answer": "hørtes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hørte": "'Sound like' is høres … ut, with -s. In the past: hørtes … ut.",
+    "høres": "That's the present (sounds). In the past: hørtes."
+   }
+  },
+  {
+   "id": "d100-05",
+   "type": "pick",
+   "prompt": "Hvis tonen er feil, ___ meg likevel.",
+   "en": "If the tone is wrong, they understand me anyway.",
+   "options": [
+    "forstår de",
+    "de forstår"
+   ],
+   "answer": "forstår de",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "de forstår": "The whole hvis-clause is slot 1, so the verb comes right after the comma: forstår de."
+   }
+  },
+  {
+   "id": "d100-06",
+   "type": "pick",
+   "prompt": "Det er bare tonen ___ er forskjellig.",
+   "en": "It's only the tone that's different.",
+   "options": [
+    "som",
+    "at",
+    "der"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "In 'Det er X som …' (it's X that …), use som.",
+    "der": "der means 'there'. In 'Det er X som …', use som."
+   }
+  },
+  {
+   "id": "d100-07",
+   "type": "pick",
+   "prompt": "___ har trykk på siste stavelse.",
+   "en": "Which word is stressed on the last syllable?",
+   "options": [
+    "Telefon",
+    "Bonde",
+    "Klatring"
+   ],
+   "answer": "Telefon",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Bonde": "BON-de: stress on the first syllable, like most Norwegian words.",
+    "Klatring": "KLAT-ring: stress on the first syllable, like most Norwegian words."
+   }
+  },
+  {
+   "id": "d100-08",
+   "type": "build",
+   "en": "Restaurant is stressed on the last syllable.",
+   "tiles": [
+    "Restaurant",
+    "har",
+    "trykk",
+    "på",
+    "siste",
+    "stavelse",
+    "første"
+   ],
+   "answer": "Restaurant har trykk på siste stavelse.",
+   "rule_ids": [],
+   "map": "[S:Restaurant] [V:har] [R:trykk på siste stavelse]"
+  },
+  {
+   "id": "d100-09",
+   "type": "build",
+   "en": "It's hard, because we don't have word tones in English.",
+   "tiles": [
+    "Det",
+    "er",
+    "vanskelig",
+    "fordi",
+    "vi",
+    "ikke",
+    "har",
+    "tonelag",
+    "på engelsk",
+    "har ikke"
+   ],
+   "answer": "Det er vanskelig, fordi vi ikke har tonelag på engelsk.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Det] [V:er] [R:vanskelig] | [C:fordi] [S:vi] [N:ikke] [V:har] [R:tonelag på engelsk]"
+  },
+  {
+   "id": "d100-10",
+   "type": "build",
+   "en": "If the tone is wrong, they understand me anyway.",
+   "tiles": [
+    "Hvis",
+    "tonen",
+    "er",
+    "feil",
+    "forstår",
+    "de",
+    "meg",
+    "likevel",
+    "de forstår"
+   ],
+   "answer": "Hvis tonen er feil, forstår de meg likevel.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "De forstår meg likevel hvis tonen er feil."
+   ]
+  },
+  {
+   "id": "d100-11",
+   "type": "build",
+   "en": "It sounded American.",
+   "tiles": [
+    "Det",
+    "hørtes",
+    "amerikansk",
+    "ut",
+    "høres"
+   ],
+   "answer": "Det hørtes amerikansk ut.",
+   "rule_ids": []
+  },
+  {
+   "id": "d100-12",
+   "type": "build",
+   "en": "So it's only the tone that's different?",
+   "tiles": [
+    "Så",
+    "det",
+    "er",
+    "bare",
+    "tonen",
+    "som",
+    "er",
+    "forskjellig",
+    "at"
+   ],
+   "answer": "Så det er bare tonen som er forskjellig?",
+   "rule_ids": []
+  },
+  {
+   "id": "d100-13",
+   "type": "type",
+   "en": "How do you pronounce this word?",
+   "answer": "Hvordan uttaler man dette ordet?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvordan uttaler du dette ordet?",
+    "Hvordan sier man dette ordet?"
+   ]
+  },
+  {
+   "id": "d100-14",
+   "type": "type",
+   "en": "I'm not giving up.",
+   "answer": "Jeg gir ikke opp.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg gir ikke opp!"
+   ]
+  },
+  {
+   "id": "d100-15",
+   "type": "type",
+   "en": "Really? I thought the tone was most important.",
+   "answer": "Virkelig? Jeg trodde tonen var viktigst.",
+   "rule_ids": [],
+   "alt": [
+    "Virkelig? Jeg trodde at tonen var viktigst.",
+    "Virkelig? Jeg trodde tonelaget var viktigst.",
+    "Virkelig? Jeg trodde at tonelaget var viktigst."
+   ],
+   "cue": "Trykket er viktigere enn tonelaget.",
+   "cueEn": "Stress is more important than word tone."
+  },
+  {
+   "id": "d100-16",
+   "type": "type",
+   "en": "Can you say it one more time, slowly?",
+   "answer": "Kan du si det en gang til, sakte?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du si det sakte en gang til?",
+    "Kan du si det igjen, sakte?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Uttaletrening",
+  "role": "You are Ingrid, the learner's Norwegian tutor, coaching pronunciation before the Bergen test. Talk about word tones (tonelag 1 and 2, e.g. bønder/bønner, tanken 'the tank'/tanken 'the thought') and stress (loanwords stressed at the end: restaurant, universitet; particle verbs stressed on the particle: gi OPP). Ask the learner to say words and to explain the rules back to you. Friendly, clear spoken Bokmål. Use today's words and frames.",
+  "opening": "Hei! I dag skal vi jobbe med uttale. Vet du hva tonelag er?",
+  "goals": [
+   "Explain in Norwegian what word tone is, in your own words",
+   "Ask how to practise something, and give a reason why it's hard for you (fordi … ikke …)",
+   "Say where the stress falls in two loanwords",
+   "Check that you understood with 'Så hvis …, skal …?'"
+  ]
+ },
+ "reviewed": false
+}

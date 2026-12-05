@@ -1,0 +1,746 @@
+{
+ "id": "day-73",
+ "day": 73,
+ "week": 11,
+ "title": "Svare på en kunde",
+ "en": "Answering a customer",
+ "scenario": {
+  "setting": "A customer emails, annoyed that he got the same invoice twice, and you answer him as the support contact.",
+  "lines": [
+   {
+    "who": "Lars",
+    "no": "Hei. Vi har fått den samme fakturaen to ganger denne måneden. Dette er tredje gang i år!",
+    "en": "Hi. We've received the same invoice twice this month. This is the third time this year!"
+   },
+   {
+    "who": "Du",
+    "no": "Hei Lars, og takk for henvendelsen. Jeg beklager at dere har fått fakturaen to ganger.",
+    "en": "Hi Lars, and thanks for getting in touch. I'm sorry you've received the invoice twice.",
+    "alt": [
+     "Hei Lars, og takk for henvendelsen! Jeg beklager at dere har fått fakturaen to ganger.",
+     "Hei Lars, takk for henvendelsen. Jeg beklager at dere har fått fakturaen to ganger."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Skal vi betale begge, eller bare én?",
+    "en": "Should we pay both, or just one?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare én. Jeg har sjekket saken, og den andre fakturaen er slettet.",
+    "en": "Just one. I've looked into it, and the second invoice has been deleted.",
+    "alt": [
+     "Bare én av dem. Jeg har sjekket saken, og den andre fakturaen er slettet.",
+     "Bare en. Jeg har sjekket saken, og den andre fakturaen er slettet."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Greit. Men hvorfor skjer dette hele tiden? Det virker ikke særlig profesjonelt.",
+    "en": "OK. But why does this keep happening? It doesn't seem very professional."
+   },
+   {
+    "who": "Du",
+    "no": "Du har helt rett. Feilen lå i et automatisk system, og vi har nå løst problemet.",
+    "en": "You're absolutely right. The error was in an automated system, and we've now fixed the problem.",
+    "alt": [
+     "Du har helt rett. Feilen lå i et automatisk system, og nå har vi løst problemet.",
+     "Du har helt rett. Feilen var i et automatisk system, og vi har nå løst problemet."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Det håper jeg. Forrige gang sa dere det samme.",
+    "en": "I hope so. Last time you said the same thing."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg forstår at du er frustrert. Denne gangen har vi testet løsningen grundig.",
+    "en": "I understand that you're frustrated. This time we've tested the fix thoroughly.",
+    "alt": [
+     "Jeg skjønner at du er frustrert. Denne gangen har vi testet løsningen grundig.",
+     "Jeg forstår at du er frustrert. Denne gangen har vi testet løsningen nøye."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Ok. Og så får jeg ikke logget inn på kundeportalen heller.",
+    "en": "OK. And I can't log in to the customer portal either."
+   },
+   {
+    "who": "Du",
+    "no": "Det skal jeg se på med en gang. Får du en feilmelding når du prøver å logge inn?",
+    "en": "I'll look at that right away. Do you get an error message when you try to log in?",
+    "alt": [
+     "Det ser jeg på med en gang. Får du en feilmelding når du prøver å logge inn?",
+     "Det skal jeg se på med en gang. Får du noen feilmelding når du prøver å logge inn?"
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Ja, det står at passordet er feil, men jeg er sikker på at det er riktig.",
+    "en": "Yes, it says the password is wrong, but I'm sure it's right."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har sendt deg en lenke, så du kan lage et nytt passord. Si fra hvis det ikke fungerer.",
+    "en": "I've sent you a link so you can make a new password. Let me know if it doesn't work.",
+    "alt": [
+     "Jeg har sendt deg en lenke så du kan lage et nytt passord. Si fra hvis det ikke fungerer.",
+     "Jeg har sendt deg en lenke, så du kan lage et nytt passord. Gi beskjed hvis det ikke fungerer."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Nå fungerer det. Takk for raskt svar.",
+    "en": "Now it works. Thanks for the quick reply."
+   },
+   {
+    "who": "Du",
+    "no": "Så bra! Ta gjerne kontakt hvis du har flere spørsmål. Ha en fin dag videre!",
+    "en": "Great! Feel free to get in touch if you have any more questions. Have a nice rest of the day!",
+    "alt": [
+     "Så fint! Ta gjerne kontakt hvis du har flere spørsmål. Ha en fin dag videre!",
+     "Så bra! Ta gjerne kontakt om du har flere spørsmål. Ha en fin dag videre!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I'm sorry that …: Jeg beklager at …",
+   "pattern": "[S] [V:beklager] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:beklager] | [C:at] [S:dere] [V:har fått] [O:fakturaen] [R:to ganger]",
+   "example": {
+    "no": "Jeg beklager at dere har fått fakturaen to ganger.",
+    "en": "I'm sorry you've received the invoice twice."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "the second invoice: den andre fakturaen",
+   "pattern": "[S:den + andre + noun-en] [V] [rest]",
+   "map": "[S:Den andre fakturaen] [V:er] [R:slettet]",
+   "example": {
+    "no": "Den andre fakturaen er slettet.",
+    "en": "The second invoice has been deleted."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "This time we have …: Denne gangen har vi …",
+   "pattern": "[X:Denne gangen] [V:har] [S] [V] [O]",
+   "map": "[X:Denne gangen] [V:har] [S:vi] [V:testet] [O:løsningen grundig]",
+   "example": {
+    "no": "Denne gangen har vi testet løsningen grundig.",
+    "en": "This time we've tested the fix thoroughly."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Feel free to get in touch: Ta gjerne kontakt hvis …",
+   "pattern": "[V:Ta] [R:gjerne kontakt] | [C:hvis] [S] [V] [O]",
+   "map": "[V:Ta] [R:gjerne kontakt] | [C:hvis] [S:du] [V:har] [O:flere spørsmål]",
+   "example": {
+    "no": "Ta gjerne kontakt hvis du har flere spørsmål.",
+    "en": "Feel free to get in touch if you have any more questions."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Let me know if it doesn't work: hvis det ikke …",
+   "pattern": "[V:Si] [R:fra] | [C:hvis] [S] [N:ikke] [V]",
+   "map": "[V:Si] [R:fra] | [C:hvis] [S:det] [N:ikke] [V:fungerer]",
+   "example": {
+    "no": "Si fra hvis det ikke fungerer.",
+    "en": "Let me know if it doesn't work."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "beklage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi beklager ulempen.",
+    "en": "We're sorry for the inconvenience."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Dere skal bare betale én faktura.",
+    "en": "You only need to pay one invoice."
+   }
+  },
+  {
+   "inf": "løse",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi har løst problemet.",
+    "en": "We've fixed the problem."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har sjekket saken.",
+    "en": "I've looked into the matter."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg forstår at du er frustrert.",
+    "en": "I understand that you're frustrated."
+   }
+  },
+  {
+   "inf": "håpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det håper jeg!",
+    "en": "I hope so!"
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Prøv å logge inn igjen.",
+    "en": "Try logging in again."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg har sendt deg en lenke.",
+    "en": "I've sent you a link."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Ta gjerne kontakt!",
+    "en": "Feel free to get in touch!"
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Si fra hvis noe er galt.",
+    "en": "Let me know if something's wrong."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "invoice",
+   "gender": "en",
+   "indef": "faktura",
+   "def": "fakturaen",
+   "plural": "fakturaer",
+   "plural_def": "fakturaene",
+   "good": "Fakturaen er betalt."
+  },
+  {
+   "en": "enquiry",
+   "gender": "en",
+   "indef": "henvendelse",
+   "def": "henvendelsen",
+   "plural": "henvendelser",
+   "plural_def": "henvendelsene",
+   "good": "Takk for henvendelsen!"
+  },
+  {
+   "en": "error, mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "problem",
+   "gender": "et",
+   "indef": "problem",
+   "def": "problemet",
+   "plural": "problemer",
+   "plural_def": "problemene",
+   "good": "Problemet er løst."
+  },
+  {
+   "en": "solution, fix",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": null
+  },
+  {
+   "en": "password",
+   "gender": "et",
+   "indef": "passord",
+   "def": "passordet",
+   "plural": "passord",
+   "plural_def": "passordene",
+   "good": null
+  },
+  {
+   "en": "link",
+   "gender": "ei",
+   "indef": "lenke",
+   "def": "lenka",
+   "alt_gender": "en",
+   "def_alt": "lenken",
+   "plural": "lenker",
+   "plural_def": "lenkene",
+   "good": null
+  },
+  {
+   "en": "error message",
+   "gender": "ei",
+   "indef": "feilmelding",
+   "def": "feilmeldinga",
+   "alt_gender": "en",
+   "def_alt": "feilmeldingen",
+   "plural": "feilmeldinger",
+   "plural_def": "feilmeldingene",
+   "good": null
+  },
+  {
+   "en": "customer portal",
+   "gender": "en",
+   "indef": "kundeportal",
+   "def": "kundeportalen",
+   "plural": "kundeportaler",
+   "plural_def": "kundeportalene",
+   "good": null
+  },
+  {
+   "en": "matter, case",
+   "gender": "ei",
+   "indef": "sak",
+   "def": "saka",
+   "alt_gender": "en",
+   "def_alt": "saken",
+   "plural": "saker",
+   "plural_def": "sakene",
+   "good": null
+  },
+  {
+   "en": "inconvenience",
+   "gender": "ei",
+   "indef": "ulempe",
+   "def": "ulempa",
+   "alt_gender": "en",
+   "def_alt": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  },
+  {
+   "en": "delay",
+   "gender": "en",
+   "indef": "forsinkelse",
+   "def": "forsinkelsen",
+   "plural": "forsinkelser",
+   "plural_def": "forsinkelsene",
+   "good": null
+  },
+  {
+   "en": "complaint",
+   "gender": "en",
+   "indef": "klage",
+   "def": "klagen",
+   "plural": "klager",
+   "plural_def": "klagene",
+   "good": null
+  },
+  {
+   "en": "refund",
+   "gender": "en",
+   "indef": "refusjon",
+   "def": "refusjonen",
+   "plural": "refusjoner",
+   "plural_def": "refusjonene",
+   "good": null
+  },
+  {
+   "en": "amount",
+   "gender": "et",
+   "indef": "beløp",
+   "def": "beløpet",
+   "plural": "beløp",
+   "plural_def": "beløpene",
+   "good": null
+  },
+  {
+   "en": "account",
+   "gender": "en",
+   "indef": "konto",
+   "def": "kontoen",
+   "plural": "kontoer",
+   "plural_def": "kontoene",
+   "good": null
+  },
+  {
+   "en": "login",
+   "gender": "ei",
+   "indef": "innlogging",
+   "def": "innlogginga",
+   "alt_gender": "en",
+   "def_alt": "innloggingen",
+   "plural": "innlogginger",
+   "plural_def": "innloggingene",
+   "good": null
+  },
+  {
+   "en": "message, notice",
+   "gender": "en",
+   "indef": "beskjed",
+   "def": "beskjeden",
+   "plural": "beskjeder",
+   "plural_def": "beskjedene",
+   "good": null
+  },
+  {
+   "en": "screenshot",
+   "gender": "et",
+   "indef": "skjermbilde",
+   "def": "skjermbildet",
+   "plural": "skjermbilder",
+   "plural_def": "skjermbildene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": "Kunden er fornøyd."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d73-01",
+   "type": "pick",
+   "prompt": "Takk for ___!",
+   "en": "Thanks for getting in touch! (to a customer)",
+   "options": [
+    "henvendelsen",
+    "brevet ditt",
+    "at De skrev"
+   ],
+   "answer": "henvendelsen",
+   "rule_ids": [],
+   "wrong_notes": {
+    "brevet ditt": "brev is a paper letter. For an email or a message, the set phrase is Takk for henvendelsen.",
+    "at De skrev": "De is an outdated polite 'you'. Say du, or just use the set phrase Takk for henvendelsen."
+   }
+  },
+  {
+   "id": "d73-02",
+   "type": "pick",
+   "prompt": "Ta ___ kontakt hvis du har flere spørsmål.",
+   "en": "Feel free to get in touch if you have any more questions.",
+   "options": [
+    "gjerne",
+    "straks",
+    "aldri"
+   ],
+   "answer": "gjerne",
+   "rule_ids": [],
+   "wrong_notes": {
+    "straks": "Ta straks kontakt means 'contact us immediately'. It sounds like an alarm or an order.",
+    "aldri": "aldri means 'never'. Ta gjerne kontakt is the friendly, standard phrase."
+   }
+  },
+  {
+   "id": "d73-03",
+   "type": "pick",
+   "prompt": "___ andre fakturaen er slettet.",
+   "en": "The second invoice has been deleted.",
+   "options": [
+    "Den",
+    "Det",
+    "En"
+   ],
+   "answer": "Den",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "Det": "faktura is an en-word: den andre fakturaen.",
+    "En": "With the -en ending you need den in front, not en: den andre fakturaen."
+   }
+  },
+  {
+   "id": "d73-04",
+   "type": "pick",
+   "prompt": "Feilen lå i et ___ system.",
+   "en": "The error was in an automated system.",
+   "options": [
+    "automatisk",
+    "automatiskt",
+    "automatiske"
+   ],
+   "answer": "automatisk",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "automatiskt": "Adjectives ending in -isk don't add -t, even with et-words: et automatisk system.",
+    "automatiske": "One system, no 'the': no -e. et automatisk system."
+   }
+  },
+  {
+   "id": "d73-05",
+   "type": "pick",
+   "prompt": "Denne gangen ___ løsningen grundig.",
+   "en": "This time we've tested the fix thoroughly.",
+   "options": [
+    "har vi testet",
+    "vi har testet"
+   ],
+   "answer": "har vi testet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi har testet": "Denne gangen is in slot 1, so the verb comes next: Denne gangen har vi testet."
+   }
+  },
+  {
+   "id": "d73-06",
+   "type": "pick",
+   "prompt": "Si fra hvis det ___.",
+   "en": "Let me know if it doesn't work.",
+   "options": [
+    "ikke fungerer",
+    "fungerer ikke"
+   ],
+   "answer": "ikke fungerer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "fungerer ikke": "In a hvis-clause, ikke goes before the verb: hvis det ikke fungerer."
+   }
+  },
+  {
+   "id": "d73-07",
+   "type": "pick",
+   "prompt": "Til en kunde: ___",
+   "en": "The last line of a reply to a customer",
+   "options": [
+    "Ha en fin dag videre!",
+    "Klem!",
+    "Snakkes, kompis!"
+   ],
+   "answer": "Ha en fin dag videre!",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Klem!": "Klem ('hug') is for family and friends, never for a customer.",
+    "Snakkes, kompis!": "That's how you'd text a close friend. Far too casual for a customer."
+   }
+  },
+  {
+   "id": "d73-08",
+   "type": "build",
+   "en": "I'm sorry you've received the invoice twice.",
+   "tiles": [
+    "Jeg",
+    "beklager",
+    "at",
+    "dere",
+    "har fått",
+    "fakturaen",
+    "to ganger",
+    "faktura"
+   ],
+   "answer": "Jeg beklager at dere har fått fakturaen to ganger.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:beklager] | [C:at] [S:dere] [V:har fått] [O:fakturaen] [R:to ganger]"
+  },
+  {
+   "id": "d73-09",
+   "type": "build",
+   "en": "This time we've tested the fix thoroughly.",
+   "tiles": [
+    "Denne gangen",
+    "har",
+    "vi",
+    "testet",
+    "løsningen",
+    "grundig",
+    "vi har"
+   ],
+   "answer": "Denne gangen har vi testet løsningen grundig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi har testet løsningen grundig denne gangen."
+   ],
+   "map": "[X:Denne gangen] [V:har] [S:vi] [V:testet] [O:løsningen grundig]"
+  },
+  {
+   "id": "d73-10",
+   "type": "build",
+   "en": "Feel free to get in touch if you have any more questions.",
+   "tiles": [
+    "Ta",
+    "gjerne",
+    "kontakt",
+    "hvis",
+    "du",
+    "har",
+    "flere",
+    "spørsmål",
+    "De"
+   ],
+   "answer": "Ta gjerne kontakt hvis du har flere spørsmål.",
+   "rule_ids": []
+  },
+  {
+   "id": "d73-11",
+   "type": "build",
+   "en": "The error was in an automated system.",
+   "tiles": [
+    "Feilen",
+    "lå",
+    "i",
+    "et",
+    "automatisk",
+    "system",
+    "automatiske"
+   ],
+   "answer": "Feilen lå i et automatisk system.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d73-12",
+   "type": "build",
+   "en": "Do you get an error message when you try to log in?",
+   "tiles": [
+    "Får",
+    "du",
+    "en feilmelding",
+    "når",
+    "du",
+    "prøver",
+    "å logge inn",
+    "prøve"
+   ],
+   "answer": "Får du en feilmelding når du prøver å logge inn?",
+   "rule_ids": []
+  },
+  {
+   "id": "d73-13",
+   "type": "type",
+   "en": "You're absolutely right.",
+   "answer": "Du har helt rett.",
+   "rule_ids": [],
+   "alt": [
+    "Du har fullstendig rett."
+   ]
+  },
+  {
+   "id": "d73-14",
+   "type": "type",
+   "en": "I understand that you're frustrated.",
+   "answer": "Jeg forstår at du er frustrert.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg skjønner at du er frustrert."
+   ]
+  },
+  {
+   "id": "d73-15",
+   "type": "type",
+   "en": "Great! Have a nice rest of the day!",
+   "answer": "Så bra! Ha en fin dag videre!",
+   "rule_ids": [],
+   "alt": [
+    "Så fint! Ha en fin dag videre!",
+    "Så bra! Ha en god dag videre!"
+   ],
+   "cue": "Nå fungerer det. Takk for raskt svar.",
+   "cueEn": "Now it works. Thanks for the quick reply."
+  },
+  {
+   "id": "d73-16",
+   "type": "type",
+   "en": "Thanks for the quick reply.",
+   "answer": "Takk for raskt svar.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Takk for det raske svaret.",
+    "Takk for et raskt svar."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "En sur kunde",
+  "role": "You are Lars, a Norwegian customer writing to customer support by email. You're annoyed: you got the same invoice twice (again), and later you can't log in. Be blunt but fair, and calm down if the learner answers well. Write short, natural emails in Bokmål. Use today's words and frames.",
+  "opening": "Hei. Vi har fått den samme fakturaen to ganger denne måneden. Dette er tredje gang i år!",
+  "goals": [
+   "Thank him for getting in touch and apologise (Takk for henvendelsen, Jeg beklager at …)",
+   "Agree with the complaint without sounding defensive",
+   "Explain what went wrong and what you've done about it, in the perfect tense",
+   "Ask a clarifying question about the login problem",
+   "End politely and invite him to get in touch again (Ta gjerne kontakt …)"
+  ]
+ },
+ "reviewed": false
+}

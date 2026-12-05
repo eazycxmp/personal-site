@@ -1,0 +1,756 @@
+{
+ "id": "day-81",
+ "day": 81,
+ "week": 12,
+ "title": "Svare på spørsmål",
+ "en": "Answering questions",
+ "scenario": {
+  "setting": "After your presentation, people in the audience ask hard questions, and Kari from finance doesn't let you off easily.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Takk for presentasjonen! Er det noen spørsmål?",
+    "en": "Thanks for the presentation! Are there any questions?"
+   },
+   {
+    "who": "Kari",
+    "no": "Ja. Du sa at salget økte, men hvorfor falt marginen?",
+    "en": "Yes. You said sales went up, but why did the margin fall?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt spørsmål. Marginen falt fordi vi ga store rabatter i starten.",
+    "en": "That's a good question. The margin fell because we gave big discounts at the start.",
+    "alt": [
+     "Godt spørsmål. Marginen falt fordi vi ga store rabatter i starten.",
+     "Det er et godt spørsmål. Marginen falt, fordi vi gav store rabatter i begynnelsen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Men var det ikke en dårlig idé å gi så store rabatter?",
+    "en": "But wasn't it a bad idea to give such big discounts?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg forstår hvorfor du spør. Likevel tror jeg at det var riktig, fordi vi fikk mange nye kunder.",
+    "en": "I understand why you're asking. Still, I think it was right, because we got lots of new customers.",
+    "alt": [
+     "Jeg skjønner hvorfor du spør. Likevel tror jeg at det var riktig, fordi vi fikk mange nye kunder.",
+     "Jeg forstår hvorfor du spør. Likevel tror jeg det var riktig, fordi vi fikk mange nye kunder."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hvor mange av dem har sagt opp avtalen?",
+    "en": "How many of them have cancelled their contract?"
+   },
+   {
+    "who": "Du",
+    "no": "Hvis jeg forstår deg riktig, spør du hvor mange som har sagt opp etter rabatten. Stemmer det?",
+    "en": "If I understand you correctly, you're asking how many have cancelled after the discount. Is that right?",
+    "alt": [
+     "Hvis jeg forstår deg riktig, spør du om hvor mange som har sagt opp etter rabatten. Stemmer det?",
+     "Hvis jeg forstår deg riktig, spør du hvor mange som har sagt opp etter rabatten. Er det riktig?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Ja, nettopp.",
+    "en": "Yes, exactly."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har ikke de nøyaktige tallene her, men jeg kan sende dem til deg etter møtet.",
+    "en": "I don't have the exact numbers here, but I can send them to you after the meeting.",
+    "alt": [
+     "Jeg har ikke de nøyaktige tallene her, men jeg sender dem til deg etter møtet.",
+     "Jeg har ikke de eksakte tallene her, men jeg kan sende dem til deg etter møtet."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Greit. Men du må vel ha en idé?",
+    "en": "OK. But you must have some idea?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg tror det er under fem prosent, men jeg vil ikke gjette.",
+    "en": "Yes, I think it's under five percent, but I don't want to guess.",
+    "alt": [
+     "Ja, jeg tror at det er under fem prosent, men jeg vil ikke gjette.",
+     "Ja, jeg tror det er under 5 prosent, men jeg vil ikke gjette."
+    ]
+   },
+   {
+    "who": "Ole",
+    "no": "Jeg har et spørsmål til. Hva skjer hvis konkurrentene senker prisene sine?",
+    "en": "I have another question. What happens if the competitors lower their prices?"
+   },
+   {
+    "who": "Du",
+    "no": "Da må vi reagere raskt. Derfor følger vi med på prisene deres hver uke.",
+    "en": "Then we have to react quickly. That's why we keep an eye on their prices every week.",
+    "alt": [
+     "Da må vi reagere fort. Derfor følger vi med på prisene deres hver uke.",
+     "Da må vi reagere raskt. Derfor sjekker vi prisene deres hver uke."
+    ]
+   },
+   {
+    "who": "Ole",
+    "no": "Og hvis det ikke er nok? Da har vi et stort problem.",
+    "en": "And if that's not enough? Then we have a big problem."
+   },
+   {
+    "who": "Du",
+    "no": "Da må vi diskutere det med ledelsen. Men jeg er ikke enig i at det er en stor risiko.",
+    "en": "Then we'll have to discuss it with management. But I don't agree that it's a big risk.",
+    "alt": [
+     "Da må vi ta det opp med ledelsen. Men jeg er ikke enig i at det er en stor risiko.",
+     "Da må vi diskutere det med ledelsen, men jeg er ikke enig i at det er en stor risiko."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Takk! Vi har dessverre ikke tid til flere spørsmål.",
+    "en": "Thanks! Unfortunately we don't have time for more questions."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "If I understand you correctly, you're asking …",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om tallene]",
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, spør du om tallene.",
+    "en": "If I understand you correctly, you're asking about the numbers."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I don't have … here, but …",
+   "pattern": "[S] [V] [N:ikke] [O] [R:her] | [K:men] [S] [M:kan] [V] [O]",
+   "map": "[S:Jeg] [V:har] [N:ikke] [O:tallene] [R:her] | [K:men] [S:jeg] [M:kan] [V:sende] [O:dem]",
+   "example": {
+    "no": "Jeg har ikke tallene her, men jeg kan sende dem.",
+    "en": "I don't have the numbers here, but I can send them."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Still, I think that …: Likevel tror jeg at …",
+   "pattern": "[X:Likevel] [V] [S] | [C:at] [S] [V] [rest]",
+   "map": "[X:Likevel] [V:tror] [S:jeg] | [C:at] [S:det] [V:var] [R:riktig]",
+   "example": {
+    "no": "Likevel tror jeg at det var riktig.",
+    "en": "Still, I think it was right."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I don't agree that …: Jeg er ikke enig i at …",
+   "pattern": "[S] [V:er] [N:ikke] [R:enig i] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig i] | [C:at] [S:det] [V:er] [O:en stor risiko]",
+   "example": {
+    "no": "Jeg er ikke enig i at det er en stor risiko.",
+    "en": "I don't agree that it's a big risk."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Then we have to …: Da må vi …",
+   "pattern": "[X:Da] [M:må] [S] [V] [rest]",
+   "map": "[X:Da] [M:må] [S:vi] [V:reagere] [R:raskt]",
+   "example": {
+    "no": "Da må vi reagere raskt.",
+    "en": "Then we have to react quickly."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "forstå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, spør du om tallene.",
+    "en": "If I understand you correctly, you're asking about the numbers."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg forstår hvorfor du spør.",
+    "en": "I understand why you're asking."
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg skal prøve å svare kort.",
+    "en": "I'll try to answer briefly."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har ikke tallene her.",
+    "en": "I don't have the numbers here."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan sende dem til deg etter møtet.",
+    "en": "I can send them to you after the meeting."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Likevel tror jeg at det var riktig.",
+    "en": "Still, I think it was right."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi ga store rabatter i starten.",
+    "en": "We gave big discounts at the start."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg er ikke enig i at det er en risiko.",
+    "en": "I don't agree that it's a risk."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva mener du med det?",
+    "en": "What do you mean by that?"
+   }
+  },
+  {
+   "inf": "diskutere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Da må vi diskutere det med ledelsen.",
+    "en": "Then we'll have to discuss it with management."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Spørsmålet er godt."
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": "Svaret var kort."
+  },
+  {
+   "en": "margin",
+   "gender": "en",
+   "indef": "margin",
+   "def": "marginen",
+   "plural": "marginer",
+   "plural_def": "marginene",
+   "good": null
+  },
+  {
+   "en": "discount",
+   "gender": "en",
+   "indef": "rabatt",
+   "def": "rabatten",
+   "plural": "rabatter",
+   "plural_def": "rabattene",
+   "good": null
+  },
+  {
+   "en": "agreement, contract",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "competitor",
+   "gender": "en",
+   "indef": "konkurrent",
+   "def": "konkurrenten",
+   "plural": "konkurrenter",
+   "plural_def": "konkurrentene",
+   "good": null
+  },
+  {
+   "en": "risk",
+   "gender": "en",
+   "indef": "risiko",
+   "def": "risikoen",
+   "plural": "risikoer",
+   "plural_def": "risikoene",
+   "good": "Risikoen er liten."
+  },
+  {
+   "en": "management",
+   "gender": "en",
+   "indef": "ledelse",
+   "def": "ledelsen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Ideen er god."
+  },
+  {
+   "en": "participant",
+   "gender": "en",
+   "indef": "deltaker",
+   "def": "deltakeren",
+   "plural": "deltakere",
+   "plural_def": "deltakerne",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var langt."
+  },
+  {
+   "en": "moderator, chair",
+   "gender": "en",
+   "indef": "ordstyrer",
+   "def": "ordstyreren",
+   "plural": "ordstyrere",
+   "plural_def": "ordstyrerne",
+   "good": null
+  },
+  {
+   "en": "objection",
+   "gender": "ei",
+   "indef": "innvending",
+   "def": "innvendinga",
+   "alt_gender": "en",
+   "def_alt": "innvendingen",
+   "plural": "innvendinger",
+   "plural_def": "innvendingene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Argumentet er sterkt."
+  },
+  {
+   "en": "point (a good point)",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "doubt",
+   "gender": "en",
+   "indef": "tvil",
+   "def": "tvilen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": null
+  },
+  {
+   "en": "opinion, meaning",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": null
+  },
+  {
+   "en": "criticism",
+   "gender": "en",
+   "indef": "kritikk",
+   "def": "kritikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d81-01",
+   "type": "pick",
+   "prompt": "Hvis jeg forstår deg riktig, ___ om tallene.",
+   "en": "If I understand you correctly, you're asking about the numbers.",
+   "options": [
+    "spør du",
+    "du spør"
+   ],
+   "answer": "spør du",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "du spør": "The whole hvis-clause is slot 1, so the verb comes right after the comma: spør du."
+   }
+  },
+  {
+   "id": "d81-02",
+   "type": "pick",
+   "prompt": "Jeg sa at jeg ___ tallene her.",
+   "en": "I said I didn't have the numbers here.",
+   "options": [
+    "ikke hadde",
+    "hadde ikke"
+   ],
+   "answer": "ikke hadde",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "hadde ikke": "In an at-clause, ikke goes before the verb: at jeg ikke hadde."
+   }
+  },
+  {
+   "id": "d81-03",
+   "type": "pick",
+   "prompt": "Likevel ___ at det var riktig.",
+   "en": "Still, I think it was right.",
+   "options": [
+    "tror jeg",
+    "jeg tror"
+   ],
+   "answer": "tror jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg tror": "Likevel is in slot 1, so the verb comes next: Likevel tror jeg."
+   }
+  },
+  {
+   "id": "d81-04",
+   "type": "pick",
+   "prompt": "Jeg er ikke enig ___ at det er en stor risiko.",
+   "en": "I don't agree that it's a big risk.",
+   "options": [
+    "i",
+    "med",
+    "på"
+   ],
+   "answer": "i",
+   "rule_ids": [],
+   "wrong_notes": {
+    "med": "enig med is for a person (enig med deg). For agreeing with a claim (at …), use enig i.",
+    "på": "It's enig i (a claim) or enig med (a person), never på."
+   }
+  },
+  {
+   "id": "d81-05",
+   "type": "pick",
+   "prompt": "Det er et ___ spørsmål.",
+   "en": "That's a good question.",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Spørsmål is an et-word, so the adjective gets -t: et godt spørsmål.",
+    "gode": "One question, indefinite: et godt spørsmål. gode is for plurals or after det/den."
+   }
+  },
+  {
+   "id": "d81-06",
+   "type": "pick",
+   "prompt": "Da ___ reagere raskt.",
+   "en": "Then we have to react quickly.",
+   "options": [
+    "må vi",
+    "vi må"
+   ],
+   "answer": "må vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi må": "Da is in slot 1, so the verb (here the modal må) comes next: Da må vi."
+   }
+  },
+  {
+   "id": "d81-07",
+   "type": "build",
+   "en": "If I understand you correctly, you're asking about the numbers.",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "forstår",
+    "deg",
+    "riktig",
+    "spør",
+    "du",
+    "om",
+    "tallene",
+    "du spør"
+   ],
+   "answer": "Hvis jeg forstår deg riktig, spør du om tallene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om tallene]"
+  },
+  {
+   "id": "d81-08",
+   "type": "build",
+   "en": "I don't have the numbers here, but I can send them.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "ikke",
+    "tallene",
+    "her",
+    "men",
+    "jeg",
+    "kan",
+    "sende",
+    "dem",
+    "de"
+   ],
+   "answer": "Jeg har ikke tallene her, men jeg kan sende dem.",
+   "rule_ids": [
+    "ikke",
+    "pron-subj-obj"
+   ],
+   "map": "[S:Jeg] [V:har] [N:ikke] [O:tallene] [R:her] | [K:men] [S:jeg] [M:kan] [V:sende] [O:dem]"
+  },
+  {
+   "id": "d81-09",
+   "type": "build",
+   "en": "Still, I think it was right.",
+   "tiles": [
+    "Likevel",
+    "tror",
+    "jeg",
+    "at",
+    "det",
+    "var",
+    "riktig",
+    "jeg tror"
+   ],
+   "answer": "Likevel tror jeg at det var riktig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Likevel] [V:tror] [S:jeg] | [C:at] [S:det] [V:var] [R:riktig]"
+  },
+  {
+   "id": "d81-10",
+   "type": "build",
+   "en": "Then we have to react quickly.",
+   "tiles": [
+    "Da",
+    "må",
+    "vi",
+    "reagere",
+    "raskt",
+    "vi må",
+    "rask"
+   ],
+   "answer": "Da må vi reagere raskt.",
+   "rule_ids": [
+    "v2",
+    "adj-vs-adv"
+   ],
+   "map": "[X:Da] [M:må] [S:vi] [V:reagere] [R:raskt]"
+  },
+  {
+   "id": "d81-11",
+   "type": "build",
+   "en": "I don't agree that it's a big risk.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "enig",
+    "i",
+    "at",
+    "det",
+    "er",
+    "en",
+    "stor",
+    "risiko",
+    "med"
+   ],
+   "answer": "Jeg er ikke enig i at det er en stor risiko.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig i] | [C:at] [S:det] [V:er] [O:en stor risiko]"
+  },
+  {
+   "id": "d81-12",
+   "type": "type",
+   "en": "That's a good question. The margin fell because we gave discounts.",
+   "answer": "Det er et godt spørsmål. Marginen falt fordi vi ga rabatter.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Godt spørsmål. Marginen falt fordi vi ga rabatter.",
+    "Det er et godt spørsmål. Marginen falt fordi vi gav rabatter.",
+    "Det er et godt spørsmål. Marginen falt, fordi vi ga rabatter."
+   ],
+   "cue": "Hvorfor falt marginen?",
+   "cueEn": "Why did the margin fall?"
+  },
+  {
+   "id": "d81-13",
+   "type": "type",
+   "en": "I don't want to guess.",
+   "answer": "Jeg vil ikke gjette.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg vil helst ikke gjette."
+   ]
+  },
+  {
+   "id": "d81-14",
+   "type": "type",
+   "en": "Can you repeat the question?",
+   "answer": "Kan du gjenta spørsmålet?",
+   "rule_ids": [],
+   "alt": [
+    "Kunne du gjenta spørsmålet?",
+    "Kan du gjenta spørsmålet, er du snill?"
+   ]
+  },
+  {
+   "id": "d81-15",
+   "type": "type",
+   "en": "I'll send you the numbers after the meeting.",
+   "answer": "Jeg sender deg tallene etter møtet.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg sender tallene til deg etter møtet.",
+    "Jeg skal sende deg tallene etter møtet."
+   ],
+   "cue": "Har du tallene her?",
+   "cueEn": "Do you have the numbers here?"
+  }
+ ],
+ "talk": {
+  "title": "Spørsmål fra salen",
+  "role": "You are Kari from the finance department, in the audience after the learner's presentation. Polite but sceptical: you ask hard follow-up questions about numbers and risks, push back on their answers, and ask again if they dodge. Use today's words and frames.",
+  "opening": "Takk for presentasjonen. Du sa at salget økte, men hvorfor falt marginen?",
+  "goals": [
+   "Thank her for the question and answer it with a reason (fordi)",
+   "Check that you understood her: Hvis jeg forstår deg riktig, …",
+   "Say you don't have a number, and offer to send it later",
+   "Disagree politely: Jeg er ikke enig i at …",
+   "Defend your view with likevel, with the verb right after it"
+  ]
+ },
+ "reviewed": false
+}

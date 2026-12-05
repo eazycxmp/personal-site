@@ -1,0 +1,750 @@
+{
+ "id": "day-105",
+ "day": 105,
+ "week": 15,
+ "title": "Repetisjon",
+ "en": "Review: the whole oral test",
+ "scenario": {
+  "setting": "A full dress rehearsal of the oral test with the examiner: a news item, a pronunciation check, a short presentation, follow-up questions and a discussion.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Vi begynner med et kort nyhetsinnslag. Lytt godt, så spør jeg deg om det etterpå.",
+    "en": "We'll start with a short news item. Listen carefully, and I'll ask you about it afterwards."
+   },
+   {
+    "who": "Radio",
+    "no": "Stadig flere unge velger å ta fagbrev i stedet for å studere på universitetet.",
+    "en": "More and more young people are choosing to get a trade certificate instead of going to university."
+   },
+   {
+    "who": "Sensor",
+    "no": "Hva handlet innslaget om?",
+    "en": "What was the item about?"
+   },
+   {
+    "who": "Du",
+    "no": "Det handlet om at stadig flere unge velger å ta fagbrev i stedet for å studere.",
+    "en": "It was about more and more young people choosing a trade certificate instead of studying.",
+    "alt": [
+     "Innslaget handlet om at stadig flere unge velger å ta fagbrev i stedet for å studere.",
+     "Det handlet om at flere unge velger fagbrev i stedet for å studere."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Bra. Og hva synes du om det?",
+    "en": "Good. And what do you think about it?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er positivt. Samfunnet trenger snekkere og elektrikere, ikke bare ingeniører.",
+    "en": "I think it's a good thing. Society needs carpenters and electricians, not just engineers.",
+    "alt": [
+     "Jeg synes at det er positivt. Samfunnet trenger snekkere og elektrikere, ikke bare ingeniører.",
+     "Jeg synes det er bra. Samfunnet trenger snekkere og elektrikere, ikke bare ingeniører."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Si ordet «universitet» en gang til. Hvor ligger trykket?",
+    "en": "Say the word 'universitet' once more. Where does the stress fall?"
+   },
+   {
+    "who": "Du",
+    "no": "Universitet. Trykket ligger på siste stavelse, ikke på begynnelsen av ordet.",
+    "en": "Universitet. The stress is on the last syllable, not at the beginning of the word.",
+    "alt": [
+     "Universitet. Trykket ligger på den siste stavelsen, ikke på begynnelsen av ordet.",
+     "Universitet. Trykket er på siste stavelse, ikke på begynnelsen av ordet."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Helt riktig. Nå vil jeg at du presenterer temaet ditt: arbeidsliv.",
+    "en": "Exactly right. Now I'd like you to present your topic: working life."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal snakke om arbeidsliv. Først sammenligner jeg Norge og USA, og så forteller jeg om min egen jobb.",
+    "en": "I'm going to talk about working life. First I'll compare Norway and the US, and then I'll tell you about my own job.",
+    "alt": [
+     "Jeg skal snakke om arbeidslivet. Først sammenligner jeg Norge og USA, og så forteller jeg om min egen jobb.",
+     "Jeg skal snakke om arbeidsliv. Først sammenligner jeg Norge og USA, så forteller jeg om jobben min."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Hva er den største forskjellen, synes du?",
+    "en": "What's the biggest difference, in your view?"
+   },
+   {
+    "who": "Du",
+    "no": "La meg tenke litt. Jeg tror det er at nordmenn ikke jobber så mye overtid.",
+    "en": "Let me think for a moment. I think it's that Norwegians don't work as much overtime.",
+    "alt": [
+     "La meg tenke litt. Jeg tror det er at nordmenn ikke jobber like mye overtid.",
+     "La meg tenke litt. Jeg tror at det er at nordmenn ikke jobber så mye overtid."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Er ikke det bare en myte?",
+    "en": "Isn't that just a myth?"
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, kan du gjenta det? Jeg er ikke sikker på at jeg forstod.",
+    "en": "Sorry, can you repeat that? I'm not sure I understood.",
+    "alt": [
+     "Unnskyld, kan du gjenta det? Jeg er ikke sikker på at jeg forsto.",
+     "Beklager, kan du si det en gang til? Jeg er ikke sikker på at jeg forsto."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Jeg mener: Jobber nordmenn egentlig mindre, eller er det bare noe folk sier?",
+    "en": "I mean: do Norwegians actually work less, or is it just something people say?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt spørsmål. Jeg har ikke tall, men kollegene mine i Norge går hjem klokka fire.",
+    "en": "That's a good question. I don't have numbers, but my colleagues in Norway go home at four.",
+    "alt": [
+     "Det er et godt spørsmål. Jeg har ikke noen tall, men kollegene mine i Norge går hjem klokka fire.",
+     "Godt spørsmål. Jeg har ikke tall, men kollegene mine i Norge går hjem klokka fire."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Ha-ha, det er et ærlig svar. Takk, da er vi ferdige.",
+    "en": "Ha, that's an honest answer. Thank you, then we're done."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk. Det gikk bedre enn jeg trodde, selv om jeg var nervøs i starten.",
+    "en": "Thank you so much. It went better than I thought, even though I was nervous at the start.",
+    "alt": [
+     "Tusen takk! Det gikk bedre enn jeg trodde, selv om jeg var nervøs i starten.",
+     "Tusen takk. Det gikk bedre enn jeg trodde, selv om jeg var nervøs i begynnelsen."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "It was about … (day 99)",
+   "pattern": "[S:Det] [V:handlet] [R:om] | [C:at] [S] [V] [rest]",
+   "map": "[S:Det] [V:handlet] [R:om] | [C:at] [S:flere unge] [V:velger] [O:fagbrev]",
+   "example": {
+    "no": "Det handlet om at flere unge velger fagbrev.",
+    "en": "It was about more young people choosing a trade certificate."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Where the stress is (day 100)",
+   "pattern": "[S:Trykket] [V:ligger] [R:på … stavelse]",
+   "map": "[S:Trykket] [V:ligger] [R:på siste stavelse]",
+   "example": {
+    "no": "Trykket ligger på siste stavelse.",
+    "en": "The stress is on the last syllable."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "First …, then … (day 101)",
+   "pattern": "[X:Først] [V] [S] [rest]",
+   "map": "[X:Først] [V:sammenligner] [S:jeg] [O:Norge og USA]",
+   "example": {
+    "no": "Først sammenligner jeg Norge og USA.",
+    "en": "First I'll compare Norway and the US."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Good question. I think that … not … (day 102)",
+   "pattern": "[S:Jeg] [V:tror] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] | [C:at] [S:nordmenn] [N:ikke] [V:jobber] [R:så mye overtid]",
+   "example": {
+    "no": "Jeg tror at nordmenn ikke jobber så mye overtid.",
+    "en": "I think Norwegians don't work as much overtime."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "even though … (day 103)",
+   "pattern": "[S] [V] [rest] | [C:selv om] [S] [V] [rest]",
+   "map": "[S:Det] [V:gikk] [R:bedre enn jeg trodde] | [C:selv om] [S:jeg] [V:var] [R:nervøs]",
+   "example": {
+    "no": "Det gikk bedre enn jeg trodde, selv om jeg var nervøs.",
+    "en": "It went better than I thought, even though I was nervous."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "handle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Innslaget handlet om utdanning.",
+    "en": "The item was about education."
+   }
+  },
+  {
+   "inf": "velge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Stadig flere unge velger fagbrev.",
+    "en": "More and more young people choose a trade certificate."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes det er positivt.",
+    "en": "I think it's a good thing."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Samfunnet trenger snekkere.",
+    "en": "Society needs carpenters."
+   }
+  },
+  {
+   "inf": "ligge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Trykket ligger på siste stavelse.",
+    "en": "The stress is on the last syllable."
+   }
+  },
+  {
+   "inf": "sammenligne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Først sammenligner jeg Norge og USA.",
+    "en": "First I'll compare Norway and the US."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Så forteller jeg om min egen jobb.",
+    "en": "Then I'll tell you about my own job."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg tror at nordmenn ikke jobber så mye overtid.",
+    "en": "I think Norwegians don't work as much overtime."
+   }
+  },
+  {
+   "inf": "gjenta",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du gjenta det?",
+    "en": "Can you repeat that?"
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kollegene mine jobber sjelden overtid.",
+    "en": "My colleagues rarely work overtime."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "trade certificate",
+   "gender": "et",
+   "indef": "fagbrev",
+   "def": "fagbrevet",
+   "plural": "fagbrev",
+   "plural_def": "fagbrevene",
+   "good": null
+  },
+  {
+   "en": "university",
+   "gender": "et",
+   "indef": "universitet",
+   "def": "universitetet",
+   "plural": "universiteter",
+   "plural_def": "universitetene",
+   "good": null
+  },
+  {
+   "en": "society",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  },
+  {
+   "en": "carpenter",
+   "gender": "en",
+   "indef": "snekker",
+   "def": "snekkeren",
+   "plural": "snekkere",
+   "plural_def": "snekkerne",
+   "good": null
+  },
+  {
+   "en": "electrician",
+   "gender": "en",
+   "indef": "elektriker",
+   "def": "elektrikeren",
+   "plural": "elektrikere",
+   "plural_def": "elektrikerne",
+   "good": null
+  },
+  {
+   "en": "engineer",
+   "gender": "en",
+   "indef": "ingeniør",
+   "def": "ingeniøren",
+   "plural": "ingeniører",
+   "plural_def": "ingeniørene",
+   "good": null
+  },
+  {
+   "en": "working life",
+   "gender": "et",
+   "indef": "arbeidsliv",
+   "def": "arbeidslivet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Arbeidslivet i Norge er ganske uformelt."
+  },
+  {
+   "en": "difference",
+   "gender": "en",
+   "indef": "forskjell",
+   "def": "forskjellen",
+   "plural": "forskjeller",
+   "plural_def": "forskjellene",
+   "good": "Forskjellen er stor."
+  },
+  {
+   "en": "myth",
+   "gender": "en",
+   "indef": "myte",
+   "def": "myten",
+   "plural": "myter",
+   "plural_def": "mytene",
+   "good": null
+  },
+  {
+   "en": "number, figure",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": null
+  },
+  {
+   "en": "start",
+   "gender": "en",
+   "indef": "start",
+   "def": "starten",
+   "plural": "starter",
+   "plural_def": "startene",
+   "good": null
+  },
+  {
+   "en": "beginning",
+   "gender": "en",
+   "indef": "begynnelse",
+   "def": "begynnelsen",
+   "plural": "begynnelser",
+   "plural_def": "begynnelsene",
+   "good": null
+  },
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": "Jobben min er spennende."
+  },
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": null
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": null
+  },
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": null
+  },
+  {
+   "en": "occupation, profession",
+   "gender": "et",
+   "indef": "yrke",
+   "def": "yrket",
+   "plural": "yrker",
+   "plural_def": "yrkene",
+   "good": null
+  },
+  {
+   "en": "student (university)",
+   "gender": "en",
+   "indef": "student",
+   "def": "studenten",
+   "plural": "studenter",
+   "plural_def": "studentene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "youth, young person",
+   "gender": "en",
+   "indef": "ungdom",
+   "def": "ungdommen",
+   "plural": "ungdommer",
+   "plural_def": "ungdommene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d105-01",
+   "type": "pick",
+   "prompt": "Det handlet om ___ flere unge velger fagbrev.",
+   "en": "It was about more young people choosing a trade certificate.",
+   "options": [
+    "at",
+    "som"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "som": "som points back to a noun. A whole statement follows here, so: om at …"
+   }
+  },
+  {
+   "id": "d105-02",
+   "type": "pick",
+   "prompt": "Universitet har trykk på ___ stavelse.",
+   "en": "Universitet is stressed on the last syllable.",
+   "options": [
+    "siste",
+    "første"
+   ],
+   "answer": "siste",
+   "rule_ids": [],
+   "wrong_notes": {
+    "første": "Loanwords like universitet, telefon and restaurant are stressed at the end: universiTET."
+   }
+  },
+  {
+   "id": "d105-03",
+   "type": "pick",
+   "prompt": "Først ___ Norge og USA.",
+   "en": "First I'll compare Norway and the US.",
+   "options": [
+    "sammenligner jeg",
+    "jeg sammenligner"
+   ],
+   "answer": "sammenligner jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg sammenligner": "Først is in slot 1, so the verb comes next: Først sammenligner jeg."
+   }
+  },
+  {
+   "id": "d105-04",
+   "type": "pick",
+   "prompt": "Jeg tror at nordmenn ___ så mye overtid.",
+   "en": "I think Norwegians don't work as much overtime.",
+   "options": [
+    "ikke jobber",
+    "jobber ikke"
+   ],
+   "answer": "ikke jobber",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jobber ikke": "In an at-clause, ikke goes before the verb: at nordmenn ikke jobber."
+   }
+  },
+  {
+   "id": "d105-05",
+   "type": "pick",
+   "prompt": "Jeg er ikke sikker på at jeg ___.",
+   "en": "I'm not sure I understood.",
+   "options": [
+    "forsto",
+    "forstår",
+    "forstått"
+   ],
+   "answer": "forsto",
+   "rule_ids": [],
+   "wrong_notes": {
+    "forstår": "That's the present. You mean what just happened: forsto (or forstod).",
+    "forstått": "That's the participle. It needs har: har forstått."
+   }
+  },
+  {
+   "id": "d105-06",
+   "type": "pick",
+   "prompt": "Det gikk bedre enn jeg trodde, ___ jeg var nervøs.",
+   "en": "It went better than I thought, even though I was nervous.",
+   "options": [
+    "selv om",
+    "fordi",
+    "hvis"
+   ],
+   "answer": "selv om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "fordi": "fordi gives a reason. Being nervous isn't why it went well: selv om (even though).",
+    "hvis": "hvis is 'if'. You mean 'even though': selv om."
+   }
+  },
+  {
+   "id": "d105-07",
+   "type": "build",
+   "en": "Society needs carpenters, not just engineers.",
+   "tiles": [
+    "Samfunnet",
+    "trenger",
+    "snekkere",
+    "ikke",
+    "bare",
+    "ingeniører",
+    "snekker"
+   ],
+   "answer": "Samfunnet trenger snekkere, ikke bare ingeniører.",
+   "rule_ids": []
+  },
+  {
+   "id": "d105-08",
+   "type": "build",
+   "en": "First I'll compare Norway and the US.",
+   "tiles": [
+    "Først",
+    "sammenligner",
+    "jeg",
+    "Norge",
+    "og",
+    "USA",
+    "jeg sammenligner"
+   ],
+   "answer": "Først sammenligner jeg Norge og USA.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [V:sammenligner] [S:jeg] [O:Norge og USA]"
+  },
+  {
+   "id": "d105-09",
+   "type": "build",
+   "en": "I think Norwegians don't work as much overtime.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "at",
+    "nordmenn",
+    "ikke",
+    "jobber",
+    "så",
+    "mye",
+    "overtid",
+    "jobber ikke"
+   ],
+   "answer": "Jeg tror at nordmenn ikke jobber så mye overtid.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror nordmenn ikke jobber så mye overtid."
+   ],
+   "map": "[S:Jeg] [V:tror] | [C:at] [S:nordmenn] [N:ikke] [V:jobber] [R:så mye overtid]"
+  },
+  {
+   "id": "d105-10",
+   "type": "build",
+   "en": "It went better than I thought, even though I was nervous.",
+   "tiles": [
+    "Det",
+    "gikk",
+    "bedre",
+    "enn",
+    "jeg",
+    "trodde",
+    "selv om",
+    "jeg",
+    "var",
+    "nervøs",
+    "fordi"
+   ],
+   "answer": "Det gikk bedre enn jeg trodde, selv om jeg var nervøs.",
+   "rule_ids": []
+  },
+  {
+   "id": "d105-11",
+   "type": "build",
+   "en": "The stress is on the last syllable.",
+   "tiles": [
+    "Trykket",
+    "ligger",
+    "på",
+    "siste",
+    "stavelse",
+    "første"
+   ],
+   "answer": "Trykket ligger på siste stavelse.",
+   "rule_ids": []
+  },
+  {
+   "id": "d105-12",
+   "type": "type",
+   "en": "It was about young people choosing a trade certificate.",
+   "answer": "Det handlet om at unge velger fagbrev.",
+   "rule_ids": [],
+   "alt": [
+    "Innslaget handlet om at unge velger fagbrev.",
+    "Det handlet om at unge velger å ta fagbrev.",
+    "Det handlet om at flere unge velger fagbrev."
+   ],
+   "cue": "Hva handlet innslaget om?",
+   "cueEn": "What was the item about?"
+  },
+  {
+   "id": "d105-13",
+   "type": "type",
+   "en": "That's a good question. I don't have numbers.",
+   "answer": "Det er et godt spørsmål. Jeg har ikke tall.",
+   "rule_ids": [
+    "adj-agree",
+    "ikke"
+   ],
+   "alt": [
+    "Godt spørsmål. Jeg har ikke tall.",
+    "Det er et godt spørsmål. Jeg har ikke noen tall."
+   ]
+  },
+  {
+   "id": "d105-14",
+   "type": "type",
+   "en": "Sorry, can you repeat that?",
+   "answer": "Unnskyld, kan du gjenta det?",
+   "rule_ids": [],
+   "alt": [
+    "Beklager, kan du gjenta det?",
+    "Unnskyld, kan du si det en gang til?"
+   ]
+  },
+  {
+   "id": "d105-15",
+   "type": "type",
+   "en": "Then I'll sum up.",
+   "answer": "Da vil jeg oppsummere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da oppsummerer jeg."
+   ]
+  },
+  {
+   "id": "d105-16",
+   "type": "type",
+   "en": "Thank you so much. It went better than I thought.",
+   "answer": "Tusen takk. Det gikk bedre enn jeg trodde.",
+   "rule_ids": [],
+   "alt": [
+    "Tusen takk! Det gikk bedre enn jeg trodde."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Generalprøve: muntlig",
+  "role": "You are Sensor, running a complete dress rehearsal of the Bergen test's oral part. In order: read a 2–3 sentence made-up news item and ask the learner to retell it and give an opinion; ask them to say one tricky word and explain where the stress falls; ask for a short presentation on working life; ask follow-up questions, including one that challenges them; finish with a short discussion. Neutral, professional spoken Bokmål. Use this week's words and frames.",
+  "opening": "Vi begynner med et kort nyhetsinnslag. Lytt godt: Stadig flere unge velger å ta fagbrev i stedet for å studere. Hva handlet innslaget om?",
+  "goals": [
+   "Retell the news item and give your opinion with a reason",
+   "Explain where the stress falls in a word you say",
+   "Structure a short presentation (Først …, og så …) and sum it up",
+   "Handle a challenging question: buy time, ask to repeat, then answer",
+   "Concede a point and keep your own view (selv om …)"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,773 @@
+{
+ "id": "day-84",
+ "day": 84,
+ "week": 12,
+ "title": "Repetisjon",
+ "en": "Review: presenting",
+ "scenario": {
+  "setting": "You give your presentation at the department meeting: your manager Lars and Kari from finance ask questions, and afterwards Lars has a surprise.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Velkommen, alle sammen. Ordet er ditt!",
+    "en": "Welcome, everyone. The floor is yours!"
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Først skal jeg fortelle kort om prosjektet, og deretter viser jeg resultatene.",
+    "en": "Thanks. First I'll talk briefly about the project, and then I'll show the results.",
+    "alt": [
+     "Takk. Først forteller jeg kort om prosjektet, og deretter viser jeg resultatene.",
+     "Takk. Først skal jeg fortelle kort om prosjektet. Deretter viser jeg resultatene."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Før du begynner: Hvor lang tid trenger du?",
+    "en": "Before you start: how much time do you need?"
+   },
+   {
+    "who": "Du",
+    "no": "Omtrent et kvarter, og til slutt blir det tid til spørsmål.",
+    "en": "About fifteen minutes, and at the end there'll be time for questions.",
+    "alt": [
+     "Cirka et kvarter, og til slutt blir det tid til spørsmål.",
+     "Omtrent femten minutter, og til slutt blir det tid til spørsmål."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Flott. Sett i gang.",
+    "en": "Great. Go ahead."
+   },
+   {
+    "who": "Du",
+    "no": "Som dere ser, økte antallet kunder med tjue prosent, mens kostnadene falt.",
+    "en": "As you can see, the number of customers rose by twenty percent, while costs fell.",
+    "alt": [
+     "Som dere ser, økte antall kunder med tjue prosent, mens kostnadene falt.",
+     "Som dere ser, økte antallet kunder med 20 prosent, mens kostnadene falt."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Unnskyld at jeg avbryter, men tjue prosent i forhold til hva?",
+    "en": "Sorry to interrupt, but twenty percent compared to what?"
+   },
+   {
+    "who": "Du",
+    "no": "I forhold til samme periode i fjor. Jeg viser det på neste graf.",
+    "en": "Compared to the same period last year. I'll show it on the next graph.",
+    "alt": [
+     "Sammenlignet med samme periode i fjor. Jeg viser det på neste graf.",
+     "I forhold til samme periode i fjor. Det viser jeg på neste graf."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Men økningen kom vel bare fordi dere ga rabatter?",
+    "en": "But the increase only came because you gave discounts, didn't it?"
+   },
+   {
+    "who": "Du",
+    "no": "Delvis, ja. Likevel beholdt vi nesten alle kundene etter at rabatten var over.",
+    "en": "Partly, yes. Still, we kept almost all the customers after the discount was over.",
+    "alt": [
+     "Delvis. Likevel beholdt vi nesten alle kundene etter at rabatten var over.",
+     "Delvis, ja. Likevel beholdt vi nesten alle kundene etter at rabatten sluttet."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Det visste jeg ikke. Hvorfor har vi ikke hørt det før?",
+    "en": "I didn't know that. Why haven't we heard that before?"
+   },
+   {
+    "who": "Du",
+    "no": "Fordi vi ikke hadde alle tallene før nå. Derfor ville jeg vente med å presentere dem.",
+    "en": "Because we didn't have all the numbers until now. That's why I wanted to wait to present them.",
+    "alt": [
+     "Fordi vi ikke hadde alle tallene før nå. Derfor ville jeg vente med å vise dem.",
+     "Fordi vi ikke hadde alle tallene før nå, så jeg ville vente med å presentere dem."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Godt svar. Etter møtet vil jeg gjerne snakke med deg om en ny stilling.",
+    "en": "Good answer. After the meeting I'd like to talk to you about a new position."
+   },
+   {
+    "who": "Du",
+    "no": "Så hyggelig! Hva slags stilling er det snakk om?",
+    "en": "How nice! What kind of position are we talking about?",
+    "alt": [
+     "Så hyggelig! Hva slags stilling snakker vi om?",
+     "Så hyggelig! Hva for en stilling er det snakk om?"
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Vi trenger noen som kan lede automatiseringen i hele Norden.",
+    "en": "We need someone who can lead automation across the Nordics."
+   },
+   {
+    "who": "Du",
+    "no": "Det høres spennende ut. I tillegg kunne jeg endelig bruke norsken min hver dag!",
+    "en": "That sounds exciting. And on top of that, I could finally use my Norwegian every day!",
+    "alt": [
+     "Det høres spennende ut. I tillegg kan jeg endelig bruke norsken min hver dag!",
+     "Det høres veldig spennende ut. I tillegg kunne jeg endelig bruke norsken min hver dag!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "First …, and then …: Først … og deretter …",
+   "pattern": "[X:Først] [M] [S] [V] [rest] | [K:og] [X:deretter] [V] [S] [O]",
+   "map": "[X:Først] [M:skal] [S:jeg] [V:fortelle] [R:om prosjektet] | [K:og] [X:deretter] [V:viser] [S:jeg] [O:resultatene]",
+   "example": {
+    "no": "Først skal jeg fortelle om prosjektet, og deretter viser jeg resultatene.",
+    "en": "First I'll talk about the project, and then I'll show the results."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "As you can see, … rose: Som dere ser, økte …",
+   "pattern": "[C:Som] [S:dere] [V:ser] | [V] [S] [R:med … prosent]",
+   "map": "[C:Som] [S:dere] [V:ser] | [V:økte] [S:salget] [R:med tjue prosent]",
+   "example": {
+    "no": "Som dere ser, økte salget med tjue prosent.",
+    "en": "As you can see, sales rose by twenty percent."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Still, we …: Likevel + verb + subject",
+   "pattern": "[X:Likevel] [V] [S] [O]",
+   "map": "[X:Likevel] [V:beholdt] [S:vi] [O:nesten alle kundene]",
+   "example": {
+    "no": "Likevel beholdt vi nesten alle kundene.",
+    "en": "Still, we kept almost all the customers."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Because we didn't …: fordi + ikke + verb",
+   "pattern": "[C:Fordi] [S] [N:ikke] [V] [O] [rest]",
+   "map": "[C:Fordi] [S:vi] [N:ikke] [V:hadde] [O:tallene] [R:før nå]",
+   "example": {
+    "no": "Fordi vi ikke hadde tallene før nå.",
+    "en": "Because we didn't have the numbers until now."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "That's why I wanted to …: Derfor ville jeg …",
+   "pattern": "[X:Derfor] [M:ville] [S] [V] [rest]",
+   "map": "[X:Derfor] [M:ville] [S:jeg] [V:vente] [R:med å presentere dem]",
+   "example": {
+    "no": "Derfor ville jeg vente med å presentere dem.",
+    "en": "That's why I wanted to wait to present them."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Først skal jeg fortelle om prosjektet.",
+    "en": "First I'll talk about the project."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Deretter viser jeg resultatene.",
+    "en": "Then I'll show the results."
+   }
+  },
+  {
+   "inf": "avslutte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Til slutt avslutter jeg med spørsmål.",
+    "en": "Finally I'll finish with questions."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Som dere ser, økte salget.",
+    "en": "As you can see, sales went up."
+   }
+  },
+  {
+   "inf": "øke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Antallet kunder økte med tjue prosent.",
+    "en": "The number of customers rose by twenty percent."
+   }
+  },
+  {
+   "inf": "falle",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kostnadene falt i fjor.",
+    "en": "Costs fell last year."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Likevel brukte vi mindre penger.",
+    "en": "Still, we spent less money."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Fordi vi ikke hadde tallene, ventet vi.",
+    "en": "Because we didn't have the numbers, we waited."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Derfor ville jeg vente med å presentere dem.",
+    "en": "That's why I wanted to wait to present them."
+   }
+  },
+  {
+   "inf": "presentere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hun presenterte resultatene på møtet.",
+    "en": "She presented the results at the meeting."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": "Presentasjonen gikk bra."
+  },
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": null
+  },
+  {
+   "en": "main part",
+   "gender": "en",
+   "indef": "hoveddel",
+   "def": "hoveddelen",
+   "plural": "hoveddeler",
+   "plural_def": "hoveddelene",
+   "good": null
+  },
+  {
+   "en": "ending, conclusion (of a talk)",
+   "gender": "ei",
+   "indef": "avslutning",
+   "def": "avslutninga",
+   "alt_gender": "en",
+   "def_alt": "avslutningen",
+   "plural": "avslutninger",
+   "plural_def": "avslutningene",
+   "good": "Avslutningen var sterk."
+  },
+  {
+   "en": "graph",
+   "gender": "en",
+   "indef": "graf",
+   "def": "grafen",
+   "plural": "grafer",
+   "plural_def": "grafene",
+   "good": null
+  },
+  {
+   "en": "increase",
+   "gender": "ei",
+   "indef": "økning",
+   "def": "økninga",
+   "alt_gender": "en",
+   "def_alt": "økningen",
+   "plural": "økninger",
+   "plural_def": "økningene",
+   "good": null
+  },
+  {
+   "en": "decline, drop",
+   "gender": "en",
+   "indef": "nedgang",
+   "def": "nedgangen",
+   "plural": "nedganger",
+   "plural_def": "nedgangene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "cost",
+   "gender": "en",
+   "indef": "kostnad",
+   "def": "kostnaden",
+   "plural": "kostnader",
+   "plural_def": "kostnadene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": "Resultatet er godt."
+  },
+  {
+   "en": "project",
+   "gender": "et",
+   "indef": "prosjekt",
+   "def": "prosjektet",
+   "plural": "prosjekter",
+   "plural_def": "prosjektene",
+   "good": null
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": "Det var et godt svar."
+  },
+  {
+   "en": "discount",
+   "gender": "en",
+   "indef": "rabatt",
+   "def": "rabatten",
+   "plural": "rabatter",
+   "plural_def": "rabattene",
+   "good": null
+  },
+  {
+   "en": "position, job",
+   "gender": "ei",
+   "indef": "stilling",
+   "def": "stillinga",
+   "alt_gender": "en",
+   "def_alt": "stillingen",
+   "plural": "stillinger",
+   "plural_def": "stillingene",
+   "good": null
+  },
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": null
+  },
+  {
+   "en": "period",
+   "gender": "en",
+   "indef": "periode",
+   "def": "perioden",
+   "plural": "perioder",
+   "plural_def": "periodene",
+   "good": null
+  },
+  {
+   "en": "quarter of an hour",
+   "gender": "et",
+   "indef": "kvarter",
+   "def": "kvarteret",
+   "plural": "kvarter",
+   "plural_def": "kvarterene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d84-01",
+   "type": "pick",
+   "prompt": "Først ___ fortelle om prosjektet.",
+   "en": "First I'll talk about the project.",
+   "options": [
+    "skal jeg",
+    "jeg skal"
+   ],
+   "answer": "skal jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skal": "Først is in slot 1, so the verb comes next: Først skal jeg."
+   }
+  },
+  {
+   "id": "d84-02",
+   "type": "pick",
+   "prompt": "Som dere ser, ___ med tjue prosent.",
+   "en": "As you can see, sales went up by twenty percent.",
+   "options": [
+    "økte salget",
+    "salget økte"
+   ],
+   "answer": "økte salget",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "salget økte": "The som-clause takes slot 1, so the verb comes right after the comma: økte salget."
+   }
+  },
+  {
+   "id": "d84-03",
+   "type": "pick",
+   "prompt": "Fordi vi ___ alle tallene, ventet vi.",
+   "en": "Because we didn't have all the numbers, we waited.",
+   "options": [
+    "ikke hadde",
+    "hadde ikke"
+   ],
+   "answer": "ikke hadde",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "hadde ikke": "In a fordi-clause, ikke goes before the verb: fordi vi ikke hadde."
+   }
+  },
+  {
+   "id": "d84-04",
+   "type": "pick",
+   "prompt": "Antallet kunder økte, ___ kostnadene falt.",
+   "en": "The number of customers rose, while costs fell.",
+   "options": [
+    "mens",
+    "likevel",
+    "derfor"
+   ],
+   "answer": "mens",
+   "rule_ids": [],
+   "wrong_notes": {
+    "likevel": "likevel means 'still' and needs the verb right after it. For 'while', use mens.",
+    "derfor": "derfor means 'that's why' and needs the verb right after it. For 'while', use mens."
+   }
+  },
+  {
+   "id": "d84-05",
+   "type": "pick",
+   "prompt": "tjue prosent ___ samme periode i fjor",
+   "en": "twenty percent compared to the same period last year",
+   "options": [
+    "i forhold til",
+    "enn",
+    "som"
+   ],
+   "answer": "i forhold til",
+   "rule_ids": [],
+   "wrong_notes": {
+    "enn": "enn only follows comparatives (mer enn, bedre enn). 'Compared to' is i forhold til.",
+    "som": "som is for så … som or like … som. 'Compared to' is i forhold til."
+   }
+  },
+  {
+   "id": "d84-06",
+   "type": "pick",
+   "prompt": "Vi trenger noen ___ kan lede teamet.",
+   "en": "We need someone who can lead the team.",
+   "options": [
+    "som",
+    "at",
+    "hvem"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "at introduces a statement. For 'who' pointing back to noen, use som.",
+    "hvem": "hvem is for questions (Hvem kommer?). In a description, use som."
+   }
+  },
+  {
+   "id": "d84-07",
+   "type": "pick",
+   "prompt": "Delvis, ja. Likevel ___ nesten alle kundene.",
+   "en": "Partly, yes. Still, we kept almost all the customers.",
+   "options": [
+    "beholdt vi",
+    "vi beholdt"
+   ],
+   "answer": "beholdt vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi beholdt": "Likevel is in slot 1, so the verb comes next: Likevel beholdt vi."
+   }
+  },
+  {
+   "id": "d84-08",
+   "type": "build",
+   "en": "First I'll talk about the project, and then I'll show the results.",
+   "tiles": [
+    "Først",
+    "skal",
+    "jeg",
+    "fortelle",
+    "om prosjektet",
+    "og",
+    "deretter",
+    "viser",
+    "jeg",
+    "resultatene",
+    "jeg viser"
+   ],
+   "answer": "Først skal jeg fortelle om prosjektet, og deretter viser jeg resultatene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [M:skal] [S:jeg] [V:fortelle] [R:om prosjektet] | [K:og] [X:deretter] [V:viser] [S:jeg] [O:resultatene]"
+  },
+  {
+   "id": "d84-09",
+   "type": "build",
+   "en": "Still, we kept almost all the customers.",
+   "tiles": [
+    "Likevel",
+    "beholdt",
+    "vi",
+    "nesten",
+    "alle",
+    "kundene",
+    "vi beholdt",
+    "kunder"
+   ],
+   "answer": "Likevel beholdt vi nesten alle kundene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Likevel] [V:beholdt] [S:vi] [O:nesten alle kundene]"
+  },
+  {
+   "id": "d84-10",
+   "type": "build",
+   "en": "As you can see, sales went up.",
+   "tiles": [
+    "Som",
+    "dere",
+    "ser",
+    "økte",
+    "salget",
+    "salget økte"
+   ],
+   "answer": "Som dere ser, økte salget.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Som] [S:dere] [V:ser] | [V:økte] [S:salget]"
+  },
+  {
+   "id": "d84-11",
+   "type": "build",
+   "en": "That's why I wanted to wait to present them.",
+   "tiles": [
+    "Derfor",
+    "ville",
+    "jeg",
+    "vente",
+    "med",
+    "å",
+    "presentere",
+    "dem",
+    "jeg ville",
+    "de"
+   ],
+   "answer": "Derfor ville jeg vente med å presentere dem.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:Derfor] [M:ville] [S:jeg] [V:vente] [R:med å presentere dem]"
+  },
+  {
+   "id": "d84-12",
+   "type": "build",
+   "en": "Because we didn't have the numbers until now.",
+   "tiles": [
+    "Fordi",
+    "vi",
+    "ikke",
+    "hadde",
+    "tallene",
+    "før nå",
+    "hadde ikke"
+   ],
+   "answer": "Fordi vi ikke hadde tallene før nå.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[C:Fordi] [S:vi] [N:ikke] [V:hadde] [O:tallene] [R:før nå]"
+  },
+  {
+   "id": "d84-13",
+   "type": "type",
+   "en": "Compared to the same period last year.",
+   "answer": "I forhold til samme periode i fjor.",
+   "rule_ids": [],
+   "alt": [
+    "Sammenlignet med samme periode i fjor.",
+    "I forhold til den samme perioden i fjor."
+   ],
+   "cue": "Tjue prosent i forhold til hva?",
+   "cueEn": "Twenty percent compared to what?"
+  },
+  {
+   "id": "d84-14",
+   "type": "type",
+   "en": "About fifteen minutes, and at the end there'll be time for questions.",
+   "answer": "Omtrent et kvarter, og til slutt blir det tid til spørsmål.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Cirka et kvarter, og til slutt blir det tid til spørsmål.",
+    "Omtrent femten minutter, og til slutt blir det tid til spørsmål."
+   ],
+   "cue": "Hvor lang tid trenger du?",
+   "cueEn": "How much time do you need?"
+  },
+  {
+   "id": "d84-15",
+   "type": "type",
+   "en": "That sounds exciting!",
+   "answer": "Det høres spennende ut!",
+   "rule_ids": [],
+   "alt": [
+    "Det høres spennende ut.",
+    "Det høres veldig spennende ut!"
+   ]
+  },
+  {
+   "id": "d84-16",
+   "type": "type",
+   "en": "In August the number of customers fell, because many were on holiday.",
+   "answer": "I august falt antallet kunder, fordi mange var på ferie.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "I august falt antallet kunder fordi mange var på ferie.",
+    "Antallet kunder falt i august, fordi mange var på ferie.",
+    "I august falt antall kunder fordi mange var på ferie."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Presentasjonen",
+  "role": "You are Lars, the learner's manager, at the department meeting where they give their presentation. You interrupt with questions about the numbers, challenge one conclusion, and afterwards hint at a new role and ask interview-style follow-ups. Use this week's words and frames.",
+  "opening": "Velkommen, alle sammen. Ordet er ditt!",
+  "goals": [
+   "Open with a clear structure: først …, deretter …, til slutt …",
+   "Describe a change in the numbers with økte/falt med and i forhold til",
+   "Handle a tough question: admit part of it, then defend your point with likevel",
+   "Give a reason with fordi, with ikke before the verb",
+   "Answer a follow-up about why you'd want the new role"
+  ]
+ },
+ "reviewed": false
+}

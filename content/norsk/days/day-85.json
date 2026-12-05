@@ -1,0 +1,739 @@
+{
+ "id": "day-85",
+ "day": 85,
+ "week": 13,
+ "title": "Hva er testen?",
+ "en": "What is the test?",
+ "scenario": {
+  "setting": "You have your first session with a Norwegian tutor, who explains what the Bergen test involves.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Velkommen! Hvorfor vil du ta Bergenstesten?",
+    "en": "Welcome! Why do you want to take the Bergen test?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vil ta testen fordi jeg ønsker å jobbe på norsk og snakke bedre med familien min.",
+    "en": "I want to take the test because I want to work in Norwegian and talk better with my family.",
+    "alt": [
+     "Jeg vil ta testen fordi jeg vil jobbe på norsk og snakke bedre med familien min.",
+     "Jeg vil ta den fordi jeg ønsker å jobbe på norsk og snakke bedre med familien min."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Gode grunner. Vet du hvilke deler testen består av?",
+    "en": "Good reasons. Do you know which parts the test consists of?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vet at det er lesing og lytting, men jeg vet ikke så mye mer.",
+    "en": "I know there's reading and listening, but I don't know much more.",
+    "alt": [
+     "Jeg vet at det er lesing og lytting, men mer vet jeg ikke.",
+     "Jeg vet at testen har lesing og lytting, men jeg vet ikke så mye mer."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. I tillegg skal du skrive en tekst, og så er det en muntlig del.",
+    "en": "Right. In addition you'll write a text, and then there's an oral part."
+   },
+   {
+    "who": "Du",
+    "no": "Hva slags tekst må jeg skrive? Er det et brev eller en e-post?",
+    "en": "What kind of text do I have to write? Is it a letter or an email?",
+    "alt": [
+     "Hva slags tekst skal jeg skrive? Er det et brev eller en e-post?",
+     "Hvilken type tekst må jeg skrive? Er det et brev eller en e-post?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Nei, det er en argumenterende tekst. Du skal mene noe og begrunne det.",
+    "en": "No, it's an argumentative text. You have to take a view and back it up."
+   },
+   {
+    "who": "Du",
+    "no": "Så jeg må ta stilling til et spørsmål og forklare hvorfor jeg mener det jeg mener?",
+    "en": "So I have to take a position on a question and explain why I think what I think?",
+    "alt": [
+     "Så jeg må ta stilling til et spørsmål og forklare hvorfor jeg mener det?",
+     "Så jeg skal ta stilling til et spørsmål og forklare hvorfor jeg mener det jeg mener?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Akkurat. Og språket bør være formelt, ikke som en tekstmelding til en venn.",
+    "en": "Exactly. And the language should be formal, not like a text message to a friend."
+   },
+   {
+    "who": "Du",
+    "no": "Det blir vanskelig, fordi jeg vanligvis skriver ganske uformelt på norsk.",
+    "en": "That'll be hard, because I usually write fairly informally in Norwegian.",
+    "alt": [
+     "Det blir vanskelig, for jeg skriver vanligvis ganske uformelt på norsk.",
+     "Det blir vanskelig, siden jeg vanligvis skriver ganske uformelt på norsk."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det kan vi øve på. Hvilken del er du mest nervøs for?",
+    "en": "We can practise that. Which part are you most nervous about?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er mest nervøs for skrivingen, siden jeg ikke har skrevet lange tekster på norsk før.",
+    "en": "I'm most nervous about the writing, since I haven't written long texts in Norwegian before.",
+    "alt": [
+     "Jeg er mest nervøs for skrivingen, fordi jeg ikke har skrevet lange tekster på norsk før.",
+     "Jeg gruer meg mest til skrivingen, siden jeg ikke har skrevet lange tekster på norsk før."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Da begynner vi der. Resultatet viser nivået ditt, for eksempel B2 eller C1.",
+    "en": "Then we'll start there. The result shows your level, for example B2 or C1."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg trenger minst B2, men selvfølgelig håper jeg på C1.",
+    "en": "I need at least B2, but of course I'm hoping for C1.",
+    "alt": [
+     "Jeg trenger minst B2, men jeg håper selvfølgelig på C1.",
+     "Jeg trenger i hvert fall B2, men selvfølgelig håper jeg på C1."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Et godt mål. Neste gang skriver vi en innledning sammen.",
+    "en": "A good goal. Next time we'll write an introduction together."
+   },
+   {
+    "who": "Du",
+    "no": "Flott. Bør jeg lese noen eksempeltekster før neste gang?",
+    "en": "Great. Should I read some sample texts before next time?",
+    "alt": [
+     "Flott. Skal jeg lese noen eksempeltekster før neste gang?",
+     "Flott. Bør jeg lese noen eksempeltekster til neste gang?"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I want to … because …",
+   "pattern": "[S] [M] [V] [rest] | [C:fordi] [S] [V] [rest]",
+   "map": "[S:Jeg] [M:vil] [V:ta] [O:testen] | [C:fordi] [S:jeg] [V:ønsker] [R:å jobbe på norsk]",
+   "example": {
+    "no": "Jeg vil ta testen fordi jeg ønsker å jobbe på norsk.",
+    "en": "I want to take the test because I want to work in Norwegian."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "In addition …: I tillegg + verb + subject",
+   "pattern": "[X:I tillegg] [M] [S] [V] [rest]",
+   "map": "[X:I tillegg] [M:skal] [S:du] [V:skrive] [O:en tekst]",
+   "example": {
+    "no": "I tillegg skal du skrive en tekst.",
+    "en": "In addition, you'll write a text."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "What kind of …?",
+   "pattern": "[X:Hva slags …] [M] [S] [V]",
+   "map": "[X:Hva slags tekst] [M:må] [S:jeg] [V:skrive]",
+   "example": {
+    "no": "Hva slags tekst må jeg skrive?",
+    "en": "What kind of text do I have to write?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "…since I haven't …: ikke before the verb",
+   "pattern": "[S] [V] [rest] | [C:siden] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [R:nervøs] | [C:siden] [S:jeg] [N:ikke] [V:har] [R:skrevet lange tekster før]",
+   "example": {
+    "no": "Jeg er nervøs, siden jeg ikke har skrevet lange tekster før.",
+    "en": "I'm nervous, since I haven't written long texts before."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "…because I usually …: adverb before the verb",
+   "pattern": "[S] [V] [rest] | [C:fordi] [S] [R:vanligvis] [V] [rest]",
+   "map": "[S:Det] [V:blir] [R:vanskelig] | [C:fordi] [S:jeg] [R:vanligvis] [V:skriver] [R:uformelt]",
+   "example": {
+    "no": "Det blir vanskelig, fordi jeg vanligvis skriver uformelt.",
+    "en": "It'll be hard, because I usually write informally."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg vil ta testen i vår.",
+    "en": "I want to take the test this spring."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "example": {
+    "no": "I tillegg skal du skrive en tekst.",
+    "en": "In addition, you'll write a text."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Bør jeg lese noen eksempeltekster?",
+    "en": "Should I read some sample texts?"
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg vet ikke så mye om testen.",
+    "en": "I don't know much about the test."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du skal mene noe og begrunne det.",
+    "en": "You have to take a view and back it up."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du må forklare hvorfor du mener det.",
+    "en": "You have to explain why you think so."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg trenger minst B2.",
+    "en": "I need at least B2."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det kan vi øve på.",
+    "en": "We can practise that."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da begynner vi med skrivingen.",
+    "en": "Then we'll start with the writing."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "test",
+   "gender": "en",
+   "indef": "test",
+   "def": "testen",
+   "plural": "tester",
+   "plural_def": "testene",
+   "good": "Testen har fire deler."
+  },
+  {
+   "en": "part",
+   "gender": "en",
+   "indef": "del",
+   "def": "delen",
+   "plural": "deler",
+   "plural_def": "delene",
+   "good": "Den muntlige delen kommer til slutt."
+  },
+  {
+   "en": "text",
+   "gender": "en",
+   "indef": "tekst",
+   "def": "teksten",
+   "plural": "tekster",
+   "plural_def": "tekstene",
+   "good": "Teksten skal være argumenterende."
+  },
+  {
+   "en": "task, assignment",
+   "gender": "en",
+   "indef": "oppgave",
+   "def": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": "Les oppgaven nøye."
+  },
+  {
+   "en": "level",
+   "gender": "et",
+   "indef": "nivå",
+   "def": "nivået",
+   "plural": "nivåer",
+   "plural_def": "nivåene",
+   "good": "Hvilket nivå trenger du?"
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "reading comprehension",
+   "gender": "en",
+   "indef": "leseforståelse",
+   "def": "leseforståelsen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "listening comprehension",
+   "gender": "en",
+   "indef": "lytteforståelse",
+   "def": "lytteforståelsen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "writing",
+   "gender": "ei",
+   "indef": "skriving",
+   "def": "skrivinga",
+   "alt_gender": "en",
+   "def_alt": "skrivingen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Jeg gruer meg til skrivingen."
+  },
+  {
+   "en": "grammar",
+   "gender": "en",
+   "indef": "grammatikk",
+   "def": "grammatikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "vocabulary",
+   "gender": "et",
+   "indef": "ordforråd",
+   "def": "ordforrådet",
+   "plural": "ordforråd",
+   "plural_def": "ordforrådene",
+   "good": "Ordforrådet ditt er godt."
+  },
+  {
+   "en": "spelling",
+   "gender": "ei",
+   "indef": "rettskriving",
+   "def": "rettskrivinga",
+   "alt_gender": "en",
+   "def_alt": "rettskrivingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Språket bør være formelt."
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "course",
+   "gender": "et",
+   "indef": "kurs",
+   "def": "kurset",
+   "plural": "kurs",
+   "plural_def": "kursene",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": null
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": "Målet mitt er C1."
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": "Det er gode grunner."
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": null
+  },
+  {
+   "en": "citizenship",
+   "gender": "et",
+   "indef": "statsborgerskap",
+   "def": "statsborgerskapet",
+   "plural": "statsborgerskap",
+   "plural_def": "statsborgerskapene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d85-01",
+   "type": "pick",
+   "prompt": "I tillegg ___ en tekst.",
+   "en": "In addition, you'll write a text.",
+   "options": [
+    "skal du skrive",
+    "du skal skrive"
+   ],
+   "answer": "skal du skrive",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "du skal skrive": "I tillegg fills slot 1, so the verb (skal) comes next and the subject after it: I tillegg skal du."
+   }
+  },
+  {
+   "id": "d85-02",
+   "type": "pick",
+   "prompt": "Jeg er nervøs, siden jeg ___ skrevet lange tekster før.",
+   "en": "I'm nervous, since I haven't written long texts before.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "siden starts a sub-clause, and in a sub-clause ikke goes before the verb: siden jeg ikke har."
+   }
+  },
+  {
+   "id": "d85-03",
+   "type": "pick",
+   "prompt": "Det blir vanskelig, fordi jeg ___ uformelt.",
+   "en": "It'll be hard, because I usually write informally.",
+   "options": [
+    "vanligvis skriver",
+    "skriver vanligvis"
+   ],
+   "answer": "vanligvis skriver",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "skriver vanligvis": "In a fordi-clause, adverbs like vanligvis sit where ikke would: before the verb."
+   }
+  },
+  {
+   "id": "d85-04",
+   "type": "pick",
+   "prompt": "Hva ___ tekst må jeg skrive?",
+   "en": "What kind of text do I have to write?",
+   "options": [
+    "slags",
+    "hvilken",
+    "for"
+   ],
+   "answer": "slags",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hvilken": "Hvilken already means 'which': you'd say Hvilken tekst …, without Hva.",
+    "for": "Hva for en tekst is spoken and needs en. In writing, Hva slags tekst."
+   }
+  },
+  {
+   "id": "d85-05",
+   "type": "pick",
+   "prompt": "Språket bør være ___.",
+   "en": "The language should be formal.",
+   "options": [
+    "formelt",
+    "formell",
+    "formelle"
+   ],
+   "answer": "formelt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "formell": "Språket is an et-word, so the adjective takes -t: formelt.",
+    "formelle": "-e is for plurals (or after den/det). One et-word after være → formelt."
+   }
+  },
+  {
+   "id": "d85-06",
+   "type": "pick",
+   "prompt": "Testen har fire ___.",
+   "en": "The test has four parts.",
+   "options": [
+    "deler",
+    "delene",
+    "del"
+   ],
+   "answer": "deler",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "delene": "That's 'the parts'. After a number, use the indefinite plural: fire deler.",
+    "del": "Four of them, so plural: deler."
+   }
+  },
+  {
+   "id": "d85-07",
+   "type": "build",
+   "en": "In addition, there's an oral part.",
+   "tiles": [
+    "I tillegg",
+    "er",
+    "det",
+    "en",
+    "muntlig",
+    "del",
+    "det er"
+   ],
+   "answer": "I tillegg er det en muntlig del.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I tillegg] [V:er] [S:det] [R:en muntlig del]"
+  },
+  {
+   "id": "d85-08",
+   "type": "build",
+   "en": "I'm most nervous about the writing.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "mest",
+    "nervøs",
+    "for",
+    "skrivingen",
+    "på"
+   ],
+   "answer": "Jeg er mest nervøs for skrivingen.",
+   "rule_ids": []
+  },
+  {
+   "id": "d85-09",
+   "type": "build",
+   "en": "I know that it isn't easy.",
+   "tiles": [
+    "Jeg",
+    "vet",
+    "at",
+    "det",
+    "ikke",
+    "er",
+    "lett",
+    "er ikke"
+   ],
+   "answer": "Jeg vet at det ikke er lett.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:vet] | [C:at] [S:det] [N:ikke] [V:er] [R:lett]"
+  },
+  {
+   "id": "d85-10",
+   "type": "build",
+   "en": "Usually it's an argumentative text.",
+   "tiles": [
+    "Vanligvis",
+    "er",
+    "det",
+    "en",
+    "argumenterende",
+    "tekst",
+    "det er"
+   ],
+   "answer": "Vanligvis er det en argumenterende tekst.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d85-11",
+   "type": "build",
+   "en": "Of course I'm hoping for C1.",
+   "tiles": [
+    "Selvfølgelig",
+    "håper",
+    "jeg",
+    "på",
+    "C1",
+    "jeg håper",
+    "til"
+   ],
+   "answer": "Selvfølgelig håper jeg på C1.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d85-12",
+   "type": "type",
+   "en": "Why do you want to take the test?",
+   "answer": "Hvorfor vil du ta testen?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvorfor ønsker du å ta testen?"
+   ]
+  },
+  {
+   "id": "d85-13",
+   "type": "type",
+   "en": "I need at least B2.",
+   "answer": "Jeg trenger minst B2.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg trenger i hvert fall B2."
+   ]
+  },
+  {
+   "id": "d85-14",
+   "type": "type",
+   "en": "We can practise that.",
+   "answer": "Det kan vi øve på.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi kan øve på det."
+   ]
+  },
+  {
+   "id": "d85-15",
+   "type": "type",
+   "en": "The language should be formal.",
+   "answer": "Språket bør være formelt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Språket skal være formelt."
+   ]
+  },
+  {
+   "id": "d85-16",
+   "type": "type",
+   "en": "I'm most nervous about the writing.",
+   "answer": "Jeg er mest nervøs for skrivingen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg gruer meg mest til skrivingen."
+   ],
+   "cue": "Hvilken del er du mest nervøs for?",
+   "cueEn": "Which part are you most nervous about?"
+  }
+ ],
+ "talk": {
+  "title": "Hva er Bergenstesten?",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the first session: find out why the learner is taking the test and explain its parts in general terms (reading, listening, writing an argumentative text, and an oral part). Don't invent exact scores, durations or rules; if asked for details you're unsure of, say they should check the official information. Use today's words and frames.",
+  "opening": "Velkommen! Hvorfor vil du ta Bergenstesten?",
+  "goals": [
+   "Explain why you want to take the test, with a fordi-clause",
+   "Ask what kind of text you'll have to write",
+   "Say which part you're most nervous about and why (siden … ikke …)",
+   "Say what level you're aiming for"
+  ]
+ },
+ "reviewed": false
+}

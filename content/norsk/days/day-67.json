@@ -1,0 +1,731 @@
+{
+ "id": "day-67",
+ "day": 67,
+ "week": 10,
+ "title": "Spørre og avklare",
+ "en": "Asking and clarifying",
+ "scenario": {
+  "setting": "On a video call your manager explains a new rule for logging sales meetings, and you need to check what she actually means.",
+  "lines": [
+   {
+    "who": "Leder",
+    "no": "Fra neste måned skal alle salgsmøter logges automatisk i CRM-systemet.",
+    "en": "From next month, all sales meetings will be logged automatically in the CRM system."
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, hva mener du med «automatisk»? Skal ingen skrive noe selv?",
+    "en": "Sorry, what do you mean by 'automatically'? Won't anyone write anything themselves?",
+    "alt": [
+     "Beklager, hva mener du med «automatisk»? Skal ingen skrive noe selv?",
+     "Unnskyld, hva mener du med automatisk? Skal ingen skrive noe selv?"
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Nei, systemet henter informasjonen fra kalenderen og e-posten.",
+    "en": "No, the system gets the information from the calendar and email."
+   },
+   {
+    "who": "Du",
+    "no": "Så hvis jeg forstår deg riktig, trenger selgerne ikke å gjøre noe?",
+    "en": "So if I understand you correctly, the salespeople don't need to do anything?",
+    "alt": [
+     "Så hvis jeg forstår deg rett, trenger selgerne ikke å gjøre noe?",
+     "Så hvis jeg har forstått deg riktig, trenger ikke selgerne å gjøre noe?"
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Nesten. De må bare godkjenne notatene etter hvert møte.",
+    "en": "Almost. They just have to approve the notes after each meeting."
+   },
+   {
+    "who": "Du",
+    "no": "Skjønner. Og hvem skal sette det opp? Er det vi eller IT?",
+    "en": "Got it. And who's going to set it up? Is it us or IT?",
+    "alt": [
+     "Forstår. Og hvem skal sette det opp? Er det vi eller IT?",
+     "Skjønner. Og hvem skal sette det opp, vi eller IT?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Det er vi, tror jeg. Ola har allerede testet det.",
+    "en": "It's us, I think. Ola has already tested it."
+   },
+   {
+    "who": "Du",
+    "no": "Ok. Når må det være ferdig? Jeg hørte ikke helt hva du sa.",
+    "en": "OK. When does it have to be done? I didn't quite catch what you said.",
+    "alt": [
+     "Ok. Når må det være klart? Jeg hørte ikke helt hva du sa.",
+     "Greit. Når må det være ferdig? Jeg hørte ikke helt hva du sa."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Innen neste fredag.",
+    "en": "By next Friday."
+   },
+   {
+    "who": "Du",
+    "no": "Mener du fredag denne uka eller fredag neste uke?",
+    "en": "Do you mean Friday this week or Friday next week?",
+    "alt": [
+     "Mener du fredag denne uken eller fredag neste uke?",
+     "Mener du denne fredagen eller fredag neste uke?"
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Godt spørsmål! Den tolvte, altså neste uke.",
+    "en": "Good question! The twelfth, so next week."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Kan du sende oss en kort beskrivelse, så vi ikke misforstår noe?",
+    "en": "Thanks. Could you send us a short description, so we don't misunderstand anything?",
+    "alt": [
+     "Takk. Kan du sende en kort beskrivelse til oss, så vi ikke misforstår noe?",
+     "Takk. Kan du sende oss en kort beskrivelse så vi ikke misforstår noe?"
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Selvfølgelig. Var det noe mer som var uklart?",
+    "en": "Of course. Was there anything else that was unclear?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, nå er alt klart. Men jeg sier ifra hvis jeg lurer på noe.",
+    "en": "No, now it's all clear. But I'll let you know if I have any questions.",
+    "alt": [
+     "Nei, nå er alt klart. Men jeg sier fra hvis jeg lurer på noe.",
+     "Nei, alt er klart nå. Men jeg sier ifra hvis jeg lurer på noe."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "What do you mean by …?",
+   "pattern": "[X:Hva] [V:mener] [S:du] [R:med …]?",
+   "map": "[X:Hva] [V:mener] [S:du] [R:med «automatisk»]",
+   "example": {
+    "no": "Hva mener du med «automatisk»?",
+    "en": "What do you mean by 'automatically'?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "If I understand you correctly, …",
+   "pattern": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:trenger] [S:selgerne] [N:ikke] [R:å gjøre noe]",
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, trenger selgerne ikke å gjøre noe?",
+    "en": "If I understand you correctly, the salespeople don't need to do anything?"
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Do you mean X or Y?",
+   "pattern": "[V:Mener] [S:du] [O:X] [K:eller] [R:Y]?",
+   "map": "[V:Mener] [S:du] [O:fredag denne uka] [K:eller] [R:fredag neste uke]",
+   "example": {
+    "no": "Mener du fredag denne uka eller fredag neste uke?",
+    "en": "Do you mean Friday this week or Friday next week?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "… so that we don't …: så + ikke before the verb",
+   "pattern": "[M:Kan] [S:du] [V] [O] | [C:så] [S] [N:ikke] [V] [rest]",
+   "map": "[M:Kan] [S:du] [V:sende] [O:oss en beskrivelse] | [C:så] [S:vi] [N:ikke] [V:misforstår] [O:noe]",
+   "example": {
+    "no": "Kan du sende oss en beskrivelse, så vi ikke misforstår noe?",
+    "en": "Could you send us a description, so we don't misunderstand anything?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I didn't quite …: ikke helt",
+   "pattern": "[S:Jeg] [V] [N:ikke] [R:helt] [O]",
+   "map": "[S:Jeg] [V:hørte] [N:ikke] [R:helt] [O:hva du sa]",
+   "example": {
+    "no": "Jeg hørte ikke helt hva du sa.",
+    "en": "I didn't quite catch what you said."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "A",
+    "C"
+   ],
+   "example": {
+    "no": "Hva mener du med det?",
+    "en": "What do you mean by that?"
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvis jeg forstår deg riktig, …",
+    "en": "If I understand you correctly, …"
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg hørte ikke helt hva du sa.",
+    "en": "I didn't quite catch what you said."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan jeg spørre om en ting?",
+    "en": "Can I ask about one thing?"
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du forklare det en gang til?",
+    "en": "Could you explain that once more?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du sende oss en kort beskrivelse?",
+    "en": "Could you send us a short description?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Selgerne trenger ikke å gjøre noe.",
+    "en": "The salespeople don't need to do anything."
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvem skal sette det opp?",
+    "en": "Who's going to set it up?"
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg kan ikke helt svare på det ennå.",
+    "en": "I can't quite answer that yet."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg sier ifra hvis jeg lurer på noe.",
+    "en": "I'll let you know if I have any questions."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Godt spørsmål!"
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "description",
+   "gender": "en",
+   "indef": "beskrivelse",
+   "def": "beskrivelsen",
+   "plural": "beskrivelser",
+   "plural_def": "beskrivelsene",
+   "good": null
+  },
+  {
+   "en": "misunderstanding",
+   "gender": "en",
+   "indef": "misforståelse",
+   "def": "misforståelsen",
+   "plural": "misforståelser",
+   "plural_def": "misforståelsene",
+   "good": null
+  },
+  {
+   "en": "note",
+   "gender": "et",
+   "indef": "notat",
+   "def": "notatet",
+   "plural": "notater",
+   "plural_def": "notatene",
+   "good": null
+  },
+  {
+   "en": "salesperson",
+   "gender": "en",
+   "indef": "selger",
+   "def": "selgeren",
+   "plural": "selgere",
+   "plural_def": "selgerne",
+   "good": null
+  },
+  {
+   "en": "information",
+   "gender": "en",
+   "indef": "informasjon",
+   "def": "informasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "month",
+   "gender": "en",
+   "indef": "måned",
+   "def": "måneden",
+   "plural": "måneder",
+   "plural_def": "månedene",
+   "good": null
+  },
+  {
+   "en": "Friday",
+   "gender": "en",
+   "indef": "fredag",
+   "def": "fredagen",
+   "plural": "fredager",
+   "plural_def": "fredagene",
+   "good": null
+  },
+  {
+   "en": "definition",
+   "gender": "en",
+   "indef": "definisjon",
+   "def": "definisjonen",
+   "plural": "definisjoner",
+   "plural_def": "definisjonene",
+   "good": null
+  },
+  {
+   "en": "expression, phrase",
+   "gender": "et",
+   "indef": "uttrykk",
+   "def": "uttrykket",
+   "plural": "uttrykk",
+   "plural_def": "uttrykkene",
+   "good": null
+  },
+  {
+   "en": "word",
+   "gender": "et",
+   "indef": "ord",
+   "def": "ordet",
+   "plural": "ord",
+   "plural_def": "ordene",
+   "good": null
+  },
+  {
+   "en": "detail",
+   "gender": "en",
+   "indef": "detalj",
+   "def": "detaljen",
+   "plural": "detaljer",
+   "plural_def": "detaljene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": "Fristen er fredag."
+  },
+  {
+   "en": "date",
+   "gender": "en",
+   "indef": "dato",
+   "def": "datoen",
+   "plural": "datoer",
+   "plural_def": "datoene",
+   "good": null
+  },
+  {
+   "en": "setup",
+   "gender": "et",
+   "indef": "oppsett",
+   "def": "oppsettet",
+   "plural": "oppsett",
+   "plural_def": "oppsettene",
+   "good": null
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": "Lyden er dårlig."
+  },
+  {
+   "en": "microphone",
+   "gender": "en",
+   "indef": "mikrofon",
+   "def": "mikrofonen",
+   "plural": "mikrofoner",
+   "plural_def": "mikrofonene",
+   "good": null
+  },
+  {
+   "en": "connection",
+   "gender": "en",
+   "indef": "forbindelse",
+   "def": "forbindelsen",
+   "plural": "forbindelser",
+   "plural_def": "forbindelsene",
+   "good": null
+  },
+  {
+   "en": "context, connection",
+   "gender": "en",
+   "indef": "sammenheng",
+   "def": "sammenhengen",
+   "plural": "sammenhenger",
+   "plural_def": "sammenhengene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d67-01",
+   "type": "pick",
+   "prompt": "Hva mener du ___ «automatisk»?",
+   "en": "What do you mean by 'automatically'?",
+   "options": [
+    "med",
+    "på",
+    "om"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "på": "mene på isn't used here. To ask what a word means: Hva mener du med …?",
+    "om": "Hva mener du om …? asks for an opinion ('What do you think about …?'), a different question."
+   }
+  },
+  {
+   "id": "d67-02",
+   "type": "pick",
+   "prompt": "Hvis jeg forstår deg riktig, ___ ikke å gjøre noe?",
+   "en": "If I understand you correctly, they don't need to do anything?",
+   "options": [
+    "trenger de",
+    "de trenger"
+   ],
+   "answer": "trenger de",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "de trenger": "The whole hvis-clause is slot 1, so the verb comes right after the comma: trenger de."
+   }
+  },
+  {
+   "id": "d67-03",
+   "type": "pick",
+   "prompt": "Jeg hørte ___ hva du sa.",
+   "en": "I didn't quite catch what you said.",
+   "options": [
+    "ikke helt",
+    "helt ikke"
+   ],
+   "answer": "ikke helt",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "helt ikke": "The order is ikke helt ('not quite'). helt ikke isn't Norwegian."
+   }
+  },
+  {
+   "id": "d67-04",
+   "type": "pick",
+   "prompt": "Kan du sende en beskrivelse, så vi ___ noe?",
+   "en": "Could you send a description, so we don't misunderstand anything?",
+   "options": [
+    "ikke misforstår",
+    "misforstår ikke"
+   ],
+   "answer": "ikke misforstår",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "misforstår ikke": "så (so that) starts a subordinate clause, so ikke goes before the verb: så vi ikke misforstår."
+   }
+  },
+  {
+   "id": "d67-05",
+   "type": "pick",
+   "prompt": "Var det noe mer ___ var uklart?",
+   "en": "Was there anything else that was unclear?",
+   "options": [
+    "som",
+    "at",
+    "hva"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "at": "at starts a statement ('that …'). Here you need som, which points back to noe.",
+    "hva": "hva is a question word. To point back to noe, use som."
+   }
+  },
+  {
+   "id": "d67-06",
+   "type": "pick",
+   "prompt": "Når må det være ___?",
+   "en": "When does it have to be done?",
+   "options": [
+    "ferdig",
+    "ferdige"
+   ],
+   "answer": "ferdig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ferdige": "det is one thing, so ferdig. ferdige is for plurals: Vi er ferdige."
+   }
+  },
+  {
+   "id": "d67-07",
+   "type": "pick",
+   "prompt": "Mener du fredag ___ uka?",
+   "en": "Do you mean Friday this week?",
+   "options": [
+    "denne",
+    "dette",
+    "den"
+   ],
+   "answer": "denne",
+   "rule_ids": [],
+   "wrong_notes": {
+    "dette": "dette is for et-words (dette møtet). Uke is an ei/en-word: denne uka.",
+    "den": "den uka means 'that week'. For 'this week' say denne uka."
+   }
+  },
+  {
+   "id": "d67-08",
+   "type": "build",
+   "en": "What do you mean by 'automatically'?",
+   "tiles": [
+    "Hva",
+    "mener",
+    "du",
+    "med",
+    "automatisk",
+    "på",
+    "du mener"
+   ],
+   "answer": "Hva mener du med automatisk?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hva] [V:mener] [S:du] [R:med automatisk]"
+  },
+  {
+   "id": "d67-09",
+   "type": "build",
+   "en": "If I understand you correctly, they don't need to do anything?",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "forstår",
+    "deg",
+    "riktig",
+    "trenger",
+    "de",
+    "ikke",
+    "å gjøre",
+    "noe",
+    "de trenger"
+   ],
+   "answer": "Hvis jeg forstår deg riktig, trenger de ikke å gjøre noe?",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:trenger] [S:de] [N:ikke] [R:å gjøre noe]"
+  },
+  {
+   "id": "d67-10",
+   "type": "build",
+   "en": "Do you mean this week or next week?",
+   "tiles": [
+    "Mener",
+    "du",
+    "denne uka",
+    "eller",
+    "neste uke",
+    "du mener"
+   ],
+   "answer": "Mener du denne uka eller neste uke?",
+   "rule_ids": []
+  },
+  {
+   "id": "d67-11",
+   "type": "build",
+   "en": "I didn't quite catch what you said.",
+   "tiles": [
+    "Jeg",
+    "hørte",
+    "ikke",
+    "helt",
+    "hva",
+    "du",
+    "sa",
+    "sier"
+   ],
+   "answer": "Jeg hørte ikke helt hva du sa.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:hørte] [N:ikke] [R:helt] [O:hva du sa]"
+  },
+  {
+   "id": "d67-12",
+   "type": "type",
+   "en": "Sorry, what do you mean?",
+   "answer": "Unnskyld, hva mener du?",
+   "rule_ids": [],
+   "alt": [
+    "Beklager, hva mener du?",
+    "Unnskyld, hva mener du med det?"
+   ]
+  },
+  {
+   "id": "d67-13",
+   "type": "type",
+   "en": "Who's going to set it up?",
+   "answer": "Hvem skal sette det opp?",
+   "rule_ids": [],
+   "alt": [
+    "Hvem setter det opp?"
+   ]
+  },
+  {
+   "id": "d67-14",
+   "type": "type",
+   "en": "Could you send us a short description?",
+   "answer": "Kan du sende oss en kort beskrivelse?",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Kan du sende en kort beskrivelse til oss?"
+   ]
+  },
+  {
+   "id": "d67-15",
+   "type": "type",
+   "en": "No, now it's all clear.",
+   "answer": "Nei, nå er alt klart.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Nei, alt er klart nå."
+   ],
+   "cue": "Var det noe mer som var uklart?",
+   "cueEn": "Was there anything else that was unclear?"
+  },
+  {
+   "id": "d67-16",
+   "type": "type",
+   "en": "I'll let you know if I have any questions.",
+   "answer": "Jeg sier ifra hvis jeg lurer på noe.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg sier fra hvis jeg lurer på noe.",
+    "Hvis jeg lurer på noe, sier jeg ifra.",
+    "Hvis jeg lurer på noe, sier jeg fra."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hva mener du?",
+  "role": "You are the learner's team leader on a video call, explaining a new rule: from next month all sales meetings are logged automatically in the CRM system. You use a few vague words and say 'neste fredag' without saying which one, so the learner has to ask. Use today's words and frames.",
+  "opening": "Fra neste måned skal alle salgsmøter logges automatisk i CRM-systemet.",
+  "goals": [
+   "Ask what a word means (Hva mener du med …?)",
+   "Check that you've understood (Hvis jeg forstår deg riktig, …)",
+   "Clear up the date: this week or next?",
+   "Ask for it in writing so you don't misunderstand (så … ikke …)"
+  ]
+ },
+ "reviewed": false
+}

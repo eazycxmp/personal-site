@@ -1,0 +1,742 @@
+{
+ "id": "day-88",
+ "day": 88,
+ "week": 13,
+ "title": "På den ene siden, på den andre siden",
+ "en": "On the one hand, on the other hand",
+ "scenario": {
+  "setting": "Your tutor gives you a new topic, whether mobile phones should be banned at school, and asks you to weigh both sides.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Nytt tema: Bør mobiltelefoner være forbudt på skolen? Hva tenker du?",
+    "en": "New topic: should mobile phones be banned at school? What do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er usikker. Kusinen min sier at barna hennes ikke klarer å konsentrere seg med mobilen.",
+    "en": "I'm not sure. My cousin says her kids can't concentrate with the phone around.",
+    "alt": [
+     "Jeg er usikker. Kusinen min sier at barna hennes ikke greier å konsentrere seg med mobilen.",
+     "Jeg vet ikke helt. Kusinen min sier at barna hennes ikke klarer å konsentrere seg med mobilen."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fint eksempel, men i teksten bør du være mer generell. Prøv «på den ene siden».",
+    "en": "Nice example, but in the text you should be more general. Try 'på den ene siden'."
+   },
+   {
+    "who": "Du",
+    "no": "På den ene siden kan mobilen forstyrre elevene og gjøre det vanskelig å konsentrere seg.",
+    "en": "On the one hand, the phone can distract pupils and make it hard to concentrate.",
+    "alt": [
+     "På den ene siden kan mobilen forstyrre elevene, og det kan bli vanskelig å konsentrere seg.",
+     "På den ene siden kan mobiltelefonen forstyrre elevene og gjøre det vanskelig å konsentrere seg."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Og på den andre siden?",
+    "en": "Good. And on the other hand?"
+   },
+   {
+    "who": "Du",
+    "no": "På den andre siden er mobilen et nyttig verktøy, for eksempel når elevene skal finne informasjon.",
+    "en": "On the other hand, the phone is a useful tool, for example when pupils need to find information.",
+    "alt": [
+     "På den annen side er mobilen et nyttig verktøy, for eksempel når elevene skal finne informasjon.",
+     "På den andre siden er mobilen et nyttig verktøy, for eksempel når elevene skal søke etter informasjon."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Men skolene har jo PC-er. Er mobilen virkelig nødvendig?",
+    "en": "But schools have computers, after all. Is the phone really necessary?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje ikke, men mange foreldre vil at barna skal kunne ringe hjem i løpet av dagen.",
+    "en": "Maybe not, but many parents want their children to be able to call home during the day.",
+    "alt": [
+     "Kanskje ikke, men mange foreldre ønsker at barna skal kunne ringe hjem i løpet av dagen.",
+     "Kanskje ikke, men mange foreldre vil at barna skal kunne ringe hjem i løpet av skoledagen."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Et godt motargument. Hvordan veier du argumentene opp mot hverandre?",
+    "en": "A good counterargument. How do you weigh the arguments against each other?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg mener at fordelene ikke er store nok, selv om mobilen kan være nyttig i noen situasjoner.",
+    "en": "I think the advantages aren't big enough, even though the phone can be useful in some situations.",
+    "alt": [
+     "Jeg mener at fordelene ikke er store nok, selv om mobilen er nyttig i noen situasjoner.",
+     "Jeg synes at fordelene ikke er store nok, selv om mobilen kan være nyttig i noen situasjoner."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Så du mener at mobilen bør være lov på skolen?",
+    "en": "So you think the phone should be allowed at school?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, ikke helt. Jeg mener at den bør være forbudt i timene, men ikke nødvendigvis i friminuttene.",
+    "en": "No, not quite. I think it should be banned in class, but not necessarily during breaks.",
+    "alt": [
+     "Nei, ikke helt. Jeg mener den bør være forbudt i timene, men ikke nødvendigvis i friminuttene.",
+     "Nei, ikke helt. Jeg mener at den bør være forbudt i timene, men ikke nødvendigvis i pausene."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Aha, da forstår jeg. Det er en nyansert holdning, og det liker sensorene.",
+    "en": "Aha, now I understand. That's a nuanced position, and examiners like that."
+   },
+   {
+    "who": "Du",
+    "no": "Bør jeg skrive «på den annen side» eller «på den andre siden»? Begge virker riktige.",
+    "en": "Should I write 'på den annen side' or 'på den andre siden'? Both seem right.",
+    "alt": [
+     "Skal jeg skrive «på den annen side» eller «på den andre siden»? Begge virker riktige.",
+     "Bør jeg skrive «på den annen side» eller «på den andre siden»? Begge ser riktige ut."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Begge er riktige, men «på den annen side» er litt mer formelt. Bare vær konsekvent.",
+    "en": "Both are correct, but 'på den annen side' is a bit more formal. Just be consistent."
+   },
+   {
+    "who": "Du",
+    "no": "Da bruker jeg «på den ene siden» og «på den andre siden», slik at jeg er konsekvent.",
+    "en": "Then I'll use 'på den ene siden' and 'på den andre siden', so that I'm consistent.",
+    "alt": [
+     "Da bruker jeg «på den ene siden» og «på den andre siden» for å være konsekvent.",
+     "Da skriver jeg «på den ene siden» og «på den andre siden», slik at jeg er konsekvent."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "On the one hand …: verb + subject",
+   "pattern": "[X:På den ene siden] [M] [S] [V] [rest]",
+   "map": "[X:På den ene siden] [M:kan] [S:mobilen] [V:forstyrre] [O:elevene]",
+   "example": {
+    "no": "På den ene siden kan mobilen forstyrre elevene.",
+    "en": "On the one hand, the phone can distract the pupils."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "On the other hand …: verb + subject",
+   "pattern": "[X:På den andre siden] [V] [S] [rest]",
+   "map": "[X:På den andre siden] [V:er] [S:mobilen] [R:et nyttig verktøy]",
+   "example": {
+    "no": "På den andre siden er mobilen et nyttig verktøy.",
+    "en": "On the other hand, the phone is a useful tool."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "…, even though …: selv om",
+   "pattern": "[S] [V] | [C:at] [S] [N:ikke] [V] [rest] | [C:selv om] [S] [M] [V] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:fordelene] [N:ikke] [V:er] [R:store nok] | [C:selv om] [S:mobilen] [M:kan] [V:være] [R:nyttig]",
+   "example": {
+    "no": "Jeg mener at fordelene ikke er store nok, selv om mobilen kan være nyttig.",
+    "en": "I think the advantages aren't big enough, even though the phone can be useful."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I think it should be …",
+   "pattern": "[S] [V:mener] | [C:at] [S] [M:bør] [V:være] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:den] [M:bør] [V:være] [R:forbudt i timene]",
+   "example": {
+    "no": "Jeg mener at den bør være forbudt i timene.",
+    "en": "I think it should be banned in class."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "C",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg mener at den bør være forbudt.",
+    "en": "I think it should be banned."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Elevene bruker mobilen til å finne informasjon.",
+    "en": "The pupils use the phone to find information."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Aha, da forstår jeg.",
+    "en": "Aha, now I understand."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva tenker du om mobilforbud?",
+    "en": "What do you think about a phone ban?"
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Barna vil kunne ringe hjem.",
+    "en": "The kids want to be able to call home."
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Mange foreldre vil at barna skal ha mobil.",
+    "en": "Many parents want their children to have a phone."
+   }
+  },
+  {
+   "inf": "burde",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Mobilen bør være forbudt i timene.",
+    "en": "The phone should be banned in class."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Sensorene liker nyanserte tekster.",
+    "en": "Examiners like nuanced texts."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "På den andre siden kan elevene finne informasjon raskt.",
+    "en": "On the other hand, pupils can find information quickly."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Bør jeg skrive «på den annen side»?",
+    "en": "Should I write 'på den annen side'?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "mobile phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": "Mobilen ligger i sekken."
+  },
+  {
+   "en": "pupil",
+   "gender": "en",
+   "indef": "elev",
+   "def": "eleven",
+   "plural": "elever",
+   "plural_def": "elevene",
+   "good": "Elevene må konsentrere seg."
+  },
+  {
+   "en": "school",
+   "gender": "en",
+   "indef": "skole",
+   "def": "skolen",
+   "plural": "skoler",
+   "plural_def": "skolene",
+   "good": null
+  },
+  {
+   "en": "lesson, class; hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": "Mobilen er forbudt i timene."
+  },
+  {
+   "en": "break (at school)",
+   "gender": "et",
+   "indef": "friminutt",
+   "def": "friminuttet",
+   "plural": "friminutter",
+   "plural_def": "friminuttene",
+   "good": null
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": "Mobilen er et nyttig verktøy."
+  },
+  {
+   "en": "information",
+   "gender": "en",
+   "indef": "informasjon",
+   "def": "informasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "parent",
+   "gender": "en",
+   "indef": "forelder",
+   "def": "forelderen",
+   "plural": "foreldre",
+   "plural_def": "foreldrene",
+   "good": "Foreldrene vil kunne nå barna."
+  },
+  {
+   "en": "concentration",
+   "gender": "en",
+   "indef": "konsentrasjon",
+   "def": "konsentrasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "situation",
+   "gender": "en",
+   "indef": "situasjon",
+   "def": "situasjonen",
+   "plural": "situasjoner",
+   "plural_def": "situasjonene",
+   "good": null
+  },
+  {
+   "en": "attitude, position",
+   "gender": "ei",
+   "indef": "holdning",
+   "def": "holdninga",
+   "alt_gender": "en",
+   "def_alt": "holdningen",
+   "plural": "holdninger",
+   "plural_def": "holdningene",
+   "good": "Det er en nyansert holdning."
+  },
+  {
+   "en": "examiner",
+   "gender": "en",
+   "indef": "sensor",
+   "def": "sensoren",
+   "plural": "sensorer",
+   "plural_def": "sensorene",
+   "good": "Sensorene liker nyanser."
+  },
+  {
+   "en": "ban",
+   "gender": "et",
+   "indef": "forbud",
+   "def": "forbudet",
+   "plural": "forbud",
+   "plural_def": "forbudene",
+   "good": null
+  },
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": null
+  },
+  {
+   "en": "classroom",
+   "gender": "et",
+   "indef": "klasserom",
+   "def": "klasserommet",
+   "plural": "klasserom",
+   "plural_def": "klasserommene",
+   "good": null
+  },
+  {
+   "en": "child",
+   "gender": "et",
+   "indef": "barn",
+   "def": "barnet",
+   "plural": "barn",
+   "plural_def": "barna",
+   "good": "Barna er på skolen."
+  },
+  {
+   "en": "challenge",
+   "gender": "ei",
+   "indef": "utfordring",
+   "def": "utfordringa",
+   "alt_gender": "en",
+   "def_alt": "utfordringen",
+   "plural": "utfordringer",
+   "plural_def": "utfordringene",
+   "good": null
+  },
+  {
+   "en": "tablet",
+   "gender": "et",
+   "indef": "nettbrett",
+   "def": "nettbrettet",
+   "plural": "nettbrett",
+   "plural_def": "nettbrettene",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "nuance",
+   "gender": "en",
+   "indef": "nyanse",
+   "def": "nyansen",
+   "plural": "nyanser",
+   "plural_def": "nyansene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d88-01",
+   "type": "pick",
+   "prompt": "På den ene siden ___ forstyrre elevene.",
+   "en": "On the one hand, the phone can distract the pupils.",
+   "options": [
+    "kan mobilen",
+    "mobilen kan"
+   ],
+   "answer": "kan mobilen",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mobilen kan": "The whole phrase På den ene siden is slot 1, so the verb comes next: kan mobilen."
+   }
+  },
+  {
+   "id": "d88-02",
+   "type": "pick",
+   "prompt": "På den andre siden er mobilen et ___ verktøy.",
+   "en": "On the other hand, the phone is a useful tool.",
+   "options": [
+    "nyttig",
+    "nyttigt",
+    "nyttige"
+   ],
+   "answer": "nyttig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "nyttigt": "Adjectives ending in -ig never take -t: et nyttig verktøy.",
+    "nyttige": "-e is for plurals or after den/det. With et: nyttig."
+   }
+  },
+  {
+   "id": "d88-03",
+   "type": "pick",
+   "prompt": "Jeg mener at fordelene ___ store nok.",
+   "en": "I think the advantages aren't big enough.",
+   "options": [
+    "ikke er",
+    "er ikke"
+   ],
+   "answer": "ikke er",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "er ikke": "In an at-clause ikke goes before the verb: at fordelene ikke er."
+   }
+  },
+  {
+   "id": "d88-04",
+   "type": "pick",
+   "prompt": "Fordelene er ikke ___ nok.",
+   "en": "The advantages aren't big enough.",
+   "options": [
+    "store",
+    "stor",
+    "stort"
+   ],
+   "answer": "store",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "stor": "fordelene is plural, so the adjective takes -e: store.",
+    "stort": "-t is for et-words in the singular. fordelene is plural: store."
+   }
+  },
+  {
+   "id": "d88-05",
+   "type": "pick",
+   "prompt": "___ mobilen kan være nyttig, bør den være forbudt i timene.",
+   "en": "Even though the phone can be useful, it should be banned in class.",
+   "options": [
+    "Selv om",
+    "Fordi",
+    "Hvis"
+   ],
+   "answer": "Selv om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Fordi": "fordi gives a reason ('because'). Here you're conceding a point: selv om.",
+    "Hvis": "hvis is a condition ('if'). You're conceding something true: selv om."
+   }
+  },
+  {
+   "id": "d88-06",
+   "type": "pick",
+   "prompt": "Det er en ___ holdning.",
+   "en": "It's a nuanced position.",
+   "options": [
+    "nyansert",
+    "nyanserte"
+   ],
+   "answer": "nyansert",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "nyanserte": "-e is for plurals or after den/det. With en holdning: nyansert."
+   }
+  },
+  {
+   "id": "d88-07",
+   "type": "pick",
+   "prompt": "På den andre ___ er mobilen nyttig.",
+   "en": "On the other hand, the phone is useful.",
+   "options": [
+    "siden",
+    "side"
+   ],
+   "answer": "siden",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "side": "After den andre the noun is definite too: på den andre siden. (Only the fixed old form is på den annen side.)"
+   }
+  },
+  {
+   "id": "d88-08",
+   "type": "build",
+   "en": "On the one hand, the phone can distract the pupils.",
+   "tiles": [
+    "På den ene siden",
+    "kan",
+    "mobilen",
+    "forstyrre",
+    "elevene",
+    "mobilen kan",
+    "eleven"
+   ],
+   "answer": "På den ene siden kan mobilen forstyrre elevene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:På den ene siden] [M:kan] [S:mobilen] [V:forstyrre] [O:elevene]"
+  },
+  {
+   "id": "d88-09",
+   "type": "build",
+   "en": "On the other hand, the phone is a useful tool.",
+   "tiles": [
+    "På den andre siden",
+    "er",
+    "mobilen",
+    "et",
+    "nyttig",
+    "verktøy",
+    "nyttige",
+    "mobilen er"
+   ],
+   "answer": "På den andre siden er mobilen et nyttig verktøy.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d88-10",
+   "type": "build",
+   "en": "I think it should be banned in class.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "at",
+    "den",
+    "bør",
+    "være",
+    "forbudt",
+    "i timene",
+    "bør ikke"
+   ],
+   "answer": "Jeg mener at den bør være forbudt i timene.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg mener den bør være forbudt i timene."
+   ]
+  },
+  {
+   "id": "d88-11",
+   "type": "build",
+   "en": "Many parents want their children to be able to call home.",
+   "tiles": [
+    "Mange",
+    "foreldre",
+    "vil",
+    "at",
+    "barna",
+    "skal",
+    "kunne",
+    "ringe hjem",
+    "barnene"
+   ],
+   "answer": "Mange foreldre vil at barna skal kunne ringe hjem.",
+   "rule_ids": [
+    "noun-forms"
+   ]
+  },
+  {
+   "id": "d88-12",
+   "type": "type",
+   "en": "No, not quite. I think it should be banned in class.",
+   "answer": "Nei, ikke helt. Jeg mener at den bør være forbudt i timene.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, ikke helt. Jeg mener den bør være forbudt i timene."
+   ],
+   "cue": "Så du mener at mobilen bør være lov på skolen?",
+   "cueEn": "So you think the phone should be allowed at school?"
+  },
+  {
+   "id": "d88-13",
+   "type": "type",
+   "en": "Both are correct.",
+   "answer": "Begge er riktige.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Begge er korrekte."
+   ]
+  },
+  {
+   "id": "d88-14",
+   "type": "type",
+   "en": "Aha, now I understand.",
+   "answer": "Aha, nå forstår jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Aha, da forstår jeg.",
+    "Aha, nå skjønner jeg."
+   ]
+  },
+  {
+   "id": "d88-15",
+   "type": "type",
+   "en": "I want to be consistent.",
+   "answer": "Jeg vil være konsekvent.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ønsker å være konsekvent."
+   ]
+  },
+  {
+   "id": "d88-16",
+   "type": "type",
+   "en": "On the other hand, the phone is useful.",
+   "answer": "På den andre siden er mobilen nyttig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "På den annen side er mobilen nyttig."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "To sider av saken",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). New practice topic: should mobile phones be banned at school? Make the learner present both sides with «på den ene siden … på den andre siden», push back on their arguments, and once misread their position so they have to correct you. Use today's words and frames.",
+  "opening": "Nytt tema: Bør mobiltelefoner være forbudt på skolen? Hva tenker du?",
+  "goals": [
+   "Present one side with «På den ene siden …» and the other with «På den andre siden …»",
+   "Answer when the tutor pushes back on an argument",
+   "Make a concession with «selv om»",
+   "Clear up a misunderstanding about your position"
+  ]
+ },
+ "reviewed": false
+}

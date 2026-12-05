@@ -1,0 +1,798 @@
+{
+ "id": "day-91",
+ "day": 91,
+ "week": 13,
+ "title": "Repetisjon",
+ "en": "Review",
+ "scenario": {
+  "setting": "At the end of the week your tutor runs a full practice session: you explain the written test, then plan a whole text on whether all pupils should learn programming.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Siste time denne uka. Forklar meg først kort hva den skriftlige delen går ut på.",
+    "en": "Last lesson this week. First, briefly explain to me what the written part is about."
+   },
+   {
+    "who": "Du",
+    "no": "Man skal skrive en argumenterende tekst der man tar stilling til et spørsmål og begrunner meningen sin.",
+    "en": "You write an argumentative text where you take a position on a question and justify your opinion.",
+    "alt": [
+     "Man skal skrive en argumenterende tekst hvor man tar stilling til et spørsmål og begrunner meningen sin.",
+     "Du skal skrive en argumenterende tekst der du tar stilling til et spørsmål og begrunner meningen din."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Dagens oppgave: «Bør alle elever lære programmering?» Begynn med innledningen.",
+    "en": "Good. Today's task: 'Should all pupils learn programming?' Start with the introduction."
+   },
+   {
+    "who": "Du",
+    "no": "I dag er teknologi en naturlig del av hverdagen, og mange mener at skolen bør henge med.",
+    "en": "Today technology is a natural part of everyday life, and many believe that schools should keep up.",
+    "alt": [
+     "I dag er teknologi en naturlig del av hverdagen, og mange mener at skolen må henge med.",
+     "I dag er teknologi en naturlig del av hverdagen, og mange mener skolen bør henge med."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fin innledning. Hva er tesen din?",
+    "en": "Nice introduction. What's your thesis?"
+   },
+   {
+    "who": "Du",
+    "no": "I denne teksten vil jeg argumentere for at programmering bør være et valgfag, ikke et obligatorisk fag.",
+    "en": "In this text I'll argue that programming should be an elective, not a compulsory subject.",
+    "alt": [
+     "I denne teksten skal jeg argumentere for at programmering bør være et valgfag, ikke et obligatorisk fag.",
+     "I denne teksten vil jeg argumentere for at programmering bør være et valgfag og ikke et obligatorisk fag."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Interessant! Du jobber jo med teknologi. Skulle du ikke ønske at alle lærte det?",
+    "en": "Interesting! You work with technology, after all. Wouldn't you want everyone to learn it?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, på den ene siden er det nyttig, men på den andre siden har skolen allerede mange fag.",
+    "en": "Yes, on the one hand it's useful, but on the other hand the school already has many subjects.",
+    "alt": [
+     "Jo, på den ene siden er det nyttig, men på den annen side har skolen allerede mange fag.",
+     "Jo, på den ene siden er det nyttig, men på den andre siden har elevene allerede mange fag."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "God balanse. Gi meg et argument til, med «dessuten».",
+    "en": "Good balance. Give me one more argument, with 'dessuten'."
+   },
+   {
+    "who": "Du",
+    "no": "Dessuten er det ikke sikkert at alle elever har interesse for programmering.",
+    "en": "Moreover, it's not certain that all pupils are interested in programming.",
+    "alt": [
+     "Dessuten er det ikke sikkert at alle elever er interessert i programmering.",
+     "Dessuten er det ikke gitt at alle elever har interesse for programmering."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Men noen vil si at matte heller ikke interesserer alle, og den er obligatorisk.",
+    "en": "But some would say that maths doesn't interest everyone either, and it's compulsory."
+   },
+   {
+    "who": "Du",
+    "no": "Det er et godt motargument. Derimot er matte grunnleggende for nesten alle andre fag.",
+    "en": "That's a good counterargument. Maths, however, is fundamental to almost all other subjects.",
+    "alt": [
+     "Det er et godt motargument. Matte er derimot grunnleggende for nesten alle andre fag.",
+     "Det er et godt motargument. Derimot er matematikk grunnleggende for nesten alle andre fag."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt svar! Og så konklusjonen. Husk: ingen nye argumenter.",
+    "en": "Good answer! And then the conclusion. Remember: no new arguments."
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at programmering er nyttig, men at det ikke bør være obligatorisk for alle.",
+    "en": "All in all, I think programming is useful, but that it shouldn't be compulsory for everyone.",
+    "alt": [
+     "Alt i alt mener jeg at programmering er nyttig, men at det ikke bør være obligatorisk.",
+     "Til slutt vil jeg si at programmering er nyttig, men at det ikke bør være obligatorisk for alle."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Utmerket. Hva har du lært mest av denne uka?",
+    "en": "Excellent. What have you learned the most from this week?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har lært at bindeord gjør teksten mer sammenhengende, men at de krever riktig ordstilling.",
+    "en": "I've learned that connectors make the text more coherent, but that they require correct word order.",
+    "alt": [
+     "Jeg har lært at bindeord gjør teksten mer sammenhengende, men at man må passe på ordstillingen.",
+     "Jeg har lært at bindeord gjør teksten mer sammenhengende, men at de krever riktig rekkefølge."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Helt riktig. Neste uke skriver vi flere tekster om ulike temaer.",
+    "en": "Exactly right. Next week we'll write more texts on different topics."
+   },
+   {
+    "who": "Du",
+    "no": "Da gleder jeg meg, selv om jeg nok trenger mye mer skrivetrening.",
+    "en": "Then I'm looking forward to it, even though I probably need a lot more writing practice.",
+    "alt": [
+     "Det gleder jeg meg til, selv om jeg nok trenger mye mer skrivetrening.",
+     "Da gleder jeg meg, selv om jeg sikkert trenger mye mer skrivetrening."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Moreover, it's not certain that …",
+   "pattern": "[X:Dessuten] [V] [S] [N:ikke] [rest] | [C:at] [S] [V] [rest]",
+   "map": "[X:Dessuten] [V:er] [S:det] [N:ikke] [R:sikkert] | [C:at] [S:alle] [V:har] [R:interesse for det]",
+   "example": {
+    "no": "Dessuten er det ikke sikkert at alle har interesse for det.",
+    "en": "Moreover, it's not certain that everyone is interested in it."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "…, but on the other hand …",
+   "pattern": "[K:men] [X:på den andre siden] [V] [S] [rest]",
+   "map": "[K:men] [X:på den andre siden] [V:har] [S:skolen] [R:allerede mange fag]",
+   "example": {
+    "no": "…, men på den andre siden har skolen allerede mange fag.",
+    "en": "…, but on the other hand the school already has many subjects."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "However …: Derimot + verb + subject",
+   "pattern": "[X:Derimot] [V] [S] [rest]",
+   "map": "[X:Derimot] [V:er] [S:matte] [R:grunnleggende]",
+   "example": {
+    "no": "Derimot er matte grunnleggende.",
+    "en": "Maths, however, is fundamental."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "All in all … that it shouldn't …",
+   "pattern": "[X:Alt i alt] [V] [S] | [C:at] [S] [N:ikke] [M] [V] [rest]",
+   "map": "[X:Alt i alt] [V:mener] [S:jeg] | [C:at] [S:det] [N:ikke] [M:bør] [V:være] [R:obligatorisk]",
+   "example": {
+    "no": "Alt i alt mener jeg at det ikke bør være obligatorisk.",
+    "en": "All in all, I think it shouldn't be compulsory."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Thesis: I denne teksten vil jeg …",
+   "pattern": "[X:I denne teksten] [M:vil] [S:jeg] [V] [rest] | [C:at] [S] [M] [V] [rest]",
+   "map": "[X:I denne teksten] [M:vil] [S:jeg] [V:argumentere] [R:for] | [C:at] [S:programmering] [M:bør] [V:være] [R:et valgfag]",
+   "example": {
+    "no": "I denne teksten vil jeg argumentere for at programmering bør være et valgfag.",
+    "en": "In this text I'll argue that programming should be an elective."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "argumentere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg vil argumentere for at det bør være et valgfag.",
+    "en": "I'll argue that it should be an elective."
+   }
+  },
+  {
+   "inf": "begrunne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du må begrunne meningen din.",
+    "en": "You have to justify your opinion."
+   }
+  },
+  {
+   "inf": "drøfte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Drøft fordeler og ulemper ved programmering i skolen.",
+    "en": "Discuss the pros and cons of programming at school."
+   }
+  },
+  {
+   "inf": "hevde",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Noen hevder at alle bør lære programmering.",
+    "en": "Some claim that everyone should learn programming."
+   }
+  },
+  {
+   "inf": "konkludere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg konkluderer med at det bør være frivillig.",
+    "en": "I conclude that it should be optional."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Alt i alt mener jeg at det er nyttig.",
+    "en": "All in all, I think it's useful."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg har lært mye denne uka.",
+    "en": "I've learned a lot this week."
+   }
+  },
+  {
+   "inf": "henge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Skolen må henge med i utviklingen.",
+    "en": "Schools have to keep up with developments."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du må ta stilling til spørsmålet.",
+    "en": "You have to take a position on the question."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Bindeord gjør teksten mer sammenhengende.",
+    "en": "Connectors make the text more coherent."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "programming",
+   "gender": "ei",
+   "indef": "programmering",
+   "def": "programmeringa",
+   "alt_gender": "en",
+   "def_alt": "programmeringen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "technology",
+   "gender": "en",
+   "indef": "teknologi",
+   "def": "teknologien",
+   "plural": null,
+   "plural_def": null,
+   "good": "Teknologi er en del av hverdagen."
+  },
+  {
+   "en": "everyday life; weekday",
+   "gender": "en",
+   "indef": "hverdag",
+   "def": "hverdagen",
+   "plural": "hverdager",
+   "plural_def": "hverdagene",
+   "good": null
+  },
+  {
+   "en": "subject (at school)",
+   "gender": "et",
+   "indef": "fag",
+   "def": "faget",
+   "plural": "fag",
+   "plural_def": "fagene",
+   "good": "Elevene har mange fag."
+  },
+  {
+   "en": "elective subject",
+   "gender": "et",
+   "indef": "valgfag",
+   "def": "valgfaget",
+   "plural": "valgfag",
+   "plural_def": "valgfagene",
+   "good": null
+  },
+  {
+   "en": "mathematics",
+   "gender": "en",
+   "indef": "matematikk",
+   "def": "matematikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Matematikk er obligatorisk."
+  },
+  {
+   "en": "skill",
+   "gender": "en",
+   "indef": "ferdighet",
+   "def": "ferdigheten",
+   "plural": "ferdigheter",
+   "plural_def": "ferdighetene",
+   "good": null
+  },
+  {
+   "en": "profession, occupation",
+   "gender": "et",
+   "indef": "yrke",
+   "def": "yrket",
+   "plural": "yrker",
+   "plural_def": "yrkene",
+   "good": null
+  },
+  {
+   "en": "computer",
+   "gender": "en",
+   "indef": "datamaskin",
+   "def": "datamaskinen",
+   "plural": "datamaskiner",
+   "plural_def": "datamaskinene",
+   "good": null
+  },
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": null
+  },
+  {
+   "en": "timetable",
+   "gender": "en",
+   "indef": "timeplan",
+   "def": "timeplanen",
+   "plural": "timeplaner",
+   "plural_def": "timeplanene",
+   "good": "Timeplanen er allerede full."
+  },
+  {
+   "en": "thesis",
+   "gender": "en",
+   "indef": "tese",
+   "def": "tesen",
+   "plural": "teser",
+   "plural_def": "tesene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": null
+  },
+  {
+   "en": "conclusion",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  },
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": null
+  },
+  {
+   "en": "connector, linking word",
+   "gender": "et",
+   "indef": "bindeord",
+   "def": "bindeordet",
+   "plural": "bindeord",
+   "plural_def": "bindeordene",
+   "good": null
+  },
+  {
+   "en": "connection, coherence",
+   "gender": "en",
+   "indef": "sammenheng",
+   "def": "sammenhengen",
+   "plural": "sammenhenger",
+   "plural_def": "sammenhengene",
+   "good": "Teksten mangler sammenheng."
+  },
+  {
+   "en": "writing practice",
+   "gender": "ei",
+   "indef": "skrivetrening",
+   "def": "skrivetreninga",
+   "alt_gender": "en",
+   "def_alt": "skrivetreningen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "motivation",
+   "gender": "en",
+   "indef": "motivasjon",
+   "def": "motivasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "knowledge",
+   "gender": "en",
+   "indef": "kunnskap",
+   "def": "kunnskapen",
+   "plural": "kunnskaper",
+   "plural_def": "kunnskapene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d91-01",
+   "type": "pick",
+   "prompt": "Dessuten ___ sikkert at alle har interesse for det.",
+   "en": "Moreover, it's not certain that everyone is interested in it.",
+   "options": [
+    "er det ikke",
+    "det er ikke",
+    "er ikke det"
+   ],
+   "answer": "er det ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "det er ikke": "Dessuten is slot 1, so the verb comes before the subject: Dessuten er det ikke.",
+    "er ikke det": "With an inverted pronoun subject, the subject comes before ikke: er det ikke."
+   }
+  },
+  {
+   "id": "d91-02",
+   "type": "pick",
+   "prompt": "…men på den andre siden ___ allerede mange fag.",
+   "en": "…but on the other hand the school already has many subjects.",
+   "options": [
+    "har skolen",
+    "skolen har"
+   ],
+   "answer": "har skolen",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "skolen har": "men doesn't count, but på den andre siden fills slot 1, so the verb comes next: har skolen."
+   }
+  },
+  {
+   "id": "d91-03",
+   "type": "pick",
+   "prompt": "Derimot ___ grunnleggende for andre fag.",
+   "en": "Maths, however, is fundamental to other subjects.",
+   "options": [
+    "er matte",
+    "matte er"
+   ],
+   "answer": "er matte",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "matte er": "Derimot in slot 1 means the verb comes second: Derimot er matte."
+   }
+  },
+  {
+   "id": "d91-04",
+   "type": "pick",
+   "prompt": "…men at det ___ være obligatorisk.",
+   "en": "…but that it shouldn't be compulsory.",
+   "options": [
+    "ikke bør",
+    "bør ikke"
+   ],
+   "answer": "ikke bør",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "bør ikke": "This is an at-clause, so ikke goes before the verb: at det ikke bør."
+   }
+  },
+  {
+   "id": "d91-05",
+   "type": "pick",
+   "prompt": "Noen vil si at matte ___ interesserer alle.",
+   "en": "Some would say that maths doesn't interest everyone either.",
+   "options": [
+    "heller ikke",
+    "ikke heller",
+    "også ikke"
+   ],
+   "answer": "heller ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke heller": "The order is fixed: heller ikke ('not … either').",
+    "også ikke": "Norwegian never says også ikke. 'Not … either' is heller ikke."
+   }
+  },
+  {
+   "id": "d91-06",
+   "type": "pick",
+   "prompt": "Programmering bør være et ___ fag.",
+   "en": "Programming should be an optional subject.",
+   "options": [
+    "valgfritt",
+    "valgfri",
+    "valgfrie"
+   ],
+   "answer": "valgfritt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "valgfri": "fag is an et-word, so add -t: et valgfritt fag.",
+    "valgfrie": "-e is for plurals or after det. With et: valgfritt."
+   }
+  },
+  {
+   "id": "d91-07",
+   "type": "pick",
+   "prompt": "Matte er obligatorisk. Programmering er ___ et valgfag.",
+   "en": "Maths is compulsory. Programming, by contrast, is an elective.",
+   "options": [
+    "derimot",
+    "dessuten",
+    "i tillegg"
+   ],
+   "answer": "derimot",
+   "rule_ids": [],
+   "wrong_notes": {
+    "dessuten": "dessuten adds a point in the same direction. You're contrasting two things: derimot.",
+    "i tillegg": "i tillegg adds something. To contrast: derimot."
+   }
+  },
+  {
+   "id": "d91-08",
+   "type": "build",
+   "en": "Moreover, it's not certain that everyone is interested.",
+   "tiles": [
+    "Dessuten",
+    "er",
+    "det",
+    "ikke",
+    "sikkert",
+    "at",
+    "alle",
+    "er",
+    "interessert",
+    "det er"
+   ],
+   "answer": "Dessuten er det ikke sikkert at alle er interessert.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "d91-09",
+   "type": "build",
+   "en": "On the other hand, the school already has many subjects.",
+   "tiles": [
+    "På den andre siden",
+    "har",
+    "skolen",
+    "allerede",
+    "mange fag",
+    "skolen har"
+   ],
+   "answer": "På den andre siden har skolen allerede mange fag.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d91-10",
+   "type": "build",
+   "en": "All in all, I think it shouldn't be compulsory.",
+   "tiles": [
+    "Alt i alt",
+    "mener",
+    "jeg",
+    "at",
+    "det",
+    "ikke",
+    "bør",
+    "være",
+    "obligatorisk",
+    "bør ikke",
+    "jeg mener"
+   ],
+   "answer": "Alt i alt mener jeg at det ikke bør være obligatorisk.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[X:Alt i alt] [V:mener] [S:jeg] | [C:at] [S:det] [N:ikke] [M:bør] [V:være] [R:obligatorisk]"
+  },
+  {
+   "id": "d91-11",
+   "type": "build",
+   "en": "In this text I'll argue that programming should be an elective.",
+   "tiles": [
+    "I denne teksten",
+    "vil",
+    "jeg",
+    "argumentere for",
+    "at",
+    "programmering",
+    "bør",
+    "være",
+    "et valgfag",
+    "jeg vil"
+   ],
+   "answer": "I denne teksten vil jeg argumentere for at programmering bør være et valgfag.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d91-12",
+   "type": "build",
+   "en": "Maths, however, is fundamental.",
+   "tiles": [
+    "Matte",
+    "er",
+    "derimot",
+    "grunnleggende",
+    "dessuten"
+   ],
+   "answer": "Matte er derimot grunnleggende.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Derimot er matte grunnleggende."
+   ]
+  },
+  {
+   "id": "d91-13",
+   "type": "type",
+   "en": "In this text I'll argue that programming should be an elective.",
+   "answer": "I denne teksten vil jeg argumentere for at programmering bør være et valgfag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "I denne teksten skal jeg argumentere for at programmering bør være et valgfag."
+   ],
+   "cue": "Hva er tesen din?",
+   "cueEn": "What's your thesis?"
+  },
+  {
+   "id": "d91-14",
+   "type": "type",
+   "en": "That's a good counterargument.",
+   "answer": "Det er et godt motargument.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": []
+  },
+  {
+   "id": "d91-15",
+   "type": "type",
+   "en": "In addition, it takes time.",
+   "answer": "I tillegg tar det tid.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "I tillegg tar det lang tid."
+   ]
+  },
+  {
+   "id": "d91-16",
+   "type": "type",
+   "en": "No new arguments in the conclusion.",
+   "answer": "Ingen nye argumenter i konklusjonen.",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d91-17",
+   "type": "type",
+   "en": "I've learned a lot this week.",
+   "answer": "Jeg har lært mye denne uka.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har lært mye denne uken.",
+    "Denne uka har jeg lært mye."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hele teksten",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the week's review: first ask the learner to explain what the written part asks for, then walk through a whole text on «Bør alle elever lære programmering?» — introduction, thesis, arguments with connectors, a counterargument from you, and a conclusion. Use this week's words and frames.",
+  "opening": "Siste time denne uka. Forklar meg først kort hva den skriftlige delen går ut på.",
+  "goals": [
+   "Explain what the written part of the test asks you to do",
+   "Give an introduction and a thesis",
+   "Argue with dessuten, derimot and på den ene siden … på den andre siden",
+   "Answer a counterargument from the tutor",
+   "Finish with a conclusion that puts ikke correctly in an at-clause"
+  ]
+ },
+ "reviewed": false
+}

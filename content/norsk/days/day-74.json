@@ -1,0 +1,751 @@
+{
+ "id": "day-74",
+ "day": 74,
+ "week": 11,
+ "title": "Slack og Teams",
+ "en": "Slack and Teams",
+ "scenario": {
+  "setting": "In the team's Slack channel, a colleague reports that the website form has stopped working, and it turns out to be your automation.",
+  "lines": [
+   {
+    "who": "Even",
+    "no": "Hei alle! Er det noen som vet hvorfor skjemaet på nettsiden ikke sender noe til systemet lenger?",
+    "en": "Hi all! Does anyone know why the form on the website isn't sending anything to the system any more?"
+   },
+   {
+    "who": "Du",
+    "no": "Hei! Det er nok automatiseringen min. Jeg endret noe i går, så jeg ser på det nå.",
+    "en": "Hi! It's probably my automation. I changed something yesterday, so I'll look at it now.",
+    "alt": [
+     "Hei! Det er sikkert automatiseringen min. Jeg endret noe i går, så jeg ser på det nå.",
+     "Hei! Det er nok automatiseringen min. Jeg endret noe i går, så jeg sjekker det nå."
+    ]
+   },
+   {
+    "who": "Even",
+    "no": "Takk! Det haster litt, salg venter på de nye kundene.",
+    "en": "Thanks! It's a bit urgent, sales are waiting for the new customers."
+   },
+   {
+    "who": "Du",
+    "no": "Skjønner. Jeg fant feilen: Et felt hadde fått et nytt navn.",
+    "en": "Got it. I found the bug: a field had been given a new name.",
+    "alt": [
+     "Skjønner! Jeg fant feilen: Et felt hadde fått et nytt navn.",
+     "Skjønner. Jeg har funnet feilen: Et felt hadde fått et nytt navn."
+    ]
+   },
+   {
+    "who": "Even",
+    "no": "Haha, klassiker. Hvem endret det?",
+    "en": "Haha, classic. Who changed it?"
+   },
+   {
+    "who": "Du",
+    "no": "Det var visst meg. Beklager! Det skal ikke skje igjen.",
+    "en": "Apparently it was me. Sorry! It won't happen again.",
+    "alt": [
+     "Det var visst meg. Sorry! Det skal ikke skje igjen.",
+     "Det var nok meg. Beklager! Det skal ikke skje igjen."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Ingen stress. Kommer de gamle henvendelsene inn også, eller er de borte?",
+    "en": "No stress. Will the old enquiries come in too, or are they gone?"
+   },
+   {
+    "who": "Du",
+    "no": "De er ikke borte. Jeg kjører dem på nytt nå, så de burde dukke opp om ti minutter.",
+    "en": "They're not gone. I'm running them again now, so they should show up in ten minutes.",
+    "alt": [
+     "De er ikke borte. Nå kjører jeg dem på nytt, så de burde dukke opp om ti minutter.",
+     "De er ikke borte. Jeg kjører dem på nytt nå, så de bør dukke opp om ti minutter."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Supert. Kan du gi beskjed i tråden når alt er på plass?",
+    "en": "Great. Can you post in the thread when everything's in place?"
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Jeg tagger deg når det er ferdig.",
+    "en": "Of course. I'll tag you when it's done.",
+    "alt": [
+     "Selvfølgelig! Jeg tagger deg når det er ferdig.",
+     "Klart. Jeg tagger deg når det er ferdig."
+    ]
+   },
+   {
+    "who": "Even",
+    "no": "Fortsatt ingenting her. Er du sikker på at det fungerer?",
+    "en": "Still nothing here. Are you sure it's working?"
+   },
+   {
+    "who": "Du",
+    "no": "Gi det fem minutter til. Den lange køen må kjøre ferdig først.",
+    "en": "Give it five more minutes. The long queue has to finish first.",
+    "alt": [
+     "Gi det fem minutter til. Den lange køen må bli ferdig først.",
+     "Vent fem minutter til. Den lange køen må kjøre ferdig først."
+    ]
+   },
+   {
+    "who": "Even",
+    "no": "Nå kom de! Alle 43. Takk for kjapp hjelp!",
+    "en": "There they are! All 43. Thanks for the quick help!"
+   },
+   {
+    "who": "Du",
+    "no": "Bare hyggelig! Jeg legger inn en sjekk, så vi får et varsel neste gang.",
+    "en": "My pleasure! I'll add a check so we get an alert next time.",
+    "alt": [
+     "Bare hyggelig! Jeg legger inn en sjekk så vi får et varsel neste gang.",
+     "Bare hyggelig! Jeg legger inn en sjekk, så vi får varsel neste gang."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Du er gull!",
+    "en": "You're a star!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Does anyone know …? Er det noen som …",
+   "pattern": "[V:Er] [S:det] [R:noen] | [C:som] [V] [rest]",
+   "map": "[V:Er] [S:det] [R:noen] | [C:som] [V:vet] [R:hvorfor]",
+   "example": {
+    "no": "Er det noen som vet hvorfor?",
+    "en": "Does anyone know why?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "It was me: Det var meg",
+   "pattern": "[S:Det] [V:var] [R:visst] [O:meg]",
+   "map": "[S:Det] [V:var] [R:visst] [O:meg]",
+   "example": {
+    "no": "Det var visst meg.",
+    "en": "Apparently it was me."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "the old enquiries: de gamle henvendelsene",
+   "pattern": "[V] [S:de + adj-e + noun-ene] [rest]?",
+   "map": "[V:Kommer] [S:de gamle henvendelsene] [R:inn også]",
+   "example": {
+    "no": "Kommer de gamle henvendelsene inn også?",
+    "en": "Will the old enquiries come in too?"
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I'll tag you when …: … når det er ferdig",
+   "pattern": "[S] [V] [O] | [C:når] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:tagger] [O:deg] | [C:når] [S:det] [V:er] [R:ferdig]",
+   "example": {
+    "no": "Jeg tagger deg når det er ferdig.",
+    "en": "I'll tag you when it's done."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "…, so we get …: …, så vi får …",
+   "pattern": "[S] [V] [O] | [C:så] [S] [V] [O]",
+   "map": "[S:Jeg] [V:legger inn] [O:en sjekk] | [C:så] [S:vi] [V:får] [O:et varsel]",
+   "example": {
+    "no": "Jeg legger inn en sjekk, så vi får et varsel.",
+    "en": "I'll add a check so we get an alert."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "vite",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Er det noen som vet svaret?",
+    "en": "Does anyone know the answer?"
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvem endret feltet?",
+    "en": "Who changed the field?"
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg fant feilen!",
+    "en": "I found the bug!"
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kjører dem på nytt.",
+    "en": "I'm running them again."
+   }
+  },
+  {
+   "inf": "skje",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det skal ikke skje igjen.",
+    "en": "It won't happen again."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Gi beskjed når det er ferdig.",
+    "en": "Let us know when it's done."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Salg venter på de nye kundene.",
+    "en": "Sales are waiting for the new customers."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg legger inn en sjekk.",
+    "en": "I'll add a check."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Da får vi et varsel.",
+    "en": "Then we'll get an alert."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg ser på det nå.",
+    "en": "I'm looking at it now."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "channel",
+   "gender": "en",
+   "indef": "kanal",
+   "def": "kanalen",
+   "plural": "kanaler",
+   "plural_def": "kanalene",
+   "good": null
+  },
+  {
+   "en": "thread",
+   "gender": "en",
+   "indef": "tråd",
+   "def": "tråden",
+   "plural": "tråder",
+   "plural_def": "trådene",
+   "good": null
+  },
+  {
+   "en": "form",
+   "gender": "et",
+   "indef": "skjema",
+   "def": "skjemaet",
+   "plural": "skjemaer",
+   "plural_def": "skjemaene",
+   "good": "Skjemaet er enkelt."
+  },
+  {
+   "en": "website, web page",
+   "gender": "ei",
+   "indef": "nettside",
+   "def": "nettsida",
+   "alt_gender": "en",
+   "def_alt": "nettsiden",
+   "plural": "nettsider",
+   "plural_def": "nettsidene",
+   "good": null
+  },
+  {
+   "en": "field",
+   "gender": "et",
+   "indef": "felt",
+   "def": "feltet",
+   "plural": "felt",
+   "plural_def": "feltene",
+   "good": null
+  },
+  {
+   "en": "queue",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": "Køen er lang."
+  },
+  {
+   "en": "alert, notification",
+   "gender": "et",
+   "indef": "varsel",
+   "def": "varselet",
+   "plural": "varsler",
+   "plural_def": "varslene",
+   "good": null
+  },
+  {
+   "en": "emoji",
+   "gender": "en",
+   "indef": "emoji",
+   "def": "emojien",
+   "plural": "emojier",
+   "plural_def": "emojiene",
+   "good": null
+  },
+  {
+   "en": "thumb",
+   "gender": "en",
+   "indef": "tommel",
+   "def": "tommelen",
+   "plural": "tomler",
+   "plural_def": "tomlene",
+   "good": "Tommel opp!"
+  },
+  {
+   "en": "check",
+   "gender": "en",
+   "indef": "sjekk",
+   "def": "sjekken",
+   "plural": "sjekker",
+   "plural_def": "sjekkene",
+   "good": null
+  },
+  {
+   "en": "automation",
+   "gender": "ei",
+   "indef": "automatisering",
+   "def": "automatiseringa",
+   "alt_gender": "en",
+   "def_alt": "automatiseringen",
+   "plural": "automatiseringer",
+   "plural_def": "automatiseringene",
+   "good": null
+  },
+  {
+   "en": "code",
+   "gender": "en",
+   "indef": "kode",
+   "def": "koden",
+   "plural": "koder",
+   "plural_def": "kodene",
+   "good": null
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "video meeting",
+   "gender": "et",
+   "indef": "videomøte",
+   "def": "videomøtet",
+   "plural": "videomøter",
+   "plural_def": "videomøtene",
+   "good": null
+  },
+  {
+   "en": "camera",
+   "gender": "et",
+   "indef": "kamera",
+   "def": "kameraet",
+   "plural": "kameraer",
+   "plural_def": "kameraene",
+   "good": null
+  },
+  {
+   "en": "microphone",
+   "gender": "en",
+   "indef": "mikrofon",
+   "def": "mikrofonen",
+   "plural": "mikrofoner",
+   "plural_def": "mikrofonene",
+   "good": null
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": "Lyden er dårlig."
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  },
+  {
+   "en": "computer",
+   "gender": "en",
+   "indef": "datamaskin",
+   "def": "datamaskinen",
+   "plural": "datamaskiner",
+   "plural_def": "datamaskinene",
+   "good": null
+  },
+  {
+   "en": "meeting room",
+   "gender": "et",
+   "indef": "møterom",
+   "def": "møterommet",
+   "plural": "møterom",
+   "plural_def": "møterommene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d74-01",
+   "type": "pick",
+   "prompt": "In a quick Slack thread with your team: ___",
+   "en": "No stress! (casual reply)",
+   "options": [
+    "Ingen stress!",
+    "Med vennlig hilsen",
+    "Kjære kolleger"
+   ],
+   "answer": "Ingen stress!",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Med vennlig hilsen": "That's an email sign-off. Slack and Teams messages don't need one.",
+    "Kjære kolleger": "Kjære kolleger is for a formal letter or a big announcement, not a quick reply in a thread."
+   }
+  },
+  {
+   "id": "d74-02",
+   "type": "pick",
+   "prompt": "Det var visst ___.",
+   "en": "Apparently it was me.",
+   "options": [
+    "meg",
+    "jeg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "After det var / det er, Norwegian uses the object form: Det var meg."
+   }
+  },
+  {
+   "id": "d74-03",
+   "type": "pick",
+   "prompt": "Kommer ___ gamle henvendelsene inn også?",
+   "en": "Will the old enquiries come in too?",
+   "options": [
+    "de",
+    "det",
+    "den"
+   ],
+   "answer": "de",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "det": "henvendelsene is plural, so de: de gamle henvendelsene.",
+    "den": "den is singular. For plurals use de: de gamle henvendelsene."
+   }
+  },
+  {
+   "id": "d74-04",
+   "type": "pick",
+   "prompt": "Et felt hadde fått et ___ navn.",
+   "en": "A field had been given a new name.",
+   "options": [
+    "nytt",
+    "ny",
+    "nye"
+   ],
+   "answer": "nytt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ny": "navn is an et-word: et nytt navn.",
+    "nye": "One name, no 'the': no -e. et nytt navn."
+   }
+  },
+  {
+   "id": "d74-05",
+   "type": "pick",
+   "prompt": "Den ___ køen må kjøre ferdig.",
+   "en": "The long queue has to finish.",
+   "options": [
+    "lange",
+    "lang",
+    "langt"
+   ],
+   "answer": "lange",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "lang": "After den, the adjective always takes -e: den lange køen.",
+    "langt": "After den, always -e, never -t: den lange køen."
+   }
+  },
+  {
+   "id": "d74-06",
+   "type": "pick",
+   "prompt": "Det skal ___ igjen.",
+   "en": "It won't happen again.",
+   "options": [
+    "ikke skje",
+    "skje ikke"
+   ],
+   "answer": "ikke skje",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "skje ikke": "ikke goes right after the first verb (skal): Det skal ikke skje igjen."
+   }
+  },
+  {
+   "id": "d74-07",
+   "type": "pick",
+   "prompt": "Takk for ___ hjelp!",
+   "en": "Thanks for the quick help!",
+   "options": [
+    "kjapp",
+    "kjapt",
+    "kjappe"
+   ],
+   "answer": "kjapp",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "kjapt": "hjelp is an en-word: kjapp hjelp.",
+    "kjappe": "No den or 'the' ending here, so no -e: Takk for kjapp hjelp!"
+   }
+  },
+  {
+   "id": "d74-08",
+   "type": "build",
+   "en": "Does anyone know why the form isn't working?",
+   "tiles": [
+    "Er det",
+    "noen",
+    "som",
+    "vet",
+    "hvorfor",
+    "skjemaet",
+    "ikke",
+    "fungerer",
+    "fungerer ikke"
+   ],
+   "answer": "Er det noen som vet hvorfor skjemaet ikke fungerer?",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d74-09",
+   "type": "build",
+   "en": "Will the old enquiries come in too?",
+   "tiles": [
+    "Kommer",
+    "de",
+    "gamle",
+    "henvendelsene",
+    "inn",
+    "også",
+    "gammel"
+   ],
+   "answer": "Kommer de gamle henvendelsene inn også?",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[V:Kommer] [S:de gamle henvendelsene] [R:inn også]"
+  },
+  {
+   "id": "d74-10",
+   "type": "build",
+   "en": "I'll tag you when it's done.",
+   "tiles": [
+    "Jeg",
+    "tagger",
+    "deg",
+    "når",
+    "det",
+    "er",
+    "ferdig",
+    "du"
+   ],
+   "answer": "Jeg tagger deg når det er ferdig.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Når det er ferdig, tagger jeg deg."
+   ],
+   "map": "[S:Jeg] [V:tagger] [O:deg] | [C:når] [S:det] [V:er] [R:ferdig]"
+  },
+  {
+   "id": "d74-11",
+   "type": "build",
+   "en": "Give it five more minutes.",
+   "tiles": [
+    "Gi",
+    "det",
+    "fem",
+    "minutter",
+    "til",
+    "minutt"
+   ],
+   "answer": "Gi det fem minutter til.",
+   "rule_ids": []
+  },
+  {
+   "id": "d74-12",
+   "type": "build",
+   "en": "I'm running them again now.",
+   "tiles": [
+    "Jeg",
+    "kjører",
+    "dem",
+    "på nytt",
+    "nå",
+    "de"
+   ],
+   "answer": "Jeg kjører dem på nytt nå.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Nå kjører jeg dem på nytt."
+   ]
+  },
+  {
+   "id": "d74-13",
+   "type": "type",
+   "en": "My pleasure!",
+   "answer": "Bare hyggelig!",
+   "rule_ids": [],
+   "alt": [
+    "Bare hyggelig.",
+    "Det var så lite!"
+   ]
+  },
+  {
+   "id": "d74-14",
+   "type": "type",
+   "en": "Sorry! It won't happen again.",
+   "answer": "Beklager! Det skal ikke skje igjen.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Sorry! Det skal ikke skje igjen.",
+    "Beklager, det skal ikke skje igjen."
+   ]
+  },
+  {
+   "id": "d74-15",
+   "type": "type",
+   "en": "Apparently it was me. Sorry!",
+   "answer": "Det var visst meg. Beklager!",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Det var visst meg. Sorry!",
+    "Det var nok meg. Beklager!"
+   ],
+   "cue": "Hvem endret det?",
+   "cueEn": "Who changed it?"
+  },
+  {
+   "id": "d74-16",
+   "type": "type",
+   "en": "No stress.",
+   "answer": "Ingen stress.",
+   "rule_ids": [],
+   "alt": [
+    "Null stress."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Krise i Slack",
+  "role": "You are Even, a colleague in the team's Slack channel. Something the learner built has broken and you need it fixed fast. Write short, casual chat messages (no greetings or sign-offs, a bit of humour), in normal Bokmål. Use today's words and frames.",
+  "opening": "Hei alle! Er det noen som vet hvorfor skjemaet på nettsiden ikke sender noe til systemet lenger?",
+  "goals": [
+   "Own up to the mistake (Det var visst meg)",
+   "Explain what went wrong in one short message",
+   "Promise to tell people when it's fixed (… når det er ferdig)",
+   "Keep it casual: no email greetings or sign-offs"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,795 @@
+{
+ "id": "day-77",
+ "day": 77,
+ "week": 11,
+ "title": "Repetisjon",
+ "en": "Review: writing at work",
+ "scenario": {
+  "setting": "A busy Monday: a customer finds wrong figures in a report, and you answer her, get help from Marte on Teams and report to your manager Hilde.",
+  "lines": [
+   {
+    "who": "Anne",
+    "no": "Hei. Rapporten vi fikk fra dere i dag, viser feil tall for oktober. Kan dere se på det?",
+    "en": "Hi. The report we got from you today shows the wrong figures for October. Could you look into it?"
+   },
+   {
+    "who": "Du",
+    "no": "Hei Anne, og takk for at du sier fra. Jeg beklager feilen og ser på saken med en gang.",
+    "en": "Hi Anne, and thanks for letting us know. I'm sorry about the error, and I'm looking into it right away.",
+    "alt": [
+     "Hei Anne, og takk for at du sier fra! Jeg beklager feilen og ser på saken med en gang.",
+     "Hei Anne, takk for at du sier fra. Jeg beklager feilen og ser på saken med en gang."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Hei! Jeg så at Anne skrev om oktobertallene. Trenger du hjelp?",
+    "en": "Hi! I saw Anne wrote about the October figures. Do you need help?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, gjerne! Jeg lurer på om den nye automatiseringen henter tall fra feil måned.",
+    "en": "Yes, please! I'm wondering whether the new automation is pulling figures from the wrong month.",
+    "alt": [
+     "Ja takk! Jeg lurer på om den nye automatiseringen henter tall fra feil måned.",
+     "Ja, gjerne! Jeg lurer på om den nye automatiseringen henter tallene fra feil måned."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Det tror jeg også. Filteret ble endret på fredag.",
+    "en": "I think so too. The filter was changed on Friday."
+   },
+   {
+    "who": "Du",
+    "no": "Takk, da vet jeg hvor jeg skal lete. Kan du sjekke de andre rapportene, så tar jeg denne?",
+    "en": "Thanks, then I know where to look. Could you check the other reports, and I'll take this one?",
+    "alt": [
+     "Takk, da vet jeg hvor jeg skal lete. Kan du sjekke de andre rapportene, så tar jeg den?",
+     "Takk, nå vet jeg hvor jeg skal lete. Kan du sjekke de andre rapportene, så tar jeg denne?"
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Klart. De andre ser riktige ut.",
+    "en": "Sure. The others look right."
+   },
+   {
+    "who": "Hilde",
+    "no": "Hei! Jeg hørte om feilen i kunderapporten. Hva er status?",
+    "en": "Hi! I heard about the error in the customer report. What's the status?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi har funnet feilen, og en ny versjon er klar. Hvis alt går bra, sender jeg den før lunsj.",
+    "en": "We've found the error, and a new version is ready. If all goes well, I'll send it before lunch.",
+    "alt": [
+     "Vi har funnet feilen, og en ny versjon er klar. Hvis alt går fint, sender jeg den før lunsj.",
+     "Vi har funnet feilen, og en ny versjon er klar. Jeg sender den før lunsj hvis alt går bra."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Bra. Har feilen påvirket andre kunder?",
+    "en": "Good. Has the error affected other customers?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, Marte har sjekket de andre rapportene, og de er riktige.",
+    "en": "No, Marte has checked the other reports, and they're correct.",
+    "alt": [
+     "Nei. Marte har sjekket de andre rapportene, og de er riktige.",
+     "Nei, Marte har sjekket de andre rapportene, og de stemmer."
+    ]
+   },
+   {
+    "who": "Hilde",
+    "no": "Godt jobbet, begge to. Husk å følge opp kunden etterpå.",
+    "en": "Well done, both of you. Remember to follow up with the customer afterwards."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Jeg skriver til henne så snart den nye rapporten er sendt.",
+    "en": "Of course. I'll write to her as soon as the new report has been sent.",
+    "alt": [
+     "Selvfølgelig! Jeg skriver til henne så snart den nye rapporten er sendt.",
+     "Klart. Jeg skriver til henne så snart den nye rapporten er sendt."
+    ]
+   },
+   {
+    "who": "Anne",
+    "no": "Takk for den nye rapporten! Nå ser tallene riktige ut.",
+    "en": "Thanks for the new report! The figures look right now."
+   },
+   {
+    "who": "Du",
+    "no": "Så bra! Vi beklager ulempen. Ta gjerne kontakt hvis noe annet ikke stemmer.",
+    "en": "Great! We're sorry for the inconvenience. Feel free to get in touch if anything else doesn't add up.",
+    "alt": [
+     "Så fint! Vi beklager ulempen. Ta gjerne kontakt hvis noe annet ikke stemmer.",
+     "Så bra! Beklager ulempen. Ta gjerne kontakt hvis noe annet ikke stemmer."
+    ]
+   },
+   {
+    "who": "Anne",
+    "no": "Det skal jeg gjøre. Takk for rask hjelp, og ha en fin dag!",
+    "en": "I will. Thanks for the quick help, and have a nice day!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Thanks for …-ing: Takk for at du …",
+   "pattern": "[R:Takk for] | [C:at] [S:du] [V] [rest]",
+   "map": "[R:Takk for] | [C:at] [S:du] [V:sier] [R:fra]",
+   "example": {
+    "no": "Takk for at du sier fra.",
+    "en": "Thanks for letting us know."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I'm wondering whether …: Jeg lurer på om …",
+   "pattern": "[S] [V:lurer] [R:på] | [C:om] [S] [V] [O]",
+   "map": "[S:Jeg] [V:lurer] [R:på] | [C:om] [S:den nye automatiseringen] [V:henter] [O:feil tall]",
+   "example": {
+    "no": "Jeg lurer på om den nye automatiseringen henter feil tall.",
+    "en": "I'm wondering whether the new automation is pulling the wrong figures."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If all goes well, I'll …: Hvis alt går bra, sender jeg …",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:alt] [V:går] [R:bra] | [V:sender] [S:jeg] [O:den] [R:før lunsj]",
+   "example": {
+    "no": "Hvis alt går bra, sender jeg den før lunsj.",
+    "en": "If all goes well, I'll send it before lunch."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "the other reports: de andre rapportene",
+   "pattern": "[S] [V:har sjekket] [O:de + andre + noun-ene]",
+   "map": "[S:Marte] [V:har sjekket] [O:de andre rapportene]",
+   "example": {
+    "no": "Marte har sjekket de andre rapportene.",
+    "en": "Marte has checked the other reports."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Feel free to get in touch if … not …",
+   "pattern": "[V:Ta] [R:gjerne kontakt] | [C:hvis] [S] [N:ikke] [V]",
+   "map": "[V:Ta] [R:gjerne kontakt] | [C:hvis] [S:noe annet] [N:ikke] [V:stemmer]",
+   "example": {
+    "no": "Ta gjerne kontakt hvis noe annet ikke stemmer.",
+    "en": "Feel free to get in touch if anything else doesn't add up."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lure",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg lurer på om filteret er feil.",
+    "en": "I'm wondering whether the filter is wrong."
+   }
+  },
+  {
+   "inf": "beklage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi beklager ulempen.",
+    "en": "We're sorry for the inconvenience."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan du sjekke de andre rapportene?",
+    "en": "Could you check the other reports?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg sender den før lunsj.",
+    "en": "I'll send it before lunch."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi har funnet feilen.",
+    "en": "We've found the error."
+   }
+  },
+  {
+   "inf": "følge",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Husk å følge opp kunden.",
+    "en": "Remember to follow up with the customer."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Ta gjerne kontakt!",
+    "en": "Feel free to get in touch!"
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Nå vet jeg hvor jeg skal lete.",
+    "en": "Now I know where to look."
+   }
+  },
+  {
+   "inf": "stemme",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Tallene stemmer ikke.",
+    "en": "The figures don't add up."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Takk for at du sier fra.",
+    "en": "Thanks for letting us know."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "greeting, regards",
+   "gender": "en",
+   "indef": "hilsen",
+   "def": "hilsenen",
+   "plural": "hilsener",
+   "plural_def": "hilsenene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  },
+  {
+   "en": "enquiry",
+   "gender": "en",
+   "indef": "henvendelse",
+   "def": "henvendelsen",
+   "plural": "henvendelser",
+   "plural_def": "henvendelsene",
+   "good": "Takk for henvendelsen!"
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": "Rapporten er feil."
+  },
+  {
+   "en": "version",
+   "gender": "en",
+   "indef": "versjon",
+   "def": "versjonen",
+   "plural": "versjoner",
+   "plural_def": "versjonene",
+   "good": null
+  },
+  {
+   "en": "error, mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "figure, number",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": "Tallene stemmer."
+  },
+  {
+   "en": "automation",
+   "gender": "ei",
+   "indef": "automatisering",
+   "def": "automatiseringa",
+   "alt_gender": "en",
+   "def_alt": "automatiseringen",
+   "plural": "automatiseringer",
+   "plural_def": "automatiseringene",
+   "good": null
+  },
+  {
+   "en": "feedback",
+   "gender": "ei",
+   "indef": "tilbakemelding",
+   "def": "tilbakemeldinga",
+   "alt_gender": "en",
+   "def_alt": "tilbakemeldingen",
+   "plural": "tilbakemeldinger",
+   "plural_def": "tilbakemeldingene",
+   "good": null
+  },
+  {
+   "en": "inconvenience",
+   "gender": "ei",
+   "indef": "ulempe",
+   "def": "ulempa",
+   "alt_gender": "en",
+   "def_alt": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  },
+  {
+   "en": "reminder",
+   "gender": "en",
+   "indef": "påminnelse",
+   "def": "påminnelsen",
+   "plural": "påminnelser",
+   "plural_def": "påminnelsene",
+   "good": null
+  },
+  {
+   "en": "follow-up",
+   "gender": "ei",
+   "indef": "oppfølging",
+   "def": "oppfølginga",
+   "alt_gender": "en",
+   "def_alt": "oppfølgingen",
+   "plural": "oppfølginger",
+   "plural_def": "oppfølgingene",
+   "good": null
+  },
+  {
+   "en": "attachment",
+   "gender": "et",
+   "indef": "vedlegg",
+   "def": "vedlegget",
+   "plural": "vedlegg",
+   "plural_def": "vedleggene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": null
+  },
+  {
+   "en": "thread",
+   "gender": "en",
+   "indef": "tråd",
+   "def": "tråden",
+   "plural": "tråder",
+   "plural_def": "trådene",
+   "good": null
+  },
+  {
+   "en": "matter, case",
+   "gender": "ei",
+   "indef": "sak",
+   "def": "saka",
+   "alt_gender": "en",
+   "def_alt": "saken",
+   "plural": "saker",
+   "plural_def": "sakene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": null
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d77-01",
+   "type": "pick",
+   "prompt": "To a customer: Takk for at ___ sier fra.",
+   "en": "Thanks for letting us know.",
+   "options": [
+    "du",
+    "De"
+   ],
+   "answer": "du",
+   "rule_ids": [],
+   "wrong_notes": {
+    "De": "De as a polite 'you' is old-fashioned. Norwegians say du, even to customers."
+   }
+  },
+  {
+   "id": "d77-02",
+   "type": "pick",
+   "prompt": "Ending an email to a customer: ___",
+   "en": "A sign-off for a customer email",
+   "options": [
+    "Med vennlig hilsen",
+    "Klem",
+    "Snakkes!"
+   ],
+   "answer": "Med vennlig hilsen",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Klem": "Klem ('hug') is for family and friends, never for a customer.",
+    "Snakkes!": "Snakkes! ('Talk soon!') is for colleagues you chat with, not an email to a customer."
+   }
+  },
+  {
+   "id": "d77-03",
+   "type": "pick",
+   "prompt": "Jeg lurer på om ___ nye automatiseringen henter feil tall.",
+   "en": "I'm wondering whether the new automation is pulling the wrong figures.",
+   "options": [
+    "den",
+    "det",
+    "de"
+   ],
+   "answer": "den",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "det": "automatisering is an en/ei-word, so den: den nye automatiseringen.",
+    "de": "de is plural. One automation: den."
+   }
+  },
+  {
+   "id": "d77-04",
+   "type": "pick",
+   "prompt": "Kan du sjekke ___ andre rapportene?",
+   "en": "Could you check the other reports?",
+   "options": [
+    "de",
+    "den",
+    "det"
+   ],
+   "answer": "de",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "den": "rapportene is plural, so de: de andre rapportene.",
+    "det": "rapportene is plural, so de: de andre rapportene."
+   }
+  },
+  {
+   "id": "d77-05",
+   "type": "pick",
+   "prompt": "En ___ versjon er klar.",
+   "en": "A new version is ready.",
+   "options": [
+    "ny",
+    "nytt",
+    "nye"
+   ],
+   "answer": "ny",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "nytt": "versjon is an en-word, so no -t: en ny versjon.",
+    "nye": "One version, no 'the': no -e. en ny versjon."
+   }
+  },
+  {
+   "id": "d77-06",
+   "type": "pick",
+   "prompt": "Takk for ___ hjelp!",
+   "en": "Thanks for the quick help!",
+   "options": [
+    "rask",
+    "raskt",
+    "raske"
+   ],
+   "answer": "rask",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "raskt": "hjelp is an en-word: rask hjelp.",
+    "raske": "No 'the' here, so no -e: Takk for rask hjelp!"
+   }
+  },
+  {
+   "id": "d77-07",
+   "type": "pick",
+   "prompt": "Hvis alt går bra, ___ den før lunsj.",
+   "en": "If all goes well, I'll send it before lunch.",
+   "options": [
+    "sender jeg",
+    "jeg sender"
+   ],
+   "answer": "sender jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg sender": "The whole hvis-clause is slot 1, so the verb comes right after the comma: sender jeg."
+   }
+  },
+  {
+   "id": "d77-08",
+   "type": "pick",
+   "prompt": "Ta gjerne kontakt hvis noe annet ___.",
+   "en": "Feel free to get in touch if anything else doesn't add up.",
+   "options": [
+    "ikke stemmer",
+    "stemmer ikke"
+   ],
+   "answer": "ikke stemmer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "stemmer ikke": "In a hvis-clause, ikke goes before the verb: hvis noe annet ikke stemmer."
+   }
+  },
+  {
+   "id": "d77-09",
+   "type": "build",
+   "en": "I'm wondering whether the new automation is pulling the wrong figures.",
+   "tiles": [
+    "Jeg",
+    "lurer på",
+    "om",
+    "den",
+    "nye",
+    "automatiseringen",
+    "henter",
+    "feil",
+    "tall",
+    "ny"
+   ],
+   "answer": "Jeg lurer på om den nye automatiseringen henter feil tall.",
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "d77-10",
+   "type": "build",
+   "en": "If all goes well, I'll send it before lunch.",
+   "tiles": [
+    "Hvis",
+    "alt",
+    "går",
+    "bra",
+    "sender",
+    "jeg",
+    "den",
+    "før lunsj",
+    "jeg sender"
+   ],
+   "answer": "Hvis alt går bra, sender jeg den før lunsj.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg sender den før lunsj hvis alt går bra."
+   ],
+   "map": "[C:Hvis] [S:alt] [V:går] [R:bra] | [V:sender] [S:jeg] [O:den] [R:før lunsj]"
+  },
+  {
+   "id": "d77-11",
+   "type": "build",
+   "en": "Marte has checked the other reports.",
+   "tiles": [
+    "Marte",
+    "har",
+    "sjekket",
+    "de",
+    "andre",
+    "rapportene",
+    "den"
+   ],
+   "answer": "Marte har sjekket de andre rapportene.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[S:Marte] [V:har sjekket] [O:de andre rapportene]"
+  },
+  {
+   "id": "d77-12",
+   "type": "build",
+   "en": "Feel free to get in touch if you have questions.",
+   "tiles": [
+    "Ta",
+    "gjerne",
+    "kontakt",
+    "hvis",
+    "du",
+    "har",
+    "spørsmål",
+    "De"
+   ],
+   "answer": "Ta gjerne kontakt hvis du har spørsmål.",
+   "rule_ids": []
+  },
+  {
+   "id": "d77-13",
+   "type": "build",
+   "en": "As agreed, I'm sending the new report.",
+   "tiles": [
+    "Som avtalt",
+    "sender",
+    "jeg",
+    "den",
+    "nye",
+    "rapporten",
+    "jeg sender",
+    "nytt"
+   ],
+   "answer": "Som avtalt sender jeg den nye rapporten.",
+   "rule_ids": [
+    "v2",
+    "double-def"
+   ],
+   "alt": [
+    "Jeg sender den nye rapporten som avtalt."
+   ]
+  },
+  {
+   "id": "d77-14",
+   "type": "type",
+   "en": "Thanks for letting us know.",
+   "answer": "Takk for at du sier fra.",
+   "rule_ids": [],
+   "alt": [
+    "Takk for at du gir beskjed.",
+    "Takk for beskjeden."
+   ]
+  },
+  {
+   "id": "d77-15",
+   "type": "type",
+   "en": "Thanks for getting in touch.",
+   "answer": "Takk for henvendelsen.",
+   "rule_ids": [],
+   "alt": [
+    "Takk for at du tok kontakt."
+   ]
+  },
+  {
+   "id": "d77-16",
+   "type": "type",
+   "en": "We've found the error, and a new version is ready.",
+   "answer": "Vi har funnet feilen, og en ny versjon er klar.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Vi har funnet feilen, og en ny versjon er klar nå."
+   ],
+   "cue": "Hva er status?",
+   "cueEn": "What's the status?"
+  },
+  {
+   "id": "d77-17",
+   "type": "type",
+   "en": "We're sorry for the inconvenience.",
+   "answer": "Vi beklager ulempen.",
+   "rule_ids": [],
+   "alt": [
+    "Beklager ulempen."
+   ]
+  },
+  {
+   "id": "d77-18",
+   "type": "type",
+   "en": "Have a nice day!",
+   "answer": "Ha en fin dag!",
+   "rule_ids": [],
+   "alt": [
+    "Ha en god dag!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "En travel mandag",
+  "role": "You are Hilde, the learner's manager, messaging on Teams on a busy Monday: a customer has found wrong figures in a report. Ask for status, the cause, the next step and whether other customers are affected, then ask the learner to write (in the chat) the reply they'll send the customer, and comment on its tone. Short, natural Bokmål. Use this week's words and frames.",
+  "opening": "Hei! Jeg hørte at en kunde har funnet feil tall i en rapport. Hva er status?",
+  "goals": [
+   "Give a short status in the perfect tense (Vi har funnet …)",
+   "Name the cause, using den nye … or de andre …",
+   "Say what you'll do next with a hvis-clause (Hvis alt går bra, …)",
+   "Write the customer reply with Takk for henvendelsen and Ta gjerne kontakt",
+   "Use du, not De, and a sign-off that fits a customer"
+  ]
+ },
+ "reviewed": false
+}

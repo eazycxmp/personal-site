@@ -1,0 +1,766 @@
+{
+ "id": "day-90",
+ "day": 90,
+ "week": 13,
+ "title": "Første prøvetekst (tidtatt)",
+ "en": "First practice text (timed)",
+ "scenario": {
+  "setting": "Your tutor starts the clock for a timed practice text on free public transport, then goes through your draft with you.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Klar? Oppgaven er: «Bør kollektivtransport være gratis?» Klokka går fra nå.",
+    "en": "Ready? The task is: 'Should public transport be free?' The clock starts now."
+   },
+   {
+    "who": "Du",
+    "no": "Før jeg begynner å skrive, vil jeg lage en kort disposisjon med de viktigste argumentene.",
+    "en": "Before I start writing, I want to make a short outline with the most important arguments.",
+    "alt": [
+     "Før jeg begynner å skrive, skal jeg lage en kort disposisjon med de viktigste argumentene.",
+     "Før jeg begynner å skrive, lager jeg en kort disposisjon med de viktigste argumentene."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Lurt. Men ikke bruk for lang tid på planen.",
+    "en": "Smart. But don't spend too long on the plan."
+   },
+   {
+    "who": "Du",
+    "no": "Greit. Tesen min blir at gratis kollektivtransport er bra for miljøet, men at det koster samfunnet mye.",
+    "en": "OK. My thesis will be that free public transport is good for the environment, but that it costs society a lot.",
+    "alt": [
+     "Greit. Tesen min er at gratis kollektivtransport er bra for miljøet, men at det koster samfunnet mye.",
+     "Greit. Tesen min blir at gratis kollektivtransport er bra for miljøet, men at det er dyrt for samfunnet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Tiden er ute! Les det første avsnittet for meg.",
+    "en": "Time's up! Read me the first paragraph."
+   },
+   {
+    "who": "Du",
+    "no": "«I dag kjører mange bil til jobben, selv om bussen ofte går like raskt.»",
+    "en": "'Today many people drive to work, even though the bus is often just as fast.'",
+    "alt": [
+     "«I dag kjører mange bil til jobben, selv om bussen ofte er like rask.»",
+     "«I dag kjører mange bil til jobb, selv om bussen ofte går like raskt.»"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "God start, og riktig inversjon. Men i neste setning skrev du «Dessuten det er dyrt».",
+    "en": "Good start, and correct inversion. But in the next sentence you wrote 'Dessuten det er dyrt'."
+   },
+   {
+    "who": "Du",
+    "no": "Å nei, det skal selvfølgelig være «Dessuten er det dyrt», med verbet på plass nummer to.",
+    "en": "Oh no, of course it should be 'Dessuten er det dyrt', with the verb in second place.",
+    "alt": [
+     "Å nei, det skal selvfølgelig være «Dessuten er det dyrt», med verbet på andre plass.",
+     "Å nei, det må selvfølgelig være «Dessuten er det dyrt», med verbet på plass nummer to."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Og her: «Mange mener at billettene er ikke dyre.» Hva er galt?",
+    "en": "Right. And here: 'Mange mener at billettene er ikke dyre.' What's wrong?"
+   },
+   {
+    "who": "Du",
+    "no": "I en at-setning skal «ikke» stå foran verbet: «at billettene ikke er dyre».",
+    "en": "In an at-clause, 'ikke' goes before the verb: 'at billettene ikke er dyre'.",
+    "alt": [
+     "I en at-setning skal «ikke» stå før verbet: «at billettene ikke er dyre».",
+     "I en at-setning må «ikke» stå foran verbet: «at billettene ikke er dyre»."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Flott. Ellers er argumentasjonen tydelig, men språket er litt muntlig noen steder.",
+    "en": "Great. Otherwise the argumentation is clear, but the language is a bit colloquial in places."
+   },
+   {
+    "who": "Du",
+    "no": "Mener du ord som «kjempebra» og «sånn»? Hva bør jeg skrive i stedet?",
+    "en": "Do you mean words like 'kjempebra' and 'sånn'? What should I write instead?",
+    "alt": [
+     "Mener du ord som «kjempebra» og «sånn»? Hva skal jeg skrive i stedet?",
+     "Mener du ord som «kjempebra» og «sånn»? Hva bør jeg skrive isteden?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Ja. Skriv heller «svært positivt» og «slik». Og ikke bruk «man» i hver eneste setning.",
+    "en": "Yes. Write 'svært positivt' and 'slik' instead. And don't use 'man' in every single sentence."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kan variere med «mange», «vi» og «innbyggerne», så teksten ikke blir monoton.",
+    "en": "I can vary it with 'mange', 'vi' and 'innbyggerne', so the text doesn't get monotonous.",
+    "alt": [
+     "Jeg kan variere med «mange», «vi» og «innbyggerne», slik at teksten ikke blir monoton.",
+     "Jeg kan veksle mellom «mange», «vi» og «innbyggerne», så teksten ikke blir monoton."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt. Rakk du å skrive en konklusjon?",
+    "en": "Good. Did you manage to write a conclusion?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg rakk den ikke, fordi jeg brukte altfor lang tid på innledningen.",
+    "en": "No, I didn't manage it, because I spent far too long on the introduction.",
+    "alt": [
+     "Nei, jeg rakk det ikke, fordi jeg brukte altfor lang tid på innledningen.",
+     "Nei, jeg rakk ikke konklusjonen, fordi jeg brukte altfor lang tid på innledningen."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det er vanlig første gang. Neste gang setter vi av tid til den.",
+    "en": "That's normal the first time. Next time we'll set aside time for it."
+   },
+   {
+    "who": "Du",
+    "no": "Da skal jeg sette av minst ti minutter til konklusjonen og korrekturlesing.",
+    "en": "Then I'll set aside at least ten minutes for the conclusion and proofreading.",
+    "alt": [
+     "Da skal jeg sette av minst ti minutter til konklusjonen og til korrekturlesing.",
+     "Da setter jeg av minst ti minutter til konklusjonen og korrekturlesing."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Before I …, I'll …: a whole clause in slot 1",
+   "pattern": "[C:Før] [S] [V] [rest] | [M] [S] [V] [rest]",
+   "map": "[C:Før] [S:jeg] [V:begynner] [R:å skrive] | [M:vil] [S:jeg] [V:lage] [O:en disposisjon]",
+   "example": {
+    "no": "Før jeg begynner å skrive, vil jeg lage en disposisjon.",
+    "en": "Before I start writing, I want to make an outline."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Moreover, it is …: Dessuten er det",
+   "pattern": "[X:Dessuten] [V] [S] [rest]",
+   "map": "[X:Dessuten] [V:er] [S:det] [R:dyrt]",
+   "example": {
+    "no": "Dessuten er det dyrt.",
+    "en": "Moreover, it's expensive."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Many think that … not …",
+   "pattern": "[S] [V:mener] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Mange] [V:mener] | [C:at] [S:billettene] [N:ikke] [V:er] [R:dyre]",
+   "example": {
+    "no": "Mange mener at billettene ikke er dyre.",
+    "en": "Many think the tickets aren't expensive."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I didn't make it: pronoun before ikke",
+   "pattern": "[S] [V] [O] [N:ikke]",
+   "map": "[S:Jeg] [V:rakk] [O:den] [N:ikke]",
+   "example": {
+    "no": "Jeg rakk den ikke.",
+    "en": "I didn't make it (in time)."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "…so that … doesn't …: så + ikke",
+   "pattern": "[S] [M] [V] [rest] | [C:så] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [M:kan] [V:variere] [O:ordene] | [C:så] [S:teksten] [N:ikke] [V:blir] [R:monoton]",
+   "example": {
+    "no": "Jeg kan variere ordene, så teksten ikke blir monoton.",
+    "en": "I can vary the words so the text doesn't get monotonous."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Før jeg begynner, lager jeg en plan.",
+    "en": "Before I start, I make a plan."
+   }
+  },
+  {
+   "inf": "lage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg vil lage en kort disposisjon.",
+    "en": "I want to make a short outline."
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I dag kjører mange bil til jobben.",
+    "en": "Today many people drive to work."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg brukte altfor lang tid på innledningen.",
+    "en": "I spent far too long on the introduction."
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg rakk ikke konklusjonen.",
+    "en": "I didn't get to the conclusion in time."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Skriv heller «slik» enn «sånn».",
+    "en": "Write 'slik' rather than 'sånn'."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Les det første avsnittet for meg.",
+    "en": "Read me the first paragraph."
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Neste gang setter vi av tid til konklusjonen.",
+    "en": "Next time we'll set aside time for the conclusion."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Mange mener at billettene ikke er dyre.",
+    "en": "Many think the tickets aren't expensive."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Bussen går like raskt.",
+    "en": "The bus is just as fast."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "public transport",
+   "gender": "en",
+   "indef": "kollektivtransport",
+   "def": "kollektivtransporten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kollektivtransporten i byen er god."
+  },
+  {
+   "en": "outline (of a text)",
+   "gender": "en",
+   "indef": "disposisjon",
+   "def": "disposisjonen",
+   "plural": "disposisjoner",
+   "plural_def": "disposisjonene",
+   "good": "Lag en kort disposisjon først."
+  },
+  {
+   "en": "environment",
+   "gender": "et",
+   "indef": "miljø",
+   "def": "miljøet",
+   "plural": "miljøer",
+   "plural_def": "miljøene",
+   "good": null
+  },
+  {
+   "en": "society",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": "Bussen går hvert tiende minutt."
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": "Billettene er dyre."
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": null
+  },
+  {
+   "en": "argumentation",
+   "gender": "en",
+   "indef": "argumentasjon",
+   "def": "argumentasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Argumentasjonen er tydelig."
+  },
+  {
+   "en": "inhabitant, resident",
+   "gender": "en",
+   "indef": "innbygger",
+   "def": "innbyggeren",
+   "plural": "innbyggere",
+   "plural_def": "innbyggerne",
+   "good": null
+  },
+  {
+   "en": "clock, watch",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": "Klokka går!"
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "proofreading",
+   "gender": "ei",
+   "indef": "korrekturlesing",
+   "def": "korrekturlesinga",
+   "alt_gender": "en",
+   "def_alt": "korrekturlesingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "place",
+   "gender": "et",
+   "indef": "sted",
+   "def": "stedet",
+   "plural": "steder",
+   "plural_def": "stedene",
+   "good": null
+  },
+  {
+   "en": "tax",
+   "gender": "en",
+   "indef": "skatt",
+   "def": "skatten",
+   "plural": "skatter",
+   "plural_def": "skattene",
+   "good": null
+  },
+  {
+   "en": "cost",
+   "gender": "en",
+   "indef": "kostnad",
+   "def": "kostnaden",
+   "plural": "kostnader",
+   "plural_def": "kostnadene",
+   "good": null
+  },
+  {
+   "en": "traffic",
+   "gender": "en",
+   "indef": "trafikk",
+   "def": "trafikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Trafikken er tung om morgenen."
+  },
+  {
+   "en": "queue, traffic jam",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": null
+  },
+  {
+   "en": "pollution",
+   "gender": "ei",
+   "indef": "forurensning",
+   "def": "forurensninga",
+   "alt_gender": "en",
+   "def_alt": "forurensningen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": null
+  },
+  {
+   "en": "municipality",
+   "gender": "en",
+   "indef": "kommune",
+   "def": "kommunen",
+   "plural": "kommuner",
+   "plural_def": "kommunene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d90-01",
+   "type": "pick",
+   "prompt": "Før jeg begynner å skrive, ___ en disposisjon.",
+   "en": "Before I start writing, I make an outline.",
+   "options": [
+    "lager jeg",
+    "jeg lager"
+   ],
+   "answer": "lager jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg lager": "The whole før-clause is slot 1, so the verb comes right after the comma: lager jeg."
+   }
+  },
+  {
+   "id": "d90-02",
+   "type": "pick",
+   "prompt": "Dessuten ___ dyrt for samfunnet.",
+   "en": "Moreover, it's expensive for society.",
+   "options": [
+    "er det",
+    "det er"
+   ],
+   "answer": "er det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det er": "Dessuten is in slot 1, so the verb must come second: Dessuten er det."
+   }
+  },
+  {
+   "id": "d90-03",
+   "type": "pick",
+   "prompt": "Mange mener at billettene ___ dyre.",
+   "en": "Many think the tickets aren't expensive.",
+   "options": [
+    "ikke er",
+    "er ikke"
+   ],
+   "answer": "ikke er",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "er ikke": "In an at-clause ikke goes before the verb: at billettene ikke er."
+   }
+  },
+  {
+   "id": "d90-04",
+   "type": "pick",
+   "prompt": "Nei, jeg rakk ___.",
+   "en": "No, I didn't make it.",
+   "options": [
+    "den ikke",
+    "ikke den"
+   ],
+   "answer": "den ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke den": "A short, unstressed pronoun object (den, det, meg) moves in front of ikke: jeg rakk den ikke."
+   }
+  },
+  {
+   "id": "d90-05",
+   "type": "pick",
+   "prompt": "I dag kjører mange bil, selv om bussen ___ like raskt.",
+   "en": "Today many drive, even though the bus is often just as fast.",
+   "options": [
+    "ofte går",
+    "går ofte"
+   ],
+   "answer": "ofte går",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "går ofte": "selv om starts a sub-clause, so ofte goes before the verb, just like ikke: selv om bussen ofte går."
+   }
+  },
+  {
+   "id": "d90-06",
+   "type": "pick",
+   "prompt": "Billettene er ___.",
+   "en": "The tickets are expensive.",
+   "options": [
+    "dyre",
+    "dyrt",
+    "dyr"
+   ],
+   "answer": "dyre",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "dyrt": "-t is for a singular et-word. billettene is plural: dyre.",
+    "dyr": "billettene is plural, so add -e: dyre."
+   }
+  },
+  {
+   "id": "d90-07",
+   "type": "pick",
+   "prompt": "I en formell tekst: Det er ___ positivt.",
+   "en": "In a formal text: it's very positive.",
+   "options": [
+    "svært",
+    "kjempe",
+    "sykt"
+   ],
+   "answer": "svært",
+   "rule_ids": [],
+   "wrong_notes": {
+    "kjempe": "kjempe- is spoken and is written together (kjempepositivt). Formal: svært.",
+    "sykt": "sykt ('crazy') is slang. In a formal text: svært."
+   }
+  },
+  {
+   "id": "d90-08",
+   "type": "build",
+   "en": "Before I start writing, I make an outline.",
+   "tiles": [
+    "Før",
+    "jeg",
+    "begynner",
+    "å skrive",
+    "lager",
+    "jeg",
+    "en disposisjon",
+    "jeg lager"
+   ],
+   "answer": "Før jeg begynner å skrive, lager jeg en disposisjon.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Før] [S:jeg] [V:begynner] [R:å skrive] | [V:lager] [S:jeg] [O:en disposisjon]"
+  },
+  {
+   "id": "d90-09",
+   "type": "build",
+   "en": "Moreover, it's expensive for society.",
+   "tiles": [
+    "Dessuten",
+    "er",
+    "det",
+    "dyrt",
+    "for samfunnet",
+    "det er",
+    "dyre"
+   ],
+   "answer": "Dessuten er det dyrt for samfunnet.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d90-10",
+   "type": "build",
+   "en": "Many think the tickets aren't expensive.",
+   "tiles": [
+    "Mange",
+    "mener",
+    "at",
+    "billettene",
+    "ikke",
+    "er",
+    "dyre",
+    "er ikke"
+   ],
+   "answer": "Mange mener at billettene ikke er dyre.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d90-11",
+   "type": "build",
+   "en": "I can vary the words so the text doesn't get monotonous.",
+   "tiles": [
+    "Jeg",
+    "kan",
+    "variere",
+    "ordene",
+    "så",
+    "teksten",
+    "ikke",
+    "blir",
+    "monoton",
+    "blir ikke"
+   ],
+   "answer": "Jeg kan variere ordene så teksten ikke blir monoton.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d90-12",
+   "type": "type",
+   "en": "No, I didn't manage it.",
+   "answer": "Nei, jeg rakk den ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Nei, jeg rakk det ikke.",
+    "Nei, det rakk jeg ikke."
+   ],
+   "cue": "Rakk du å skrive en konklusjon?",
+   "cueEn": "Did you manage to write a conclusion?"
+  },
+  {
+   "id": "d90-13",
+   "type": "type",
+   "en": "I spent far too long on the introduction.",
+   "answer": "Jeg brukte altfor lang tid på innledningen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg brukte for lang tid på innledningen."
+   ]
+  },
+  {
+   "id": "d90-14",
+   "type": "type",
+   "en": "What should I write instead?",
+   "answer": "Hva bør jeg skrive i stedet?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva skal jeg skrive i stedet?",
+    "Hva bør jeg skrive isteden?"
+   ]
+  },
+  {
+   "id": "d90-15",
+   "type": "type",
+   "en": "Moreover, it's expensive.",
+   "answer": "Dessuten er det dyrt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": []
+  },
+  {
+   "id": "d90-16",
+   "type": "type",
+   "en": "Free public transport is good for the environment.",
+   "answer": "Gratis kollektivtransport er bra for miljøet.",
+   "rule_ids": [],
+   "alt": []
+  }
+ ],
+ "talk": {
+  "title": "Prøvetekst med klokka",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). Today is a timed practice text: «Bør kollektivtransport være gratis?». Ask the learner for their plan and thesis, then 'read back' sentences from their draft with typical mistakes (Dessuten det er …; at … er ikke …; informal words like kjempebra or sånn) and ask them to fix each one. Use today's words and frames.",
+  "opening": "Klar? Oppgaven er: «Bør kollektivtransport være gratis?» Klokka går fra nå.",
+  "goals": [
+   "Describe your plan and thesis before you write",
+   "Read out an opening sentence with correct inversion",
+   "Fix a V2 mistake and an ikke mistake the tutor reads back",
+   "Replace colloquial words with formal ones",
+   "Say what you'll do differently next time"
+  ]
+ },
+ "reviewed": false
+}

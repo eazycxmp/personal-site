@@ -1,0 +1,738 @@
+{
+ "id": "day-79",
+ "day": 79,
+ "week": 12,
+ "title": "Tall og grafer",
+ "en": "Numbers and graphs",
+ "scenario": {
+  "setting": "In a quarterly meeting, your manager Lars asks you to walk the team through the latest sales graphs.",
+  "lines": [
+   {
+    "who": "Lars",
+    "no": "Kan du vise oss tallene for tredje kvartal?",
+    "en": "Can you show us the numbers for the third quarter?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Som dere ser på grafen, økte salget med tolv prosent.",
+    "en": "Yes. As you can see on the graph, sales went up by twelve percent.",
+    "alt": [
+     "Ja. Som dere ser av grafen, økte salget med tolv prosent.",
+     "Ja. Som dere ser på grafen, økte salget med 12 prosent."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Tolv prosent? I forhold til hva?",
+    "en": "Twelve percent? Compared to what?"
+   },
+   {
+    "who": "Du",
+    "no": "I forhold til andre kvartal. Sammenlignet med i fjor er økningen enda større.",
+    "en": "Compared to the second quarter. Compared to last year, the increase is even bigger.",
+    "alt": [
+     "I forhold til forrige kvartal. Sammenlignet med i fjor er økningen enda større.",
+     "I forhold til andre kvartal. I forhold til i fjor er økningen enda større."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Og hva skjedde i august? Linja faller jo der.",
+    "en": "And what happened in August? The line drops there."
+   },
+   {
+    "who": "Du",
+    "no": "I august falt antallet nye kunder, fordi mange var på ferie.",
+    "en": "In August the number of new customers fell, because lots of people were on holiday.",
+    "alt": [
+     "I august falt antallet nye kunder fordi mange var på ferie.",
+     "Antallet nye kunder falt i august, fordi mange var på ferie.",
+     "I august falt antall nye kunder, fordi mange var på ferie."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men i september kom vi sterkt tilbake, ikke sant?",
+    "en": "But in September we came back strongly, right?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, i september fikk vi dobbelt så mange nye kunder som i august.",
+    "en": "Yes, in September we got twice as many new customers as in August.",
+    "alt": [
+     "Ja, i september fikk vi dobbelt så mange kunder som i august.",
+     "Ja. I september fikk vi dobbelt så mange nye kunder som i august."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Imponerende. Hvor mange kunder har vi totalt nå?",
+    "en": "Impressive. How many customers do we have in total now?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi har omtrent fire hundre, mens målet var tre hundre og femti.",
+    "en": "We have about four hundred, while the goal was three hundred and fifty.",
+    "alt": [
+     "Vi har cirka fire hundre, mens målet var tre hundre og femti.",
+     "Vi har omtrent 400, mens målet var 350."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Men kostnadene økte også, gjorde de ikke?",
+    "en": "But costs went up too, didn't they?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, de økte med fem prosent. Likevel er resultatet bedre enn i fjor.",
+    "en": "Yes, they went up by five percent. Still, the result is better than last year.",
+    "alt": [
+     "Jo, med fem prosent. Likevel er resultatet bedre enn i fjor.",
+     "Jo, de økte med 5 prosent. Likevel er resultatet bedre enn i fjor."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Bra. Kan du sende meg grafene etter møtet?",
+    "en": "Good. Can you send me the graphs after the meeting?"
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Jeg sender dem i dag, og i tillegg legger jeg ved en kort oppsummering.",
+    "en": "Of course. I'll send them today, and I'll attach a short summary as well.",
+    "alt": [
+     "Selvfølgelig. Jeg sender dem i dag. I tillegg legger jeg ved en kort oppsummering.",
+     "Selvfølgelig. Jeg sender dem i dag, og i tillegg legger jeg ved en oppsummering."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "went up / fell by …: økte med, falt med",
+   "pattern": "[S] [V:økte/falt] [R:med … prosent]",
+   "map": "[S:Salget] [V:økte] [R:med tolv prosent]",
+   "example": {
+    "no": "Salget økte med tolv prosent.",
+    "en": "Sales went up by twelve percent."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Time first, then verb: I august falt …",
+   "pattern": "[X:time] [V] [S] [rest]",
+   "map": "[X:I august] [V:falt] [S:antallet nye kunder]",
+   "example": {
+    "no": "I august falt antallet nye kunder.",
+    "en": "In August the number of new customers fell."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "twice as many … as: dobbelt så mange … som",
+   "pattern": "[S] [V] [O:dobbelt så mange …] [R:som …]",
+   "map": "[S:Vi] [V:fikk] [O:dobbelt så mange kunder] [R:som i august]",
+   "example": {
+    "no": "Vi fikk dobbelt så mange kunder som i august.",
+    "en": "We got twice as many customers as in August."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "…, while …: mens",
+   "pattern": "[S] [V] [rest] | [C:mens] [S] [V] [rest]",
+   "map": "[S:Vi] [V:har] [O:fire hundre kunder] | [C:mens] [S:målet] [V:var] [R:tre hundre og femti]",
+   "example": {
+    "no": "Vi har fire hundre kunder, mens målet var tre hundre og femti.",
+    "en": "We have four hundred customers, while the goal was three hundred and fifty."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Still, …: Likevel + verb + subject",
+   "pattern": "[X:Likevel] [V] [S] [rest]",
+   "map": "[X:Likevel] [V:er] [S:resultatet] [R:bedre enn i fjor]",
+   "example": {
+    "no": "Likevel er resultatet bedre enn i fjor.",
+    "en": "Still, the result is better than last year."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "øke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Salget økte med tolv prosent.",
+    "en": "Sales went up by twelve percent."
+   }
+  },
+  {
+   "inf": "falle",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "I august falt antallet kunder.",
+    "en": "In August the number of customers fell."
+   }
+  },
+  {
+   "inf": "synke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kostnadene sank med tre prosent.",
+    "en": "Costs dropped by three percent."
+   }
+  },
+  {
+   "inf": "sammenligne",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Sammenlignet med i fjor er økningen stor.",
+    "en": "Compared with last year, the increase is big."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi fikk dobbelt så mange kunder som i august.",
+    "en": "We got twice as many customers as in August."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi har fire hundre kunder nå.",
+    "en": "We have four hundred customers now."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "D",
+    "E"
+   ],
+   "example": {
+    "no": "Likevel er resultatet bedre enn i fjor.",
+    "en": "Still, the result is better than last year."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Grafen viser hele året.",
+    "en": "The graph shows the whole year."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg sender deg grafene i dag.",
+    "en": "I'll send you the graphs today."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "I tillegg legger jeg ved en oppsummering.",
+    "en": "I'll also attach a summary."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "graph",
+   "gender": "en",
+   "indef": "graf",
+   "def": "grafen",
+   "plural": "grafer",
+   "plural_def": "grafene",
+   "good": "Grafen er tydelig."
+  },
+  {
+   "en": "number, figure",
+   "gender": "et",
+   "indef": "tall",
+   "def": "tallet",
+   "plural": "tall",
+   "plural_def": "tallene",
+   "good": "Tallene er gode."
+  },
+  {
+   "en": "quarter (of a year)",
+   "gender": "et",
+   "indef": "kvartal",
+   "def": "kvartalet",
+   "plural": "kvartal",
+   "plural_def": "kvartalene",
+   "good": null
+  },
+  {
+   "en": "increase",
+   "gender": "ei",
+   "indef": "økning",
+   "def": "økninga",
+   "alt_gender": "en",
+   "def_alt": "økningen",
+   "plural": "økninger",
+   "plural_def": "økningene",
+   "good": "Økningen er stor."
+  },
+  {
+   "en": "decline, drop",
+   "gender": "en",
+   "indef": "nedgang",
+   "def": "nedgangen",
+   "plural": "nedganger",
+   "plural_def": "nedgangene",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": "Kunden er fornøyd."
+  },
+  {
+   "en": "sale, sales",
+   "gender": "et",
+   "indef": "salg",
+   "def": "salget",
+   "plural": "salg",
+   "plural_def": "salgene",
+   "good": "Salget er bra i år."
+  },
+  {
+   "en": "cost",
+   "gender": "en",
+   "indef": "kostnad",
+   "def": "kostnaden",
+   "plural": "kostnader",
+   "plural_def": "kostnadene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": "Resultatet er bedre enn i fjor."
+  },
+  {
+   "en": "forecast",
+   "gender": "en",
+   "indef": "prognose",
+   "def": "prognosen",
+   "plural": "prognoser",
+   "plural_def": "prognosene",
+   "good": null
+  },
+  {
+   "en": "line",
+   "gender": "ei",
+   "indef": "linje",
+   "def": "linja",
+   "alt_gender": "en",
+   "def_alt": "linjen",
+   "plural": "linjer",
+   "plural_def": "linjene",
+   "good": null
+  },
+  {
+   "en": "chart, diagram",
+   "gender": "et",
+   "indef": "diagram",
+   "def": "diagrammet",
+   "plural": "diagrammer",
+   "plural_def": "diagrammene",
+   "good": null
+  },
+  {
+   "en": "table",
+   "gender": "en",
+   "indef": "tabell",
+   "def": "tabellen",
+   "plural": "tabeller",
+   "plural_def": "tabellene",
+   "good": null
+  },
+  {
+   "en": "average",
+   "gender": "et",
+   "indef": "gjennomsnitt",
+   "def": "gjennomsnittet",
+   "plural": "gjennomsnitt",
+   "plural_def": "gjennomsnittene",
+   "good": null
+  },
+  {
+   "en": "budget",
+   "gender": "et",
+   "indef": "budsjett",
+   "def": "budsjettet",
+   "plural": "budsjetter",
+   "plural_def": "budsjettene",
+   "good": null
+  },
+  {
+   "en": "income, revenue",
+   "gender": "ei",
+   "indef": "inntekt",
+   "def": "inntekta",
+   "alt_gender": "en",
+   "def_alt": "inntekten",
+   "plural": "inntekter",
+   "plural_def": "inntektene",
+   "good": null
+  },
+  {
+   "en": "month",
+   "gender": "en",
+   "indef": "måned",
+   "def": "måneden",
+   "plural": "måneder",
+   "plural_def": "månedene",
+   "good": null
+  },
+  {
+   "en": "development, trend",
+   "gender": "ei",
+   "indef": "utvikling",
+   "def": "utviklinga",
+   "alt_gender": "en",
+   "def_alt": "utviklingen",
+   "plural": "utviklinger",
+   "plural_def": "utviklingene",
+   "good": "Utviklingen er positiv."
+  },
+  {
+   "en": "share, proportion",
+   "gender": "en",
+   "indef": "andel",
+   "def": "andelen",
+   "plural": "andeler",
+   "plural_def": "andelene",
+   "good": null
+  },
+  {
+   "en": "summary",
+   "gender": "ei",
+   "indef": "oppsummering",
+   "def": "oppsummeringa",
+   "alt_gender": "en",
+   "def_alt": "oppsummeringen",
+   "plural": "oppsummeringer",
+   "plural_def": "oppsummeringene",
+   "good": "Oppsummeringen er kort."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d79-01",
+   "type": "pick",
+   "prompt": "I september ___ dobbelt så mange kunder.",
+   "en": "In September we got twice as many customers.",
+   "options": [
+    "fikk vi",
+    "vi fikk",
+    "vi får"
+   ],
+   "answer": "fikk vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi fikk": "I september is in slot 1, so the verb comes next: I september fikk vi.",
+    "vi får": "Wrong order (verb second!) and wrong tense: this was last September, so fikk vi."
+   }
+  },
+  {
+   "id": "d79-02",
+   "type": "pick",
+   "prompt": "I august ___ antallet kunder.",
+   "en": "In August the number of customers fell.",
+   "options": [
+    "falt",
+    "faller",
+    "falte"
+   ],
+   "answer": "falt",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "faller": "This is about last August, so past tense: falt.",
+    "falte": "falle is a strong verb: falle, faller, falt, har falt."
+   }
+  },
+  {
+   "id": "d79-03",
+   "type": "pick",
+   "prompt": "Salget økte ___ tolv prosent.",
+   "en": "Sales went up by twelve percent.",
+   "options": [
+    "med",
+    "på",
+    "til"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "på": "With økte and falt, the size of the change takes med: økte med tolv prosent.",
+    "til": "til gives the new level (økte til 400 kunder). For 'by', use med."
+   }
+  },
+  {
+   "id": "d79-04",
+   "type": "pick",
+   "prompt": "Vi fikk dobbelt så mange kunder ___ i august.",
+   "en": "We got twice as many customers as in August.",
+   "options": [
+    "som",
+    "enn",
+    "like"
+   ],
+   "answer": "som",
+   "rule_ids": [],
+   "wrong_notes": {
+    "enn": "enn goes with comparatives (flere enn, bedre enn). After så mange, it's som.",
+    "like": "like means 'equally'. The pattern is så mange … som."
+   }
+  },
+  {
+   "id": "d79-05",
+   "type": "pick",
+   "prompt": "Kostnadene økte. ___ er resultatet bedre enn i fjor.",
+   "en": "Costs went up. Still, the result is better than last year.",
+   "options": [
+    "Likevel",
+    "Selv om",
+    "Fordi"
+   ],
+   "answer": "Likevel",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "Selv om": "selv om (even though) starts a clause with normal order: Selv om kostnadene økte, … With the verb right after, you need likevel.",
+    "Fordi": "fordi (because) starts a clause with normal order, and the meaning is wrong. For 'still', use likevel."
+   }
+  },
+  {
+   "id": "d79-06",
+   "type": "pick",
+   "prompt": "Antallet kunder økte, ___ kostnadene falt.",
+   "en": "The number of customers rose, while costs fell.",
+   "options": [
+    "mens",
+    "derfor",
+    "likevel"
+   ],
+   "answer": "mens",
+   "rule_ids": [],
+   "wrong_notes": {
+    "derfor": "derfor means 'that's why' and would need the verb right after it. For 'while', use mens.",
+    "likevel": "likevel means 'still' and would need the verb right after it. For 'while', use mens."
+   }
+  },
+  {
+   "id": "d79-07",
+   "type": "build",
+   "en": "Sales went up by twelve percent.",
+   "tiles": [
+    "Salget",
+    "økte",
+    "med",
+    "tolv",
+    "prosent",
+    "på",
+    "øker"
+   ],
+   "answer": "Salget økte med tolv prosent.",
+   "rule_ids": [],
+   "map": "[S:Salget] [V:økte] [R:med tolv prosent]"
+  },
+  {
+   "id": "d79-08",
+   "type": "build",
+   "en": "In August the number of customers fell.",
+   "tiles": [
+    "I august",
+    "falt",
+    "antallet",
+    "kunder",
+    "faller",
+    "antallet falt"
+   ],
+   "answer": "I august falt antallet kunder.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Antallet kunder falt i august."
+   ],
+   "map": "[X:I august] [V:falt] [S:antallet kunder]"
+  },
+  {
+   "id": "d79-09",
+   "type": "build",
+   "en": "We got twice as many customers as in August.",
+   "tiles": [
+    "Vi",
+    "fikk",
+    "dobbelt",
+    "så",
+    "mange",
+    "kunder",
+    "som",
+    "i august",
+    "enn"
+   ],
+   "answer": "Vi fikk dobbelt så mange kunder som i august.",
+   "rule_ids": [],
+   "map": "[S:Vi] [V:fikk] [O:dobbelt så mange kunder] [R:som i august]"
+  },
+  {
+   "id": "d79-10",
+   "type": "build",
+   "en": "We have four hundred customers, while the goal was three hundred and fifty.",
+   "tiles": [
+    "Vi",
+    "har",
+    "fire hundre",
+    "kunder",
+    "mens",
+    "målet",
+    "var",
+    "tre hundre og femti",
+    "derfor"
+   ],
+   "answer": "Vi har fire hundre kunder, mens målet var tre hundre og femti.",
+   "rule_ids": [],
+   "map": "[S:Vi] [V:har] [O:fire hundre kunder] | [C:mens] [S:målet] [V:var] [R:tre hundre og femti]"
+  },
+  {
+   "id": "d79-11",
+   "type": "build",
+   "en": "Still, the result is better than last year.",
+   "tiles": [
+    "Likevel",
+    "er",
+    "resultatet",
+    "bedre",
+    "enn",
+    "i fjor",
+    "som",
+    "resultatet er"
+   ],
+   "answer": "Likevel er resultatet bedre enn i fjor.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Likevel] [V:er] [S:resultatet] [R:bedre enn i fjor]"
+  },
+  {
+   "id": "d79-12",
+   "type": "type",
+   "en": "Compared to last year.",
+   "answer": "I forhold til i fjor.",
+   "rule_ids": [],
+   "alt": [
+    "Sammenlignet med i fjor.",
+    "I forhold til fjoråret."
+   ],
+   "cue": "Tolv prosent? I forhold til hva?",
+   "cueEn": "Twelve percent? Compared to what?"
+  },
+  {
+   "id": "d79-13",
+   "type": "type",
+   "en": "Costs went up by five percent.",
+   "answer": "Kostnadene økte med fem prosent.",
+   "rule_ids": [],
+   "alt": [
+    "Kostnadene økte med 5 prosent.",
+    "Kostnadene har økt med fem prosent."
+   ]
+  },
+  {
+   "id": "d79-14",
+   "type": "type",
+   "en": "As you can see, sales fell in July.",
+   "answer": "Som dere ser, falt salget i juli.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Som dere ser, sank salget i juli.",
+    "Som du ser, falt salget i juli."
+   ]
+  },
+  {
+   "id": "d79-15",
+   "type": "type",
+   "en": "I'll send them today. I'll also attach a summary.",
+   "answer": "Jeg sender dem i dag. I tillegg legger jeg ved en oppsummering.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg sender dem i dag, og i tillegg legger jeg ved en oppsummering.",
+    "Jeg sender dem i dag. I tillegg legger jeg ved en kort oppsummering."
+   ],
+   "cue": "Kan du sende meg grafene?",
+   "cueEn": "Can you send me the graphs?"
+  }
+ ],
+ "talk": {
+  "title": "Kvartalstall",
+  "role": "You are Lars, the learner's manager, in a quarterly review meeting. Direct and focused on numbers: you ask 'i forhold til hva?', point at drops in the graph and push on costs. Use today's words and frames.",
+  "opening": "Kan du vise oss tallene for tredje kvartal?",
+  "goals": [
+   "Describe a rise and a fall with økte med / falt med and a percentage",
+   "Answer 'i forhold til hva?' with a comparison",
+   "Compare two months with dobbelt så mange … som",
+   "Admit a weak number, then defend the overall result with likevel"
+  ]
+ },
+ "reviewed": false
+}

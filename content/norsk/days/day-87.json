@@ -1,0 +1,757 @@
+{
+ "id": "day-87",
+ "day": 87,
+ "week": 13,
+ "title": "Argumenter: derimot, dessuten",
+ "en": "Arguments: however, moreover",
+ "scenario": {
+  "setting": "You and your tutor build the main part of your text on working from home, one argument at a time.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Nå trenger vi argumenter. Hva er det sterkeste argumentet for hjemmekontor?",
+    "en": "Now we need arguments. What's the strongest argument for working from home?"
+   },
+   {
+    "who": "Du",
+    "no": "Det sterkeste argumentet er at man slipper å pendle, og dermed sparer man mye tid.",
+    "en": "The strongest argument is that you don't have to commute, and so you save a lot of time.",
+    "alt": [
+     "Det sterkeste argumentet er at man slipper å pendle og derfor sparer mye tid.",
+     "Det sterkeste argumentet er at man slipper å pendle, og dermed sparer man tid."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Kan du legge til et argument til med «dessuten»?",
+    "en": "Good. Can you add one more argument with 'dessuten'?"
+   },
+   {
+    "who": "Du",
+    "no": "Dessuten mener mange at de jobber mer effektivt hjemme, fordi det er færre forstyrrelser.",
+    "en": "Moreover, many people think they work more efficiently at home, because there are fewer distractions.",
+    "alt": [
+     "Dessuten opplever mange at de jobber mer effektivt hjemme, fordi det er færre forstyrrelser.",
+     "Dessuten mener mange at de jobber mer effektivt hjemme, siden det er færre forstyrrelser."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Se på ordstillingen: «Dessuten mener mange», ikke «Dessuten mange mener». Hvorfor?",
+    "en": "Look at the word order: 'Dessuten mener mange', not 'Dessuten mange mener'. Why?"
+   },
+   {
+    "who": "Du",
+    "no": "Fordi «dessuten» står først i setningen, og da må verbet komme på plass nummer to.",
+    "en": "Because 'dessuten' comes first in the sentence, and then the verb has to come in second place.",
+    "alt": [
+     "Fordi «dessuten» står først, og da må verbet komme på plass nummer to.",
+     "Fordi «dessuten» står først i setningen, og da må verbet stå på andre plass."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Men en god tekst trenger også motargumenter. Hva er ulempene?",
+    "en": "Right. But a good text also needs counterarguments. What are the drawbacks?"
+   },
+   {
+    "who": "Du",
+    "no": "Hjemme er man derimot mer alene, og mange savner kontakten med kollegene sine.",
+    "en": "At home, on the other hand, you're more alone, and many miss the contact with their colleagues.",
+    "alt": [
+     "Derimot er man mer alene hjemme, og mange savner kontakten med kollegene sine.",
+     "Hjemme er man derimot mer alene, og mange savner kontakten med kollegaene sine."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fint. Hvor plasserer du «derimot» hvis du begynner med «man»?",
+    "en": "Nice. Where do you put 'derimot' if you start with 'man'?"
+   },
+   {
+    "who": "Du",
+    "no": "Da blir det «Man er derimot mer alene hjemme», med «derimot» etter verbet.",
+    "en": "Then it's 'Man er derimot mer alene hjemme', with 'derimot' after the verb.",
+    "alt": [
+     "Da blir det «Man er derimot mer alene hjemme», altså etter verbet.",
+     "Da skriver jeg «Man er derimot mer alene hjemme», med «derimot» etter verbet."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Akkurat som «ikke». Har du et tredje argument, med «i tillegg»?",
+    "en": "Just like 'ikke'. Do you have a third argument, with 'i tillegg'?"
+   },
+   {
+    "who": "Du",
+    "no": "I tillegg kan det være vanskelig å skille mellom jobb og fritid når man jobber hjemme.",
+    "en": "In addition, it can be hard to separate work and free time when you work at home.",
+    "alt": [
+     "I tillegg kan det være vanskelig å skille jobb og fritid når man jobber hjemme.",
+     "I tillegg kan det bli vanskelig å skille mellom jobb og fritid når man jobber hjemme."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt poeng. Men pass på: er det et argument for eller mot hjemmekontor?",
+    "en": "Good point. But careful: is that an argument for or against working from home?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et argument mot, så jeg bør flytte det til avsnittet om ulempene.",
+    "en": "It's an argument against, so I should move it to the paragraph about the drawbacks.",
+    "alt": [
+     "Det er et argument mot, så jeg burde flytte det til avsnittet om ulempene.",
+     "Det er et motargument, så jeg bør flytte det til avsnittet om ulempene."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Nettopp. Ett avsnitt, én hovedidé. Hvordan begynner du det avsnittet?",
+    "en": "Exactly. One paragraph, one main idea. How do you start that paragraph?"
+   },
+   {
+    "who": "Du",
+    "no": "Hjemmekontor har derimot også noen ulemper som man ikke bør se bort fra.",
+    "en": "Working from home, however, also has some drawbacks that you shouldn't ignore.",
+    "alt": [
+     "Hjemmekontor har imidlertid også noen ulemper som man ikke bør se bort fra.",
+     "Hjemmekontor har derimot også noen ulemper som vi ikke bør se bort fra."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Moreover …: Dessuten + verb + subject",
+   "pattern": "[X:Dessuten] [V] [S] [rest]",
+   "map": "[X:Dessuten] [V:mener] [S:mange] | [C:at] [S:de] [V:jobber] [R:mer effektivt hjemme]",
+   "example": {
+    "no": "Dessuten mener mange at de jobber mer effektivt hjemme.",
+    "en": "Moreover, many think they work more efficiently at home."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "In addition …: I tillegg + verb + subject",
+   "pattern": "[X:I tillegg] [M] [S] [V] [rest]",
+   "map": "[X:I tillegg] [M:kan] [S:det] [V:være] [R:vanskelig å skille jobb og fritid]",
+   "example": {
+    "no": "I tillegg kan det være vanskelig å skille jobb og fritid.",
+    "en": "In addition, it can be hard to separate work and free time."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "However: derimot after the verb (like ikke)",
+   "pattern": "[X] [V] [S] [R:derimot …]",
+   "map": "[X:Hjemme] [V:er] [S:man] [R:derimot mer alene]",
+   "example": {
+    "no": "Hjemme er man derimot mer alene.",
+    "en": "At home, on the other hand, you're more alone."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "…, og dermed + verb + subject",
+   "pattern": "[S] [V] [rest] | [K:og] [X:dermed] [V] [S] [rest]",
+   "map": "[S:Man] [V:slipper] [R:å pendle] | [K:og] [X:dermed] [V:sparer] [S:man] [O:tid]",
+   "example": {
+    "no": "Man slipper å pendle, og dermed sparer man tid.",
+    "en": "You don't have to commute, and so you save time."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "…that you shouldn't …: som + ikke + verb",
+   "pattern": "[S] [V] [O] | [C:som] [S] [N:ikke] [M] [rest]",
+   "map": "[S:Hjemmekontor] [V:har] [O:noen ulemper] | [C:som] [S:man] [N:ikke] [M:bør] [R:se bort fra]",
+   "example": {
+    "no": "Hjemmekontor har noen ulemper som man ikke bør se bort fra.",
+    "en": "Working from home has some drawbacks that you shouldn't ignore."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Dessuten mener mange at de jobber bedre hjemme.",
+    "en": "Moreover, many think they work better at home."
+   }
+  },
+  {
+   "inf": "hevde",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Noen hevder at hjemmekontor gir mer stress.",
+    "en": "Some claim that working from home causes more stress."
+   }
+  },
+  {
+   "inf": "begrunne",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Husk å begrunne hvert argument.",
+    "en": "Remember to give reasons for each argument."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "I tillegg jobber mange lenger hjemme.",
+    "en": "In addition, many work longer hours at home."
+   }
+  },
+  {
+   "inf": "savne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Mange savner kollegene sine.",
+    "en": "Many miss their colleagues."
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg bør flytte argumentet til neste avsnitt.",
+    "en": "I should move the argument to the next paragraph."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du legge til et argument?",
+    "en": "Can you add an argument?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "En god tekst trenger motargumenter.",
+    "en": "A good text needs counterarguments."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Hjemme er man derimot mer alene.",
+    "en": "At home, on the other hand, you're more alone."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Verbet må komme på plass nummer to.",
+    "en": "The verb has to come in second place."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Det sterkeste argumentet kommer først."
+  },
+  {
+   "en": "counterargument",
+   "gender": "et",
+   "indef": "motargument",
+   "def": "motargumentet",
+   "plural": "motargumenter",
+   "plural_def": "motargumentene",
+   "good": null
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": "Fordelen er at man sparer tid."
+  },
+  {
+   "en": "disadvantage",
+   "gender": "en",
+   "indef": "bakdel",
+   "def": "bakdelen",
+   "plural": "bakdeler",
+   "plural_def": "bakdelene",
+   "good": null
+  },
+  {
+   "en": "distraction, disturbance",
+   "gender": "en",
+   "indef": "forstyrrelse",
+   "def": "forstyrrelsen",
+   "plural": "forstyrrelser",
+   "plural_def": "forstyrrelsene",
+   "good": null
+  },
+  {
+   "en": "contact",
+   "gender": "en",
+   "indef": "kontakt",
+   "def": "kontakten",
+   "plural": "kontakter",
+   "plural_def": "kontaktene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": "Jeg savner kollegene mine."
+  },
+  {
+   "en": "commuting",
+   "gender": "ei",
+   "indef": "pendling",
+   "def": "pendlinga",
+   "alt_gender": "en",
+   "def_alt": "pendlingen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "paragraph",
+   "gender": "et",
+   "indef": "avsnitt",
+   "def": "avsnittet",
+   "plural": "avsnitt",
+   "plural_def": "avsnittene",
+   "good": "Hvert avsnitt har én hovedidé."
+  },
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Godt poeng!"
+  },
+  {
+   "en": "word order",
+   "gender": "ei",
+   "indef": "ordstilling",
+   "def": "ordstillinga",
+   "alt_gender": "en",
+   "def_alt": "ordstillingen",
+   "plural": "ordstillinger",
+   "plural_def": "ordstillingene",
+   "good": null
+  },
+  {
+   "en": "place, spot",
+   "gender": "en",
+   "indef": "plass",
+   "def": "plassen",
+   "plural": "plasser",
+   "plural_def": "plassene",
+   "good": null
+  },
+  {
+   "en": "verb",
+   "gender": "et",
+   "indef": "verb",
+   "def": "verbet",
+   "plural": "verb",
+   "plural_def": "verbene",
+   "good": "Verbet står på plass nummer to."
+  },
+  {
+   "en": "main idea",
+   "gender": "en",
+   "indef": "hovedidé",
+   "def": "hovedidéen",
+   "plural": "hovedidéer",
+   "plural_def": "hovedidéene",
+   "good": null
+  },
+  {
+   "en": "efficiency",
+   "gender": "en",
+   "indef": "effektivitet",
+   "def": "effektiviteten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "loneliness",
+   "gender": "en",
+   "indef": "ensomhet",
+   "def": "ensomheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "working day",
+   "gender": "en",
+   "indef": "arbeidsdag",
+   "def": "arbeidsdagen",
+   "plural": "arbeidsdager",
+   "plural_def": "arbeidsdagene",
+   "good": null
+  },
+  {
+   "en": "balance",
+   "gender": "en",
+   "indef": "balanse",
+   "def": "balansen",
+   "plural": "balanser",
+   "plural_def": "balansene",
+   "good": null
+  },
+  {
+   "en": "connector, linking word",
+   "gender": "et",
+   "indef": "bindeord",
+   "def": "bindeordet",
+   "plural": "bindeord",
+   "plural_def": "bindeordene",
+   "good": "Dessuten er et bindeord."
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksemplet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": "Gi et eksempel."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d87-01",
+   "type": "pick",
+   "prompt": "Dessuten ___ at de jobber bedre hjemme.",
+   "en": "Moreover, many think they work better at home.",
+   "options": [
+    "mener mange",
+    "mange mener"
+   ],
+   "answer": "mener mange",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange mener": "Dessuten takes slot 1, so the verb must come next: Dessuten mener mange."
+   }
+  },
+  {
+   "id": "d87-02",
+   "type": "pick",
+   "prompt": "I tillegg ___ vanskelig å skille jobb og fritid.",
+   "en": "In addition, it can be hard to separate work and free time.",
+   "options": [
+    "kan det være",
+    "det kan være"
+   ],
+   "answer": "kan det være",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det kan være": "After a fronted I tillegg, the verb comes second: I tillegg kan det være."
+   }
+  },
+  {
+   "id": "d87-03",
+   "type": "pick",
+   "prompt": "Hjemme er man ___ mer alene.",
+   "en": "At home, on the other hand, you're more alone.",
+   "options": [
+    "derimot",
+    "dessuten",
+    "i tillegg"
+   ],
+   "answer": "derimot",
+   "rule_ids": [],
+   "wrong_notes": {
+    "dessuten": "dessuten adds a point in the same direction. To contrast, use derimot.",
+    "i tillegg": "i tillegg adds another point. You're contrasting, so derimot."
+   }
+  },
+  {
+   "id": "d87-04",
+   "type": "pick",
+   "prompt": "Man slipper å pendle, og dermed ___ tid.",
+   "en": "You don't have to commute, and so you save time.",
+   "options": [
+    "sparer man",
+    "man sparer"
+   ],
+   "answer": "sparer man",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "man sparer": "og doesn't count, but dermed fills slot 1, so the verb comes next: og dermed sparer man."
+   }
+  },
+  {
+   "id": "d87-05",
+   "type": "pick",
+   "prompt": "Det er noen ulemper som man ___ se bort fra.",
+   "en": "There are some drawbacks you shouldn't ignore.",
+   "options": [
+    "ikke bør",
+    "bør ikke"
+   ],
+   "answer": "ikke bør",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "bør ikke": "som starts a sub-clause, so ikke goes before the verb: som man ikke bør."
+   }
+  },
+  {
+   "id": "d87-06",
+   "type": "pick",
+   "prompt": "Mange savner kontakten med kollegene ___.",
+   "en": "Many miss the contact with their colleagues.",
+   "options": [
+    "sine",
+    "deres"
+   ],
+   "answer": "sine",
+   "rule_ids": [],
+   "wrong_notes": {
+    "deres": "deres would be somebody else's colleagues. Their own (same as the subject mange): sine."
+   }
+  },
+  {
+   "id": "d87-07",
+   "type": "pick",
+   "prompt": "Det sterkeste ___ er at man slipper å pendle.",
+   "en": "The strongest argument is that you don't have to commute.",
+   "options": [
+    "argumentet",
+    "argument"
+   ],
+   "answer": "argumentet",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "argument": "After det sterkeste the noun is definite too: det sterkeste argumentet."
+   }
+  },
+  {
+   "id": "d87-08",
+   "type": "build",
+   "en": "Moreover, many think they work more efficiently at home.",
+   "tiles": [
+    "Dessuten",
+    "mener",
+    "mange",
+    "at",
+    "de",
+    "jobber",
+    "mer effektivt",
+    "hjemme",
+    "mange mener"
+   ],
+   "answer": "Dessuten mener mange at de jobber mer effektivt hjemme.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Dessuten] [V:mener] [S:mange] | [C:at] [S:de] [V:jobber] [R:mer effektivt hjemme]"
+  },
+  {
+   "id": "d87-09",
+   "type": "build",
+   "en": "In addition, it can be hard to separate work and free time.",
+   "tiles": [
+    "I tillegg",
+    "kan",
+    "det",
+    "være",
+    "vanskelig",
+    "å skille",
+    "jobb og fritid",
+    "det kan"
+   ],
+   "answer": "I tillegg kan det være vanskelig å skille jobb og fritid.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d87-10",
+   "type": "build",
+   "en": "At home, on the other hand, you're more alone.",
+   "tiles": [
+    "Hjemme",
+    "er",
+    "man",
+    "derimot",
+    "mer",
+    "alene",
+    "man er"
+   ],
+   "answer": "Hjemme er man derimot mer alene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Man er derimot mer alene hjemme."
+   ]
+  },
+  {
+   "id": "d87-11",
+   "type": "build",
+   "en": "Working from home also has drawbacks that you shouldn't ignore.",
+   "tiles": [
+    "Hjemmekontor",
+    "har",
+    "også",
+    "ulemper",
+    "som",
+    "man",
+    "ikke",
+    "bør",
+    "se bort fra",
+    "bør ikke"
+   ],
+   "answer": "Hjemmekontor har også ulemper som man ikke bør se bort fra.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d87-12",
+   "type": "type",
+   "en": "The strongest argument is that you don't have to commute.",
+   "answer": "Det sterkeste argumentet er at man slipper å pendle.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "alt": [
+    "Det sterkeste argumentet er at du slipper å pendle.",
+    "Det sterkeste argumentet er at man ikke trenger å pendle."
+   ],
+   "cue": "Hva er det sterkeste argumentet for hjemmekontor?",
+   "cueEn": "What's the strongest argument for working from home?"
+  },
+  {
+   "id": "d87-13",
+   "type": "type",
+   "en": "Moreover, many people work better at home.",
+   "answer": "Dessuten jobber mange bedre hjemme.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Dessuten jobber mange bedre hjemmefra."
+   ]
+  },
+  {
+   "id": "d87-14",
+   "type": "type",
+   "en": "It's an argument against.",
+   "answer": "Det er et argument mot.",
+   "rule_ids": [],
+   "alt": [
+    "Det er et motargument."
+   ]
+  },
+  {
+   "id": "d87-15",
+   "type": "type",
+   "en": "One paragraph, one main idea.",
+   "answer": "Ett avsnitt, én hovedidé.",
+   "rule_ids": [],
+   "alt": [
+    "Ett avsnitt, en hovedidé.",
+    "Ett avsnitt, én hovedide.",
+    "Ett avsnitt, en hovedide."
+   ]
+  },
+  {
+   "id": "d87-16",
+   "type": "type",
+   "en": "Then the verb has to come in second place.",
+   "answer": "Da må verbet komme på plass nummer to.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da må verbet stå på plass nummer to.",
+    "Da må verbet komme på andre plass."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Argumentene",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). Today you build the main part of the working-from-home text. Ask for arguments one at a time, insist on «dessuten», «i tillegg» and «derimot», and ask why the verb comes second after them. Use today's words and frames.",
+  "opening": "Nå trenger vi argumenter. Hva er det sterkeste argumentet for hjemmekontor?",
+  "goals": [
+   "Give an argument and add another with «Dessuten» + verb + subject",
+   "Give a counterargument with «derimot»",
+   "Add a third point with «I tillegg»",
+   "Explain why the verb comes second after a fronted connector"
+  ]
+ },
+ "reviewed": false
+}

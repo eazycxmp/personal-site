@@ -1,0 +1,771 @@
+{
+ "id": "day-106",
+ "day": 106,
+ "week": 16,
+ "title": "Mock: lytting",
+ "en": "Mock test: listening",
+ "scenario": {
+  "setting": "After a listening mock test, you go through the recording with your teacher: what was said and what you missed.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Nå har du hørt opptaket to ganger. Hva handlet det om?",
+    "en": "Now you've heard the recording twice. What was it about?"
+   },
+   {
+    "who": "Du",
+    "no": "Det var et intervju med en kvinne som hadde flyttet fra byen til en liten bygd.",
+    "en": "It was an interview with a woman who had moved from the city to a small village.",
+    "alt": [
+     "Det var et intervju med ei kvinne som hadde flyttet fra byen til ei lita bygd.",
+     "Det var et intervju med en dame som hadde flyttet fra byen til en liten bygd."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Og hvorfor flyttet hun?",
+    "en": "Good. And why did she move?"
+   },
+   {
+    "who": "Du",
+    "no": "Hun sa at hun ikke trivdes i byen, fordi det var for mye støy og stress.",
+    "en": "She said she didn't enjoy living in the city, because there was too much noise and stress.",
+    "alt": [
+     "Hun sa at hun ikke trivdes i byen fordi det var for mye støy og stress.",
+     "Hun sa at hun ikke trivdes i byen, fordi det var for mye stress og støy."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Men hun nevnte en grunn til. Fikk du med deg den?",
+    "en": "Right. But she mentioned one more reason. Did you catch it?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, den gikk for fort. Var det noe med jobben hennes?",
+    "en": "No, that went too fast. Was it something about her job?",
+    "alt": [
+     "Nei, det gikk for fort. Var det noe med jobben hennes?",
+     "Nei, den gikk for fort for meg. Var det noe med jobben hennes?"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Ja, hun kunne jobbe hjemmefra. Hun sa det bare én gang, og ganske raskt.",
+    "en": "Yes, she could work from home. She only said it once, and pretty quickly."
+   },
+   {
+    "who": "Du",
+    "no": "Da skjønner jeg hvorfor jeg gikk glipp av det. Jeg skrev ned feil ord.",
+    "en": "Then I see why I missed it. I wrote down the wrong word.",
+    "alt": [
+     "Da forstår jeg hvorfor jeg gikk glipp av det. Jeg skrev ned feil ord.",
+     "Nå skjønner jeg hvorfor jeg gikk glipp av det. Jeg skrev ned feil ord."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Hvilket ord skrev du?",
+    "en": "Which word did you write?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skrev «hjemme», men hun sa «hjemmefra». Det er jo ikke helt det samme.",
+    "en": "I wrote 'hjemme' (at home), but she said 'hjemmefra' (from home). That's not quite the same thing, is it.",
+    "alt": [
+     "Jeg skrev hjemme, men hun sa hjemmefra. Det er jo ikke helt det samme."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Nei, men det viser at du lyttet godt. Hva synes du var vanskeligst?",
+    "en": "No, but it shows you listened well. What did you find hardest?"
+   },
+   {
+    "who": "Du",
+    "no": "Dialekten. Hun snakket nordnorsk, og hun snakket veldig fort.",
+    "en": "The dialect. She spoke Northern Norwegian, and she spoke really fast.",
+    "alt": [
+     "Dialekten. Hun snakket nordnorsk, og hun snakket veldig raskt.",
+     "Dialekten. Hun snakket nordnorsk og snakket veldig fort."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det er vanlig. På testen kan du høre flere dialekter, så du bør øve på det.",
+    "en": "That's common. On the test you may hear several dialects, so you should practise that."
+   },
+   {
+    "who": "Du",
+    "no": "Hvis jeg hører på radio hver dag, blir jeg kanskje vant til dem.",
+    "en": "If I listen to the radio every day, maybe I'll get used to them.",
+    "alt": [
+     "Hvis jeg hører på radio hver dag, blir jeg kanskje vant til dialektene.",
+     "Jeg blir kanskje vant til dem hvis jeg hører på radio hver dag."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt forslag. Prøv podkaster også, gjerne fra forskjellige steder i landet.",
+    "en": "Good idea. Try podcasts too, ideally from different parts of the country."
+   },
+   {
+    "who": "Du",
+    "no": "Det skal jeg gjøre. Kan vi ta neste oppgave nå?",
+    "en": "I'll do that. Can we do the next task now?",
+    "alt": [
+     "Det skal jeg gjøre. Kan vi ta den neste oppgaven nå?",
+     "Det skal jeg. Kan vi ta neste oppgave nå?"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "She said that … not … (ikke before the verb)",
+   "pattern": "[S] [V:sa] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Hun] [V:sa] | [C:at] [S:hun] [N:ikke] [V:trivdes] [R:i byen]",
+   "example": {
+    "no": "Hun sa at hun ikke trivdes i byen.",
+    "en": "She said she didn't enjoy living in the city."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "If …, verb comes next",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:hører] [R:på radio] | [V:blir] [S:jeg] [R:vant til det]",
+   "example": {
+    "no": "Hvis jeg hører på radio, blir jeg vant til det.",
+    "en": "If I listen to the radio, I'll get used to it."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "a woman who had …: som-clause",
+   "pattern": "[S] [V] [O] | [C:som] [V] [rest]",
+   "map": "[S:Det] [V:var] [O:en kvinne] | [C:som] [V:hadde flyttet] [R:til en liten bygd]",
+   "example": {
+    "no": "Det var en kvinne som hadde flyttet til en liten bygd.",
+    "en": "It was a woman who had moved to a small village."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Did you catch …? Fikk du med deg …?",
+   "pattern": "[V:Fikk] [S:du] [R:med deg] [O]?",
+   "map": "[V:Fikk] [S:du] [R:med deg] [O:den andre grunnen]",
+   "example": {
+    "no": "Fikk du med deg den andre grunnen?",
+    "en": "Did you catch the other reason?"
+   },
+   "rule_ids": [
+    "pron-subj-obj",
+    "double-def"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lytte",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du lyttet godt.",
+    "en": "You listened well."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvis jeg hører på radio, blir jeg vant til det.",
+    "en": "If I listen to the radio, I'll get used to it."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun sa det bare én gang.",
+    "en": "She only said it once."
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hun hadde flyttet til en liten bygd.",
+    "en": "She had moved to a small village."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Fikk du med deg den andre grunnen?",
+    "en": "Did you catch the other reason?"
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da skjønner jeg hvorfor.",
+    "en": "Then I see why."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg skrev ned feil ord.",
+    "en": "I wrote down the wrong word."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Du bør øve på dialekter.",
+    "en": "You should practise dialects."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun snakket veldig fort.",
+    "en": "She spoke really fast."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg blir kanskje vant til dem.",
+    "en": "Maybe I'll get used to them."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "recording",
+   "gender": "et",
+   "indef": "opptak",
+   "def": "opptaket",
+   "plural": "opptak",
+   "plural_def": "opptakene",
+   "good": "Opptaket var langt."
+  },
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": null
+  },
+  {
+   "en": "dialect",
+   "gender": "en",
+   "indef": "dialekt",
+   "def": "dialekten",
+   "plural": "dialekter",
+   "plural_def": "dialektene",
+   "good": "Dialekten var vanskelig."
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": null
+  },
+  {
+   "en": "village, rural community",
+   "gender": "ei",
+   "indef": "bygd",
+   "def": "bygda",
+   "alt_gender": "en",
+   "def_alt": "bygden",
+   "plural": "bygder",
+   "plural_def": "bygdene",
+   "good": "Bygda er liten."
+  },
+  {
+   "en": "noise",
+   "gender": "en",
+   "indef": "støy",
+   "def": "støyen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "task, exercise",
+   "gender": "en",
+   "indef": "oppgave",
+   "def": "oppgaven",
+   "plural": "oppgaver",
+   "plural_def": "oppgavene",
+   "good": "Oppgaven var enkel."
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": "Svaret er riktig."
+  },
+  {
+   "en": "radio",
+   "gender": "en",
+   "indef": "radio",
+   "def": "radioen",
+   "plural": "radioer",
+   "plural_def": "radioene",
+   "good": null
+  },
+  {
+   "en": "podcast",
+   "gender": "en",
+   "indef": "podkast",
+   "def": "podkasten",
+   "plural": "podkaster",
+   "plural_def": "podkastene",
+   "good": null
+  },
+  {
+   "en": "voice",
+   "gender": "en",
+   "indef": "stemme",
+   "def": "stemmen",
+   "plural": "stemmer",
+   "plural_def": "stemmene",
+   "good": null
+  },
+  {
+   "en": "word",
+   "gender": "et",
+   "indef": "ord",
+   "def": "ordet",
+   "plural": "ord",
+   "plural_def": "ordene",
+   "good": null
+  },
+  {
+   "en": "pronunciation",
+   "gender": "en",
+   "indef": "uttale",
+   "def": "uttalen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Uttalen din er god."
+  },
+  {
+   "en": "sentence",
+   "gender": "en",
+   "indef": "setning",
+   "def": "setningen",
+   "plural": "setninger",
+   "plural_def": "setningene",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": null
+  },
+  {
+   "en": "note",
+   "gender": "et",
+   "indef": "notat",
+   "def": "notatet",
+   "plural": "notater",
+   "plural_def": "notatene",
+   "good": null
+  },
+  {
+   "en": "detail",
+   "gender": "en",
+   "indef": "detalj",
+   "def": "detaljen",
+   "plural": "detaljer",
+   "plural_def": "detaljene",
+   "good": null
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d106-01",
+   "type": "pick",
+   "prompt": "Hun sa at hun ___ i byen.",
+   "en": "She said she didn't enjoy living in the city.",
+   "options": [
+    "ikke trivdes",
+    "trivdes ikke"
+   ],
+   "answer": "ikke trivdes",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "trivdes ikke": "In an at-clause, ikke goes before the verb: at hun ikke trivdes."
+   }
+  },
+  {
+   "id": "d106-02",
+   "type": "pick",
+   "prompt": "Hvis jeg hører på radio, ___ vant til det.",
+   "en": "If I listen to the radio, I'll get used to it.",
+   "options": [
+    "blir jeg",
+    "jeg blir"
+   ],
+   "answer": "blir jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg blir": "The whole hvis-clause is slot 1, so the verb comes right after the comma: blir jeg."
+   }
+  },
+  {
+   "id": "d106-03",
+   "type": "pick",
+   "prompt": "Fikk du med ___ den?",
+   "en": "Did you catch it?",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "After a preposition (med), use the object form: med deg."
+   }
+  },
+  {
+   "id": "d106-04",
+   "type": "pick",
+   "prompt": "Hun snakket veldig ___.",
+   "en": "She spoke very clearly.",
+   "options": [
+    "tydelig",
+    "tydelige",
+    "tydeligt"
+   ],
+   "answer": "tydelig",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "tydelige": "It describes how she spoke (an action), so it's the adverb, and there's no plural here.",
+    "tydeligt": "-ig words never add -t, not even as adverbs: snakket tydelig."
+   }
+  },
+  {
+   "id": "d106-05",
+   "type": "pick",
+   "prompt": "Hun flyttet ___ en liten bygd.",
+   "en": "She moved to a small village.",
+   "options": [
+    "til",
+    "i",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "i is for being there. She's going there, so til.",
+    "på": "Bygd isn't a på-place, and she's moving there: til."
+   }
+  },
+  {
+   "id": "d106-06",
+   "type": "pick",
+   "prompt": "et ___ intervju",
+   "en": "an interesting interview",
+   "options": [
+    "interessant",
+    "interessante"
+   ],
+   "answer": "interessant",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "interessante": "One et-word with no den/det in front: no -e. And words ending in -t don't add another -t: et interessant intervju."
+   }
+  },
+  {
+   "id": "d106-07",
+   "type": "pick",
+   "prompt": "Vi hørte to ___.",
+   "en": "We listened to two recordings.",
+   "options": [
+    "opptak",
+    "opptaker",
+    "opptakene"
+   ],
+   "answer": "opptak",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "opptaker": "Opptak is a compound of the one-syllable et-word tak, so the plural takes nothing: to opptak.",
+    "opptakene": "That's 'the recordings'. After a number, use the plain plural: to opptak."
+   }
+  },
+  {
+   "id": "d106-08",
+   "type": "build",
+   "en": "She said she didn't enjoy living in the city.",
+   "tiles": [
+    "Hun",
+    "sa",
+    "at",
+    "hun",
+    "ikke",
+    "trivdes",
+    "i byen",
+    "trives"
+   ],
+   "answer": "Hun sa at hun ikke trivdes i byen.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Hun] [V:sa] | [C:at] [S:hun] [N:ikke] [V:trivdes] [R:i byen]"
+  },
+  {
+   "id": "d106-09",
+   "type": "build",
+   "en": "If I listen to the radio every day, I'll get used to it.",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "hører",
+    "på radio",
+    "hver dag",
+    "blir",
+    "jeg",
+    "vant til det",
+    "jeg blir"
+   ],
+   "answer": "Hvis jeg hører på radio hver dag, blir jeg vant til det.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg blir vant til det hvis jeg hører på radio hver dag."
+   ],
+   "map": "[C:Hvis] [S:jeg] [V:hører] [R:på radio hver dag] | [V:blir] [S:jeg] [R:vant til det]"
+  },
+  {
+   "id": "d106-10",
+   "type": "build",
+   "en": "It was an interview with a woman who had moved.",
+   "tiles": [
+    "Det",
+    "var",
+    "et",
+    "intervju",
+    "med",
+    "en",
+    "kvinne",
+    "som",
+    "hadde flyttet",
+    "flyttet hadde"
+   ],
+   "answer": "Det var et intervju med en kvinne som hadde flyttet.",
+   "rule_ids": []
+  },
+  {
+   "id": "d106-11",
+   "type": "build",
+   "en": "Did you catch the other reason?",
+   "tiles": [
+    "Fikk",
+    "du",
+    "med",
+    "deg",
+    "den",
+    "andre",
+    "grunnen",
+    "grunn"
+   ],
+   "answer": "Fikk du med deg den andre grunnen?",
+   "rule_ids": [
+    "pron-subj-obj",
+    "double-def"
+   ],
+   "map": "[V:Fikk] [S:du] [R:med deg] [O:den andre grunnen]"
+  },
+  {
+   "id": "d106-12",
+   "type": "build",
+   "en": "Then I see why I missed it.",
+   "tiles": [
+    "Da",
+    "skjønner",
+    "jeg",
+    "hvorfor",
+    "jeg",
+    "gikk glipp av",
+    "det",
+    "jeg skjønner"
+   ],
+   "answer": "Da skjønner jeg hvorfor jeg gikk glipp av det.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d106-13",
+   "type": "type",
+   "en": "She spoke Northern Norwegian, and she spoke really fast.",
+   "answer": "Hun snakket nordnorsk, og hun snakket veldig fort.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Hun snakket nordnorsk og snakket veldig fort.",
+    "Hun snakket nordnorsk, og hun snakket veldig raskt."
+   ]
+  },
+  {
+   "id": "d106-14",
+   "type": "type",
+   "en": "It was an interview about a small village.",
+   "answer": "Det var et intervju om en liten bygd.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det var et intervju om ei lita bygd."
+   ],
+   "cue": "Hva handlet det om?",
+   "cueEn": "What was it about?"
+  },
+  {
+   "id": "d106-15",
+   "type": "type",
+   "en": "I have to practise listening to dialects.",
+   "answer": "Jeg må øve på å lytte til dialekter.",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "alt": [
+    "Jeg må øve meg på å lytte til dialekter.",
+    "Jeg må øve på å høre på dialekter."
+   ]
+  },
+  {
+   "id": "d106-16",
+   "type": "type",
+   "en": "I didn't understand the last question.",
+   "answer": "Jeg forsto ikke det siste spørsmålet.",
+   "rule_ids": [
+    "ikke",
+    "double-def"
+   ],
+   "alt": [
+    "Jeg forstod ikke det siste spørsmålet.",
+    "Jeg skjønte ikke det siste spørsmålet."
+   ]
+  },
+  {
+   "id": "d106-17",
+   "type": "type",
+   "en": "Can you play the recording again?",
+   "answer": "Kan du spille av opptaket igjen?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du spille opptaket igjen?",
+    "Kan du spille av opptaket en gang til?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Etter lyttetesten",
+  "role": "You are the learner's Norwegian teacher, going through a listening mock test with them (an interview with a woman who moved from the city to a small village). Ask what they understood, point out what they missed, and ask follow-up questions. Clear, natural Bokmål at a normal pace. Use today's words and frames.",
+  "opening": "Nå har du hørt opptaket. Hva handlet det om?",
+  "goals": [
+   "Retell what the speaker said in reported speech (Hun sa at …), with ikke in the right place",
+   "Admit what you missed and ask the teacher to explain it",
+   "Explain why something was hard, with fordi",
+   "Suggest a plan to practise, with a hvis-sentence"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,720 @@
+{
+ "id": "day-94",
+ "day": 94,
+ "week": 14,
+ "title": "Tema: miljø",
+ "en": "Topic: the environment",
+ "scenario": {
+  "setting": "Marte tests you on the environment: should flights get much more expensive? You fly to Norway often, so she thinks she's got you.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Neste tema er miljø. Påstand: «Flyreiser bør bli mye dyrere.» Du flyr jo ofte til Norge, så du er vel imot?",
+    "en": "Next topic is the environment. Claim: 'Air travel should get much more expensive.' You fly to Norway often, so I suppose you're against?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, faktisk ikke. Selv om jeg flyr mye selv, mener jeg at flyreiser bør koste mer.",
+    "en": "No, actually not. Even though I fly a lot myself, I think flights should cost more.",
+    "alt": [
+     "Faktisk ikke. Selv om jeg flyr mye selv, mener jeg at flyreiser bør koste mer.",
+     "Nei, faktisk ikke. Selv om jeg flyr mye selv, synes jeg at flyreiser bør koste mer."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Er ikke det litt dobbeltmoralsk?",
+    "en": "Isn't that a bit hypocritical?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje. Men jeg innrømmer gjerne at jeg er en del av problemet. Det gjør argumentet mitt ærlig.",
+    "en": "Maybe. But I'm happy to admit that I'm part of the problem. That makes my argument honest.",
+    "alt": [
+     "Kanskje. Men jeg innrømmer at jeg er en del av problemet. Det gjør argumentet mitt ærlig.",
+     "Kanskje det. Men jeg innrømmer gjerne at jeg er en del av problemet. Det gjør argumentet mitt ærlig."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Ok. Men da er det bare rike folk som kan fly. Er det rettferdig?",
+    "en": "Okay. But then only rich people can fly. Is that fair?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er et viktig motargument. Derfor bør pengene fra avgiften gå tilbake til folk med lave inntekter.",
+    "en": "That's an important counterargument. That's why the money from the tax should go back to people on low incomes.",
+    "alt": [
+     "Det er et viktig motargument. Derfor bør pengene fra avgiften gå tilbake til folk med lav inntekt.",
+     "Det er et viktig motargument. Pengene fra avgiften bør derfor gå tilbake til folk med lave inntekter."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Hm. Jeg tror likevel at enkeltpersoner ikke kan løse klimaproblemet. Det er industrien som må endre seg.",
+    "en": "Hm. I still think individuals can't solve the climate problem. It's industry that has to change."
+   },
+   {
+    "who": "Du",
+    "no": "Det er jeg delvis enig i. Industrien står for store utslipp, men forbrukerne påvirker hva industrien produserer.",
+    "en": "I partly agree with that. Industry accounts for big emissions, but consumers influence what industry produces.",
+    "alt": [
+     "Jeg er delvis enig i det. Industrien står for store utslipp, men forbrukerne påvirker hva industrien produserer.",
+     "Det er jeg delvis enig i. Industrien står for store utslipp, men forbrukerne påvirker hva den produserer."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Kan du gi et konkret eksempel?",
+    "en": "Can you give a concrete example?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. For eksempel kjøper stadig flere nordmenn elbil. Derfor lager bilprodusentene flere elbiler enn før.",
+    "en": "Yes. For example, more and more Norwegians are buying electric cars. That's why carmakers are making more electric cars than before.",
+    "alt": [
+     "Ja. For eksempel kjøper stadig flere nordmenn elbil, og derfor lager bilprodusentene flere elbiler enn før.",
+     "Ja. Stadig flere nordmenn kjøper for eksempel elbil. Derfor lager bilprodusentene flere elbiler enn før."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Men elbiler ble populære fordi staten ga store skattefordeler, ikke fordi folk var så miljøvennlige.",
+    "en": "But electric cars became popular because the state gave big tax breaks, not because people were so green."
+   },
+   {
+    "who": "Du",
+    "no": "Riktignok spilte politikken en stor rolle, men det viser jo at avgifter faktisk påvirker hva folk velger.",
+    "en": "Admittedly politics played a big role, but that just shows that taxes really do affect what people choose.",
+    "alt": [
+     "Riktignok spilte politikken en stor rolle, men det viser at avgifter faktisk påvirker hva folk velger.",
+     "Riktignok spilte politikken en stor rolle, men det viser jo at avgifter påvirker hva folk velger."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Smart! Du snudde argumentet mitt mot meg. Hvordan avslutter du?",
+    "en": "Smart! You turned my argument against me. How do you wrap up?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt må både politikere og enkeltpersoner ta ansvar. Derfor støtter jeg en høyere avgift på flyreiser.",
+    "en": "All in all, both politicians and individuals must take responsibility. That's why I support a higher tax on air travel.",
+    "alt": [
+     "Alt i alt må både politikerne og enkeltpersoner ta ansvar. Derfor støtter jeg en høyere avgift på flyreiser.",
+     "Alt i alt må både politikere og enkeltpersoner ta ansvar. Derfor støtter jeg høyere avgift på flyreiser."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Even though …, then verb first",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [V] [S] | [C:at] [S] [M] [V] [rest]",
+   "map": "[C:Selv om] [S:jeg] [V:flyr] [R:mye selv] | [V:mener] [S:jeg] | [C:at] [S:flyreiser] [M:bør] [V:koste] [R:mer]",
+   "example": {
+    "no": "Selv om jeg flyr mye selv, mener jeg at flyreiser bør koste mer.",
+    "en": "Even though I fly a lot myself, I think flights should cost more."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "That's why … / Still …: Derfor, Likevel + verb + subject",
+   "pattern": "[X:Derfor / Likevel] [M] [S] [V] [rest]",
+   "map": "[X:Derfor] [M:bør] [S:pengene] [V:gå] [R:tilbake til folk]",
+   "example": {
+    "no": "Derfor bør pengene gå tilbake til folk.",
+    "en": "That's why the money should go back to people."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I (don't) agree with that: Det er jeg (ikke) enig i",
+   "pattern": "[X:Det] [V:er] [S:jeg] [N:ikke] [R:enig i]",
+   "map": "[X:Det] [V:er] [S:jeg] [N:ikke] [R:enig i]",
+   "example": {
+    "no": "Det er jeg ikke enig i.",
+    "en": "I don't agree with that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Admittedly …, but …",
+   "pattern": "[X:Riktignok] [V] [S] [rest] | [K:men] [S] [V] [rest]",
+   "map": "[X:Riktignok] [V:spilte] [S:politikken] [R:en stor rolle] | [K:men] [S:det] [V:viser] [R:at avgifter virker]",
+   "example": {
+    "no": "Riktignok spilte politikken en stor rolle, men det viser at avgifter virker.",
+    "en": "Admittedly politics played a big role, but it shows that taxes work."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Selv om jeg flyr mye, mener jeg at flyreiser bør koste mer.",
+    "en": "Even though I fly a lot, I think flights should cost more."
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Selv om elbiler koster mye, kjøper mange dem.",
+    "en": "Even though electric cars cost a lot, many people buy them."
+   }
+  },
+  {
+   "inf": "redusere",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor må vi redusere utslippene.",
+    "en": "That's why we have to cut emissions."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Derfor må alle ta ansvar.",
+    "en": "That's why everyone has to take responsibility."
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Likevel må industrien endre seg.",
+    "en": "Still, industry has to change."
+   }
+  },
+  {
+   "inf": "påvirke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Riktignok er Norge lite, men landet kan påvirke andre.",
+    "en": "Admittedly Norway is small, but the country can influence others."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Riktignok er det dyrt, men det viser at avgifter virker.",
+    "en": "Admittedly it's expensive, but it shows that taxes work."
+   }
+  },
+  {
+   "inf": "innrømme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det innrømmer jeg gjerne.",
+    "en": "I'll gladly admit that."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Riktignok kjøper flere elbil, men de flyr fortsatt mye.",
+    "en": "Admittedly more people buy electric cars, but they still fly a lot."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "environment",
+   "gender": "et",
+   "indef": "miljø",
+   "def": "miljøet",
+   "plural": "miljøer",
+   "plural_def": "miljøene",
+   "good": "Vi må ta vare på miljøet."
+  },
+  {
+   "en": "climate",
+   "gender": "et",
+   "indef": "klima",
+   "def": "klimaet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Klimaet endrer seg."
+  },
+  {
+   "en": "emission(s)",
+   "gender": "et",
+   "indef": "utslipp",
+   "def": "utslippet",
+   "plural": "utslipp",
+   "plural_def": "utslippene",
+   "good": "Utslippene må ned."
+  },
+  {
+   "en": "plane",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": "Flyet var forsinket."
+  },
+  {
+   "en": "flight, air trip",
+   "gender": "ei",
+   "indef": "flyreise",
+   "def": "flyreisa",
+   "alt_gender": "en",
+   "def_alt": "flyreisen",
+   "plural": "flyreiser",
+   "plural_def": "flyreisene",
+   "good": null
+  },
+  {
+   "en": "electric car",
+   "gender": "en",
+   "indef": "elbil",
+   "def": "elbilen",
+   "plural": "elbiler",
+   "plural_def": "elbilene",
+   "good": "Elbilen står på lading."
+  },
+  {
+   "en": "public transport",
+   "gender": "en",
+   "indef": "kollektivtransport",
+   "def": "kollektivtransporten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "tax, fee, duty",
+   "gender": "ei",
+   "indef": "avgift",
+   "def": "avgifta",
+   "alt_gender": "en",
+   "def_alt": "avgiften",
+   "plural": "avgifter",
+   "plural_def": "avgiftene",
+   "good": "Avgifta på bensin er høy."
+  },
+  {
+   "en": "energy",
+   "gender": "en",
+   "indef": "energi",
+   "def": "energien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "plastic",
+   "gender": "en",
+   "indef": "plast",
+   "def": "plasten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Plasten havner i havet."
+  },
+  {
+   "en": "nature",
+   "gender": "en",
+   "indef": "natur",
+   "def": "naturen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Naturen i Norge er fantastisk."
+  },
+  {
+   "en": "government",
+   "gender": "ei",
+   "indef": "regjering",
+   "def": "regjeringa",
+   "alt_gender": "en",
+   "def_alt": "regjeringen",
+   "plural": "regjeringer",
+   "plural_def": "regjeringene",
+   "good": null
+  },
+  {
+   "en": "politician",
+   "gender": "en",
+   "indef": "politiker",
+   "def": "politikeren",
+   "plural": "politikere",
+   "plural_def": "politikerne",
+   "good": null
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ansvaret er vårt."
+  },
+  {
+   "en": "future",
+   "gender": "en",
+   "indef": "framtid",
+   "def": "framtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": "Vi må tenke på framtiden."
+  },
+  {
+   "en": "generation",
+   "gender": "en",
+   "indef": "generasjon",
+   "def": "generasjonen",
+   "plural": "generasjoner",
+   "plural_def": "generasjonene",
+   "good": null
+  },
+  {
+   "en": "consumption",
+   "gender": "et",
+   "indef": "forbruk",
+   "def": "forbruket",
+   "plural": null,
+   "plural_def": null,
+   "good": "Forbruket vårt er for høyt."
+  },
+  {
+   "en": "measure, action",
+   "gender": "et",
+   "indef": "tiltak",
+   "def": "tiltaket",
+   "plural": "tiltak",
+   "plural_def": "tiltakene",
+   "good": "Det er et godt tiltak."
+  },
+  {
+   "en": "temperature",
+   "gender": "en",
+   "indef": "temperatur",
+   "def": "temperaturen",
+   "plural": "temperaturer",
+   "plural_def": "temperaturene",
+   "good": null
+  },
+  {
+   "en": "industry",
+   "gender": "en",
+   "indef": "industri",
+   "def": "industrien",
+   "plural": "industrier",
+   "plural_def": "industriene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d94-01",
+   "type": "pick",
+   "prompt": "Selv om jeg flyr mye selv, ___ at flyreiser bør koste mer.",
+   "en": "Even though I fly a lot myself, I think flights should cost more.",
+   "options": [
+    "mener jeg",
+    "jeg mener"
+   ],
+   "answer": "mener jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg mener": "The selv om-clause is slot 1, so the verb comes right after the comma: mener jeg."
+   }
+  },
+  {
+   "id": "d94-02",
+   "type": "pick",
+   "prompt": "Derfor ___ gå tilbake til folk.",
+   "en": "That's why the money should go back to people.",
+   "options": [
+    "bør pengene",
+    "pengene bør"
+   ],
+   "answer": "bør pengene",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "pengene bør": "Derfor is in slot 1, so the verb comes before the subject: Derfor bør pengene."
+   }
+  },
+  {
+   "id": "d94-03",
+   "type": "pick",
+   "prompt": "Jeg tror at enkeltpersoner ___ løse problemet.",
+   "en": "I think individuals can't solve the problem.",
+   "options": [
+    "ikke kan",
+    "kan ikke"
+   ],
+   "answer": "ikke kan",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kan ikke": "In an at-clause, ikke goes before the verb: at enkeltpersoner ikke kan."
+   }
+  },
+  {
+   "id": "d94-04",
+   "type": "pick",
+   "prompt": "Riktignok ___ en stor rolle, men det viser at avgifter virker.",
+   "en": "Admittedly politics played a big role, but it shows that taxes work.",
+   "options": [
+    "spilte politikken",
+    "politikken spilte"
+   ],
+   "answer": "spilte politikken",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "politikken spilte": "Riktignok is in slot 1, so the verb comes next: Riktignok spilte politikken."
+   }
+  },
+  {
+   "id": "d94-05",
+   "type": "pick",
+   "prompt": "Det er et ___ motargument.",
+   "en": "That's an important counterargument.",
+   "options": [
+    "viktig",
+    "viktige",
+    "viktigt"
+   ],
+   "answer": "viktig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "viktige": "-e is for the definite form or plural (det viktige motargumentet). After et it's just viktig.",
+    "viktigt": "Adjectives ending in -ig don't add -t for et-words: et viktig motargument."
+   }
+  },
+  {
+   "id": "d94-06",
+   "type": "pick",
+   "prompt": "___ er jeg ikke enig i.",
+   "en": "I don't agree with that.",
+   "options": [
+    "Det",
+    "Den",
+    "Der"
+   ],
+   "answer": "Det",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Den": "den points back to an en-word. To mean 'that (what you said)', use det.",
+    "Der": "der means 'there'. You need det: Det er jeg ikke enig i."
+   }
+  },
+  {
+   "id": "d94-07",
+   "type": "build",
+   "en": "Even though I fly a lot myself, I think flights should cost more.",
+   "tiles": [
+    "Selv om",
+    "jeg",
+    "flyr",
+    "mye selv",
+    "mener",
+    "jeg",
+    "at",
+    "flyreiser",
+    "bør",
+    "koste mer",
+    "jeg mener"
+   ],
+   "answer": "Selv om jeg flyr mye selv, mener jeg at flyreiser bør koste mer.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Selv om] [S:jeg] [V:flyr] [R:mye selv] | [V:mener] [S:jeg] | [C:at] [S:flyreiser] [M:bør] [V:koste] [R:mer]"
+  },
+  {
+   "id": "d94-08",
+   "type": "build",
+   "en": "I partly agree with that.",
+   "tiles": [
+    "Det",
+    "er",
+    "jeg",
+    "delvis",
+    "enig i",
+    "jeg er"
+   ],
+   "answer": "Det er jeg delvis enig i.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg er delvis enig i det."
+   ]
+  },
+  {
+   "id": "d94-09",
+   "type": "build",
+   "en": "That's why everyone has to take responsibility.",
+   "tiles": [
+    "Derfor",
+    "må",
+    "alle",
+    "ta",
+    "ansvar",
+    "alle må"
+   ],
+   "answer": "Derfor må alle ta ansvar.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Alle må derfor ta ansvar."
+   ]
+  },
+  {
+   "id": "d94-10",
+   "type": "build",
+   "en": "I think individuals can't solve the problem.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "at",
+    "enkeltpersoner",
+    "ikke",
+    "kan",
+    "løse",
+    "problemet",
+    "kan ikke"
+   ],
+   "answer": "Jeg tror at enkeltpersoner ikke kan løse problemet.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d94-11",
+   "type": "build",
+   "en": "Still, industry has to change.",
+   "tiles": [
+    "Likevel",
+    "må",
+    "industrien",
+    "endre seg",
+    "industrien må"
+   ],
+   "answer": "Likevel må industrien endre seg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Industrien må likevel endre seg."
+   ]
+  },
+  {
+   "id": "d94-12",
+   "type": "type",
+   "en": "No, actually not.",
+   "answer": "Nei, faktisk ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Faktisk ikke.",
+    "Nei, egentlig ikke."
+   ],
+   "cue": "Du er vel imot?",
+   "cueEn": "I suppose you're against?"
+  },
+  {
+   "id": "d94-13",
+   "type": "type",
+   "en": "That's an important counterargument.",
+   "answer": "Det er et viktig motargument.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er et viktig motargument, ja."
+   ],
+   "cue": "Da er det bare rike folk som kan fly.",
+   "cueEn": "Then only rich people can fly."
+  },
+  {
+   "id": "d94-14",
+   "type": "type",
+   "en": "I'll gladly admit that.",
+   "answer": "Det innrømmer jeg gjerne.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg innrømmer det gjerne.",
+    "Det innrømmer jeg."
+   ]
+  },
+  {
+   "id": "d94-15",
+   "type": "type",
+   "en": "All in all, both politicians and individuals must take responsibility.",
+   "answer": "Alt i alt må både politikere og enkeltpersoner ta ansvar.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Alt i alt må både politikerne og enkeltpersoner ta ansvar."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Flyavgift: rettferdig eller ikke?",
+  "role": "You are Marte, the learner's study partner. You argue that flights should NOT get more expensive: it hits people with the least money, individuals can't solve the climate problem, industry must change instead. Take the opposite side to the learner, stay fair and friendly, and ask for concrete examples. Clear, fairly formal Bokmål. Use today's words and frames.",
+  "opening": "Jeg mener at flyreiser ikke bør bli dyrere. Det rammer dem som har minst. Hva mener du?",
+  "goals": [
+   "Admit your own part of the problem honestly",
+   "Answer the fairness argument with «derfor»",
+   "Use «selv om» and put the verb first after the clause",
+   "Give a concrete example from Norway",
+   "Conclude with «alt i alt» and say what you support"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,733 @@
+{
+ "id": "day-78",
+ "day": 78,
+ "week": 12,
+ "title": "Struktur: innledning, hoveddel, avslutning",
+ "en": "Structure: introduction, main part, conclusion",
+ "scenario": {
+  "setting": "Your colleague Marte helps you rehearse a presentation the day before a big meeting.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Skal vi øve på presentasjonen din før møtet i morgen?",
+    "en": "Shall we practise your presentation before tomorrow's meeting?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, gjerne. Jeg er litt nervøs, fordi jeg skal presentere på norsk.",
+    "en": "Yes, please. I'm a bit nervous because I'm presenting in Norwegian.",
+    "alt": [
+     "Ja takk. Jeg er litt nervøs fordi jeg skal presentere på norsk.",
+     "Ja, gjerne. Jeg er litt nervøs, for jeg skal presentere på norsk."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Det går fint. Hvordan begynner du?",
+    "en": "It'll be fine. How do you start?"
+   },
+   {
+    "who": "Du",
+    "no": "Først presenterer jeg meg selv, og deretter forteller jeg om målet med prosjektet.",
+    "en": "First I introduce myself, and then I talk about the goal of the project.",
+    "alt": [
+     "Først presenterer jeg meg selv. Deretter forteller jeg om målet med prosjektet.",
+     "Først presenterer jeg meg, og deretter forteller jeg om målet med prosjektet."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Bra, det er innledningen. Hvor lang er hoveddelen?",
+    "en": "Good, that's the introduction. How long is the main part?"
+   },
+   {
+    "who": "Du",
+    "no": "Omtrent ti minutter. I hoveddelen viser jeg tre grafer.",
+    "en": "About ten minutes. In the main part I show three graphs.",
+    "alt": [
+     "Cirka ti minutter. I hoveddelen viser jeg tre grafer.",
+     "Omtrent ti minutter. Jeg viser tre grafer i hoveddelen."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Tre grafer på ti minutter? Det er kanskje litt mye.",
+    "en": "Three graphs in ten minutes? That might be a bit much."
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje, men jeg trenger alle tre, fordi de viser hele utviklingen.",
+    "en": "Maybe, but I need all three, because they show the whole trend.",
+    "alt": [
+     "Kanskje, men jeg trenger alle tre fordi de viser hele utviklingen.",
+     "Kanskje, men jeg trenger alle tre, for de viser hele utviklingen."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Greit. Men husk å forklare hver graf kort. Hvordan avslutter du?",
+    "en": "OK. But remember to explain each graph briefly. How do you finish?"
+   },
+   {
+    "who": "Du",
+    "no": "Til slutt oppsummerer jeg de viktigste punktene og åpner for spørsmål.",
+    "en": "Finally I sum up the most important points and open for questions.",
+    "alt": [
+     "Til slutt oppsummerer jeg de viktigste punktene, og så åpner jeg for spørsmål.",
+     "Til slutt oppsummerer jeg de viktigste punktene og åpner opp for spørsmål."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Fint. Men du snakker veldig fort når du er nervøs.",
+    "en": "Nice. But you talk really fast when you're nervous."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vet det. Derfor skal jeg øve hjemme i kveld også.",
+    "en": "I know. That's why I'm going to practise at home tonight too.",
+    "alt": [
+     "Jeg vet. Derfor skal jeg øve hjemme i kveld også.",
+     "Jeg vet det. Derfor skal jeg også øve hjemme i kveld."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Lurt. Og hvis du glemmer noe, kan du bare se på notatene dine.",
+    "en": "Smart. And if you forget something, you can just look at your notes."
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Du er en god kollega, selv om du er litt streng.",
+    "en": "Thanks! You're a good colleague, even if you're a bit strict.",
+    "alt": [
+     "Takk! Du er en god kollega, selv om du er streng.",
+     "Tusen takk! Du er en god kollega, selv om du er litt streng."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "First …: Først + verb + subject",
+   "pattern": "[X:Først] [V] [S] [rest]",
+   "map": "[X:Først] [V:presenterer] [S:jeg] [O:meg selv]",
+   "example": {
+    "no": "Først presenterer jeg meg selv.",
+    "en": "First I introduce myself."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Then …: (og) deretter + verb + subject",
+   "pattern": "[S] [V] [rest] | [K:og] [X:deretter] [V] [S] [rest]",
+   "map": "[S:Jeg] [V:presenterer] [O:meg selv] | [K:og] [X:deretter] [V:forteller] [S:jeg] [R:om målet]",
+   "example": {
+    "no": "Jeg presenterer meg selv, og deretter forteller jeg om målet.",
+    "en": "I introduce myself, and then I talk about the goal."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Finally …: Til slutt + verb + subject",
+   "pattern": "[X:Til slutt] [V] [S] [O]",
+   "map": "[X:Til slutt] [V:oppsummerer] [S:jeg] [O:de viktigste punktene]",
+   "example": {
+    "no": "Til slutt oppsummerer jeg de viktigste punktene.",
+    "en": "Finally I sum up the most important points."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "That's why …: Derfor + verb + subject",
+   "pattern": "[X:Derfor] [M] [S] [V] [rest]",
+   "map": "[X:Derfor] [M:skal] [S:jeg] [V:øve] [R:hjemme i kveld]",
+   "example": {
+    "no": "Derfor skal jeg øve hjemme i kveld.",
+    "en": "That's why I'm going to practise at home tonight."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "… because …: fordi keeps normal order",
+   "pattern": "[S] [V] [rest] | [C:fordi] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [R:nervøs] | [C:fordi] [S:jeg] [M:skal] [V:presentere] [R:på norsk]",
+   "example": {
+    "no": "Jeg er nervøs fordi jeg skal presentere på norsk.",
+    "en": "I'm nervous because I'm presenting in Norwegian."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "presentere",
+   "frames": [
+    "A",
+    "E"
+   ],
+   "example": {
+    "no": "Først presenterer jeg meg selv.",
+    "en": "First I introduce myself."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvordan begynner du presentasjonen?",
+    "en": "How do you start the presentation?"
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Deretter forteller jeg om prosjektet.",
+    "en": "Then I talk about the project."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "I hoveddelen viser jeg tre grafer.",
+    "en": "In the main part I show three graphs."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Husk å forklare hver graf kort.",
+    "en": "Remember to explain each graph briefly."
+   }
+  },
+  {
+   "inf": "oppsummere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Til slutt oppsummerer jeg de viktigste punktene.",
+    "en": "Finally I sum up the most important points."
+   }
+  },
+  {
+   "inf": "avslutte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg avslutter med en kort oppsummering.",
+    "en": "I finish with a short summary."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Derfor skal jeg øve hjemme i kveld.",
+    "en": "That's why I'm going to practise at home tonight."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Du snakker fort fordi du er nervøs.",
+    "en": "You talk fast because you're nervous."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvis du glemmer noe, kan du se på notatene.",
+    "en": "If you forget something, you can look at your notes."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": "Presentasjonen er klar."
+  },
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": "Innledningen er kort."
+  },
+  {
+   "en": "main part",
+   "gender": "en",
+   "indef": "hoveddel",
+   "def": "hoveddelen",
+   "plural": "hoveddeler",
+   "plural_def": "hoveddelene",
+   "good": "Hoveddelen er for lang."
+  },
+  {
+   "en": "ending, conclusion (of a talk)",
+   "gender": "ei",
+   "indef": "avslutning",
+   "def": "avslutninga",
+   "alt_gender": "en",
+   "def_alt": "avslutningen",
+   "plural": "avslutninger",
+   "plural_def": "avslutningene",
+   "good": null
+  },
+  {
+   "en": "structure",
+   "gender": "en",
+   "indef": "struktur",
+   "def": "strukturen",
+   "plural": "strukturer",
+   "plural_def": "strukturene",
+   "good": "Strukturen er tydelig."
+  },
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "punkt",
+   "def": "punktet",
+   "plural": "punkter",
+   "plural_def": "punktene",
+   "good": null
+  },
+  {
+   "en": "slide",
+   "gender": "et",
+   "indef": "lysbilde",
+   "def": "lysbildet",
+   "plural": "lysbilder",
+   "plural_def": "lysbildene",
+   "good": null
+  },
+  {
+   "en": "note",
+   "gender": "et",
+   "indef": "notat",
+   "def": "notatet",
+   "plural": "notater",
+   "plural_def": "notatene",
+   "good": null
+  },
+  {
+   "en": "topic",
+   "gender": "et",
+   "indef": "tema",
+   "def": "temaet",
+   "plural": "temaer",
+   "plural_def": "temaene",
+   "good": "Temaet er viktig."
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": "Målet er klart."
+  },
+  {
+   "en": "listener",
+   "gender": "en",
+   "indef": "tilhører",
+   "def": "tilhøreren",
+   "plural": "tilhørere",
+   "plural_def": "tilhørerne",
+   "good": null
+  },
+  {
+   "en": "conclusion (what you conclude)",
+   "gender": "en",
+   "indef": "konklusjon",
+   "def": "konklusjonen",
+   "plural": "konklusjoner",
+   "plural_def": "konklusjonene",
+   "good": null
+  },
+  {
+   "en": "overview",
+   "gender": "en",
+   "indef": "oversikt",
+   "def": "oversikten",
+   "plural": "oversikter",
+   "plural_def": "oversiktene",
+   "good": null
+  },
+  {
+   "en": "part",
+   "gender": "en",
+   "indef": "del",
+   "def": "delen",
+   "plural": "deler",
+   "plural_def": "delene",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": "Skjermen er svart."
+  },
+  {
+   "en": "microphone",
+   "gender": "en",
+   "indef": "mikrofon",
+   "def": "mikrofonen",
+   "plural": "mikrofoner",
+   "plural_def": "mikrofonene",
+   "good": null
+  },
+  {
+   "en": "exercise, practice",
+   "gender": "en",
+   "indef": "øvelse",
+   "def": "øvelsen",
+   "plural": "øvelser",
+   "plural_def": "øvelsene",
+   "good": null
+  },
+  {
+   "en": "message (main point)",
+   "gender": "et",
+   "indef": "budskap",
+   "def": "budskapet",
+   "plural": "budskap",
+   "plural_def": "budskapene",
+   "good": "Budskapet er enkelt."
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "transition",
+   "gender": "en",
+   "indef": "overgang",
+   "def": "overgangen",
+   "plural": "overganger",
+   "plural_def": "overgangene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d78-01",
+   "type": "pick",
+   "prompt": "Først ___ meg selv.",
+   "en": "First I introduce myself.",
+   "options": [
+    "presenterer jeg",
+    "jeg presenterer"
+   ],
+   "answer": "presenterer jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg presenterer": "Først is in slot 1, so the verb comes next: Først presenterer jeg."
+   }
+  },
+  {
+   "id": "d78-02",
+   "type": "pick",
+   "prompt": "Til slutt ___ de viktigste punktene.",
+   "en": "Finally I sum up the most important points.",
+   "options": [
+    "oppsummerer jeg",
+    "jeg oppsummerer",
+    "oppsummere jeg"
+   ],
+   "answer": "oppsummerer jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg oppsummerer": "Til slutt is in slot 1, so the verb comes next: Til slutt oppsummerer jeg.",
+    "oppsummere jeg": "The verb needs the present tense here: oppsummerer."
+   }
+  },
+  {
+   "id": "d78-03",
+   "type": "pick",
+   "prompt": "Jeg er nervøs, fordi jeg ___ presentert på norsk før.",
+   "en": "I'm nervous because I haven't presented in Norwegian before.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "In a fordi-clause, ikke goes before the verb: fordi jeg ikke har."
+   }
+  },
+  {
+   "id": "d78-04",
+   "type": "pick",
+   "prompt": "Først presenterer jeg meg selv, og ___ forteller jeg om målet.",
+   "en": "First I introduce myself, and then I talk about the goal.",
+   "options": [
+    "deretter",
+    "fordi",
+    "mens"
+   ],
+   "answer": "deretter",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "fordi": "fordi starts a clause with normal order (fordi jeg forteller …), and it means 'because'. For 'then', use deretter.",
+    "mens": "mens means 'while' and starts a clause with normal order. For 'then', use deretter."
+   }
+  },
+  {
+   "id": "d78-05",
+   "type": "pick",
+   "prompt": "Du snakker fort ___ du er nervøs.",
+   "en": "You talk fast when you're nervous.",
+   "options": [
+    "når",
+    "da",
+    "derfor"
+   ],
+   "answer": "når",
+   "rule_ids": [],
+   "wrong_notes": {
+    "da": "da is for one time in the past (da jeg var liten). For something that happens every time, use når.",
+    "derfor": "derfor means 'that's why' and is followed by the verb. For 'when', use når."
+   }
+  },
+  {
+   "id": "d78-06",
+   "type": "pick",
+   "prompt": "Hvor lang er ___?",
+   "en": "How long is the main part?",
+   "options": [
+    "hoveddelen",
+    "hoveddel",
+    "den hoveddelen"
+   ],
+   "answer": "hoveddelen",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "hoveddel": "You mean 'the main part', so add the ending: hoveddelen.",
+    "den hoveddelen": "Without an adjective, den in front means 'that one'. For 'the main part', just say hoveddelen."
+   }
+  },
+  {
+   "id": "d78-07",
+   "type": "build",
+   "en": "First I introduce myself.",
+   "tiles": [
+    "Først",
+    "presenterer",
+    "jeg",
+    "meg selv",
+    "jeg presenterer",
+    "presentere"
+   ],
+   "answer": "Først presenterer jeg meg selv.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Først] [V:presenterer] [S:jeg] [O:meg selv]"
+  },
+  {
+   "id": "d78-08",
+   "type": "build",
+   "en": "Then I talk about the goal of the project.",
+   "tiles": [
+    "Deretter",
+    "forteller",
+    "jeg",
+    "om",
+    "målet",
+    "med prosjektet",
+    "jeg forteller"
+   ],
+   "answer": "Deretter forteller jeg om målet med prosjektet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Deretter] [V:forteller] [S:jeg] [R:om målet med prosjektet]"
+  },
+  {
+   "id": "d78-09",
+   "type": "build",
+   "en": "Finally I sum up the most important points.",
+   "tiles": [
+    "Til slutt",
+    "oppsummerer",
+    "jeg",
+    "de",
+    "viktigste",
+    "punktene",
+    "viktige"
+   ],
+   "answer": "Til slutt oppsummerer jeg de viktigste punktene.",
+   "rule_ids": [
+    "v2",
+    "double-def"
+   ],
+   "map": "[X:Til slutt] [V:oppsummerer] [S:jeg] [O:de viktigste punktene]"
+  },
+  {
+   "id": "d78-10",
+   "type": "build",
+   "en": "That's why I'm going to practise at home tonight.",
+   "tiles": [
+    "Derfor",
+    "skal",
+    "jeg",
+    "øve",
+    "hjemme",
+    "i kveld",
+    "jeg skal"
+   ],
+   "answer": "Derfor skal jeg øve hjemme i kveld.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Derfor] [M:skal] [S:jeg] [V:øve] [R:hjemme i kveld]"
+  },
+  {
+   "id": "d78-11",
+   "type": "build",
+   "en": "I'm nervous because I'm presenting in Norwegian.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "nervøs",
+    "fordi",
+    "jeg",
+    "skal",
+    "presentere",
+    "på norsk",
+    "derfor"
+   ],
+   "answer": "Jeg er nervøs fordi jeg skal presentere på norsk.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:er] [R:nervøs] | [C:fordi] [S:jeg] [M:skal] [V:presentere] [R:på norsk]"
+  },
+  {
+   "id": "d78-12",
+   "type": "type",
+   "en": "First I show a graph, and then I explain it.",
+   "answer": "Først viser jeg en graf, og deretter forklarer jeg den.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Først viser jeg en graf. Deretter forklarer jeg den.",
+    "Først skal jeg vise en graf, og deretter skal jeg forklare den."
+   ]
+  },
+  {
+   "id": "d78-13",
+   "type": "type",
+   "en": "Remember to explain each graph briefly.",
+   "answer": "Husk å forklare hver graf kort.",
+   "rule_ids": [],
+   "alt": [
+    "Husk å forklare hver graf kort!"
+   ]
+  },
+  {
+   "id": "d78-14",
+   "type": "type",
+   "en": "Finally I open for questions.",
+   "answer": "Til slutt åpner jeg for spørsmål.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Til slutt åpner jeg opp for spørsmål."
+   ],
+   "cue": "Hvordan avslutter du?",
+   "cueEn": "How do you finish?"
+  },
+  {
+   "id": "d78-15",
+   "type": "type",
+   "en": "I know. That's why I'm practising.",
+   "answer": "Jeg vet det. Derfor øver jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg vet. Derfor øver jeg.",
+    "Jeg vet det, derfor øver jeg."
+   ],
+   "cue": "Du snakker veldig fort.",
+   "cueEn": "You talk really fast."
+  }
+ ],
+ "talk": {
+  "title": "Generalprøve",
+  "role": "You are Marte, the learner's Norwegian colleague, helping them rehearse a presentation the day before an important meeting. Supportive but honest: you ask how they open, what the main part contains and how they finish, and you point out when something is too long or unclear. Use today's words and frames.",
+  "opening": "Skal vi øve på presentasjonen din før møtet i morgen?",
+  "goals": [
+   "Describe your introduction with først and deretter, with the verb right after them",
+   "Say what the main part contains, and defend it when Marte thinks it's too much",
+   "Explain how you finish, using til slutt",
+   "Give a reason with fordi, and say what you'll do about it with derfor"
+  ]
+ },
+ "reviewed": false
+}

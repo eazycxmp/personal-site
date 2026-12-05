@@ -1,0 +1,827 @@
+{
+ "id": "day-112",
+ "day": 112,
+ "week": 16,
+ "title": "Hva nå?",
+ "en": "What now?",
+ "scenario": {
+  "setting": "The test is over. At a family dinner, your aunt and your grandmother ask how it went, and you talk about keeping your Norwegian alive.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Der er du! Gratulerer, nå er testen ferdig! Hvordan gikk det?",
+    "en": "There you are! Congratulations, the test is done! How did it go?"
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Jeg tror det gikk bra, men jeg får ikke resultatet før om tre uker.",
+    "en": "Thanks! I think it went well, but I won't get the result for three weeks.",
+    "alt": [
+     "Takk! Jeg tror at det gikk bra, men jeg får ikke resultatet før om tre uker.",
+     "Takk! Jeg tror det gikk fint, men jeg får ikke resultatet før om tre uker."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Uansett hvordan det går, er jeg stolt av deg. Du snakker så fint nå.",
+    "en": "Whatever happens, I'm proud of you. You speak so nicely now."
+   },
+   {
+    "who": "Du",
+    "no": "Det betyr mye, mormor. Da jeg begynte, kunne jeg knapt si hei til deg.",
+    "en": "That means a lot, Grandma. When I started, I could barely say hi to you.",
+    "alt": [
+     "Det betyr mye for meg, mormor. Da jeg begynte, kunne jeg knapt si hei til deg.",
+     "Det betyr mye, mormor. Da jeg begynte, kunne jeg nesten ikke si hei til deg."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Hvilken del var vanskeligst?",
+    "en": "Which part was hardest?"
+   },
+   {
+    "who": "Du",
+    "no": "Lyttedelen. En av samtalene var på trøndersk, og den skjønte jeg ikke helt.",
+    "en": "The listening part. One of the conversations was in Trøndelag dialect, and I didn't quite get that one.",
+    "alt": [
+     "Lyttedelen. En av samtalene var på trøndersk, og den forsto jeg ikke helt.",
+     "Lyttingen. En av samtalene var på trøndersk, og den skjønte jeg ikke helt."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Trøndersk, ja! Det er ikke lett for meg heller.",
+    "en": "Trøndelag dialect, yes! That's not easy for me either."
+   },
+   {
+    "who": "Du",
+    "no": "Så godt å høre! Da føler jeg meg ikke så dum.",
+    "en": "So good to hear! Then I don't feel so stupid.",
+    "alt": [
+     "Godt å høre! Da føler jeg meg ikke så dum.",
+     "Så godt å høre! Da føler jeg meg mindre dum."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Men hva nå? Du må ikke slutte, selv om testen er over.",
+    "en": "But what now? You mustn't stop, even though the test is over."
+   },
+   {
+    "who": "Du",
+    "no": "Nei, absolutt ikke. Jeg har tenkt å bruke norsk enda mer i hverdagen.",
+    "en": "No, absolutely not. I'm planning to use Norwegian even more in my everyday life.",
+    "alt": [
+     "Nei, absolutt ikke. Jeg skal bruke norsk enda mer i hverdagen.",
+     "Nei, slett ikke. Jeg har tenkt å bruke norsk enda mer i hverdagen."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Hvordan da? Du bor jo i Amerika.",
+    "en": "How, though? You live in America, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kan ringe deg hver søndag, hvis du vil. Da øver jeg, og du slipper å snakke engelsk.",
+    "en": "I can call you every Sunday, if you like. Then I get practice, and you don't have to speak English.",
+    "alt": [
+     "Jeg kan ringe deg hver søndag hvis du vil. Da øver jeg, og du slipper å snakke engelsk.",
+     "Jeg kan ringe deg hver søndag, hvis du vil. Da får jeg øvd, og du slipper å snakke engelsk."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Det vil jeg gjerne! Men da må du fortelle meg om klatringen din.",
+    "en": "I'd love that! But then you have to tell me about your climbing."
+   },
+   {
+    "who": "Du",
+    "no": "Gjerne. Og jeg har lyst til å lese norske bøker, men jeg vet ikke hvor jeg skal begynne.",
+    "en": "Sure. And I'd like to read Norwegian books, but I don't know where to start.",
+    "alt": [
+     "Gjerne. Jeg har også lyst til å lese norske bøker, men jeg vet ikke hvor jeg skal begynne.",
+     "Gjerne! Og jeg har lyst til å lese norske bøker, men jeg vet ikke hvor jeg skal starte."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Jeg kan sende deg noen krimbøker. De er spennende og ikke så vanskelige.",
+    "en": "I can send you some crime novels. They're exciting and not that difficult."
+   },
+   {
+    "who": "Du",
+    "no": "Perfekt, men ikke for tykke, takk! Jeg leser fortsatt ganske sakte.",
+    "en": "Perfect, but not too thick, please! I still read pretty slowly.",
+    "alt": [
+     "Perfekt, men ikke altfor tykke, takk! Jeg leser fortsatt ganske sakte.",
+     "Perfekt, men ikke for tykke! Jeg leser fortsatt ganske sakte."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Haha, avtale. Og neste sommer kommer du hit og snakker bare norsk hele ferien.",
+    "en": "Haha, deal. And next summer you come here and speak only Norwegian the whole holiday."
+   },
+   {
+    "who": "Du",
+    "no": "Det lover jeg. Hvis jeg glemmer meg og bytter til engelsk, må dere bare si fra.",
+    "en": "I promise. If I forget myself and switch to English, you'll just have to tell me.",
+    "alt": [
+     "Det lover jeg. Hvis jeg glemmer meg og bytter til engelsk, må dere si fra.",
+     "Det lover jeg! Hvis jeg glemmer meg og bytter til engelsk, må dere bare si ifra."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "When I started, I could …: Da + past, then verb",
+   "pattern": "[C:Da] [S] [V] | [M] [S] [R] [V] [rest]",
+   "map": "[C:Da] [S:jeg] [V:begynte] | [M:kunne] [S:jeg] [R:knapt] [V:si] [R:hei til deg]",
+   "example": {
+    "no": "Da jeg begynte, kunne jeg knapt si hei til deg.",
+    "en": "When I started, I could barely say hi to you."
+   },
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "That one I didn't get: object first",
+   "pattern": "[O] [V] [S] [N:ikke] [rest]",
+   "map": "[O:Den] [V:skjønte] [S:jeg] [N:ikke] [R:helt]",
+   "example": {
+    "no": "Den skjønte jeg ikke helt.",
+    "en": "I didn't quite get that one."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I'm planning to …: Jeg har tenkt å …",
+   "pattern": "[S] [V:har tenkt] [R:å + verb …]",
+   "map": "[S:Jeg] [V:har tenkt] [R:å bruke norsk mer]",
+   "example": {
+    "no": "Jeg har tenkt å bruke norsk mer.",
+    "en": "I'm planning to use Norwegian more."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "If I …, you'll have to …",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [M] [S] [V] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:bytter] [R:til engelsk] | [M:må] [S:dere] [V:si fra]",
+   "example": {
+    "no": "Hvis jeg bytter til engelsk, må dere si fra.",
+    "en": "If I switch to English, you'll have to tell me."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I don't know where to …",
+   "pattern": "[S] [V] [N:ikke] | [C:hvor] [S] [M] [V]",
+   "map": "[S:Jeg] [V:vet] [N:ikke] | [C:hvor] [S:jeg] [M:skal] [V:begynne]",
+   "example": {
+    "no": "Jeg vet ikke hvor jeg skal begynne.",
+    "en": "I don't know where to start."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg får resultatet om tre uker.",
+    "en": "I'll get the result in three weeks."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "A",
+    "E"
+   ],
+   "example": {
+    "no": "Da jeg begynte, kunne jeg knapt si hei.",
+    "en": "When I started, I could barely say hi."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Den skjønte jeg ikke helt.",
+    "en": "I didn't quite get that one."
+   }
+  },
+  {
+   "inf": "slutte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Du må ikke slutte nå.",
+    "en": "You mustn't stop now."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har tenkt å bruke norsk mer.",
+    "en": "I'm planning to use Norwegian more."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg kan ringe deg hver søndag.",
+    "en": "I can call you every Sunday."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du må fortelle meg om klatringen din.",
+    "en": "You have to tell me about your climbing."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg leser fortsatt ganske sakte.",
+    "en": "I still read pretty slowly."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kan sende deg noen krimbøker.",
+    "en": "I can send you some crime novels."
+   }
+  },
+  {
+   "inf": "bestå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg håper at jeg har bestått.",
+    "en": "I hope I've passed."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "book",
+   "gender": "ei",
+   "indef": "bok",
+   "def": "boka",
+   "alt_gender": "en",
+   "def_alt": "boken",
+   "plural": "bøker",
+   "plural_def": "bøkene",
+   "good": "Boka er spennende."
+  },
+  {
+   "en": "agreement, deal",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "Sunday",
+   "gender": "en",
+   "indef": "søndag",
+   "def": "søndagen",
+   "plural": "søndager",
+   "plural_def": "søndagene",
+   "good": null
+  },
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": "Ferien var fin."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "indef": "kake",
+   "def": "kaka",
+   "alt_gender": "en",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka er god."
+  },
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": null
+  },
+  {
+   "en": "pride",
+   "gender": "en",
+   "indef": "stolthet",
+   "def": "stoltheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "language course",
+   "gender": "et",
+   "indef": "språkkurs",
+   "def": "språkkurset",
+   "plural": "språkkurs",
+   "plural_def": "språkkursene",
+   "good": null
+  },
+  {
+   "en": "phone call",
+   "gender": "en",
+   "indef": "telefonsamtale",
+   "def": "telefonsamtalen",
+   "plural": "telefonsamtaler",
+   "plural_def": "telefonsamtalene",
+   "good": null
+  },
+  {
+   "en": "film, movie",
+   "gender": "en",
+   "indef": "film",
+   "def": "filmen",
+   "plural": "filmer",
+   "plural_def": "filmene",
+   "good": null
+  },
+  {
+   "en": "series",
+   "gender": "en",
+   "indef": "serie",
+   "def": "serien",
+   "plural": "serier",
+   "plural_def": "seriene",
+   "good": null
+  },
+  {
+   "en": "subtitle",
+   "gender": "en",
+   "indef": "undertekst",
+   "def": "underteksten",
+   "plural": "undertekster",
+   "plural_def": "undertekstene",
+   "good": null
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": null
+  },
+  {
+   "en": "greeting",
+   "gender": "en",
+   "indef": "hilsen",
+   "def": "hilsenen",
+   "plural": "hilsener",
+   "plural_def": "hilsenene",
+   "good": null
+  },
+  {
+   "en": "song",
+   "gender": "en",
+   "indef": "sang",
+   "def": "sangen",
+   "plural": "sanger",
+   "plural_def": "sangene",
+   "good": null
+  },
+  {
+   "en": "piece of news",
+   "gender": "en",
+   "indef": "nyhet",
+   "def": "nyheten",
+   "plural": "nyheter",
+   "plural_def": "nyhetene",
+   "good": null
+  },
+  {
+   "en": "audiobook",
+   "gender": "ei",
+   "indef": "lydbok",
+   "def": "lydboka",
+   "alt_gender": "en",
+   "def_alt": "lydboken",
+   "plural": "lydbøker",
+   "plural_def": "lydbøkene",
+   "good": null
+  },
+  {
+   "en": "family dinner",
+   "gender": "en",
+   "indef": "familiemiddag",
+   "def": "familiemiddagen",
+   "plural": "familiemiddager",
+   "plural_def": "familiemiddagene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d112-01",
+   "type": "pick",
+   "prompt": "Da jeg begynte, ___ knapt si hei.",
+   "en": "When I started, I could barely say hi.",
+   "options": [
+    "kunne jeg",
+    "jeg kunne"
+   ],
+   "answer": "kunne jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg kunne": "The da-clause fills slot 1, so the verb comes right after the comma: kunne jeg."
+   }
+  },
+  {
+   "id": "d112-02",
+   "type": "pick",
+   "prompt": "Du må ringe hvis du ___ tid.",
+   "en": "You have to call if you don't have time.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "In a hvis-clause, ikke goes before the verb: hvis du ikke har."
+   }
+  },
+  {
+   "id": "d112-03",
+   "type": "pick",
+   "prompt": "Jeg er stolt av ___.",
+   "en": "I'm proud of you.",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "After a preposition (av), use the object form: stolt av deg."
+   }
+  },
+  {
+   "id": "d112-04",
+   "type": "pick",
+   "prompt": "De er spennende og ikke så ___.",
+   "en": "They're exciting and not that difficult.",
+   "options": [
+    "vanskelige",
+    "vanskelig",
+    "vanskeligt"
+   ],
+   "answer": "vanskelige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "vanskelig": "De (the books) is plural, so the adjective takes -e: vanskelige.",
+    "vanskeligt": "-ig words never take -t, and this is plural: vanskelige."
+   }
+  },
+  {
+   "id": "d112-05",
+   "type": "pick",
+   "prompt": "Du snakker så ___ nå.",
+   "en": "You speak so nicely now.",
+   "options": [
+    "fint",
+    "fin",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fin": "It describes how you speak (an action), so the adverb, with -t: snakker fint.",
+    "fine": "It describes the speaking, not a plural noun: snakker fint."
+   }
+  },
+  {
+   "id": "d112-06",
+   "type": "pick",
+   "prompt": "Neste sommer kommer jeg ___ Norge.",
+   "en": "Next summer I'm coming to Norway.",
+   "options": [
+    "til",
+    "i",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "i is for being there (Jeg bor i Norge). Coming there: til Norge.",
+    "på": "Countries take i (being there) or til (going there), never på."
+   }
+  },
+  {
+   "id": "d112-07",
+   "type": "pick",
+   "prompt": "de ___ bøkene",
+   "en": "the thick books",
+   "options": [
+    "tykke",
+    "tykk",
+    "tykt"
+   ],
+   "answer": "tykke",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "tykk": "After de, the adjective always takes -e: de tykke bøkene.",
+    "tykt": "After de, always -e, never -t: de tykke bøkene."
+   }
+  },
+  {
+   "id": "d112-08",
+   "type": "pick",
+   "prompt": "Tante sender meg tre ___.",
+   "en": "Auntie is sending me three books.",
+   "options": [
+    "bøker",
+    "bok",
+    "bøkene"
+   ],
+   "answer": "bøker",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "bok": "More than one book: bok has an irregular plural, bøker.",
+    "bøkene": "That's 'the books'. After a number, use the plain plural: tre bøker."
+   }
+  },
+  {
+   "id": "d112-09",
+   "type": "build",
+   "en": "When I started, I could barely say hi to you.",
+   "tiles": [
+    "Da",
+    "jeg",
+    "begynte",
+    "kunne",
+    "jeg",
+    "knapt",
+    "si",
+    "hei",
+    "til",
+    "deg",
+    "jeg kunne",
+    "du"
+   ],
+   "answer": "Da jeg begynte, kunne jeg knapt si hei til deg.",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[C:Da] [S:jeg] [V:begynte] | [M:kunne] [S:jeg] [R:knapt] [V:si] [R:hei til deg]"
+  },
+  {
+   "id": "d112-10",
+   "type": "build",
+   "en": "I didn't quite get that one.",
+   "tiles": [
+    "Den",
+    "skjønte",
+    "jeg",
+    "ikke",
+    "helt",
+    "jeg skjønte"
+   ],
+   "answer": "Den skjønte jeg ikke helt.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg skjønte den ikke helt."
+   ],
+   "map": "[O:Den] [V:skjønte] [S:jeg] [N:ikke] [R:helt]"
+  },
+  {
+   "id": "d112-11",
+   "type": "build",
+   "en": "I don't know where to start.",
+   "tiles": [
+    "Jeg",
+    "vet",
+    "ikke",
+    "hvor",
+    "jeg",
+    "skal",
+    "begynne",
+    "skal jeg"
+   ],
+   "answer": "Jeg vet ikke hvor jeg skal begynne.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:vet] [N:ikke] | [C:hvor] [S:jeg] [M:skal] [V:begynne]"
+  },
+  {
+   "id": "d112-12",
+   "type": "build",
+   "en": "If I switch to English, you'll just have to tell me.",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "bytter",
+    "til engelsk",
+    "må",
+    "dere",
+    "bare",
+    "si fra",
+    "dere må"
+   ],
+   "answer": "Hvis jeg bytter til engelsk, må dere bare si fra.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d112-13",
+   "type": "build",
+   "en": "I can call you every Sunday.",
+   "tiles": [
+    "Jeg",
+    "kan",
+    "ringe",
+    "deg",
+    "hver",
+    "søndag",
+    "du",
+    "søndager"
+   ],
+   "answer": "Jeg kan ringe deg hver søndag.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Hver søndag kan jeg ringe deg."
+   ]
+  },
+  {
+   "id": "d112-14",
+   "type": "type",
+   "en": "I think it went well, but I won't get the result for three weeks.",
+   "answer": "Jeg tror det gikk bra, men jeg får ikke resultatet før om tre uker.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror at det gikk bra, men jeg får ikke resultatet før om tre uker."
+   ],
+   "cue": "Hvordan gikk det?",
+   "cueEn": "How did it go?"
+  },
+  {
+   "id": "d112-15",
+   "type": "type",
+   "en": "I'm planning to use Norwegian even more.",
+   "answer": "Jeg har tenkt å bruke norsk enda mer.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg skal bruke norsk enda mer.",
+    "Jeg har tenkt å bruke enda mer norsk."
+   ]
+  },
+  {
+   "id": "d112-16",
+   "type": "type",
+   "en": "I still read pretty slowly.",
+   "answer": "Jeg leser fortsatt ganske sakte.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Jeg leser fremdeles ganske sakte.",
+    "Jeg leser fortsatt ganske langsomt."
+   ]
+  },
+  {
+   "id": "d112-17",
+   "type": "type",
+   "en": "I'm not going to quit.",
+   "answer": "Jeg skal ikke slutte.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg kommer ikke til å slutte."
+   ]
+  },
+  {
+   "id": "d112-18",
+   "type": "type",
+   "en": "That means a lot.",
+   "answer": "Det betyr mye.",
+   "rule_ids": [],
+   "alt": [
+    "Det betyr mye for meg.",
+    "Det betyr så mye."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Etter testen",
+  "role": "You play the family at a dinner after the learner's Bergen test: Tante (the aunt: warm, practical, full of plans) and Mormor (the grandmother: proud, gentle, a bit old-fashioned, sometimes asks the learner to speak more slowly). Mark who is speaking. Ask how the test went, tease them gently, and push them to make concrete plans for keeping their Norwegian alive (calls, books, series, a summer visit). Natural, warm Bokmål at normal speed, with jo, vel and da where they fit. Use this week's words and frames.",
+  "opening": "Tante: Der er du! Gratulerer, nå er testen ferdig! Hvordan gikk det?",
+  "goals": [
+   "Tell how the test went, part by part, in the past tense",
+   "Compare how your Norwegian was when you started with how it is now (Da jeg begynte …)",
+   "Make at least two concrete plans to keep practising, with reasons",
+   "Answer Mormor's worry or objection and reassure her",
+   "Make a promise with a hvis-sentence"
+  ]
+ },
+ "reviewed": false
+}

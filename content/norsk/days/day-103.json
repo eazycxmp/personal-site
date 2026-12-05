@@ -1,0 +1,767 @@
+{
+ "id": "day-103",
+ "day": 103,
+ "week": 15,
+ "title": "Samtale om et tema",
+ "en": "A conversation on a topic",
+ "scenario": {
+  "setting": "In the conversation part of the test, the examiner raises a topic, screen time for children, and takes the other side to see how you argue.",
+  "lines": [
+   {
+    "who": "Sensor",
+    "no": "Nå skal vi snakke sammen om et tema: skjermtid. Bør barn bruke mindre tid foran skjermen?",
+    "en": "Now we'll talk about a topic together: screen time. Should children spend less time in front of a screen?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, det mener jeg. Barn i dag sitter for mye inne, og de beveger seg for lite.",
+    "en": "Yes, I think so. Kids today sit inside too much, and they don't move enough.",
+    "alt": [
+     "Ja, det synes jeg. Barn i dag sitter for mye inne, og de beveger seg for lite.",
+     "Ja, jeg mener det. Barn sitter for mye inne i dag, og de beveger seg for lite."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Men du jobber jo selv med teknologi. Er ikke det litt rart?",
+    "en": "But you work with technology yourself. Isn't that a bit odd?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje, men nettopp derfor vet jeg hvor lett det er å bli avhengig.",
+    "en": "Maybe, but that's exactly why I know how easy it is to get hooked.",
+    "alt": [
+     "Kanskje, men det er nettopp derfor jeg vet hvor lett det er å bli avhengig.",
+     "Kanskje, men derfor vet jeg hvor lett det er å bli avhengig."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Mange foreldre sier at barna lærer mye på nettbrettet, for eksempel engelsk.",
+    "en": "Many parents say their kids learn a lot on the tablet, English for example."
+   },
+   {
+    "who": "Du",
+    "no": "Det stemmer, men jeg tror de lærer mer når de leker med andre barn.",
+    "en": "That's true, but I think they learn more when they play with other kids.",
+    "alt": [
+     "Det stemmer, men jeg tror at de lærer mer når de leker med andre barn.",
+     "Det er riktig, men jeg tror de lærer mer når de leker med andre barn."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Så du vil forby nettbrett for barn?",
+    "en": "So you want to ban tablets for children?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det har jeg ikke sagt. Jeg mener bare at foreldrene bør sette tydelige grenser.",
+    "en": "No, I didn't say that. I just mean that parents should set clear limits.",
+    "alt": [
+     "Nei, det sa jeg ikke. Jeg mener bare at foreldrene bør sette tydelige grenser.",
+     "Nei, det har jeg ikke sagt. Jeg mener bare at foreldre bør sette klare grenser."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Hvordan er det i USA? Er debatten annerledes der?",
+    "en": "What's it like in the US? Is the debate different there?"
+   },
+   {
+    "who": "Du",
+    "no": "Ikke så veldig. Vi diskuterer akkurat det samme, særlig når det gjelder mobil på skolen.",
+    "en": "Not really. We discuss exactly the same thing, especially when it comes to phones at school.",
+    "alt": [
+     "Ikke så mye. Vi diskuterer akkurat det samme, særlig når det gjelder mobil på skolen.",
+     "Ikke så veldig. Vi diskuterer det samme, særlig når det gjelder mobil på skolen."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Bør skolene forby mobil, da?",
+    "en": "Should schools ban phones, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, i hvert fall i timene. Selv om elevene ikke liker det, blir det mer ro i klassen.",
+    "en": "Yes, at least during lessons. Even though the students don't like it, the class gets calmer.",
+    "alt": [
+     "Ja, i timene i hvert fall. Selv om elevene ikke liker det, blir det mer ro i klassen.",
+     "Ja, i alle fall i timene. Selv om elevene ikke liker det, blir det mer ro i klassen."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Du har nesten overbevist meg. Men er ikke dette foreldrenes ansvar, ikke skolens?",
+    "en": "You've almost convinced me. But isn't this the parents' responsibility, not the school's?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er begges ansvar. Foreldrene kan ikke gjøre alt alene.",
+    "en": "I think it's the responsibility of both. Parents can't do everything on their own.",
+    "alt": [
+     "Jeg synes at det er begges ansvar. Foreldrene kan ikke gjøre alt alene.",
+     "Jeg mener det er begges ansvar. Foreldrene kan ikke gjøre alt alene."
+    ]
+   },
+   {
+    "who": "Sensor",
+    "no": "Godt argumentert! Du holdt fast på meningen din, men du lyttet også til meg.",
+    "en": "Well argued! You stuck to your opinion, but you also listened to me."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Det var faktisk morsomt å diskutere med noen som var uenig.",
+    "en": "Thanks. It was actually fun to discuss with someone who disagreed.",
+    "alt": [
+     "Takk. Det var faktisk gøy å diskutere med noen som var uenig.",
+     "Takk! Det var faktisk morsomt å diskutere med noen som var uenig."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "That's what I think: Det mener jeg",
+   "pattern": "[X:Det] [V:mener] [S:jeg]",
+   "map": "[X:Det] [V:mener] [S:jeg]",
+   "example": {
+    "no": "Ja, det mener jeg.",
+    "en": "Yes, I think so."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I haven't said that: Det har jeg ikke sagt",
+   "pattern": "[X:Det] [V:har] [S:jeg] [N:ikke] [R:sagt]",
+   "map": "[X:Det] [V:har] [S:jeg] [N:ikke] [R:sagt]",
+   "example": {
+    "no": "Nei, det har jeg ikke sagt.",
+    "en": "No, I didn't say that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Even though …, verb comes first",
+   "pattern": "[C:Selv om] [S] [N:ikke] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Selv om] [S:elevene] [N:ikke] [V:liker] [O:det] | [V:blir] [S:det] [R:mer ro i klassen]",
+   "example": {
+    "no": "Selv om elevene ikke liker det, blir det mer ro i klassen.",
+    "en": "Even though the students don't like it, the class gets calmer."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I just mean that … should …",
+   "pattern": "[S:Jeg] [V:mener] [R:bare] | [C:at] [S] [M:bør] [V] [O]",
+   "map": "[S:Jeg] [V:mener] [R:bare] | [C:at] [S:foreldrene] [M:bør] [V:sette] [O:tydelige grenser]",
+   "example": {
+    "no": "Jeg mener bare at foreldrene bør sette tydelige grenser.",
+    "en": "I just mean that parents should set clear limits."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "That's exactly why …: Nettopp derfor + verb + subject",
+   "pattern": "[X:Nettopp derfor] [V] [S] [rest]",
+   "map": "[X:Nettopp derfor] [V:vet] [S:jeg] [R:hvor lett det er]",
+   "example": {
+    "no": "Nettopp derfor vet jeg hvor lett det er.",
+    "en": "That's exactly why I know how easy it is."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg mener bare at de bør sette grenser.",
+    "en": "I just mean they should set limits."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes det er begges ansvar.",
+    "en": "I think it's the responsibility of both."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Barn bruker for mye tid foran skjermen.",
+    "en": "Kids spend too much time in front of a screen."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "De lærer mer når de leker med andre.",
+    "en": "They learn more when they play with others."
+   }
+  },
+  {
+   "inf": "leke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Barna leker ute hele dagen.",
+    "en": "The kids play outside all day."
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Foreldrene bør sette tydelige grenser.",
+    "en": "Parents should set clear limits."
+   }
+  },
+  {
+   "inf": "diskutere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi diskuterer akkurat det samme i USA.",
+    "en": "We discuss exactly the same thing in the US."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Nettopp derfor vet jeg hvor lett det er.",
+    "en": "That's exactly why I know how easy it is."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det har jeg ikke sagt.",
+    "en": "I haven't said that."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selv om elevene ikke liker det, blir det mer ro.",
+    "en": "Even though the students don't like it, it gets calmer."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "tablet",
+   "gender": "et",
+   "indef": "nettbrett",
+   "def": "nettbrettet",
+   "plural": "nettbrett",
+   "plural_def": "nettbrettene",
+   "good": null
+  },
+  {
+   "en": "mobile phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": "Mobilen ligger i sekken."
+  },
+  {
+   "en": "parent",
+   "gender": "en",
+   "indef": "forelder",
+   "def": "forelderen",
+   "plural": "foreldre",
+   "plural_def": "foreldrene",
+   "good": null
+  },
+  {
+   "en": "pupil, student",
+   "gender": "en",
+   "indef": "elev",
+   "def": "eleven",
+   "plural": "elever",
+   "plural_def": "elevene",
+   "good": null
+  },
+  {
+   "en": "school",
+   "gender": "en",
+   "indef": "skole",
+   "def": "skolen",
+   "plural": "skoler",
+   "plural_def": "skolene",
+   "good": null
+  },
+  {
+   "en": "lesson, class; hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": "Timen begynner klokka åtte."
+  },
+  {
+   "en": "class (group of pupils)",
+   "gender": "en",
+   "indef": "klasse",
+   "def": "klassen",
+   "plural": "klasser",
+   "plural_def": "klassene",
+   "good": null
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ansvaret er stort."
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Det er et sterkt argument."
+  },
+  {
+   "en": "technology",
+   "gender": "en",
+   "indef": "teknologi",
+   "def": "teknologien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "play, game (children's)",
+   "gender": "en",
+   "indef": "lek",
+   "def": "leken",
+   "plural": "leker",
+   "plural_def": "lekene",
+   "good": null
+  },
+  {
+   "en": "game",
+   "gender": "et",
+   "indef": "spill",
+   "def": "spillet",
+   "plural": "spill",
+   "plural_def": "spillene",
+   "good": null
+  },
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": null
+  },
+  {
+   "en": "debate",
+   "gender": "en",
+   "indef": "debatt",
+   "def": "debatten",
+   "plural": "debatter",
+   "plural_def": "debattene",
+   "good": "Debatten er viktig."
+  },
+  {
+   "en": "attitude",
+   "gender": "ei",
+   "indef": "holdning",
+   "def": "holdninga",
+   "alt_gender": "en",
+   "def_alt": "holdningen",
+   "plural": "holdninger",
+   "plural_def": "holdningene",
+   "good": null
+  },
+  {
+   "en": "childhood",
+   "gender": "en",
+   "indef": "barndom",
+   "def": "barndommen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "cousin",
+   "gender": "et",
+   "indef": "søskenbarn",
+   "def": "søskenbarnet",
+   "plural": "søskenbarn",
+   "plural_def": "søskenbarna",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": null
+  },
+  {
+   "en": "schoolyard",
+   "gender": "en",
+   "indef": "skolegård",
+   "def": "skolegården",
+   "plural": "skolegårder",
+   "plural_def": "skolegårdene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d103-01",
+   "type": "pick",
+   "prompt": "Ja, det ___.",
+   "en": "Yes, I think so.",
+   "options": [
+    "mener jeg",
+    "jeg mener"
+   ],
+   "answer": "mener jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg mener": "Det is in slot 1, so the verb comes next: Ja, det mener jeg."
+   }
+  },
+  {
+   "id": "d103-02",
+   "type": "pick",
+   "prompt": "Nei, det ___ sagt.",
+   "en": "No, I didn't say that.",
+   "options": [
+    "har jeg ikke",
+    "jeg har ikke",
+    "har ikke jeg"
+   ],
+   "answer": "har jeg ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jeg har ikke": "Det is in slot 1, so the verb comes next: det har jeg ikke sagt.",
+    "har ikke jeg": "A pronoun subject comes before ikke: har jeg ikke."
+   }
+  },
+  {
+   "id": "d103-03",
+   "type": "pick",
+   "prompt": "Selv om elevene ikke liker det, ___ mer ro i klassen.",
+   "en": "Even though the students don't like it, the class gets calmer.",
+   "options": [
+    "blir det",
+    "det blir"
+   ],
+   "answer": "blir det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det blir": "The whole selv om-clause is slot 1, so the verb comes right after the comma: blir det."
+   }
+  },
+  {
+   "id": "d103-04",
+   "type": "pick",
+   "prompt": "Selv om elevene ___ det, blir det mer ro.",
+   "en": "Even though the students don't like it, it gets calmer.",
+   "options": [
+    "ikke liker",
+    "liker ikke"
+   ],
+   "answer": "ikke liker",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "liker ikke": "In a selv om-clause, ikke goes before the verb: selv om elevene ikke liker det."
+   }
+  },
+  {
+   "id": "d103-05",
+   "type": "pick",
+   "prompt": "Foreldrene bør sette ___ grenser.",
+   "en": "Parents should set clear limits.",
+   "options": [
+    "tydelige",
+    "tydelig",
+    "tydeligt"
+   ],
+   "answer": "tydelige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "tydelig": "Grenser is plural, so the adjective takes -e: tydelige grenser.",
+    "tydeligt": "Adjectives ending in -ig never take -t, and here it's plural anyway: tydelige."
+   }
+  },
+  {
+   "id": "d103-06",
+   "type": "pick",
+   "prompt": "Nettopp derfor ___ hvor lett det er.",
+   "en": "That's exactly why I know how easy it is.",
+   "options": [
+    "vet jeg",
+    "jeg vet"
+   ],
+   "answer": "vet jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg vet": "'Nettopp derfor' fills slot 1, so the verb comes next: vet jeg."
+   }
+  },
+  {
+   "id": "d103-07",
+   "type": "build",
+   "en": "Yes, I think so.",
+   "tiles": [
+    "Ja",
+    "det",
+    "mener",
+    "jeg",
+    "jeg mener"
+   ],
+   "answer": "Ja, det mener jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Ja, jeg mener det."
+   ],
+   "map": "[X:Det] [V:mener] [S:jeg]"
+  },
+  {
+   "id": "d103-08",
+   "type": "build",
+   "en": "No, I haven't said that.",
+   "tiles": [
+    "Nei",
+    "det",
+    "har",
+    "jeg",
+    "ikke",
+    "sagt",
+    "si"
+   ],
+   "answer": "Nei, det har jeg ikke sagt.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Nei, jeg har ikke sagt det."
+   ]
+  },
+  {
+   "id": "d103-09",
+   "type": "build",
+   "en": "Even though the students don't like it, the class gets calmer.",
+   "tiles": [
+    "Selv om",
+    "elevene",
+    "ikke",
+    "liker",
+    "det",
+    "blir",
+    "det",
+    "mer ro",
+    "i klassen",
+    "liker ikke"
+   ],
+   "answer": "Selv om elevene ikke liker det, blir det mer ro i klassen.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[C:Selv om] [S:elevene] [N:ikke] [V:liker] [O:det] | [V:blir] [S:det] [R:mer ro i klassen]"
+  },
+  {
+   "id": "d103-10",
+   "type": "build",
+   "en": "I just mean that parents should set clear limits.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "bare",
+    "at",
+    "foreldrene",
+    "bør",
+    "sette",
+    "tydelige",
+    "grenser",
+    "tydelig"
+   ],
+   "answer": "Jeg mener bare at foreldrene bør sette tydelige grenser.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d103-11",
+   "type": "build",
+   "en": "Parents can't do everything on their own.",
+   "tiles": [
+    "Foreldrene",
+    "kan",
+    "ikke",
+    "gjøre",
+    "alt",
+    "alene",
+    "gjør"
+   ],
+   "answer": "Foreldrene kan ikke gjøre alt alene.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d103-12",
+   "type": "type",
+   "en": "No, I didn't say that.",
+   "answer": "Nei, det sa jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Nei, det har jeg ikke sagt.",
+    "Nei, jeg sa ikke det.",
+    "Nei, jeg har ikke sagt det."
+   ],
+   "cue": "Så du vil forby nettbrett for barn?",
+   "cueEn": "So you want to ban tablets for children?"
+  },
+  {
+   "id": "d103-13",
+   "type": "type",
+   "en": "That's true, but they learn more when they play.",
+   "answer": "Det stemmer, men de lærer mer når de leker.",
+   "rule_ids": [],
+   "alt": [
+    "Det er riktig, men de lærer mer når de leker.",
+    "Det stemmer, men de lærer mer når de leker sammen."
+   ]
+  },
+  {
+   "id": "d103-14",
+   "type": "type",
+   "en": "I think it's the responsibility of both.",
+   "answer": "Jeg synes det er begges ansvar.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes at det er begges ansvar.",
+    "Jeg mener det er begges ansvar."
+   ]
+  },
+  {
+   "id": "d103-15",
+   "type": "type",
+   "en": "Kids today sit inside too much.",
+   "answer": "Barn i dag sitter for mye inne.",
+   "rule_ids": [],
+   "alt": [
+    "Barn sitter for mye inne i dag.",
+    "I dag sitter barn for mye inne."
+   ]
+  },
+  {
+   "id": "d103-16",
+   "type": "type",
+   "en": "Isn't that a bit odd?",
+   "answer": "Er ikke det litt rart?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Er det ikke litt rart?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Skjermtid: en diskusjon",
+  "role": "You are Sensor, an examiner at the Bergen test, leading the conversation part. Raise a topic (screen time for children, phones at school) and deliberately take the opposite side of whatever the learner says. Twist their words once ('Så du vil forby …?') so they have to correct you, and ask them to compare with the US. Neutral but challenging spoken Bokmål. Use today's words and frames.",
+  "opening": "Nå skal vi snakke sammen om et tema: skjermtid. Bør barn bruke mindre tid foran skjermen?",
+  "goals": [
+   "State your opinion clearly (Ja, det mener jeg / Nei, det mener jeg ikke)",
+   "Correct the examiner when she twists your words (Det har jeg ikke sagt …)",
+   "Make a concession and keep your point (Selv om …, …)",
+   "Compare the debate in Norway with the US"
+  ]
+ },
+ "reviewed": false
+}

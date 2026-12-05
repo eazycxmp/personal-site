@@ -1,0 +1,792 @@
+{
+ "id": "day-108",
+ "day": 108,
+ "week": 16,
+ "title": "Mock: skriving",
+ "en": "Mock test: writing",
+ "scenario": {
+  "setting": "Your teacher goes through the mock essay you wrote about working from home: its structure, your arguments and the corrections.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Jeg har lest teksten din om hjemmekontor. Vil du høre det positive først?",
+    "en": "I've read your text about working from home. Do you want to hear the good things first?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk, men jeg vil også vite hva jeg må bli bedre på.",
+    "en": "Yes please, but I also want to know what I need to get better at.",
+    "alt": [
+     "Ja takk, men jeg vil også vite hva jeg må jobbe med.",
+     "Ja, takk. Men jeg vil også vite hva jeg må bli bedre på."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Strukturen er god. Du har en tydelig innledning, tre avsnitt og en avslutning.",
+    "en": "The structure is good. You have a clear introduction, three paragraphs and a conclusion."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skrev hovedpoenget i innledningen, slik at leseren vet hva jeg mener.",
+    "en": "I put my main point in the introduction, so the reader knows what I think.",
+    "alt": [
+     "Jeg skrev hovedpoenget i innledningen, sånn at leseren vet hva jeg mener.",
+     "Jeg skrev hovedpoenget i innledningen så leseren vet hva jeg mener."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fint. Men her har du skrevet «I dag mange folk jobber hjemme».",
+    "en": "Nice. But here you've written 'I dag mange folk jobber hjemme'."
+   },
+   {
+    "who": "Du",
+    "no": "Å nei, feil rekkefølge! Det skal være «I dag jobber mange folk hjemme».",
+    "en": "Oh no, wrong word order! It should be 'I dag jobber mange folk hjemme'.",
+    "alt": [
+     "Å nei, feil ordstilling! Det skal være «I dag jobber mange folk hjemme».",
+     "Å nei, feil rekkefølge. Det skal være I dag jobber mange folk hjemme."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Riktig. Og hva med denne: «Det er en viktig spørsmål»?",
+    "en": "Right. And what about this one: 'Det er en viktig spørsmål'?"
+   },
+   {
+    "who": "Du",
+    "no": "Spørsmål er et et-ord, så det blir «et viktig spørsmål». Viktig får aldri t.",
+    "en": "Spørsmål is an et-word, so it's 'et viktig spørsmål'. Viktig never gets a t.",
+    "alt": [
+     "Spørsmål er et et-ord, så det skal være «et viktig spørsmål». Viktig får aldri t.",
+     "Spørsmål er et intetkjønnsord, så det blir «et viktig spørsmål». Viktig får aldri t."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Flott. Du kan reglene, men du glemmer dem når du skriver fort.",
+    "en": "Great. You know the rules, but you forget them when you write fast."
+   },
+   {
+    "who": "Du",
+    "no": "Det stemmer. Hvis jeg har tid igjen, leser jeg gjennom teksten to ganger.",
+    "en": "That's true. If I have time left, I'll read through the text twice.",
+    "alt": [
+     "Det stemmer. Hvis jeg har tid igjen, leser jeg teksten to ganger.",
+     "Det stemmer. Hvis jeg har tid igjen, skal jeg lese gjennom teksten to ganger."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Lur strategi. Men jeg synes at det tredje avsnittet er litt svakt.",
+    "en": "Smart strategy. But I think the third paragraph is a bit weak."
+   },
+   {
+    "who": "Du",
+    "no": "Hvorfor det? Jeg ga jo to argumenter mot hjemmekontor.",
+    "en": "Why's that? I did give two arguments against working from home.",
+    "alt": [
+     "Hvorfor det? Jeg ga jo to argumenter imot hjemmekontor.",
+     "Hvorfor? Jeg ga jo to argumenter mot hjemmekontor."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Ja, men du forklarte dem ikke. Du må gi eksempler.",
+    "en": "Yes, but you didn't explain them. You need to give examples."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kunne skrive at jeg selv føler meg ensom når jeg ikke ser kollegaene mine.",
+    "en": "I could write that I myself feel lonely when I don't see my colleagues.",
+    "alt": [
+     "Jeg kan skrive at jeg selv føler meg ensom når jeg ikke ser kollegaene mine.",
+     "Jeg kunne skrive at jeg føler meg ensom når jeg ikke ser kollegaene mine."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Perfekt. Et personlig eksempel gjør argumentet mye sterkere.",
+    "en": "Perfect. A personal example makes the argument much stronger."
+   },
+   {
+    "who": "Du",
+    "no": "Da skriver jeg om det avsnittet i kveld og sender det til deg i morgen.",
+    "en": "Then I'll rewrite that paragraph tonight and send it to you tomorrow.",
+    "alt": [
+     "Da skriver jeg om avsnittet i kveld og sender det til deg i morgen.",
+     "Da skal jeg skrive om det avsnittet i kveld og sende det til deg i morgen."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Today … : time first, then verb",
+   "pattern": "[X:I dag] [V] [S] [rest]",
+   "map": "[X:I dag] [V:jobber] [S:mange folk] [R:hjemme]",
+   "example": {
+    "no": "I dag jobber mange folk hjemme.",
+    "en": "Today many people work from home."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "an important question: et viktig spørsmål",
+   "pattern": "[S:Det] [V:er] [O:et + adjective + noun]",
+   "map": "[S:Det] [V:er] [O:et viktig spørsmål]",
+   "example": {
+    "no": "Det er et viktig spørsmål.",
+    "en": "That's an important question."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I feel lonely when I don't …",
+   "pattern": "[S] [V:føler] [O:meg] [R:adjective] | [C:når] [S] [N:ikke] [V] [O]",
+   "map": "[S:Jeg] [V:føler] [O:meg] [R:ensom] | [C:når] [S:jeg] [N:ikke] [V:ser] [O:kollegaene mine]",
+   "example": {
+    "no": "Jeg føler meg ensom når jeg ikke ser kollegaene mine.",
+    "en": "I feel lonely when I don't see my colleagues."
+   },
+   "rule_ids": [
+    "adj-vs-adv",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "… so that the reader knows …: slik at",
+   "pattern": "[S] [V] [O] [rest] | [C:slik at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:skrev] [O:hovedpoenget] [R:i innledningen] | [C:slik at] [S:leseren] [V:vet] [R:hva jeg mener]",
+   "example": {
+    "no": "Jeg skrev hovedpoenget i innledningen, slik at leseren vet hva jeg mener.",
+    "en": "I put my main point in the introduction, so the reader knows what I think."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "If I have time, I read …",
+   "pattern": "[C:Hvis] [S] [V] [O] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:har] [O:tid igjen] | [V:leser] [S:jeg] [R:gjennom teksten]",
+   "example": {
+    "no": "Hvis jeg har tid igjen, leser jeg gjennom teksten.",
+    "en": "If I have time left, I read through the text."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "skrive",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg skriver om avsnittet i kveld.",
+    "en": "I'll rewrite the paragraph tonight."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvis jeg har tid, leser jeg gjennom teksten.",
+    "en": "If I have time, I read through the text."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du glemmer reglene når du skriver fort.",
+    "en": "You forget the rules when you write fast."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Du forklarte dem ikke.",
+    "en": "You didn't explain them."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Du må gi eksempler.",
+    "en": "You need to give examples."
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg føler meg ensom.",
+    "en": "I feel lonely."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg sender det til deg i morgen.",
+    "en": "I'll send it to you tomorrow."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Leseren vet hva jeg mener.",
+    "en": "The reader knows what I think."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I dag jobber mange folk hjemme.",
+    "en": "Today many people work from home."
+   }
+  },
+  {
+   "inf": "rette",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Læreren rettet stilen min.",
+    "en": "The teacher corrected my essay."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "structure",
+   "gender": "en",
+   "indef": "struktur",
+   "def": "strukturen",
+   "plural": "strukturer",
+   "plural_def": "strukturene",
+   "good": "Strukturen er god."
+  },
+  {
+   "en": "order, sequence",
+   "gender": "en",
+   "indef": "rekkefølge",
+   "def": "rekkefølgen",
+   "plural": "rekkefølger",
+   "plural_def": "rekkefølgene",
+   "good": null
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "correction",
+   "gender": "en",
+   "indef": "rettelse",
+   "def": "rettelsen",
+   "plural": "rettelser",
+   "plural_def": "rettelsene",
+   "good": null
+  },
+  {
+   "en": "spelling mistake",
+   "gender": "en",
+   "indef": "stavefeil",
+   "def": "stavefeilen",
+   "plural": "stavefeil",
+   "plural_def": "stavefeilene",
+   "good": null
+  },
+  {
+   "en": "comma",
+   "gender": "et",
+   "indef": "komma",
+   "def": "kommaet",
+   "plural": "kommaer",
+   "plural_def": "kommaene",
+   "good": null
+  },
+  {
+   "en": "home office, working from home",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kollegaer",
+   "plural_def": "kollegaene",
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": null
+  },
+  {
+   "en": "vocabulary",
+   "gender": "et",
+   "indef": "ordforråd",
+   "def": "ordforrådet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ordforrådet ditt er stort."
+  },
+  {
+   "en": "grammar",
+   "gender": "en",
+   "indef": "grammatikk",
+   "def": "grammatikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "pencil",
+   "gender": "en",
+   "indef": "blyant",
+   "def": "blyanten",
+   "plural": "blyanter",
+   "plural_def": "blyantene",
+   "good": null
+  },
+  {
+   "en": "sheet (of paper)",
+   "gender": "et",
+   "indef": "ark",
+   "def": "arket",
+   "plural": "ark",
+   "plural_def": "arkene",
+   "good": null
+  },
+  {
+   "en": "grade, mark",
+   "gender": "en",
+   "indef": "karakter",
+   "def": "karakteren",
+   "plural": "karakterer",
+   "plural_def": "karakterene",
+   "good": null
+  },
+  {
+   "en": "title",
+   "gender": "en",
+   "indef": "tittel",
+   "def": "tittelen",
+   "plural": "titler",
+   "plural_def": "titlene",
+   "good": null
+  },
+  {
+   "en": "loneliness",
+   "gender": "en",
+   "indef": "ensomhet",
+   "def": "ensomheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "strategy",
+   "gender": "en",
+   "indef": "strategi",
+   "def": "strategien",
+   "plural": "strategier",
+   "plural_def": "strategiene",
+   "good": "Strategien er lur."
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": null
+  },
+  {
+   "en": "draft",
+   "gender": "et",
+   "indef": "utkast",
+   "def": "utkastet",
+   "plural": "utkast",
+   "plural_def": "utkastene",
+   "good": null
+  },
+  {
+   "en": "essay (school)",
+   "gender": "en",
+   "indef": "stil",
+   "def": "stilen",
+   "plural": "stiler",
+   "plural_def": "stilene",
+   "good": "Stilen din er bra."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d108-01",
+   "type": "pick",
+   "prompt": "I dag ___ hjemme.",
+   "en": "Today many people work from home.",
+   "options": [
+    "jobber mange folk",
+    "mange folk jobber"
+   ],
+   "answer": "jobber mange folk",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange folk jobber": "I dag is in slot 1, so the verb comes next and the subject after it: I dag jobber mange folk."
+   }
+  },
+  {
+   "id": "d108-02",
+   "type": "pick",
+   "prompt": "Det er et ___ spørsmål.",
+   "en": "That's an important question.",
+   "options": [
+    "viktig",
+    "viktigt",
+    "viktige"
+   ],
+   "answer": "viktig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "viktigt": "-ig words never add -t: et viktig spørsmål.",
+    "viktige": "No den/det in front and only one question: no -e."
+   }
+  },
+  {
+   "id": "d108-03",
+   "type": "pick",
+   "prompt": "Jeg føler meg ___.",
+   "en": "I feel lonely.",
+   "options": [
+    "ensom",
+    "ensomt"
+   ],
+   "answer": "ensom",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "ensomt": "With føle seg, the adjective describes the person (jeg), so no -t: Jeg føler meg ensom."
+   }
+  },
+  {
+   "id": "d108-04",
+   "type": "pick",
+   "prompt": "… når jeg ___ kollegaene mine.",
+   "en": "… when I don't see my colleagues.",
+   "options": [
+    "ikke ser",
+    "ser ikke"
+   ],
+   "answer": "ikke ser",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ser ikke": "In a når-clause, ikke goes before the verb: når jeg ikke ser."
+   }
+  },
+  {
+   "id": "d108-05",
+   "type": "pick",
+   "prompt": "Jeg sender teksten til ___ i morgen.",
+   "en": "I'll send the text to you tomorrow.",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "After a preposition (til), use the object form: til deg."
+   }
+  },
+  {
+   "id": "d108-06",
+   "type": "pick",
+   "prompt": "Jeg sitter ___ og skriver.",
+   "en": "I'm sitting at home writing.",
+   "options": [
+    "hjemme",
+    "hjem"
+   ],
+   "answer": "hjemme",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjem": "hjem is for going home. When you're there, it's hjemme."
+   }
+  },
+  {
+   "id": "d108-07",
+   "type": "pick",
+   "prompt": "den ___ teksten",
+   "en": "the long text",
+   "options": [
+    "lange",
+    "lang",
+    "langt"
+   ],
+   "answer": "lange",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "lang": "After den, the adjective always takes -e: den lange teksten.",
+    "langt": "After den, always -e, never -t: den lange teksten."
+   }
+  },
+  {
+   "id": "d108-08",
+   "type": "pick",
+   "prompt": "Du har to ___ i teksten.",
+   "en": "You have two spelling mistakes in the text.",
+   "options": [
+    "stavefeil",
+    "stavefeiler",
+    "stavefeilene"
+   ],
+   "answer": "stavefeil",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "stavefeiler": "Feil (and stavefeil) has the same form in the plural: to stavefeil.",
+    "stavefeilene": "That's 'the spelling mistakes'. After a number, use the plain plural: to stavefeil."
+   }
+  },
+  {
+   "id": "d108-09",
+   "type": "build",
+   "en": "Today many people work from home.",
+   "tiles": [
+    "I dag",
+    "jobber",
+    "mange",
+    "folk",
+    "hjemme",
+    "mange folk jobber"
+   ],
+   "answer": "I dag jobber mange folk hjemme.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Mange folk jobber hjemme i dag."
+   ],
+   "map": "[X:I dag] [V:jobber] [S:mange folk] [R:hjemme]"
+  },
+  {
+   "id": "d108-10",
+   "type": "build",
+   "en": "I feel lonely when I don't see my colleagues.",
+   "tiles": [
+    "Jeg",
+    "føler",
+    "meg",
+    "ensom",
+    "når",
+    "jeg",
+    "ikke",
+    "ser",
+    "kollegaene",
+    "mine",
+    "ensomt"
+   ],
+   "answer": "Jeg føler meg ensom når jeg ikke ser kollegaene mine.",
+   "rule_ids": [
+    "adj-vs-adv",
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:føler] [O:meg] [R:ensom] | [C:når] [S:jeg] [N:ikke] [V:ser] [O:kollegaene mine]"
+  },
+  {
+   "id": "d108-11",
+   "type": "build",
+   "en": "If I have time, I read through the text twice.",
+   "tiles": [
+    "Hvis",
+    "jeg",
+    "har",
+    "tid",
+    "leser",
+    "jeg",
+    "gjennom",
+    "teksten",
+    "to ganger",
+    "jeg leser"
+   ],
+   "answer": "Hvis jeg har tid, leser jeg gjennom teksten to ganger.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d108-12",
+   "type": "build",
+   "en": "That's an important question.",
+   "tiles": [
+    "Det",
+    "er",
+    "et",
+    "viktig",
+    "spørsmål",
+    "viktigt"
+   ],
+   "answer": "Det er et viktig spørsmål.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d108-13",
+   "type": "build",
+   "en": "You didn't explain them.",
+   "tiles": [
+    "Du",
+    "forklarte",
+    "dem",
+    "ikke",
+    "de"
+   ],
+   "answer": "Du forklarte dem ikke.",
+   "rule_ids": [
+    "pron-subj-obj",
+    "ikke"
+   ],
+   "map": "[S:Du] [V:forklarte] [O:dem] [N:ikke]"
+  },
+  {
+   "id": "d108-14",
+   "type": "type",
+   "en": "The verb has to come second.",
+   "answer": "Verbet må komme på plass to.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Verbet må stå på plass to.",
+    "Verbet må komme som nummer to."
+   ],
+   "cue": "Hva er galt med «I dag mange folk jobber hjemme»?",
+   "cueEn": "What's wrong with 'I dag mange folk jobber hjemme'?"
+  },
+  {
+   "id": "d108-15",
+   "type": "type",
+   "en": "I'll rewrite the paragraph tonight.",
+   "answer": "Jeg skriver om avsnittet i kveld.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg skal skrive om avsnittet i kveld.",
+    "I kveld skriver jeg om avsnittet."
+   ]
+  },
+  {
+   "id": "d108-16",
+   "type": "type",
+   "en": "A personal example makes the argument stronger.",
+   "answer": "Et personlig eksempel gjør argumentet sterkere.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Et personlig eksempel gjør argumentet mye sterkere."
+   ]
+  },
+  {
+   "id": "d108-17",
+   "type": "type",
+   "en": "Can you correct my essay?",
+   "answer": "Kan du rette stilen min?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du rette teksten min?",
+    "Kan du rette stilen min, takk?"
+   ]
+  },
+  {
+   "id": "d108-18",
+   "type": "type",
+   "en": "I made three mistakes.",
+   "answer": "Jeg gjorde tre feil.",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "alt": [
+    "Jeg har gjort tre feil."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Gjennomgang av stilen",
+  "role": "You are the learner's Norwegian teacher, going through their mock exam essay on working from home. Praise one thing, then quote two or three of their mistakes (word order, an adjective ending, ikke in a sub-clause) and ask them to correct and explain each one. Push them to strengthen a weak argument. Natural Bokmål. Use today's words and frames.",
+  "opening": "Jeg har lest teksten din om hjemmekontor. Vil du høre det positive først?",
+  "goals": [
+   "Correct a word-order mistake and explain the V2 rule",
+   "Correct an adjective ending and say why",
+   "Defend one of your arguments when the teacher calls it weak",
+   "Add a personal example with når … ikke …"
+  ]
+ },
+ "reviewed": false
+}

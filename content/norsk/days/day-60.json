@@ -1,0 +1,733 @@
+{
+ "id": "day-60",
+ "day": 60,
+ "week": 9,
+ "title": "Kolleger og team",
+ "en": "Colleagues and team",
+ "scenario": {
+  "setting": "Before a video call starts, Jonas, a new Norwegian colleague joining your team, asks who everyone is.",
+  "lines": [
+   {
+    "who": "Jonas",
+    "no": "Hei! Jeg skal begynne i teamet ditt neste uke. Hvem er det jeg skal jobbe med?",
+    "en": "Hi! I'm starting on your team next week. Who am I going to work with?"
+   },
+   {
+    "who": "Du",
+    "no": "Velkommen! Vi er fem i teamet. Sjefen vår heter Lisa, og hun bor i Chicago.",
+    "en": "Welcome! There are five of us on the team. Our boss is called Lisa, and she lives in Chicago.",
+    "alt": [
+     "Velkommen! Vi er fem på teamet. Sjefen vår heter Lisa, og hun bor i Chicago.",
+     "Velkommen! Vi er fem i teamet. Sjefen vår heter Lisa. Hun bor i Chicago."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Er hun streng?",
+    "en": "Is she strict?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, hun er veldig grei. Hun gir oss mye frihet.",
+    "en": "No, she's very nice. She gives us a lot of freedom.",
+    "alt": [
+     "Nei, hun er kjempegrei. Hun gir oss mye frihet.",
+     "Nei, hun er veldig hyggelig. Hun gir oss mye frihet."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Bra. Og hvem gjør hva?",
+    "en": "Good. And who does what?"
+   },
+   {
+    "who": "Du",
+    "no": "Tom og Maria jobber med salgsdata. Jeg har ansvar for automatiseringen.",
+    "en": "Tom and Maria work with sales data. I'm responsible for the automation.",
+    "alt": [
+     "Tom og Maria jobber med salgsdata, og jeg har ansvar for automatiseringen.",
+     "Tom og Maria jobber med salgsdata. Jeg har ansvaret for automatiseringen."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Hvem skal jeg spørre hvis jeg trenger tilgang til CRM-systemet?",
+    "en": "Who should I ask if I need access to the CRM system?"
+   },
+   {
+    "who": "Du",
+    "no": "Spør Maria. Hun kan systemet best, og hun svarer alltid raskt.",
+    "en": "Ask Maria. She knows the system best, and she always answers quickly.",
+    "alt": [
+     "Spør Maria. Hun kjenner systemet best, og hun svarer alltid raskt.",
+     "Spør Maria. Hun kan systemet best, og hun svarer alltid fort."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Jeg sendte henne en e-post i går, men hun har ikke svart.",
+    "en": "I sent her an email yesterday, but she hasn't answered."
+   },
+   {
+    "who": "Du",
+    "no": "Hun er på ferie denne uka. Hun kommer tilbake på mandag.",
+    "en": "She's on vacation this week. She's back on Monday.",
+    "alt": [
+     "Hun er på ferie denne uken. Hun kommer tilbake på mandag.",
+     "Hun er på ferie denne uka, men hun kommer tilbake på mandag."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Å ja. Så hvem kan hjelpe meg til da?",
+    "en": "Oh, right. So who can help me until then?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kan hjelpe deg. Skal vi ta en rask gjennomgang i morgen?",
+    "en": "I can help you. Shall we do a quick walkthrough tomorrow?",
+    "alt": [
+     "Jeg kan hjelpe deg. Skal vi ta en kort gjennomgang i morgen?",
+     "Jeg kan hjelpe deg! Skal vi ha en rask gjennomgang i morgen?"
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Supert! Blir det på norsk eller engelsk?",
+    "en": "Great! Will it be in Norwegian or English?"
+   },
+   {
+    "who": "Du",
+    "no": "På engelsk, dessverre. Men om et år blir det kanskje på norsk!",
+    "en": "In English, unfortunately. But in a year it might be in Norwegian!",
+    "alt": [
+     "På engelsk, dessverre. Men neste år blir det kanskje på norsk!",
+     "Dessverre på engelsk. Men om et år blir det kanskje på norsk!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Subject pronoun: hun bor …",
+   "pattern": "[S:jeg/du/han/hun/vi/de] [V] [rest]",
+   "map": "[S:Hun] [V:bor] [R:i Chicago]",
+   "example": {
+    "no": "Hun bor i Chicago.",
+    "en": "She lives in Chicago."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Object pronoun: gir oss …",
+   "pattern": "[S] [V] [O:meg/deg/ham/henne/oss/dem] [O]",
+   "map": "[S:Hun] [V:gir] [O:oss] [O:mye frihet]",
+   "example": {
+    "no": "Hun gir oss mye frihet.",
+    "en": "She gives us a lot of freedom."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Who should I ask if …?",
+   "pattern": "[X:Hvem] [M:skal] [S:jeg] [V] | [C:hvis] [S] [V] [rest]",
+   "map": "[X:Hvem] [M:skal] [S:jeg] [V:spørre] | [C:hvis] [S:jeg] [V:trenger] [O:tilgang]",
+   "example": {
+    "no": "Hvem skal jeg spørre hvis jeg trenger tilgang?",
+    "en": "Who should I ask if I need access?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Will it be …? Blir det …?",
+   "pattern": "[V:Blir] [S:det] [rest]?",
+   "map": "[V:Blir] [S:det] [R:på norsk]",
+   "example": {
+    "no": "Blir det på norsk?",
+    "en": "Will it be in Norwegian?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Time first: Om et år blir det …",
+   "pattern": "[X] [V] [S] [rest]",
+   "map": "[X:Om et år] [V:blir] [S:det] [R:kanskje på norsk]",
+   "example": {
+    "no": "Om et år blir det kanskje på norsk.",
+    "en": "In a year it might be in Norwegian."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg skal begynne i teamet ditt neste uke.",
+    "en": "I'm starting on your team next week."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Tom og Maria jobber med salgsdata.",
+    "en": "Tom and Maria work with sales data."
+   }
+  },
+  {
+   "inf": "hete",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Sjefen vår heter Lisa.",
+    "en": "Our boss is called Lisa."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun bor i Chicago.",
+    "en": "She lives in Chicago."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hun gir oss mye frihet.",
+    "en": "She gives us a lot of freedom."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvem skal jeg spørre?",
+    "en": "Who should I ask?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg trenger tilgang til systemet.",
+    "en": "I need access to the system."
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun svarer alltid raskt.",
+    "en": "She always answers quickly."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg sendte henne en e-post.",
+    "en": "I sent her an email."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan hjelpe deg.",
+    "en": "I can help you."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": "Kollegaen min er hyggelig."
+  },
+  {
+   "en": "team",
+   "gender": "et",
+   "indef": "team",
+   "def": "teamet",
+   "plural": "team",
+   "plural_def": "teamene",
+   "good": "Teamet er lite."
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": null
+  },
+  {
+   "en": "leader, manager",
+   "gender": "en",
+   "indef": "leder",
+   "def": "lederen",
+   "plural": "ledere",
+   "plural_def": "lederne",
+   "good": null
+  },
+  {
+   "en": "freedom",
+   "gender": "en",
+   "indef": "frihet",
+   "def": "friheten",
+   "plural": "friheter",
+   "plural_def": "frihetene",
+   "good": null
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "access",
+   "gender": "en",
+   "indef": "tilgang",
+   "def": "tilgangen",
+   "plural": "tilganger",
+   "plural_def": "tilgangene",
+   "good": null
+  },
+  {
+   "en": "email",
+   "gender": "en",
+   "indef": "e-post",
+   "def": "e-posten",
+   "plural": "e-poster",
+   "plural_def": "e-postene",
+   "good": null
+  },
+  {
+   "en": "vacation, holiday",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": "Ferien er over."
+  },
+  {
+   "en": "walkthrough, review",
+   "gender": "en",
+   "indef": "gjennomgang",
+   "def": "gjennomgangen",
+   "plural": "gjennomganger",
+   "plural_def": "gjennomgangene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet er langt."
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "home office",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "video meeting",
+   "gender": "et",
+   "indef": "videomøte",
+   "def": "videomøtet",
+   "plural": "videomøter",
+   "plural_def": "videomøtene",
+   "good": null
+  },
+  {
+   "en": "calendar",
+   "gender": "en",
+   "indef": "kalender",
+   "def": "kalenderen",
+   "plural": "kalendere",
+   "plural_def": "kalenderne",
+   "good": null
+  },
+  {
+   "en": "intern",
+   "gender": "en",
+   "indef": "praktikant",
+   "def": "praktikanten",
+   "plural": "praktikanter",
+   "plural_def": "praktikantene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": "Avdelinga er stor."
+  },
+  {
+   "en": "weekly meeting",
+   "gender": "et",
+   "indef": "ukemøte",
+   "def": "ukemøtet",
+   "plural": "ukemøter",
+   "plural_def": "ukemøtene",
+   "good": null
+  },
+  {
+   "en": "position, job",
+   "gender": "ei",
+   "indef": "stilling",
+   "def": "stillinga",
+   "alt_gender": "en",
+   "def_alt": "stillingen",
+   "plural": "stillinger",
+   "plural_def": "stillingene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d60-01",
+   "type": "pick",
+   "prompt": "Sjefen vår heter Lisa, og ___ bor i Chicago.",
+   "en": "Our boss is called Lisa, and she lives in Chicago.",
+   "options": [
+    "hun",
+    "henne",
+    "hennes"
+   ],
+   "answer": "hun",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "henne": "henne is the object form. She is the one living there (the subject): hun.",
+    "hennes": "hennes means 'her (thing)'. You need the subject form hun."
+   }
+  },
+  {
+   "id": "d60-02",
+   "type": "pick",
+   "prompt": "Hun gir ___ mye frihet.",
+   "en": "She gives us a lot of freedom.",
+   "options": [
+    "oss",
+    "vi",
+    "vår"
+   ],
+   "answer": "oss",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "vi": "vi is the subject form. We receive the freedom, so: oss.",
+    "vår": "vår means 'our'. You need the object form oss."
+   }
+  },
+  {
+   "id": "d60-03",
+   "type": "pick",
+   "prompt": "Jeg sendte ___ en e-post.",
+   "en": "I sent her an email.",
+   "options": [
+    "henne",
+    "hun"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "hun is the subject form. She receives the email, so: henne."
+   }
+  },
+  {
+   "id": "d60-04",
+   "type": "pick",
+   "prompt": "Jeg kan hjelpe ___.",
+   "en": "I can help you.",
+   "options": [
+    "deg",
+    "du"
+   ],
+   "answer": "deg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "du": "du is the subject form. You receive the help, so: deg."
+   }
+  },
+  {
+   "id": "d60-05",
+   "type": "pick",
+   "prompt": "Om et år ___ kanskje på norsk.",
+   "en": "In a year it might be in Norwegian.",
+   "options": [
+    "blir det",
+    "det blir"
+   ],
+   "answer": "blir det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det blir": "Om et år is in slot 1, so the verb comes next: Om et år blir det …"
+   }
+  },
+  {
+   "id": "d60-06",
+   "type": "pick",
+   "prompt": "Jeg ___ begynne i teamet ditt neste uke.",
+   "en": "I'm starting on your team next week (it's all arranged).",
+   "options": [
+    "skal",
+    "blir",
+    "vil"
+   ],
+   "answer": "skal",
+   "rule_ids": [],
+   "wrong_notes": {
+    "blir": "blir means 'becomes / will be' and can't have another verb after it. Use skal (plan) or vil (want) + verb.",
+    "vil": "vil means 'want to'. For something already decided or booked, Norwegians say skal."
+   }
+  },
+  {
+   "id": "d60-07",
+   "type": "pick",
+   "prompt": "Hun ___.",
+   "en": "She hasn't answered.",
+   "options": [
+    "har ikke svart",
+    "ikke har svart",
+    "har svart ikke"
+   ],
+   "answer": "har ikke svart",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke har svart": "In a main clause, ikke comes after the first verb (har): har ikke svart.",
+    "har svart ikke": "ikke goes between har and the participle: har ikke svart."
+   }
+  },
+  {
+   "id": "d60-08",
+   "type": "build",
+   "en": "She gives us a lot of freedom.",
+   "tiles": [
+    "Hun",
+    "gir",
+    "oss",
+    "mye",
+    "frihet",
+    "vi"
+   ],
+   "answer": "Hun gir oss mye frihet.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[S:Hun] [V:gir] [O:oss] [O:mye frihet]"
+  },
+  {
+   "id": "d60-09",
+   "type": "build",
+   "en": "Who should I ask if I need access?",
+   "tiles": [
+    "Hvem",
+    "skal",
+    "jeg",
+    "spørre",
+    "hvis",
+    "jeg",
+    "trenger",
+    "tilgang",
+    "jeg skal"
+   ],
+   "answer": "Hvem skal jeg spørre hvis jeg trenger tilgang?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvem] [M:skal] [S:jeg] [V:spørre] | [C:hvis] [S:jeg] [V:trenger] [O:tilgang]"
+  },
+  {
+   "id": "d60-10",
+   "type": "build",
+   "en": "In a year it might be in Norwegian.",
+   "tiles": [
+    "Om et år",
+    "blir",
+    "det",
+    "kanskje",
+    "på norsk",
+    "det blir"
+   ],
+   "answer": "Om et år blir det kanskje på norsk.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det blir kanskje på norsk om et år."
+   ],
+   "map": "[X:Om et år] [V:blir] [S:det] [R:kanskje på norsk]"
+  },
+  {
+   "id": "d60-11",
+   "type": "build",
+   "en": "I sent her an email yesterday.",
+   "tiles": [
+    "Jeg",
+    "sendte",
+    "henne",
+    "en e-post",
+    "i går",
+    "hun",
+    "sender"
+   ],
+   "answer": "Jeg sendte henne en e-post i går.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "I går sendte jeg henne en e-post."
+   ]
+  },
+  {
+   "id": "d60-12",
+   "type": "type",
+   "en": "No, she's very nice. She gives us a lot of freedom.",
+   "answer": "Nei, hun er veldig grei. Hun gir oss mye frihet.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Nei, hun er kjempegrei. Hun gir oss mye frihet.",
+    "Nei, hun er veldig hyggelig. Hun gir oss mye frihet."
+   ],
+   "cue": "Er hun streng?",
+   "cueEn": "Is she strict?"
+  },
+  {
+   "id": "d60-13",
+   "type": "type",
+   "en": "Ask Maria. She knows the system best.",
+   "answer": "Spør Maria. Hun kan systemet best.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Spør Maria. Hun kjenner systemet best."
+   ]
+  },
+  {
+   "id": "d60-14",
+   "type": "type",
+   "en": "She's back on Monday.",
+   "answer": "Hun kommer tilbake på mandag.",
+   "rule_ids": [],
+   "alt": [
+    "Hun er tilbake på mandag.",
+    "Hun kommer tilbake mandag."
+   ]
+  },
+  {
+   "id": "d60-15",
+   "type": "type",
+   "en": "Shall we do a quick walkthrough tomorrow?",
+   "answer": "Skal vi ta en rask gjennomgang i morgen?",
+   "rule_ids": [],
+   "alt": [
+    "Skal vi ta en kort gjennomgang i morgen?",
+    "Skal vi ha en rask gjennomgang i morgen?",
+    "Skal vi ta en kjapp gjennomgang i morgen?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hvem er hvem?",
+  "role": "You are Jonas, a new Norwegian colleague who joins the learner's team next week. Polite, curious and practical: you ask who does what and who to ask for help, and you sometimes mix up whether a colleague is a he or a she. Use today's words and frames.",
+  "opening": "Hei! Hvem er det jeg skal jobbe med?",
+  "goals": [
+   "Describe two colleagues with the right subject pronouns (han, hun, de)",
+   "Say what your boss or a colleague does for you, with an object pronoun (oss, meg, dem)",
+   "Tell him who to ask for help, and why",
+   "Offer to help him and suggest a time (Skal vi …?)"
+  ]
+ },
+ "reviewed": false
+}

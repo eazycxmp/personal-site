@@ -1,0 +1,763 @@
+{
+ "id": "day-69",
+ "day": 69,
+ "week": 10,
+ "title": "Et vanskelig møte",
+ "en": "A difficult meeting",
+ "scenario": {
+  "setting": "The new integration was delivered late, your manager is frustrated and Ola is getting defensive, so you try to keep the meeting on track.",
+  "lines": [
+   {
+    "who": "Leder",
+    "no": "Vi skulle levert den nye integrasjonen på mandag. Hva skjedde?",
+    "en": "We were supposed to deliver the new integration on Monday. What happened?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er mitt ansvar også. Vi fant en feil i koden sent på fredag.",
+    "en": "It's my responsibility too. We found a bug in the code late on Friday.",
+    "alt": [
+     "Det er også mitt ansvar. Vi fant en feil i koden sent på fredag.",
+     "Det er mitt ansvar også. Vi oppdaget en feil i koden sent på fredag."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Og den feilen var ikke min, hvis noen lurer.",
+    "en": "And that bug wasn't mine, in case anyone's wondering."
+   },
+   {
+    "who": "Du",
+    "no": "Ingen sier at det er din feil, Ola. Vi prøver bare å forstå hva som skjedde.",
+    "en": "Nobody's saying it's your fault, Ola. We're just trying to understand what happened.",
+    "alt": [
+     "Ingen sier at det er din skyld, Ola. Vi prøver bare å forstå hva som skjedde.",
+     "Ingen sier at det er feilen din, Ola. Vi prøver bare å forstå hva som skjedde."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Men hvorfor sa dere ikke ifra med en gang?",
+    "en": "But why didn't you say anything right away?"
+   },
+   {
+    "who": "Du",
+    "no": "Det burde vi ha gjort. Vi trodde vi kunne fikse det i løpet av helga.",
+    "en": "We should have. We thought we could fix it over the weekend.",
+    "alt": [
+     "Det burde vi gjort. Vi trodde vi kunne fikse det i løpet av helga.",
+     "Det burde vi ha gjort. Vi trodde at vi kunne fikse det i løpet av helgen."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Jeg forstår, men kundene har ventet i tre dager nå.",
+    "en": "I understand, but the customers have been waiting for three days now."
+   },
+   {
+    "who": "Du",
+    "no": "Det beklager jeg. Jeg kan skrive til de viktigste kundene i dag.",
+    "en": "I'm sorry about that. I can write to the most important customers today.",
+    "alt": [
+     "Det beklager jeg. Jeg kan skrive til de viktigste kundene allerede i dag.",
+     "Det beklager jeg virkelig. Jeg kan skrive til de viktigste kundene i dag."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Jeg synes ikke det er rettferdig at vi får skylda for alt.",
+    "en": "I don't think it's fair that we get the blame for everything."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skjønner at du er frustrert. Kanskje vi kunne snakke om det etter møtet?",
+    "en": "I understand you're frustrated. Maybe we could talk about it after the meeting?",
+    "alt": [
+     "Jeg forstår at du er frustrert. Kanskje vi kunne snakke om det etter møtet?",
+     "Jeg skjønner at du er frustrert. Kanskje vi kan snakke om det etter møtet?"
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Ja, ok. Beklager tonen.",
+    "en": "Yeah, OK. Sorry about the tone."
+   },
+   {
+    "who": "Du",
+    "no": "Det går fint. Nå trenger vi en ny dato som vi faktisk klarer.",
+    "en": "That's OK. Now we need a new date that we can actually hit.",
+    "alt": [
+     "Det går bra. Nå trenger vi en ny dato som vi faktisk klarer.",
+     "Det går fint. Nå trenger vi en ny dato vi faktisk klarer."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Hva foreslår du?",
+    "en": "What do you suggest?"
+   },
+   {
+    "who": "Du",
+    "no": "Torsdag, hvis testene ikke viser nye feil. Jeg sender en status hver dag til da.",
+    "en": "Thursday, if the tests don't show any new bugs. I'll send a status update every day until then.",
+    "alt": [
+     "Torsdag, hvis testene ikke viser flere feil. Jeg sender en status hver dag til da.",
+     "Torsdag, hvis testene ikke viser nye feil. Til da sender jeg en status hver dag."
+    ]
+   },
+   {
+    "who": "Leder",
+    "no": "Greit. Takk for at du tok tak i dette.",
+    "en": "OK. Thanks for taking charge of this."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Vi skal ikke la det skje igjen.",
+    "en": "Of course. We won't let it happen again.",
+    "alt": [
+     "Selvfølgelig. Det skal ikke skje igjen.",
+     "Selvsagt. Vi skal ikke la det skje igjen."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "We should have …: burde ha + participle",
+   "pattern": "[X:Det] [M:burde] [S] [V:ha + participle]",
+   "map": "[X:Det] [M:burde] [S:vi] [V:ha gjort]",
+   "example": {
+    "no": "Det burde vi ha gjort.",
+    "en": "We should have done that."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I'm sorry about that: Det beklager jeg",
+   "pattern": "[X:Det] [V:beklager] [S:jeg]",
+   "map": "[X:Det] [V:beklager] [S:jeg]",
+   "example": {
+    "no": "Det beklager jeg.",
+    "en": "I'm sorry about that."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I don't think …: ikke goes after synes/tror",
+   "pattern": "[S:Jeg] [V:synes] [N:ikke] | [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] [N:ikke] | [S:det] [V:er] [R:rettferdig]",
+   "example": {
+    "no": "Jeg synes ikke det er rettferdig.",
+    "en": "I don't think it's fair."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Why didn't you …?",
+   "pattern": "[X:Hvorfor] [V] [S] [N:ikke] [rest]?",
+   "map": "[X:Hvorfor] [V:sa] [S:dere] [N:ikke] [R:ifra]",
+   "example": {
+    "no": "Hvorfor sa dere ikke ifra?",
+    "en": "Why didn't you say anything?"
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "…, if … not: hvis + ikke before the verb",
+   "pattern": "[R:…,] [C:hvis] [S] [N:ikke] [V] [rest]",
+   "map": "[R:Torsdag,] [C:hvis] [S:testene] [N:ikke] [V:viser] [O:nye feil]",
+   "example": {
+    "no": "Torsdag, hvis testene ikke viser nye feil.",
+    "en": "Thursday, if the tests don't show any new bugs."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "levere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi skulle levert integrasjonen på mandag.",
+    "en": "We were supposed to deliver the integration on Monday."
+   }
+  },
+  {
+   "inf": "skje",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva skjedde?",
+    "en": "What happened?"
+   }
+  },
+  {
+   "inf": "beklage",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det beklager jeg.",
+    "en": "I'm sorry about that."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi prøver bare å forstå hva som skjedde.",
+    "en": "We're just trying to understand what happened."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg forstår, men kundene venter.",
+    "en": "I understand, but the customers are waiting."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg synes ikke det er rettferdig.",
+    "en": "I don't think it's fair."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg skjønner at du er frustrert.",
+    "en": "I understand you're frustrated."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi trodde vi kunne fikse det.",
+    "en": "We thought we could fix it."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kundene har ventet i tre dager.",
+    "en": "The customers have been waiting for three days."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg sender en status hver dag.",
+    "en": "I'll send a status update every day."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "blame, fault",
+   "gender": "ei",
+   "indef": "skyld",
+   "def": "skylda",
+   "alt_gender": "en",
+   "def_alt": "skylden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "delay",
+   "gender": "en",
+   "indef": "forsinkelse",
+   "def": "forsinkelsen",
+   "plural": "forsinkelser",
+   "plural_def": "forsinkelsene",
+   "good": null
+  },
+  {
+   "en": "conflict",
+   "gender": "en",
+   "indef": "konflikt",
+   "def": "konflikten",
+   "plural": "konflikter",
+   "plural_def": "konfliktene",
+   "good": null
+  },
+  {
+   "en": "tone",
+   "gender": "en",
+   "indef": "tone",
+   "def": "tonen",
+   "plural": "toner",
+   "plural_def": "tonene",
+   "good": null
+  },
+  {
+   "en": "frustration",
+   "gender": "en",
+   "indef": "frustrasjon",
+   "def": "frustrasjonen",
+   "plural": "frustrasjoner",
+   "plural_def": "frustrasjonene",
+   "good": null
+  },
+  {
+   "en": "trust",
+   "gender": "en",
+   "indef": "tillit",
+   "def": "tilliten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "pressure",
+   "gender": "et",
+   "indef": "press",
+   "def": "presset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "criticism",
+   "gender": "en",
+   "indef": "kritikk",
+   "def": "kritikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "weekend",
+   "gender": "ei",
+   "indef": "helg",
+   "def": "helga",
+   "alt_gender": "en",
+   "def_alt": "helgen",
+   "plural": "helger",
+   "plural_def": "helgene",
+   "good": null
+  },
+  {
+   "en": "apology",
+   "gender": "en",
+   "indef": "beklagelse",
+   "def": "beklagelsen",
+   "plural": "beklagelser",
+   "plural_def": "beklagelsene",
+   "good": null
+  },
+  {
+   "en": "consequence",
+   "gender": "en",
+   "indef": "konsekvens",
+   "def": "konsekvensen",
+   "plural": "konsekvenser",
+   "plural_def": "konsekvensene",
+   "good": null
+  },
+  {
+   "en": "situation",
+   "gender": "en",
+   "indef": "situasjon",
+   "def": "situasjonen",
+   "plural": "situasjoner",
+   "plural_def": "situasjonene",
+   "good": null
+  },
+  {
+   "en": "feeling",
+   "gender": "en",
+   "indef": "følelse",
+   "def": "følelsen",
+   "plural": "følelser",
+   "plural_def": "følelsene",
+   "good": null
+  },
+  {
+   "en": "incident",
+   "gender": "en",
+   "indef": "hendelse",
+   "def": "hendelsen",
+   "plural": "hendelser",
+   "plural_def": "hendelsene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": "Planen er klar."
+  },
+  {
+   "en": "promise",
+   "gender": "et",
+   "indef": "løfte",
+   "def": "løftet",
+   "plural": "løfter",
+   "plural_def": "løftene",
+   "good": null
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": null
+  },
+  {
+   "en": "anger",
+   "gender": "et",
+   "indef": "sinne",
+   "def": "sinnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "date",
+   "gender": "en",
+   "indef": "dato",
+   "def": "datoen",
+   "plural": "datoer",
+   "plural_def": "datoene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d69-01",
+   "type": "pick",
+   "prompt": "Hvorfor ___ ifra med en gang?",
+   "en": "Why didn't you say anything right away?",
+   "options": [
+    "sa dere ikke",
+    "dere sa ikke",
+    "dere ikke sa"
+   ],
+   "answer": "sa dere ikke",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "dere sa ikke": "Hvorfor is slot 1, so the verb comes next: Hvorfor sa dere ikke …?",
+    "dere ikke sa": "That's subordinate-clause order. In a question the verb is second: sa dere ikke."
+   }
+  },
+  {
+   "id": "d69-02",
+   "type": "pick",
+   "prompt": "Jeg ___ det er rettferdig.",
+   "en": "I don't think it's fair.",
+   "options": [
+    "synes ikke",
+    "synes at ikke",
+    "ikke synes"
+   ],
+   "answer": "synes ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "synes at ikke": "Norwegians put ikke with synes, not in the at-clause: Jeg synes ikke det er …",
+    "ikke synes": "Main clause: ikke comes after the verb: Jeg synes ikke."
+   }
+  },
+  {
+   "id": "d69-03",
+   "type": "pick",
+   "prompt": "Torsdag, hvis testene ___ nye feil.",
+   "en": "Thursday, if the tests don't show any new bugs.",
+   "options": [
+    "ikke viser",
+    "viser ikke"
+   ],
+   "answer": "ikke viser",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "viser ikke": "In a hvis-clause, ikke goes before the verb: hvis testene ikke viser."
+   }
+  },
+  {
+   "id": "d69-04",
+   "type": "pick",
+   "prompt": "Det ___ vi ha gjort.",
+   "en": "We should have done that.",
+   "options": [
+    "burde",
+    "bør",
+    "må"
+   ],
+   "answer": "burde",
+   "rule_ids": [],
+   "wrong_notes": {
+    "bør": "bør is 'should' about now or later. For 'should have', use burde ha.",
+    "må": "Det må vi ha gjort = 'We must have done that' (a guess). Not the same."
+   }
+  },
+  {
+   "id": "d69-05",
+   "type": "pick",
+   "prompt": "Ingen sier at det er ___ feil.",
+   "en": "Nobody's saying it's your fault.",
+   "options": [
+    "din",
+    "ditt",
+    "dine"
+   ],
+   "answer": "din",
+   "rule_ids": [],
+   "wrong_notes": {
+    "ditt": "Feil is an en-word, so din feil. ditt is for et-words (ditt ansvar).",
+    "dine": "dine is for plurals (dine feil = your mistakes)."
+   }
+  },
+  {
+   "id": "d69-06",
+   "type": "pick",
+   "prompt": "Det beklager ___.",
+   "en": "I'm sorry about that.",
+   "options": [
+    "jeg",
+    "meg"
+   ],
+   "answer": "jeg",
+   "rule_ids": [
+    "pron-subj-obj",
+    "v2"
+   ],
+   "wrong_notes": {
+    "meg": "You're the one apologising, so you're the subject: Det beklager jeg."
+   }
+  },
+  {
+   "id": "d69-07",
+   "type": "pick",
+   "prompt": "Which is the calmest reply to an upset colleague?",
+   "en": "Calm things down",
+   "options": [
+    "Jeg skjønner at du er frustrert.",
+    "Slapp av, Ola.",
+    "Det er ikke mitt problem."
+   ],
+   "answer": "Jeg skjønner at du er frustrert.",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Slapp av, Ola.": "'Relax, Ola.' To someone upset in a meeting, it sounds dismissive.",
+    "Det er ikke mitt problem.": "'That's not my problem.' That makes it worse."
+   }
+  },
+  {
+   "id": "d69-08",
+   "type": "build",
+   "en": "We should have done that.",
+   "tiles": [
+    "Det",
+    "burde",
+    "vi",
+    "ha",
+    "gjort",
+    "bør"
+   ],
+   "answer": "Det burde vi ha gjort.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi burde ha gjort det."
+   ],
+   "map": "[X:Det] [M:burde] [S:vi] [V:ha gjort]"
+  },
+  {
+   "id": "d69-09",
+   "type": "build",
+   "en": "Why didn't you say anything right away?",
+   "tiles": [
+    "Hvorfor",
+    "sa",
+    "dere",
+    "ikke",
+    "ifra",
+    "med en gang",
+    "dere sa"
+   ],
+   "answer": "Hvorfor sa dere ikke ifra med en gang?",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[X:Hvorfor] [V:sa] [S:dere] [N:ikke] [R:ifra med en gang]"
+  },
+  {
+   "id": "d69-10",
+   "type": "build",
+   "en": "I don't think it's fair.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "ikke",
+    "det",
+    "er",
+    "rettferdig",
+    "at",
+    "rettferdige"
+   ],
+   "answer": "Jeg synes ikke det er rettferdig.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg synes ikke at det er rettferdig."
+   ],
+   "map": "[S:Jeg] [V:synes] [N:ikke] | [S:det] [V:er] [R:rettferdig]"
+  },
+  {
+   "id": "d69-11",
+   "type": "build",
+   "en": "Thursday, if the tests don't show any new bugs.",
+   "tiles": [
+    "Torsdag",
+    "hvis",
+    "testene",
+    "ikke",
+    "viser",
+    "nye",
+    "feil",
+    "viser ikke"
+   ],
+   "answer": "Torsdag, hvis testene ikke viser nye feil.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d69-12",
+   "type": "type",
+   "en": "I'm sorry about that.",
+   "answer": "Det beklager jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det er jeg lei meg for.",
+    "Beklager det."
+   ],
+   "cue": "Kundene har ventet i tre dager nå.",
+   "cueEn": "The customers have been waiting for three days now."
+  },
+  {
+   "id": "d69-13",
+   "type": "type",
+   "en": "I understand you're frustrated.",
+   "answer": "Jeg skjønner at du er frustrert.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg forstår at du er frustrert."
+   ]
+  },
+  {
+   "id": "d69-14",
+   "type": "type",
+   "en": "We won't let it happen again.",
+   "answer": "Vi skal ikke la det skje igjen.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Vi lar det ikke skje igjen.",
+    "Det skal ikke skje igjen."
+   ]
+  },
+  {
+   "id": "d69-15",
+   "type": "type",
+   "en": "Nobody's saying it's your fault.",
+   "answer": "Ingen sier at det er din feil.",
+   "rule_ids": [],
+   "alt": [
+    "Ingen sier at det er feilen din.",
+    "Ingen sier at det er din skyld."
+   ]
+  },
+  {
+   "id": "d69-16",
+   "type": "type",
+   "en": "Maybe we could talk about it after the meeting?",
+   "answer": "Kanskje vi kunne snakke om det etter møtet?",
+   "rule_ids": [],
+   "alt": [
+    "Kanskje vi kan snakke om det etter møtet?",
+    "Kan vi ikke snakke om det etter møtet?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Forsinkelsen",
+  "role": "You are the learner's team leader, frustrated because the new integration was delivered late and customers have waited three days. Direct but fair: ask what happened and why nobody said anything, and push for a realistic new date. Calm down if the learner takes responsibility. Use today's words and frames.",
+  "opening": "Vi skulle levert den nye integrasjonen på mandag. Hva skjedde?",
+  "goals": [
+   "Take responsibility and explain what happened, in the past tense",
+   "Apologise with Det beklager jeg",
+   "Say what you should have done (Det burde vi ha gjort)",
+   "Propose a new date with a condition (hvis … ikke …)",
+   "Promise it won't happen again"
+  ]
+ },
+ "reviewed": false
+}

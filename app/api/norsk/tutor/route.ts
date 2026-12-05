@@ -4,6 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { RULES, RULE_IDS } from "@/components/norsk/rule-data";
 import { DAY_BY_ID } from "@/components/norsk/day-data";
+import { INTERVIEW_BY_ID } from "@/components/norsk/interview";
 import { dayScenario } from "@/components/norsk/days";
 import { CATEGORY_LABEL, ERROR_CATEGORIES, MAX_CHARS, MAX_TURNS, SCENARIO_BY_ID, type Scenario, type TutorTurn } from "@/components/norsk/tutor-shared";
 
@@ -127,7 +128,7 @@ export async function POST(req: Request) {
     return json({ error: "bad_request" }, 400);
   }
   // A daily lesson's role-play is built here from the day file, so only known days are accepted.
-  const day = DAY_BY_ID.get(body.scenario);
+  const day = DAY_BY_ID.get(body.scenario) ?? INTERVIEW_BY_ID.get(body.scenario);
   const scenario: Scenario | undefined = SCENARIO_BY_ID.get(body.scenario) ?? (day ? dayScenario(day) : undefined);
   if (!scenario) return json({ error: "bad_request" }, 400);
   if (body.messages[0].role !== "user" || body.messages.at(-1)!.role !== "user") return json({ error: "bad_request" }, 400);

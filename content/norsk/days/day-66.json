@@ -1,0 +1,731 @@
+{
+ "id": "day-66",
+ "day": 66,
+ "week": 10,
+ "title": "Være uenig på en god måte",
+ "en": "Disagreeing constructively",
+ "scenario": {
+  "setting": "Ola wants the team to build its own tool instead of paying for licences, and you don't agree.",
+  "lines": [
+   {
+    "who": "Ola",
+    "no": "Jeg synes vi bør bygge vårt eget verktøy i stedet for å betale for lisensene.",
+    "en": "I think we should build our own tool instead of paying for the licences."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skjønner hva du mener, men jeg ser det litt annerledes.",
+    "en": "I see what you mean, but I see it a bit differently.",
+    "alt": [
+     "Jeg forstår hva du mener, men jeg ser det litt annerledes.",
+     "Jeg skjønner hva du mener, men jeg ser litt annerledes på det."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hvordan da? Vi sparer jo mye penger.",
+    "en": "How so? We'd save a lot of money, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje, men noen må vedlikeholde det etterpå. Det har vi ikke tid til.",
+    "en": "Maybe, but someone has to maintain it afterwards. We don't have time for that.",
+    "alt": [
+     "Kanskje, men noen må vedlikeholde det etterpå, og det har vi ikke tid til.",
+     "Kanskje, men noen må vedlikeholde det etterpå. Vi har ikke tid til det."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Jeg er enig med Ola i at lisensene er dyre.",
+    "en": "I agree with Ola that the licences are expensive."
+   },
+   {
+    "who": "Du",
+    "no": "Det er jeg også enig i. Men jeg er ikke sikker på at vi sparer noe på sikt.",
+    "en": "I agree with that too. But I'm not sure we'd save anything in the long run.",
+    "alt": [
+     "Det er jeg enig i. Men jeg er ikke sikker på at vi sparer noe på sikt.",
+     "Jeg er også enig i det. Men jeg er ikke sikker på at vi sparer noe på sikt."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Du tror altså ikke at vi klarer det?",
+    "en": "So you don't think we can do it?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det tror jeg! Jeg tviler bare på at det er verdt tiden.",
+    "en": "Yes, I do! I just doubt it's worth the time.",
+    "alt": [
+     "Jo, det gjør jeg! Jeg tviler bare på at det er verdt tiden.",
+     "Jo, det tror jeg! Jeg tviler bare på om det er verdt tiden."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hva om jeg lager en enkel versjon først, og så ser vi?",
+    "en": "What if I make a simple version first, and then we'll see?"
+   },
+   {
+    "who": "Du",
+    "no": "Det høres fornuftig ut. Kan vi ikke sette en grense, for eksempel to uker?",
+    "en": "That sounds sensible. Couldn't we set a limit, say two weeks?",
+    "alt": [
+     "Det høres fornuftig ut. Kan vi ikke sette en grense på to uker?",
+     "Det høres lurt ut. Kan vi ikke sette en grense, for eksempel to uker?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Og hvis det ikke fungerer etter to uker?",
+    "en": "And if it doesn't work after two weeks?"
+   },
+   {
+    "who": "Du",
+    "no": "Da beholder vi det vi har, og ingen blir sure.",
+    "en": "Then we keep what we have, and no one gets upset.",
+    "alt": [
+     "Da beholder vi det vi har, og ingen blir sur.",
+     "Da beholder vi det vi har og ingen blir sure."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Avtale. Takk for at du var ærlig.",
+    "en": "Deal. Thanks for being honest."
+   },
+   {
+    "who": "Du",
+    "no": "Takk selv. Jeg liker at vi kan være uenige uten å krangle.",
+    "en": "Thank you too. I like that we can disagree without arguing.",
+    "alt": [
+     "Takk i like måte. Jeg liker at vi kan være uenige uten å krangle.",
+     "Takk selv! Jeg liker at vi kan være uenige uten å krangle."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I see it a bit differently",
+   "pattern": "[S:Jeg] [V:ser] [O:det] [R:litt annerledes]",
+   "map": "[S:Jeg] [V:ser] [O:det] [R:litt annerledes]",
+   "example": {
+    "no": "Jeg ser det litt annerledes.",
+    "en": "I see it a bit differently."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I'm not sure that …",
+   "pattern": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S:vi] [V:sparer] [O:noe]",
+   "example": {
+    "no": "Jeg er ikke sikker på at vi sparer noe.",
+    "en": "I'm not sure we'd save anything."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I agree with that: Det er jeg enig i",
+   "pattern": "[X:Det] [V:er] [S:jeg] [R:enig i]",
+   "map": "[X:Det] [V:er] [S:jeg] [R:også enig i]",
+   "example": {
+    "no": "Det er jeg også enig i.",
+    "en": "I agree with that too."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Couldn't we …? Kan vi ikke …?",
+   "pattern": "[M:Kan] [S:vi] [N:ikke] [V] [rest]?",
+   "map": "[M:Kan] [S:vi] [N:ikke] [V:sette] [O:en grense]",
+   "example": {
+    "no": "Kan vi ikke sette en grense?",
+    "en": "Couldn't we set a limit?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Yes (to a negative question): Jo, det …",
+   "pattern": "[R:Jo,] [X:det] [V] [S]",
+   "map": "[R:Jo,] [X:det] [V:tror] [S:jeg]",
+   "example": {
+    "no": "Jo, det tror jeg!",
+    "en": "Yes, I do (think so)!"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg skjønner hva du mener.",
+    "en": "I see what you mean."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg skjønner hva du mener, men …",
+    "en": "I see what you mean, but …"
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg ser det litt annerledes.",
+    "en": "I see it a bit differently."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jo, det tror jeg!",
+    "en": "Yes, I do think so!"
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg synes vi bør bygge vårt eget verktøy.",
+    "en": "I think we should build our own tool."
+   }
+  },
+  {
+   "inf": "bygge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Kan vi ikke bygge en enkel versjon først?",
+    "en": "Couldn't we build a simple version first?"
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg er ikke sikker på at vi vil betale så mye.",
+    "en": "I'm not sure we want to pay that much."
+   }
+  },
+  {
+   "inf": "krangle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi kan være uenige uten å krangle.",
+    "en": "We can disagree without arguing."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det høres fornuftig ut.",
+    "en": "That sounds sensible."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": "Verktøyet er dyrt."
+  },
+  {
+   "en": "licence",
+   "gender": "en",
+   "indef": "lisens",
+   "def": "lisensen",
+   "plural": "lisenser",
+   "plural_def": "lisensene",
+   "good": null
+  },
+  {
+   "en": "cost",
+   "gender": "en",
+   "indef": "kostnad",
+   "def": "kostnaden",
+   "plural": "kostnader",
+   "plural_def": "kostnadene",
+   "good": null
+  },
+  {
+   "en": "version",
+   "gender": "en",
+   "indef": "versjon",
+   "def": "versjonen",
+   "plural": "versjoner",
+   "plural_def": "versjonene",
+   "good": "Den nye versjonen er bedre."
+  },
+  {
+   "en": "disagreement",
+   "gender": "en",
+   "indef": "uenighet",
+   "def": "uenigheten",
+   "plural": "uenigheter",
+   "plural_def": "uenighetene",
+   "good": null
+  },
+  {
+   "en": "argument (reason)",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Argumentet er sterkt."
+  },
+  {
+   "en": "perspective",
+   "gender": "et",
+   "indef": "perspektiv",
+   "def": "perspektivet",
+   "plural": "perspektiver",
+   "plural_def": "perspektivene",
+   "good": null
+  },
+  {
+   "en": "doubt",
+   "gender": "en",
+   "indef": "tvil",
+   "def": "tvilen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": "Kompromisset er greit."
+  },
+  {
+   "en": "quarrel, argument",
+   "gender": "en",
+   "indef": "krangel",
+   "def": "krangelen",
+   "plural": "krangler",
+   "plural_def": "kranglene",
+   "good": null
+  },
+  {
+   "en": "discussion",
+   "gender": "en",
+   "indef": "diskusjon",
+   "def": "diskusjonen",
+   "plural": "diskusjoner",
+   "plural_def": "diskusjonene",
+   "good": "Diskusjonen var nyttig."
+  },
+  {
+   "en": "developer",
+   "gender": "en",
+   "indef": "utvikler",
+   "def": "utvikleren",
+   "plural": "utviklere",
+   "plural_def": "utviklerne",
+   "good": null
+  },
+  {
+   "en": "code",
+   "gender": "en",
+   "indef": "kode",
+   "def": "koden",
+   "plural": "koder",
+   "plural_def": "kodene",
+   "good": null
+  },
+  {
+   "en": "supplier, vendor",
+   "gender": "en",
+   "indef": "leverandør",
+   "def": "leverandøren",
+   "plural": "leverandører",
+   "plural_def": "leverandørene",
+   "good": null
+  },
+  {
+   "en": "maintenance",
+   "gender": "et",
+   "indef": "vedlikehold",
+   "def": "vedlikeholdet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "honesty",
+   "gender": "en",
+   "indef": "ærlighet",
+   "def": "ærligheten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "respect",
+   "gender": "en",
+   "indef": "respekt",
+   "def": "respekten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "point of view",
+   "gender": "et",
+   "indef": "synspunkt",
+   "def": "synspunktet",
+   "plural": "synspunkter",
+   "plural_def": "synspunktene",
+   "good": null
+  },
+  {
+   "en": "price",
+   "gender": "en",
+   "indef": "pris",
+   "def": "prisen",
+   "plural": "priser",
+   "plural_def": "prisene",
+   "good": "Prisen er høy."
+  },
+  {
+   "en": "agreement, deal",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d66-01",
+   "type": "pick",
+   "prompt": "Which is the polite way to disagree?",
+   "en": "Disagree politely",
+   "options": [
+    "Jeg ser det litt annerledes.",
+    "Du tar feil.",
+    "Det er dumt."
+   ],
+   "answer": "Jeg ser det litt annerledes.",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Du tar feil.": "'You're wrong.' Very direct; in a Norwegian meeting it can sound like an attack.",
+    "Det er dumt.": "'That's stupid.' Never in a meeting!"
+   }
+  },
+  {
+   "id": "d66-02",
+   "type": "pick",
+   "prompt": "___ sikker på at vi sparer noe.",
+   "en": "I'm not sure we'd save anything.",
+   "options": [
+    "Jeg er ikke",
+    "Jeg ikke er"
+   ],
+   "answer": "Jeg er ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg ikke er": "Main clause: the verb comes second, then ikke: Jeg er ikke sikker."
+   }
+  },
+  {
+   "id": "d66-03",
+   "type": "pick",
+   "prompt": "Du tror altså ikke at vi klarer det? – ___, det tror jeg!",
+   "en": "Yes, I do!",
+   "options": [
+    "Jo",
+    "Ja",
+    "Nei"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "To contradict a negative question ('You don't think…?'), Norwegian uses jo, not ja.",
+    "Nei": "Nei would agree that you don't think so."
+   }
+  },
+  {
+   "id": "d66-04",
+   "type": "pick",
+   "prompt": "Det ___ enig i.",
+   "en": "I agree with that.",
+   "options": [
+    "er jeg",
+    "jeg er"
+   ],
+   "answer": "er jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg er": "Det is in slot 1, so the verb comes next: Det er jeg enig i."
+   }
+  },
+  {
+   "id": "d66-05",
+   "type": "pick",
+   "prompt": "Og hvis det ___ etter to uker?",
+   "en": "And if it doesn't work after two weeks?",
+   "options": [
+    "ikke fungerer",
+    "fungerer ikke"
+   ],
+   "answer": "ikke fungerer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "fungerer ikke": "In a hvis-clause, ikke goes before the verb: hvis det ikke fungerer."
+   }
+  },
+  {
+   "id": "d66-06",
+   "type": "pick",
+   "prompt": "Jeg er enig ___ Ola.",
+   "en": "I agree with Ola.",
+   "options": [
+    "med",
+    "i",
+    "på"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "enig i is for a thing (enig i det). With a person it's enig med.",
+    "på": "på doesn't go with enig. With a person: enig med."
+   }
+  },
+  {
+   "id": "d66-07",
+   "type": "pick",
+   "prompt": "Det ___ fornuftig ut.",
+   "en": "That sounds sensible.",
+   "options": [
+    "høres",
+    "hører",
+    "høre"
+   ],
+   "answer": "høres",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hører": "hører means 'hears'. 'Sounds' is høres (… ut).",
+    "høre": "høre is the infinitive. 'Sounds' is høres … ut."
+   }
+  },
+  {
+   "id": "d66-08",
+   "type": "build",
+   "en": "I see what you mean, but I see it a bit differently.",
+   "tiles": [
+    "Jeg",
+    "skjønner",
+    "hva",
+    "du",
+    "mener",
+    "men",
+    "jeg",
+    "ser",
+    "det",
+    "litt annerledes",
+    "mener du"
+   ],
+   "answer": "Jeg skjønner hva du mener, men jeg ser det litt annerledes.",
+   "rule_ids": []
+  },
+  {
+   "id": "d66-09",
+   "type": "build",
+   "en": "I'm not sure we'd save anything in the long run.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "sikker på",
+    "at",
+    "vi",
+    "sparer",
+    "noe",
+    "på sikt",
+    "om"
+   ],
+   "answer": "Jeg er ikke sikker på at vi sparer noe på sikt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S:vi] [V:sparer] [O:noe] [R:på sikt]"
+  },
+  {
+   "id": "d66-10",
+   "type": "build",
+   "en": "I agree with that too.",
+   "tiles": [
+    "Det",
+    "er",
+    "jeg",
+    "også",
+    "enig",
+    "i",
+    "med"
+   ],
+   "answer": "Det er jeg også enig i.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg er også enig i det."
+   ],
+   "map": "[X:Det] [V:er] [S:jeg] [R:også enig i]"
+  },
+  {
+   "id": "d66-11",
+   "type": "build",
+   "en": "Couldn't we set a limit?",
+   "tiles": [
+    "Kan",
+    "vi",
+    "ikke",
+    "sette",
+    "en grense",
+    "å"
+   ],
+   "answer": "Kan vi ikke sette en grense?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[M:Kan] [S:vi] [N:ikke] [V:sette] [O:en grense]"
+  },
+  {
+   "id": "d66-12",
+   "type": "build",
+   "en": "Then we keep what we have.",
+   "tiles": [
+    "Da",
+    "beholder",
+    "vi",
+    "det",
+    "vi",
+    "har",
+    "vi beholder"
+   ],
+   "answer": "Da beholder vi det vi har.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d66-13",
+   "type": "type",
+   "en": "Yes, I do! I just doubt it's worth the time.",
+   "answer": "Jo, det tror jeg! Jeg tviler bare på at det er verdt tiden.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jo, det gjør jeg! Jeg tviler bare på at det er verdt tiden.",
+    "Jo! Jeg tviler bare på om det er verdt tiden."
+   ],
+   "cue": "Du tror altså ikke at vi klarer det?",
+   "cueEn": "So you don't think we can do it?"
+  },
+  {
+   "id": "d66-14",
+   "type": "type",
+   "en": "That sounds sensible.",
+   "answer": "Det høres fornuftig ut.",
+   "rule_ids": [],
+   "alt": [
+    "Det virker fornuftig.",
+    "Det høres lurt ut."
+   ]
+  },
+  {
+   "id": "d66-15",
+   "type": "type",
+   "en": "I like that we can disagree without arguing.",
+   "answer": "Jeg liker at vi kan være uenige uten å krangle.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg liker at vi kan være uenige uten at vi krangler."
+   ]
+  },
+  {
+   "id": "d66-16",
+   "type": "type",
+   "en": "I agree with Kari.",
+   "answer": "Jeg er enig med Kari.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er enig med Kari i det."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Uenig med Ola",
+  "role": "You are Ola, a developer on the learner's go-to-market automation team, keen to build an in-house tool instead of paying for licences. Confident and a bit stubborn but fair: push back once or twice ('Hvordan da?', 'Du tror altså ikke …?') before accepting a compromise. Use today's words and frames.",
+  "opening": "Jeg synes vi bør bygge vårt eget verktøy i stedet for å betale for lisensene.",
+  "goals": [
+   "Disagree politely (Jeg ser det litt annerledes)",
+   "Agree with part of his point before giving your objection",
+   "Say what you're not sure about, with ikke in the right place",
+   "Answer a negative question with jo",
+   "Propose a compromise with Kan vi ikke …?"
+  ]
+ },
+ "reviewed": false
+}

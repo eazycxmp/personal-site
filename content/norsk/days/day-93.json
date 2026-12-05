@@ -1,0 +1,718 @@
+{
+ "id": "day-93",
+ "day": 93,
+ "week": 14,
+ "title": "Tema: teknologi",
+ "en": "Topic: technology",
+ "scenario": {
+  "setting": "Your Bergen test teacher, Solveig, plays devil's advocate: she claims technology makes us lonelier, and you have to argue back.",
+  "lines": [
+   {
+    "who": "Solveig",
+    "no": "Dagens påstand er: «Teknologien gjør oss mer ensomme.» Jeg er enig. Hva mener du?",
+    "en": "Today's claim is: 'Technology makes us lonelier.' I agree. What do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ikke enig. Takket være teknologien kan jeg snakke med familien min i Norge hver uke.",
+    "en": "I don't agree. Thanks to technology, I can talk to my family in Norway every week.",
+    "alt": [
+     "Det er jeg ikke enig i. Takket være teknologien kan jeg snakke med familien min i Norge hver uke.",
+     "Jeg er uenig. Takket være teknologien kan jeg snakke med familien min i Norge hver uke."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Men er en videosamtale det samme som å møtes? Mange sitter alene med mobilen hele kvelden.",
+    "en": "But is a video call the same as meeting? Many people sit alone with their phone all evening."
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det er ikke det samme. Likevel er det mye bedre enn ingen kontakt i det hele tatt.",
+    "en": "No, it isn't the same. Still, it's much better than no contact at all.",
+    "alt": [
+     "Nei, det er ikke det samme. Likevel er det mye bedre enn ingen kontakt.",
+     "Nei, det er ikke likt. Likevel er det mye bedre enn ingen kontakt i det hele tatt."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Greit. Men hva med barn? De bruker flere timer foran skjermen hver dag.",
+    "en": "Fine. But what about children? They spend several hours in front of a screen every day."
+   },
+   {
+    "who": "Du",
+    "no": "Det er riktig at mange barn bruker for mye skjermtid. Derfor trenger de tydelige regler hjemme.",
+    "en": "It's true that many children spend too much screen time. That's why they need clear rules at home.",
+    "alt": [
+     "Det stemmer at mange barn bruker for mye skjermtid. Derfor trenger de tydelige regler hjemme.",
+     "Det er riktig at mange barn bruker for mye skjermtid. Derfor trenger de klare regler hjemme."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Så du innrømmer at teknologien har ulemper?",
+    "en": "So you admit that technology has drawbacks?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, blant annet kan sosiale medier gi dårlig selvfølelse. Men problemet er bruken, ikke teknologien selv.",
+    "en": "Yes, among other things social media can lower your self-esteem. But the problem is how it's used, not the technology itself.",
+    "alt": [
+     "Ja, sosiale medier kan blant annet gi dårlig selvfølelse. Men problemet er bruken, ikke teknologien selv.",
+     "Ja, blant annet kan sosiale medier gi dårlig selvfølelse. Men problemet er bruken, ikke selve teknologien."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Interessant. Hvordan bruker du teknologi i jobben din?",
+    "en": "Interesting. How do you use technology in your job?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg jobber med automatisering. For eksempel lager vi verktøy som sparer kollegene mine for kjedelige oppgaver.",
+    "en": "I work with automation. For example, we build tools that spare my colleagues boring tasks.",
+    "alt": [
+     "Jeg jobber med automatisering. For eksempel lager vi verktøy som sparer kollegaene mine for kjedelige oppgaver.",
+     "Jeg jobber med automatisering. Vi lager for eksempel verktøy som sparer kollegene mine for kjedelige oppgaver."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Men automatisering kan også ta jobbene fra folk. Er ikke det et problem?",
+    "en": "But automation can also take people's jobs. Isn't that a problem?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det kan det være. Hvis vi ikke gir folk ny opplæring, blir mange stående uten arbeid.",
+    "en": "Yes, it can be. If we don't retrain people, many will be left without work.",
+    "alt": [
+     "Jo, det kan det. Hvis vi ikke gir folk ny opplæring, blir mange stående uten arbeid.",
+     "Jo, det kan det være. Hvis vi ikke gir folk ny opplæring, blir mange stående uten jobb."
+    ]
+   },
+   {
+    "who": "Solveig",
+    "no": "Bra, nå nyanserer du. Hva blir konklusjonen din?",
+    "en": "Good, now you're adding nuance. What's your conclusion?"
+   },
+   {
+    "who": "Du",
+    "no": "Alt i alt mener jeg at teknologien ikke gjør oss ensomme. Det kommer an på hvordan vi bruker den.",
+    "en": "All in all, I think technology doesn't make us lonely. It depends on how we use it.",
+    "alt": [
+     "Alt i alt mener jeg at teknologien ikke gjør oss ensomme. Det avhenger av hvordan vi bruker den.",
+     "Alt i alt tror jeg at teknologien ikke gjør oss ensomme. Det kommer an på hvordan vi bruker den."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "For example …: verb second",
+   "pattern": "[X:For eksempel] [V] [S] [rest]",
+   "map": "[X:For eksempel] [V:lager] [S:vi] [O:verktøy] [R:som sparer tid]",
+   "example": {
+    "no": "For eksempel lager vi verktøy som sparer tid.",
+    "en": "For example, we build tools that save time."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Among other things …: Blant annet + verb + subject",
+   "pattern": "[X:Blant annet] [M] [S] [V] [rest]",
+   "map": "[X:Blant annet] [M:kan] [S:sosiale medier] [V:gi] [O:dårlig selvfølelse]",
+   "example": {
+    "no": "Blant annet kan sosiale medier gi dårlig selvfølelse.",
+    "en": "Among other things, social media can lower your self-esteem."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If … not …, then verb first",
+   "pattern": "[C:Hvis] [S] [N:ikke] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:vi] [N:ikke] [V:gir] [O:folk opplæring] | [V:blir] [S:mange] [R:stående uten arbeid]",
+   "example": {
+    "no": "Hvis vi ikke gir folk opplæring, blir mange stående uten arbeid.",
+    "en": "If we don't give people training, many will be left without work."
+   },
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I think that … doesn't …",
+   "pattern": "[S] [V:mener] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:teknologien] [N:ikke] [V:gjør] [O:oss] [R:ensomme]",
+   "example": {
+    "no": "Jeg mener at teknologien ikke gjør oss ensomme.",
+    "en": "I think technology doesn't make us lonely."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis vi ikke bruker teknologien riktig, blir den et problem.",
+    "en": "If we don't use technology properly, it becomes a problem."
+   }
+  },
+  {
+   "inf": "lage",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "For eksempel lager vi verktøy som sparer tid.",
+    "en": "For example, we build tools that save time."
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Blant annet kan sosiale medier gi dårlig selvfølelse.",
+    "en": "Among other things, social media can lower your self-esteem."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg mener at teknologien ikke gjør oss ensomme.",
+    "en": "I think technology doesn't make us lonely."
+   }
+  },
+  {
+   "inf": "påvirke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Blant annet påvirker mobilen søvnen vår.",
+    "en": "Among other things, the phone affects our sleep."
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "For eksempel har teknologien endret måten vi jobber på.",
+    "en": "For example, technology has changed the way we work."
+   }
+  },
+  {
+   "inf": "redusere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis vi ikke reduserer skjermtiden, sover barna dårligere.",
+    "en": "If we don't cut screen time, the children sleep worse."
+   }
+  },
+  {
+   "inf": "innrømme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg innrømmer at teknologien har ulemper.",
+    "en": "I admit that technology has drawbacks."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "For eksempel snakker jeg med familien min på video.",
+    "en": "For example, I talk to my family on video."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "technology",
+   "gender": "en",
+   "indef": "teknologi",
+   "def": "teknologien",
+   "plural": "teknologier",
+   "plural_def": "teknologiene",
+   "good": "Teknologien endrer seg fort."
+  },
+  {
+   "en": "mobile phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": "Legg bort mobilen!"
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "screen time",
+   "gender": "en",
+   "indef": "skjermtid",
+   "def": "skjermtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": "Skjermtiden øker hvert år."
+  },
+  {
+   "en": "app",
+   "gender": "en",
+   "indef": "app",
+   "def": "appen",
+   "plural": "apper",
+   "plural_def": "appene",
+   "good": null
+  },
+  {
+   "en": "robot",
+   "gender": "en",
+   "indef": "robot",
+   "def": "roboten",
+   "plural": "roboter",
+   "plural_def": "robotene",
+   "good": null
+  },
+  {
+   "en": "development",
+   "gender": "ei",
+   "indef": "utvikling",
+   "def": "utviklinga",
+   "alt_gender": "en",
+   "def_alt": "utviklingen",
+   "plural": "utviklinger",
+   "plural_def": "utviklingene",
+   "good": "Utviklinga går fort."
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": "Det er en stor fordel."
+  },
+  {
+   "en": "risk",
+   "gender": "en",
+   "indef": "risiko",
+   "def": "risikoen",
+   "plural": "risikoer",
+   "plural_def": "risikoene",
+   "good": null
+  },
+  {
+   "en": "privacy (protection)",
+   "gender": "et",
+   "indef": "personvern",
+   "def": "personvernet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Personvernet er viktig."
+  },
+  {
+   "en": "society",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  },
+  {
+   "en": "dependence, addiction",
+   "gender": "en",
+   "indef": "avhengighet",
+   "def": "avhengigheten",
+   "plural": "avhengigheter",
+   "plural_def": "avhengighetene",
+   "good": null
+  },
+  {
+   "en": "workplace",
+   "gender": "en",
+   "indef": "arbeidsplass",
+   "def": "arbeidsplassen",
+   "plural": "arbeidsplasser",
+   "plural_def": "arbeidsplassene",
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": "Kan du gi et eksempel?"
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Vi trenger en bedre løsning."
+  },
+  {
+   "en": "communication",
+   "gender": "en",
+   "indef": "kommunikasjon",
+   "def": "kommunikasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "research",
+   "gender": "ei",
+   "indef": "forskning",
+   "def": "forskninga",
+   "alt_gender": "en",
+   "def_alt": "forskningen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Forskninga viser noe annet."
+  },
+  {
+   "en": "video call",
+   "gender": "en",
+   "indef": "videosamtale",
+   "def": "videosamtalen",
+   "plural": "videosamtaler",
+   "plural_def": "videosamtalene",
+   "good": null
+  },
+  {
+   "en": "training",
+   "gender": "ei",
+   "indef": "opplæring",
+   "def": "opplæringa",
+   "alt_gender": "en",
+   "def_alt": "opplæringen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Opplæringa tar tid."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d93-01",
+   "type": "pick",
+   "prompt": "For eksempel ___ verktøy som sparer tid.",
+   "en": "For example, we build tools that save time.",
+   "options": [
+    "lager vi",
+    "vi lager"
+   ],
+   "answer": "lager vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi lager": "For eksempel is in slot 1, so the verb comes next: For eksempel lager vi."
+   }
+  },
+  {
+   "id": "d93-02",
+   "type": "pick",
+   "prompt": "Blant annet ___ dårlig selvfølelse.",
+   "en": "Among other things, social media can lower your self-esteem.",
+   "options": [
+    "kan sosiale medier gi",
+    "sosiale medier kan gi"
+   ],
+   "answer": "kan sosiale medier gi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "sosiale medier kan gi": "Blant annet takes slot 1, so the verb kan comes before the subject."
+   }
+  },
+  {
+   "id": "d93-03",
+   "type": "pick",
+   "prompt": "Hvis vi ___ folk opplæring, blir mange stående uten arbeid.",
+   "en": "If we don't give people training, many will be left without work.",
+   "options": [
+    "ikke gir",
+    "gir ikke"
+   ],
+   "answer": "ikke gir",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "gir ikke": "In a hvis-clause, ikke goes before the verb: hvis vi ikke gir."
+   }
+  },
+  {
+   "id": "d93-04",
+   "type": "pick",
+   "prompt": "Hvis vi ikke gir folk opplæring, ___ stående uten arbeid.",
+   "en": "If we don't give people training, many will be left without work.",
+   "options": [
+    "blir mange",
+    "mange blir"
+   ],
+   "answer": "blir mange",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange blir": "The hvis-clause is slot 1, so the verb comes right after the comma: blir mange."
+   }
+  },
+  {
+   "id": "d93-05",
+   "type": "pick",
+   "prompt": "Jeg mener at teknologien ___ oss ensomme.",
+   "en": "I think technology doesn't make us lonely.",
+   "options": [
+    "ikke gjør",
+    "gjør ikke"
+   ],
+   "answer": "ikke gjør",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "gjør ikke": "In an at-clause, ikke goes before the verb: at teknologien ikke gjør."
+   }
+  },
+  {
+   "id": "d93-06",
+   "type": "pick",
+   "prompt": "«Er ikke det et problem?» – «___, det kan det være.»",
+   "en": "'Isn't that a problem?' – 'Yes, it can be.'",
+   "options": [
+    "Jo",
+    "Ja",
+    "Nei"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "To say yes to a question with ikke in it, Norwegian uses jo, not ja.",
+    "Nei": "Nei would mean 'no, it isn't'. You're agreeing, so it's jo."
+   }
+  },
+  {
+   "id": "d93-07",
+   "type": "build",
+   "en": "For example, we build tools that save time.",
+   "tiles": [
+    "For eksempel",
+    "lager",
+    "vi",
+    "verktøy",
+    "som",
+    "sparer",
+    "tid",
+    "vi lager"
+   ],
+   "answer": "For eksempel lager vi verktøy som sparer tid.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi lager for eksempel verktøy som sparer tid."
+   ]
+  },
+  {
+   "id": "d93-08",
+   "type": "build",
+   "en": "If we don't give people training, many will be left without work.",
+   "tiles": [
+    "Hvis",
+    "vi",
+    "ikke",
+    "gir",
+    "folk",
+    "opplæring",
+    "blir",
+    "mange",
+    "stående uten arbeid",
+    "gir ikke"
+   ],
+   "answer": "Hvis vi ikke gir folk opplæring, blir mange stående uten arbeid.",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:vi] [N:ikke] [V:gir] [O:folk opplæring] | [V:blir] [S:mange] [R:stående uten arbeid]"
+  },
+  {
+   "id": "d93-09",
+   "type": "build",
+   "en": "I think technology doesn't make us lonely.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "at",
+    "teknologien",
+    "ikke",
+    "gjør",
+    "oss",
+    "ensomme",
+    "gjør ikke"
+   ],
+   "answer": "Jeg mener at teknologien ikke gjør oss ensomme.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d93-10",
+   "type": "build",
+   "en": "Thanks to technology, I can talk to my family every week.",
+   "tiles": [
+    "Takket være teknologien",
+    "kan",
+    "jeg",
+    "snakke med",
+    "familien min",
+    "hver uke",
+    "jeg kan"
+   ],
+   "answer": "Takket være teknologien kan jeg snakke med familien min hver uke.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg kan snakke med familien min hver uke takket være teknologien."
+   ]
+  },
+  {
+   "id": "d93-11",
+   "type": "build",
+   "en": "Among other things, the phone affects our sleep.",
+   "tiles": [
+    "Blant annet",
+    "påvirker",
+    "mobilen",
+    "søvnen vår",
+    "mobilen påvirker"
+   ],
+   "answer": "Blant annet påvirker mobilen søvnen vår.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Mobilen påvirker blant annet søvnen vår."
+   ]
+  },
+  {
+   "id": "d93-12",
+   "type": "type",
+   "en": "No, it isn't the same.",
+   "answer": "Nei, det er ikke det samme.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Nei, det er ikke likt."
+   ],
+   "cue": "Er en videosamtale det samme som å møtes?",
+   "cueEn": "Is a video call the same as meeting?"
+  },
+  {
+   "id": "d93-13",
+   "type": "type",
+   "en": "Yes, I admit that technology has drawbacks.",
+   "answer": "Ja, jeg innrømmer at teknologien har ulemper.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, jeg innrømmer at teknologi har ulemper."
+   ],
+   "cue": "Så du innrømmer at teknologien har ulemper?",
+   "cueEn": "So you admit that technology has drawbacks?"
+  },
+  {
+   "id": "d93-14",
+   "type": "type",
+   "en": "It depends on how we use it.",
+   "answer": "Det kommer an på hvordan vi bruker den.",
+   "rule_ids": [],
+   "alt": [
+    "Det avhenger av hvordan vi bruker den."
+   ]
+  },
+  {
+   "id": "d93-15",
+   "type": "type",
+   "en": "That's why they need clear rules.",
+   "answer": "Derfor trenger de tydelige regler.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "alt": [
+    "Derfor trenger de klare regler."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Gjør teknologien oss ensomme?",
+  "role": "You are Solveig, the learner's Bergen test teacher. You play devil's advocate and argue that technology makes people lonelier (phones, social media, children's screen time, automation taking jobs). Speak clear, formal Bokmål. Push back, ask for examples, and praise nuance. Use today's words and frames.",
+  "opening": "Jeg mener at teknologien gjør oss mer ensomme. Er du enig?",
+  "goals": [
+   "Disagree and give a personal example",
+   "Admit a drawback with «blant annet»",
+   "Answer a negative question correctly with «jo»",
+   "Use a hvis-clause with ikke before the verb",
+   "Conclude with «alt i alt» and an at-clause with ikke"
+  ]
+ },
+ "reviewed": false
+}

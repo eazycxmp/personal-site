@@ -1,0 +1,719 @@
+{
+ "id": "day-86",
+ "day": 86,
+ "week": 13,
+ "title": "Innledning og tese",
+ "en": "Introduction and thesis",
+ "scenario": {
+  "setting": "Your tutor gives you a practice topic, working from home, and you draft the introduction and thesis together.",
+  "lines": [
+   {
+    "who": "Lærer",
+    "no": "Dagens tema er hjemmekontor. Hvordan vil du begynne teksten?",
+    "en": "Today's topic is working from home. How would you start the text?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tenkte å begynne med: «Jeg synes hjemmekontor er kjempebra.»",
+    "en": "I thought I'd start with: 'I think working from home is awesome.'",
+    "alt": [
+     "Jeg ville begynne med: «Jeg synes hjemmekontor er kjempebra.»",
+     "Jeg tenkte å starte med: «Jeg synes hjemmekontor er kjempebra.»"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Det er for muntlig. Begynn heller med temaet, ikke med meningen din.",
+    "en": "That's too colloquial. Start with the topic instead, not with your opinion."
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje slik: «De siste årene har stadig flere arbeidstakere begynt å jobbe hjemmefra.»",
+    "en": "Maybe like this: 'In recent years, more and more employees have started working from home.'",
+    "alt": [
+     "Kanskje sånn: «De siste årene har stadig flere arbeidstakere begynt å jobbe hjemmefra.»",
+     "Kanskje slik: «I de senere årene har stadig flere arbeidstakere begynt å jobbe hjemmefra.»"
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Mye bedre! Og hvilket spørsmål skal teksten svare på?",
+    "en": "Much better! And which question should the text answer?"
+   },
+   {
+    "who": "Du",
+    "no": "Teksten skal drøfte om hjemmekontor er bra både for de ansatte og for arbeidsgiverne.",
+    "en": "The text should discuss whether working from home is good both for employees and for employers.",
+    "alt": [
+     "Teksten skal drøfte om hjemmekontor er bra for både de ansatte og arbeidsgiverne.",
+     "Teksten skal diskutere om hjemmekontor er bra både for de ansatte og for arbeidsgiverne."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Bra. Og så kommer tesen: Hva mener du egentlig?",
+    "en": "Good. And then comes the thesis: what do you actually think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg mener at hjemmekontor er positivt, men at det ikke passer for alle.",
+    "en": "I think working from home is positive, but that it doesn't suit everyone.",
+    "alt": [
+     "Jeg mener at hjemmekontor er positivt, men at det ikke passer for alle ansatte.",
+     "Jeg mener at hjemmekontor er bra, men at det ikke passer for alle."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Fin tese. Kan du begynne setningen med «I denne teksten»?",
+    "en": "Nice thesis. Can you start the sentence with 'I denne teksten'?"
+   },
+   {
+    "who": "Du",
+    "no": "I denne teksten vil jeg argumentere for at hjemmekontor er positivt for de fleste.",
+    "en": "In this text I will argue that working from home is positive for most people.",
+    "alt": [
+     "I denne teksten skal jeg argumentere for at hjemmekontor er positivt for de fleste.",
+     "I denne teksten vil jeg argumentere for at hjemmekontor er bra for de fleste."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Perfekt, verbet kommer rett etter «I denne teksten». Er ikke «de fleste» litt vagt, da?",
+    "en": "Perfect, the verb comes right after 'I denne teksten'. Isn't 'most people' a bit vague, though?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, kanskje. Jeg kan skrive «de fleste som jobber på kontor» i stedet.",
+    "en": "Yes, maybe. I can write 'most people who work in an office' instead.",
+    "alt": [
+     "Jo, kanskje. Jeg kan heller skrive «de fleste som jobber på kontor».",
+     "Jo, kanskje. I stedet kan jeg skrive «de fleste som jobber på kontor»."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Godt. Hvor lang bør innledningen være, tror du?",
+    "en": "Good. How long should the introduction be, do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tror at den bør være kort, kanskje tre eller fire setninger.",
+    "en": "I think it should be short, maybe three or four sentences.",
+    "alt": [
+     "Jeg tror den bør være kort, kanskje tre eller fire setninger.",
+     "Jeg tror at den bør være ganske kort, kanskje tre eller fire setninger."
+    ]
+   },
+   {
+    "who": "Lærer",
+    "no": "Enig. Innledningen skal vekke interesse, ikke gi alle argumentene.",
+    "en": "Agreed. The introduction should spark interest, not give away all the arguments."
+   },
+   {
+    "who": "Du",
+    "no": "Da sparer jeg argumentene til hoveddelen og holder innledningen kort.",
+    "en": "Then I'll save the arguments for the main part and keep the introduction short.",
+    "alt": [
+     "Da sparer jeg argumentene til hoveddelen, og jeg holder innledningen kort.",
+     "Da venter jeg med argumentene til hoveddelen og holder innledningen kort."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Open with the topic: a time phrase + verb + subject",
+   "pattern": "[X:De siste årene] [V] [S] [rest]",
+   "map": "[X:De siste årene] [V:har] [S:stadig flere] [R:begynt å jobbe hjemmefra]",
+   "example": {
+    "no": "De siste årene har stadig flere begynt å jobbe hjemmefra.",
+    "en": "In recent years, more and more people have started working from home."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Thesis: I denne teksten vil jeg …",
+   "pattern": "[X:I denne teksten] [M:vil] [S:jeg] [V] [rest] | [C:at] [S] [V] [rest]",
+   "map": "[X:I denne teksten] [M:vil] [S:jeg] [V:argumentere] [R:for] | [C:at] [S:hjemmekontor] [V:er] [R:positivt]",
+   "example": {
+    "no": "I denne teksten vil jeg argumentere for at hjemmekontor er positivt.",
+    "en": "In this text I will argue that working from home is positive."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I think that … but that … not",
+   "pattern": "[S] [V:mener] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:mener] | [C:at] [S:det] [N:ikke] [V:passer] [R:for alle]",
+   "example": {
+    "no": "Jeg mener at det ikke passer for alle.",
+    "en": "I think it doesn't suit everyone."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "The text discusses whether …",
+   "pattern": "[S] [M:skal] [V:drøfte] | [C:om] [S] [V] [rest]",
+   "map": "[S:Teksten] [M:skal] [V:drøfte] | [C:om] [S:hjemmekontor] [V:er] [R:bra]",
+   "example": {
+    "no": "Teksten skal drøfte om hjemmekontor er bra.",
+    "en": "The text should discuss whether working from home is good."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Begynn med temaet, ikke med meningen din.",
+    "en": "Start with the topic, not with your opinion."
+   }
+  },
+  {
+   "inf": "argumentere",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "I denne teksten vil jeg argumentere for hjemmekontor.",
+    "en": "In this text I will argue for working from home."
+   }
+  },
+  {
+   "inf": "drøfte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Teksten skal drøfte fordeler og ulemper.",
+    "en": "The text should discuss pros and cons."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva mener du egentlig?",
+    "en": "What do you actually think?"
+   }
+  },
+  {
+   "inf": "passe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hjemmekontor passer ikke for alle.",
+    "en": "Working from home doesn't suit everyone."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Stadig flere jobber hjemmefra.",
+    "en": "More and more people work from home."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan skrive det mer formelt.",
+    "en": "I can write it more formally."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tror at den bør være kort.",
+    "en": "I think it should be short."
+   }
+  },
+  {
+   "inf": "holde",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hold innledningen kort.",
+    "en": "Keep the introduction short."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "introduction",
+   "gender": "ei",
+   "indef": "innledning",
+   "def": "innledninga",
+   "alt_gender": "en",
+   "def_alt": "innledningen",
+   "plural": "innledninger",
+   "plural_def": "innledningene",
+   "good": "Innledningen bør være kort."
+  },
+  {
+   "en": "thesis",
+   "gender": "en",
+   "indef": "tese",
+   "def": "tesen",
+   "plural": "teser",
+   "plural_def": "tesene",
+   "good": "Tesen kommer i innledningen."
+  },
+  {
+   "en": "home office, working from home",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "employee",
+   "gender": "en",
+   "indef": "arbeidstaker",
+   "def": "arbeidstakeren",
+   "plural": "arbeidstakere",
+   "plural_def": "arbeidstakerne",
+   "good": null
+  },
+  {
+   "en": "employer",
+   "gender": "en",
+   "indef": "arbeidsgiver",
+   "def": "arbeidsgiveren",
+   "plural": "arbeidsgivere",
+   "plural_def": "arbeidsgiverne",
+   "good": null
+  },
+  {
+   "en": "topic, theme",
+   "gender": "et",
+   "indef": "tema",
+   "def": "temaet",
+   "plural": "temaer",
+   "plural_def": "temaene",
+   "good": "Dagens tema er hjemmekontor."
+  },
+  {
+   "en": "main part, body",
+   "gender": "en",
+   "indef": "hoveddel",
+   "def": "hoveddelen",
+   "plural": "hoveddeler",
+   "plural_def": "hoveddelene",
+   "good": null
+  },
+  {
+   "en": "sentence",
+   "gender": "ei",
+   "indef": "setning",
+   "def": "setninga",
+   "alt_gender": "en",
+   "def_alt": "setningen",
+   "plural": "setninger",
+   "plural_def": "setningene",
+   "good": "Den første setningen er viktig."
+  },
+  {
+   "en": "opinion",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": null
+  },
+  {
+   "en": "reader",
+   "gender": "en",
+   "indef": "leser",
+   "def": "leseren",
+   "plural": "lesere",
+   "plural_def": "leserne",
+   "good": "Leseren skal forstå tesen."
+  },
+  {
+   "en": "interest",
+   "gender": "en",
+   "indef": "interesse",
+   "def": "interessen",
+   "plural": "interesser",
+   "plural_def": "interessene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "heading, title",
+   "gender": "ei",
+   "indef": "overskrift",
+   "def": "overskrifta",
+   "alt_gender": "en",
+   "def_alt": "overskriften",
+   "plural": "overskrifter",
+   "plural_def": "overskriftene",
+   "good": null
+  },
+  {
+   "en": "flexibility",
+   "gender": "en",
+   "indef": "fleksibilitet",
+   "def": "fleksibiliteten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "desk",
+   "gender": "et",
+   "indef": "skrivebord",
+   "def": "skrivebordet",
+   "plural": "skrivebord",
+   "plural_def": "skrivebordene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": null
+  },
+  {
+   "en": "productivity",
+   "gender": "en",
+   "indef": "produktivitet",
+   "def": "produktiviteten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "claim, assertion",
+   "gender": "en",
+   "indef": "påstand",
+   "def": "påstanden",
+   "plural": "påstander",
+   "plural_def": "påstandene",
+   "good": "Påstanden må begrunnes."
+  },
+  {
+   "en": "inversion",
+   "gender": "en",
+   "indef": "inversjon",
+   "def": "inversjonen",
+   "plural": "inversjoner",
+   "plural_def": "inversjonene",
+   "good": null
+  },
+  {
+   "en": "style",
+   "gender": "en",
+   "indef": "stil",
+   "def": "stilen",
+   "plural": "stiler",
+   "plural_def": "stilene",
+   "good": "Stilen er for muntlig."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d86-01",
+   "type": "pick",
+   "prompt": "De siste årene ___ begynt å jobbe hjemmefra.",
+   "en": "In recent years many people have started working from home.",
+   "options": [
+    "har mange",
+    "mange har"
+   ],
+   "answer": "har mange",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "mange har": "De siste årene is slot 1, so the verb comes next: De siste årene har mange …"
+   }
+  },
+  {
+   "id": "d86-02",
+   "type": "pick",
+   "prompt": "I denne teksten ___ argumentere for hjemmekontor.",
+   "en": "In this text I will argue for working from home.",
+   "options": [
+    "vil jeg",
+    "jeg vil"
+   ],
+   "answer": "vil jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg vil": "I denne teksten takes slot 1, so the verb jumps in front of the subject: vil jeg."
+   }
+  },
+  {
+   "id": "d86-03",
+   "type": "pick",
+   "prompt": "Jeg mener at det ___ for alle.",
+   "en": "I think it doesn't suit everyone.",
+   "options": [
+    "ikke passer",
+    "passer ikke"
+   ],
+   "answer": "ikke passer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "passer ikke": "This is an at-clause, so ikke goes before the verb: at det ikke passer."
+   }
+  },
+  {
+   "id": "d86-04",
+   "type": "pick",
+   "prompt": "Hjemmekontor er ___ for de fleste.",
+   "en": "Working from home is positive for most people.",
+   "options": [
+    "positivt",
+    "positiv",
+    "positive"
+   ],
+   "answer": "positivt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "positiv": "Hjemmekontor is an et-word, so the adjective takes -t: positivt.",
+    "positive": "-e is for plurals and after den/det. Here: one et-word → positivt."
+   }
+  },
+  {
+   "id": "d86-05",
+   "type": "pick",
+   "prompt": "Innledningen skal ___ interesse.",
+   "en": "The introduction should spark interest.",
+   "options": [
+    "vekke",
+    "våkne"
+   ],
+   "answer": "vekke",
+   "rule_ids": [],
+   "wrong_notes": {
+    "våkne": "våkne means 'wake up' (by yourself) and takes no object. To wake or spark something: vekke."
+   }
+  },
+  {
+   "id": "d86-06",
+   "type": "pick",
+   "prompt": "Teksten skal drøfte ___ hjemmekontor er bra.",
+   "en": "The text should discuss whether working from home is good.",
+   "options": [
+    "om",
+    "hvis",
+    "at"
+   ],
+   "answer": "om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hvis": "hvis is 'if' as a condition. For 'whether' after drøfte, spørre, lure på: om.",
+    "at": "at would state it as a fact ('that it is good'). You're asking whether: om."
+   }
+  },
+  {
+   "id": "d86-07",
+   "type": "pick",
+   "prompt": "Hva ___ du egentlig?",
+   "en": "What do you actually think?",
+   "options": [
+    "mener",
+    "betyr"
+   ],
+   "answer": "mener",
+   "rule_ids": [],
+   "wrong_notes": {
+    "betyr": "bety is what a word means. A person's opinion: mene."
+   }
+  },
+  {
+   "id": "d86-08",
+   "type": "build",
+   "en": "In this text I will argue that working from home is positive.",
+   "tiles": [
+    "I denne teksten",
+    "vil",
+    "jeg",
+    "argumentere for",
+    "at",
+    "hjemmekontor",
+    "er",
+    "positivt",
+    "jeg vil"
+   ],
+   "answer": "I denne teksten vil jeg argumentere for at hjemmekontor er positivt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I denne teksten] [M:vil] [S:jeg] [V:argumentere] [R:for] | [C:at] [S:hjemmekontor] [V:er] [R:positivt]"
+  },
+  {
+   "id": "d86-09",
+   "type": "build",
+   "en": "I think it doesn't suit everyone.",
+   "tiles": [
+    "Jeg",
+    "mener",
+    "at",
+    "det",
+    "ikke",
+    "passer",
+    "for alle",
+    "passer ikke"
+   ],
+   "answer": "Jeg mener at det ikke passer for alle.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d86-10",
+   "type": "build",
+   "en": "In recent years more and more people have started working from home.",
+   "tiles": [
+    "De siste årene",
+    "har",
+    "stadig flere",
+    "begynt",
+    "å jobbe",
+    "hjemmefra",
+    "stadig flere har"
+   ],
+   "answer": "De siste årene har stadig flere begynt å jobbe hjemmefra.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d86-11",
+   "type": "build",
+   "en": "The introduction should be short.",
+   "tiles": [
+    "Innledningen",
+    "bør",
+    "være",
+    "kort",
+    "korte",
+    "er"
+   ],
+   "answer": "Innledningen bør være kort.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d86-12",
+   "type": "type",
+   "en": "That's too colloquial.",
+   "answer": "Det er for muntlig.",
+   "rule_ids": [],
+   "alt": [
+    "Det er altfor muntlig."
+   ]
+  },
+  {
+   "id": "d86-13",
+   "type": "type",
+   "en": "I think working from home is positive.",
+   "answer": "Jeg mener at hjemmekontor er positivt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg mener hjemmekontor er positivt."
+   ],
+   "cue": "Hva mener du egentlig?",
+   "cueEn": "What do you actually think?"
+  },
+  {
+   "id": "d86-14",
+   "type": "type",
+   "en": "I think it should be short.",
+   "answer": "Jeg tror at den bør være kort.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror den bør være kort."
+   ]
+  },
+  {
+   "id": "d86-15",
+   "type": "type",
+   "en": "Start with the topic, not with your opinion.",
+   "answer": "Begynn med temaet, ikke med meningen din.",
+   "rule_ids": [],
+   "alt": [
+    "Start med temaet, ikke med meningen din.",
+    "Begynn med temaet, ikke med din mening."
+   ]
+  },
+  {
+   "id": "d86-16",
+   "type": "type",
+   "en": "The text should discuss whether working from home is good.",
+   "answer": "Teksten skal drøfte om hjemmekontor er bra.",
+   "rule_ids": [],
+   "alt": [
+    "Teksten skal diskutere om hjemmekontor er bra."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Innledningen",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). Today you work on the introduction to a practice text on working from home (hjemmekontor). Ask the learner how they'd open, reject anything too chatty, and ask them to rephrase it formally and to state a clear thesis. Use today's words and frames.",
+  "opening": "Dagens tema er hjemmekontor. Hvordan vil du begynne teksten?",
+  "goals": [
+   "Open with the topic, not your opinion, using a fronted phrase (De siste årene har …)",
+   "State your thesis with «I denne teksten vil jeg …»",
+   "Use ikke correctly in an at-clause",
+   "Rephrase a colloquial sentence more formally when the tutor asks"
+  ]
+ },
+ "reviewed": false
+}
