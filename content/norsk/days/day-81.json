@@ -597,7 +597,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om tallene]"
+   "map": "[C:Hvis] [S:jeg] [V:forstår] [O:deg] [R:riktig] | [V:spør] [S:du] [R:om tallene]",
+   "alt": [
+    "Du spør om tallene, hvis jeg forstår deg riktig."
+   ]
   },
   {
    "id": "d81-08",
@@ -641,7 +644,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Likevel] [V:tror] [S:jeg] | [C:at] [S:det] [V:var] [R:riktig]"
+   "map": "[X:Likevel] [V:tror] [S:jeg] | [C:at] [S:det] [V:var] [R:riktig]",
+   "alt": [
+    "Jeg tror likevel at det var riktig."
+   ]
   },
   {
    "id": "d81-10",

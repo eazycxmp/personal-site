@@ -596,7 +596,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Først] [V:så] [S:vi] [R:på hele prosessen]"
+   "map": "[X:Først] [V:så] [S:vi] [R:på hele prosessen]",
+   "alt": [
+    "Vi så på hele prosessen først."
+   ]
   },
   {
    "id": "d80-08",
@@ -616,7 +619,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Derfor] [V:valgte] [S:vi] [R:å lage det selv]"
+   "map": "[X:Derfor] [V:valgte] [S:vi] [R:å lage det selv]",
+   "alt": [
+    "Vi valgte derfor å lage det selv."
+   ]
   },
   {
    "id": "d80-09",
@@ -678,7 +684,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Nå] [V:tar] [S:det] [R:bare tre dager]"
+   "map": "[X:Nå] [V:tar] [S:det] [R:bare tre dager]",
+   "alt": [
+    "Det tar bare tre dager nå."
+   ]
   },
   {
    "id": "d80-12",

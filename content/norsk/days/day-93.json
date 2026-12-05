@@ -87,7 +87,7 @@
     "no": "Jo, det kan det være. Hvis vi ikke gir folk ny opplæring, blir mange stående uten arbeid.",
     "en": "Yes, it can be. If we don't retrain people, many will be left without work.",
     "alt": [
-     "Jo, det kan det. Hvis vi ikke gir folk ny opplæring, blir mange stående uten arbeid.",
+     "Jo, det kan være et problem. Hvis vi ikke gir folk ny opplæring, blir mange stående uten arbeid.",
      "Jo, det kan det være. Hvis vi ikke gir folk ny opplæring, blir mange stående uten jobb."
     ]
    },
@@ -284,12 +284,14 @@
   },
   {
    "en": "screen time",
-   "gender": "en",
+   "gender": "ei",
    "indef": "skjermtid",
-   "def": "skjermtiden",
+   "def": "skjermtida",
+   "alt_gender": "en",
+   "def_alt": "skjermtiden",
    "plural": null,
    "plural_def": null,
-   "good": "Skjermtiden øker hvert år."
+   "good": "Skjermtida øker hvert år."
   },
   {
    "en": "app",

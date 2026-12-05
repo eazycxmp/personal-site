@@ -5,7 +5,7 @@
  "title": "Lytte: nyheter",
  "en": "Listening: the news",
  "scenario": {
-  "setting": "Your tutor Ingrid plays a short radio news item and asks you to retell it and give your opinion, just like in the oral test.",
+  "setting": "Your tutor Ingrid plays a short radio news item and asks you to retell it and give your opinion: listening practice, plus the kind of opinion-giving the oral test asks for.",
   "lines": [
    {
     "who": "Ingrid",

@@ -3,9 +3,9 @@
  "day": 105,
  "week": 15,
  "title": "Repetisjon",
- "en": "Review: the whole oral test",
+ "en": "Review: the oral test week",
  "scenario": {
-  "setting": "A full dress rehearsal of the oral test with the examiner: a news item, a pronunciation check, a short presentation, follow-up questions and a discussion.",
+  "setting": "A dress rehearsal that pulls the whole week together with the examiner: a news item, a pronunciation check, a short presentation, follow-up questions and a discussion.",
   "lines": [
    {
     "who": "Sensor",
@@ -736,7 +736,7 @@
  ],
  "talk": {
   "title": "Generalprøve: muntlig",
-  "role": "You are Sensor, running a complete dress rehearsal of the Bergen test's oral part. In order: read a 2–3 sentence made-up news item and ask the learner to retell it and give an opinion; ask them to say one tricky word and explain where the stress falls; ask for a short presentation on working life; ask follow-up questions, including one that challenges them; finish with a short discussion. Neutral, professional spoken Bokmål. Use this week's words and frames.",
+  "role": "You are Sensor, running a dress rehearsal that pulls together this week's practice for the Bergen test's oral part. In order: read a 2–3 sentence made-up news item and ask the learner to retell it and give an opinion; ask them to say one tricky word and explain where the stress falls; ask for a short presentation on working life; ask follow-up questions, including one that challenges them; finish with a short discussion. Neutral, professional spoken Bokmål. Use this week's words and frames.",
   "opening": "Vi begynner med et kort nyhetsinnslag. Lytt godt: Stadig flere unge velger å ta fagbrev i stedet for å studere. Hva handlet innslaget om?",
   "goals": [
    "Retell the news item and give your opinion with a reason",

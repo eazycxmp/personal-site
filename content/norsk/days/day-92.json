@@ -257,21 +257,25 @@
  "nouns": [
   {
    "en": "working hours",
-   "gender": "en",
+   "gender": "ei",
    "indef": "arbeidstid",
-   "def": "arbeidstiden",
+   "def": "arbeidstida",
+   "alt_gender": "en",
+   "def_alt": "arbeidstiden",
    "plural": "arbeidstider",
    "plural_def": "arbeidstidene",
-   "good": "Arbeidstiden er for lang."
+   "good": "Arbeidstida er for lang."
   },
   {
    "en": "free time, leisure",
-   "gender": "en",
+   "gender": "ei",
    "indef": "fritid",
-   "def": "fritiden",
+   "def": "fritida",
+   "alt_gender": "en",
+   "def_alt": "fritiden",
    "plural": null,
    "plural_def": null,
-   "good": "Hva gjør du i fritiden?"
+   "good": "Hva gjør du i fritida?"
   },
   {
    "en": "working week",
@@ -351,9 +355,11 @@
   },
   {
    "en": "overtime",
-   "gender": "en",
+   "gender": "ei",
    "indef": "overtid",
-   "def": "overtiden",
+   "def": "overtida",
+   "alt_gender": "en",
+   "def_alt": "overtiden",
    "plural": null,
    "plural_def": null,
    "good": null

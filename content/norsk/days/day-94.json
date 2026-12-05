@@ -389,12 +389,14 @@
   },
   {
    "en": "future",
-   "gender": "en",
+   "gender": "ei",
    "indef": "framtid",
-   "def": "framtiden",
+   "def": "framtida",
+   "alt_gender": "en",
+   "def_alt": "framtiden",
    "plural": null,
    "plural_def": null,
-   "good": "Vi må tenke på framtiden."
+   "good": "Vi må tenke på framtida."
   },
   {
    "en": "generation",

@@ -599,7 +599,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:I helgen] [M:skal] [S:jeg] [V:klatre] [R:med fetteren min]"
+   "map": "[X:I helgen] [M:skal] [S:jeg] [V:klatre] [R:med fetteren min]",
+   "alt": [
+    "Jeg skal klatre med fetteren min i helgen."
+   ]
   },
   {
    "id": "d82-08",
@@ -640,7 +643,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Likevel] [V:ble] [S:jeg] [R:hekta etter første gang]"
+   "map": "[X:Likevel] [V:ble] [S:jeg] [R:hekta etter første gang]",
+   "alt": [
+    "Jeg ble likevel hekta etter første gang."
+   ]
   },
   {
    "id": "d82-10",

@@ -5,7 +5,7 @@
  "title": "Samtale om et tema",
  "en": "A conversation on a topic",
  "scenario": {
-  "setting": "In the conversation part of the test, the examiner raises a topic, screen time for children, and takes the other side to see how you argue.",
+  "setting": "Practising the opinion and conversation parts of the test: the examiner raises a topic, screen time for children, and pushes back to see how you argue.",
   "lines": [
    {
     "who": "Sensor",

@@ -5,7 +5,7 @@
  "title": "Muntlig prøve (tidtatt)",
  "en": "Timed oral mock test",
  "scenario": {
-  "setting": "A full timed mock test: the examiner keeps the clock while you introduce yourself, draw a topic, present it and handle questions under time pressure.",
+  "setting": "A timed practice run: the examiner keeps the clock while you introduce yourself, draw a topic, present it and handle questions under time pressure.",
   "lines": [
    {
     "who": "Sensor",
@@ -592,7 +592,7 @@
    ],
    "wrong_notes": {
     "amerikansk": "Tradisjoner is plural, so the adjective takes -e: amerikanske.",
-    "amerikanskt": "Adjectives in -sk don't take -t, and this is plural anyway: amerikanske."
+    "amerikanskt": "Nationality adjectives in -sk (norsk, amerikansk) never take -t, and this is plural anyway: amerikanske."
    }
   },
   {

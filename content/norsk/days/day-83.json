@@ -603,7 +603,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:I fjor] [V:automatiserte] [S:jeg] [O:rapporteringen vår]"
+   "map": "[X:I fjor] [V:automatiserte] [S:jeg] [O:rapporteringen vår]",
+   "alt": [
+    "Jeg automatiserte rapporteringen vår i fjor."
+   ]
   },
   {
    "id": "d83-08",
@@ -624,7 +627,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Derfor] [V:har] [S:jeg] [V:lært] [R:å prioritere bedre]"
+   "map": "[X:Derfor] [V:har] [S:jeg] [V:lært] [R:å prioritere bedre]",
+   "alt": [
+    "Jeg har derfor lært å prioritere bedre."
+   ]
   },
   {
    "id": "d83-09",

@@ -586,7 +586,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Først] [V:presenterer] [S:jeg] [O:meg selv]"
+   "map": "[X:Først] [V:presenterer] [S:jeg] [O:meg selv]",
+   "alt": [
+    "Jeg presenterer meg selv først."
+   ]
   },
   {
    "id": "d78-08",
@@ -625,7 +628,10 @@
     "v2",
     "double-def"
    ],
-   "map": "[X:Til slutt] [V:oppsummerer] [S:jeg] [O:de viktigste punktene]"
+   "map": "[X:Til slutt] [V:oppsummerer] [S:jeg] [O:de viktigste punktene]",
+   "alt": [
+    "Jeg oppsummerer de viktigste punktene til slutt."
+   ]
   },
   {
    "id": "d78-10",
@@ -663,7 +669,10 @@
    ],
    "answer": "Jeg er nervøs fordi jeg skal presentere på norsk.",
    "rule_ids": [],
-   "map": "[S:Jeg] [V:er] [R:nervøs] | [C:fordi] [S:jeg] [M:skal] [V:presentere] [R:på norsk]"
+   "map": "[S:Jeg] [V:er] [R:nervøs] | [C:fordi] [S:jeg] [M:skal] [V:presentere] [R:på norsk]",
+   "alt": [
+    "Fordi jeg skal presentere på norsk, er jeg nervøs."
+   ]
   },
   {
    "id": "d78-12",

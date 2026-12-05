@@ -5,7 +5,7 @@
  "title": "Presentasjon: 3–5 minutter",
  "en": "Presentation: 3–5 minutes",
  "scenario": {
-  "setting": "In a practice exam you give a short presentation on working from home, and the examiner (Sensor) cuts in with questions.",
+  "setting": "In a practice session you give a short timed presentation on working from home, and the examiner (Sensor) cuts in with questions. (The real oral test is shorter and more structured; this trains talking at length.)",
   "lines": [
    {
     "who": "Sensor",
@@ -735,7 +735,7 @@
  ],
  "talk": {
   "title": "Presentasjon med avbrytelser",
-  "role": "You are Sensor, an examiner at the Bergen test (oral part). The learner gives a 3–5 minute presentation on a topic they choose (suggest working from home if they hesitate). Let them talk in chunks, then interrupt politely with short questions ('Unnskyld at jeg avbryter, men …'), and give time warnings ('Du har ett minutt igjen'). Neutral, professional spoken Bokmål. Use today's words and frames.",
+  "role": "You are Sensor, an examiner running a practice session for the oral part of the Bergen test. The learner gives a 3–5 minute practice presentation on a topic they choose (suggest working from home if they hesitate). Let them talk in chunks, then interrupt politely with short questions ('Unnskyld at jeg avbryter, men …'), and give time warnings ('Du har ett minutt igjen'). Neutral, professional spoken Bokmål. Use today's words and frames.",
   "opening": "Velkommen. Du har tre til fem minutter. Hva skal du snakke om?",
   "goals": [
    "Announce your topic and the structure of your talk (Først …, og så …)",

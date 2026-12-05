@@ -293,9 +293,11 @@
  "nouns": [
   {
    "en": "working hours",
-   "gender": "en",
+   "gender": "ei",
    "indef": "arbeidstid",
-   "def": "arbeidstiden",
+   "def": "arbeidstida",
+   "alt_gender": "en",
+   "def_alt": "arbeidstiden",
    "plural": "arbeidstider",
    "plural_def": "arbeidstidene",
    "good": null
@@ -618,9 +620,6 @@
    "answer": "Selv om Norge er lite, har landet et ansvar.",
    "rule_ids": [
     "v2"
-   ],
-   "alt": [
-    "Landet har et ansvar selv om Norge er lite."
    ],
    "map": "[C:Selv om] [S:Norge] [V:er] [R:lite] | [V:har] [S:landet] [O:et ansvar]"
   },

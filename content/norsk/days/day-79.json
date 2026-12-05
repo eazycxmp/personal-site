@@ -668,7 +668,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Likevel] [V:er] [S:resultatet] [R:bedre enn i fjor]"
+   "map": "[X:Likevel] [V:er] [S:resultatet] [R:bedre enn i fjor]",
+   "alt": [
+    "Resultatet er likevel bedre enn i fjor."
+   ]
   },
   {
    "id": "d79-12",

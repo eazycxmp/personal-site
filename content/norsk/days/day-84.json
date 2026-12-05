@@ -621,7 +621,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Først] [M:skal] [S:jeg] [V:fortelle] [R:om prosjektet] | [K:og] [X:deretter] [V:viser] [S:jeg] [O:resultatene]"
+   "map": "[X:Først] [M:skal] [S:jeg] [V:fortelle] [R:om prosjektet] | [K:og] [X:deretter] [V:viser] [S:jeg] [O:resultatene]",
+   "alt": [
+    "Jeg skal først fortelle om prosjektet, og deretter viser jeg resultatene."
+   ]
   },
   {
    "id": "d84-09",
@@ -641,7 +644,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[X:Likevel] [V:beholdt] [S:vi] [O:nesten alle kundene]"
+   "map": "[X:Likevel] [V:beholdt] [S:vi] [O:nesten alle kundene]",
+   "alt": [
+    "Vi beholdt likevel nesten alle kundene."
+   ]
   },
   {
    "id": "d84-10",
@@ -659,7 +665,10 @@
    "rule_ids": [
     "v2"
    ],
-   "map": "[C:Som] [S:dere] [V:ser] | [V:økte] [S:salget]"
+   "map": "[C:Som] [S:dere] [V:ser] | [V:økte] [S:salget]",
+   "alt": [
+    "Salget økte, som dere ser."
+   ]
   },
   {
    "id": "d84-11",
@@ -682,7 +691,10 @@
     "v2",
     "pron-subj-obj"
    ],
-   "map": "[X:Derfor] [M:ville] [S:jeg] [V:vente] [R:med å presentere dem]"
+   "map": "[X:Derfor] [M:ville] [S:jeg] [V:vente] [R:med å presentere dem]",
+   "alt": [
+    "Jeg ville derfor vente med å presentere dem."
+   ]
   },
   {
    "id": "d84-12",

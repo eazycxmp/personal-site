@@ -536,7 +536,7 @@
    "answer": "Mvh",
    "rule_ids": [],
    "wrong_notes": {
-    "Klem": "Klem ('hug') is for family and close friends, not a first work email.",
+    "Klem": "Klem ('hug') is for family, friends and colleagues you know well, not a first work email.",
     "Kjære": "Kjære ('Dear') opens a letter. It doesn't sign one off."
    }
   },
@@ -677,8 +677,7 @@
     "adj-agree"
    ],
    "alt": [
-    "Det er litt for høytidelig.",
-    "Det er litt formelt."
+    "Det er litt for høytidelig."
    ]
   },
   {
