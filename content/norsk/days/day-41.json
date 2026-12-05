@@ -1,0 +1,737 @@
+{
+ "id": "day-41",
+ "day": 41,
+ "week": 6,
+ "title": "En helg med venner",
+ "en": "A weekend with friends",
+ "scenario": {
+  "setting": "Your friends' weekend plans fall apart, and you try to save Saturday.",
+  "lines": [
+   {
+    "who": "Sofie",
+    "no": "Dårlige nyheter. Henrik er syk, så vi må avlyse hytteturen.",
+    "en": "Bad news. Henrik is ill, so we have to cancel the cabin trip."
+   },
+   {
+    "who": "Du",
+    "no": "Å nei! Kan vi ikke dra uten ham?",
+    "en": "Oh no! Can't we go without him?",
+    "alt": [
+     "Å nei! Kan vi ikke dra uten han?",
+     "Å nei, kan vi ikke dra uten ham?"
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Det er bilen hans, så nei. Jeg tror vi bare blir i byen.",
+    "en": "It's his car, so no. I think we'll just stay in town."
+   },
+   {
+    "who": "Du",
+    "no": "Greit. Hva med å spille brettspill hjemme hos meg på lørdag?",
+    "en": "OK. How about playing board games at my place on Saturday?",
+    "alt": [
+     "Greit. Hva med å spille brettspill hos meg på lørdag?",
+     "Ok. Hva med å spille brettspill hjemme hos meg på lørdag?"
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Brettspill? Jeg synes det er litt kjedelig, ærlig talt.",
+    "en": "Board games? I think that's a bit boring, to be honest."
+   },
+   {
+    "who": "Du",
+    "no": "Du har ikke prøvd de nye spillene mine. De er veldig morsomme!",
+    "en": "You haven't tried my new games. They're really fun!",
+    "alt": [
+     "Du har ikke prøvd de nye spillene mine ennå. De er veldig morsomme!",
+     "Du har ikke prøvd de nye spillene mine. De er veldig gøy!"
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Hmm. Jeg tenkte egentlig å gå på kino.",
+    "en": "Hmm. Actually, I was thinking of going to the cinema."
+   },
+   {
+    "who": "Du",
+    "no": "Vi kan gjøre begge deler! Først kino, så spill og pizza hos meg.",
+    "en": "We can do both! First the cinema, then games and pizza at my place.",
+    "alt": [
+     "Vi kan gjøre begge deler! Først kino, og så spill og pizza hos meg.",
+     "Vi kan gjøre begge deler. Først kino, så spill og pizza hos meg."
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Pizza? Nå begynner du å overtale meg. Hvem andre kommer?",
+    "en": "Pizza? Now you're starting to win me over. Who else is coming?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg spør Emma og broren hennes. Jeg tror de har tid.",
+    "en": "I'll ask Emma and her brother. I think they're free.",
+    "alt": [
+     "Jeg spør Emma og broren hennes. Jeg tror at de har tid.",
+     "Jeg skal spørre Emma og broren hennes. Jeg tror de har tid."
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Emma kan ikke på lørdag. Hun skal i bursdag.",
+    "en": "Emma can't on Saturday. She's going to a birthday party."
+   },
+   {
+    "who": "Du",
+    "no": "Da flytter vi det til søndag. Passer det bedre for deg?",
+    "en": "Then we'll move it to Sunday. Does that suit you better?",
+    "alt": [
+     "Da flytter vi det til søndag. Passer det bedre?",
+     "Da tar vi det på søndag i stedet. Passer det bedre for deg?"
+    ]
+   },
+   {
+    "who": "Sofie",
+    "no": "Søndag er perfekt. Men jeg bestemmer filmen!",
+    "en": "Sunday's perfect. But I'm choosing the film!"
+   },
+   {
+    "who": "Du",
+    "no": "Avtale! Bare ikke en skrekkfilm, takk.",
+    "en": "Deal! Just not a horror film, please.",
+    "alt": [
+     "Det er en avtale! Bare ikke en skrekkfilm, takk.",
+     "Avtale! Bare ikke skrekkfilm, takk."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Can't we …? (ikke in a question)",
+   "pattern": "[M:Kan] [S:vi] [N:ikke] [V] [rest]?",
+   "map": "[M:Kan] [S:vi] [N:ikke] [V:dra] [R:uten ham]",
+   "example": {
+    "no": "Kan vi ikke dra uten ham?",
+    "en": "Can't we go without him?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "How about …? (Hva med å …)",
+   "pattern": "[X:Hva med] [R:å + verb …]?",
+   "map": "[X:Hva med] [R:å spille brettspill]",
+   "example": {
+    "no": "Hva med å spille brettspill?",
+    "en": "How about playing board games?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Then we'll …: Da + verb + subject",
+   "pattern": "[X:Da] [V] [S] [O] [rest]",
+   "map": "[X:Da] [V:flytter] [S:vi] [O:det] [R:til søndag]",
+   "example": {
+    "no": "Da flytter vi det til søndag.",
+    "en": "Then we'll move it to Sunday."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "They're fun: morsomme (plural -e)",
+   "pattern": "[S:De] [V:er] [R:adj + e]",
+   "map": "[S:De nye spillene mine] [V:er] [R:veldig morsomme]",
+   "example": {
+    "no": "De nye spillene mine er veldig morsomme.",
+    "en": "My new games are really fun."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I was thinking of … (tenkte å)",
+   "pattern": "[S] [V:tenkte] [R:å + verb …]",
+   "map": "[S:Jeg] [V:tenkte] [R:egentlig å gå på kino]",
+   "example": {
+    "no": "Jeg tenkte egentlig å gå på kino.",
+    "en": "Actually, I was thinking of going to the cinema."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "avlyse",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi må avlyse hytteturen.",
+    "en": "We have to cancel the cabin trip."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror vi bare blir i byen.",
+    "en": "I think we'll just stay in town."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hva med å spille brettspill?",
+    "en": "How about playing board games?"
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Da flytter vi det til søndag.",
+    "en": "Then we'll move it to Sunday."
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg spør Emma i morgen.",
+    "en": "I'll ask Emma tomorrow."
+   }
+  },
+  {
+   "inf": "bestemme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Søndag er perfekt, men jeg bestemmer filmen!",
+    "en": "Sunday's perfect, but I'm choosing the film!"
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du har ikke prøvd de nye spillene mine.",
+    "en": "You haven't tried my new games."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg synes brettspill er litt kjedelig.",
+    "en": "I think board games are a bit boring."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg tenkte å gå på kino.",
+    "en": "I was thinking of going to the cinema."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Skal vi se en film?",
+    "en": "Shall we watch a film?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "weekend",
+   "gender": "ei",
+   "indef": "helg",
+   "def": "helga",
+   "alt_gender": "en",
+   "def_alt": "helgen",
+   "plural": "helger",
+   "plural_def": "helgene",
+   "good": "Helga var fin."
+  },
+  {
+   "en": "friend",
+   "gender": "en",
+   "indef": "venn",
+   "def": "vennen",
+   "plural": "venner",
+   "plural_def": "vennene",
+   "good": null
+  },
+  {
+   "en": "(female) friend",
+   "gender": "ei",
+   "indef": "venninne",
+   "def": "venninna",
+   "alt_gender": "en",
+   "def_alt": "venninnen",
+   "plural": "venninner",
+   "plural_def": "venninnene",
+   "good": null
+  },
+  {
+   "en": "board game",
+   "gender": "et",
+   "indef": "brettspill",
+   "def": "brettspillet",
+   "plural": "brettspill",
+   "plural_def": "brettspillene",
+   "good": "Brettspillet er nytt."
+  },
+  {
+   "en": "cinema",
+   "gender": "en",
+   "indef": "kino",
+   "def": "kinoen",
+   "plural": "kinoer",
+   "plural_def": "kinoene",
+   "good": null
+  },
+  {
+   "en": "film, movie",
+   "gender": "en",
+   "indef": "film",
+   "def": "filmen",
+   "plural": "filmer",
+   "plural_def": "filmene",
+   "good": "Filmen var skummel."
+  },
+  {
+   "en": "pizza",
+   "gender": "en",
+   "indef": "pizza",
+   "def": "pizzaen",
+   "plural": "pizzaer",
+   "plural_def": "pizzaene",
+   "good": "Pizzaen er god."
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": null
+  },
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": null
+  },
+  {
+   "en": "birthday (party)",
+   "gender": "en",
+   "indef": "bursdag",
+   "def": "bursdagen",
+   "plural": "bursdager",
+   "plural_def": "bursdagene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "deal, arrangement",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": "Kvelden var morsom."
+  },
+  {
+   "en": "sofa",
+   "gender": "en",
+   "indef": "sofa",
+   "def": "sofaen",
+   "plural": "sofaer",
+   "plural_def": "sofaene",
+   "good": null
+  },
+  {
+   "en": "sweets, candy",
+   "gender": "et",
+   "indef": "godteri",
+   "def": "godteriet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "cabin trip",
+   "gender": "en",
+   "indef": "hyttetur",
+   "def": "hytteturen",
+   "plural": "hytteturer",
+   "plural_def": "hytteturene",
+   "good": null
+  },
+  {
+   "en": "horror film",
+   "gender": "en",
+   "indef": "skrekkfilm",
+   "def": "skrekkfilmen",
+   "plural": "skrekkfilmer",
+   "plural_def": "skrekkfilmene",
+   "good": null
+  },
+  {
+   "en": "quiz",
+   "gender": "en",
+   "indef": "quiz",
+   "def": "quizen",
+   "plural": "quizer",
+   "plural_def": "quizene",
+   "good": null
+  },
+  {
+   "en": "joke",
+   "gender": "en",
+   "indef": "vits",
+   "def": "vitsen",
+   "plural": "vitser",
+   "plural_def": "vitsene",
+   "good": null
+  },
+  {
+   "en": "laughter",
+   "gender": "en",
+   "indef": "latter",
+   "def": "latteren",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d41-01",
+   "type": "build",
+   "en": "Can't we go without him?",
+   "tiles": [
+    "Kan",
+    "vi",
+    "ikke",
+    "dra",
+    "uten",
+    "ham",
+    "han",
+    "drar"
+   ],
+   "answer": "Kan vi ikke dra uten ham?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Kan vi ikke dra uten han?"
+   ],
+   "map": "[M:Kan] [S:vi] [N:ikke] [V:dra] [R:uten ham]"
+  },
+  {
+   "id": "d41-02",
+   "type": "build",
+   "en": "How about playing board games at my place?",
+   "tiles": [
+    "Hva",
+    "med",
+    "å",
+    "spille",
+    "brettspill",
+    "hos",
+    "meg",
+    "spiller",
+    "jeg"
+   ],
+   "answer": "Hva med å spille brettspill hos meg?",
+   "rule_ids": []
+  },
+  {
+   "id": "d41-03",
+   "type": "build",
+   "en": "Then we'll move it to Sunday.",
+   "tiles": [
+    "Da",
+    "flytter",
+    "vi",
+    "det",
+    "til",
+    "søndag",
+    "vi flytter",
+    "på"
+   ],
+   "answer": "Da flytter vi det til søndag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:flytter] [S:vi] [O:det] [R:til søndag]"
+  },
+  {
+   "id": "d41-04",
+   "type": "build",
+   "en": "My new games are really fun.",
+   "tiles": [
+    "De",
+    "nye",
+    "spillene",
+    "mine",
+    "er",
+    "veldig",
+    "morsomme",
+    "morsomt",
+    "nytt"
+   ],
+   "answer": "De nye spillene mine er veldig morsomme.",
+   "rule_ids": [
+    "adj-agree",
+    "double-def"
+   ]
+  },
+  {
+   "id": "d41-05",
+   "type": "pick",
+   "prompt": "Jeg ___ brettspill er kjedelig.",
+   "en": "I think board games are boring (my opinion).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror is a guess or a belief. You've tried it yourself and have an opinion, so: synes.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d41-06",
+   "type": "pick",
+   "prompt": "Jeg ___ egentlig å gå på kino.",
+   "en": "Actually, I was thinking of going to the cinema.",
+   "options": [
+    "tenkte",
+    "trodde",
+    "syntes"
+   ],
+   "answer": "tenkte",
+   "rule_ids": [],
+   "wrong_notes": {
+    "trodde": "Trodde means 'believed'. Having something in mind as a plan is tenkte å.",
+    "syntes": "Syntes is an opinion and can't be followed by å + verb. A plan: tenkte å."
+   }
+  },
+  {
+   "id": "d41-07",
+   "type": "pick",
+   "prompt": "Jeg ___ Emma har tid på søndag.",
+   "en": "I think Emma is free on Sunday (I'm not sure).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tror",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "You can't know this yet, so it's a guess: tror. Synes is an opinion from your own experience.",
+    "tenker": "Tenker is thinking about or planning something. For a guess, use tror."
+   }
+  },
+  {
+   "id": "d41-08",
+   "type": "pick",
+   "prompt": "Filmen var ___.",
+   "en": "The film was scary.",
+   "options": [
+    "skummel",
+    "skummelt",
+    "skumle"
+   ],
+   "answer": "skummel",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "skummelt": "Film is an en-word (en film), so no -t: skummel.",
+    "skumle": "One film, not a plural: skummel."
+   }
+  },
+  {
+   "id": "d41-09",
+   "type": "pick",
+   "prompt": "Kvelden var veldig ___.",
+   "en": "The evening was great fun.",
+   "options": [
+    "morsom",
+    "morsomt",
+    "morsomme"
+   ],
+   "answer": "morsom",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "morsomt": "Kveld is an en-word (en kveld), so no -t: morsom.",
+    "morsomme": "One evening, not a plural: morsom."
+   }
+  },
+  {
+   "id": "d41-10",
+   "type": "pick",
+   "prompt": "Det var et ___ spill.",
+   "en": "It was a fun game.",
+   "options": [
+    "morsom",
+    "morsomt",
+    "morsomme"
+   ],
+   "answer": "morsomt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "morsom": "Spill is an et-word, so add -t: et morsomt spill.",
+    "morsomme": "-e is for plurals and after den/det. Et morsomt spill."
+   }
+  },
+  {
+   "id": "d41-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "my new games",
+   "options": [
+    "de nye spillene mine",
+    "de nytt spillene mine",
+    "de nye spill mine"
+   ],
+   "answer": "de nye spillene mine",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "de nytt spillene mine": "After de ('the'), the adjective always ends in -e: nye.",
+    "de nye spill mine": "With de + adjective, the noun takes its 'the' ending too: spillene."
+   }
+  },
+  {
+   "id": "d41-12",
+   "type": "type",
+   "en": "Oh no! Can't we go without him?",
+   "answer": "Å nei! Kan vi ikke dra uten ham?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Å nei! Kan vi ikke dra uten han?",
+    "Å nei, kan vi ikke dra uten ham?"
+   ],
+   "cue": "Henrik er syk, så vi må avlyse turen.",
+   "cueEn": "Henrik is ill, so we have to cancel the trip."
+  },
+  {
+   "id": "d41-13",
+   "type": "type",
+   "en": "Then we'll move it to Sunday.",
+   "answer": "Da flytter vi det til søndag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Da flytter vi den til søndag."
+   ],
+   "cue": "Emma kan ikke på lørdag.",
+   "cueEn": "Emma can't on Saturday."
+  },
+  {
+   "id": "d41-14",
+   "type": "type",
+   "en": "I think they're free.",
+   "answer": "Jeg tror de har tid.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror at de har tid."
+   ]
+  },
+  {
+   "id": "d41-15",
+   "type": "type",
+   "en": "We can do both! First the cinema, then pizza.",
+   "answer": "Vi kan gjøre begge deler! Først kino, så pizza.",
+   "rule_ids": [],
+   "alt": [
+    "Vi kan gjøre begge deler! Først kino, og så pizza.",
+    "Vi kan gjøre begge deler. Først kino, så pizza."
+   ],
+   "cue": "Jeg tenkte å gå på kino.",
+   "cueEn": "I was thinking of going to the cinema."
+  }
+ ],
+ "talk": {
+  "title": "En helg med venner",
+  "role": "You are Sofie, the learner's friend. The weekend plan has just fallen apart and you're grumpy and hard to convince. Say no at first, give your own opinions, and only agree if the learner offers something good. Relaxed everyday Bokmål. Use today's words and frames.",
+  "opening": "Hytteturen er avlyst. Jeg tror jeg bare blir hjemme i helga.",
+  "goals": [
+   "Suggest a new plan with Hva med å …?",
+   "Disagree with her opinion and give a reason",
+   "Change the plan when something doesn't fit (Da …)",
+   "Use synes, tror and tenker at least once each",
+   "Get her to agree to a plan"
+  ]
+ },
+ "reviewed": false
+}

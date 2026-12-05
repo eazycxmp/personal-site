@@ -1,0 +1,737 @@
+{
+ "id": "day-46",
+ "day": 46,
+ "week": 7,
+ "title": "Veibeskrivelse",
+ "en": "Asking for directions",
+ "scenario": {
+  "setting": "You're lost in Bergen with your suitcase on the way to your cousin's, and ask a man at a bus stop.",
+  "lines": [
+   {
+    "who": "Mann",
+    "no": "Trenger du hjelp? Du ser litt forvirret ut.",
+    "en": "Do you need help? You look a bit lost."
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk. Jeg skal til kusina mi i Kalfarveien. Hvordan kommer jeg dit?",
+    "en": "Yes please. I'm going to my cousin's on Kalfarveien. How do I get there?",
+    "alt": [
+     "Ja, takk. Jeg skal til kusina mi i Kalfarveien. Hvordan kommer jeg dit?",
+     "Ja takk. Jeg skal til kusinen min i Kalfarveien. Hvordan kommer jeg dit?",
+     "Ja takk. Jeg skal til kusina mi i Kalfarveien. Hvordan kommer jeg meg dit?"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Kalfarveien? Da har du gått feil vei. Den ligger på andre siden av sentrum.",
+    "en": "Kalfarveien? Then you've gone the wrong way. It's on the other side of the centre."
+   },
+   {
+    "who": "Du",
+    "no": "Å nei. Kan jeg gå dit, eller må jeg ta bussen?",
+    "en": "Oh no. Can I walk there, or do I have to take the bus?",
+    "alt": [
+     "Å nei! Kan jeg gå dit, eller må jeg ta bussen?",
+     "Å nei. Kan jeg gå dit, eller må jeg ta buss?",
+     "Å nei. Kan jeg gå, eller må jeg ta bussen?"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Det tar et kvarter å gå. Gå rett fram til lyskrysset, og ta til venstre der.",
+    "en": "It's a fifteen-minute walk. Go straight on to the traffic lights, and turn left there."
+   },
+   {
+    "who": "Du",
+    "no": "Til venstre ved lyskrysset. Og så?",
+    "en": "Left at the traffic lights. And then?",
+    "alt": [
+     "Til venstre i lyskrysset. Og så?",
+     "Til venstre ved lyskrysset, og så?",
+     "Venstre ved lyskrysset. Og så?"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Så går du over brua og forbi den gamle kirka. Kalfarveien er den bratte bakken bak stasjonen.",
+    "en": "Then you cross the bridge and walk past the old church. Kalfarveien is the steep hill behind the station."
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, sa du foran eller bak stasjonen? Jeg hørte det ikke.",
+    "en": "Sorry, did you say in front of or behind the station? I didn't catch it.",
+    "alt": [
+     "Unnskyld, var det foran eller bak stasjonen? Jeg hørte det ikke.",
+     "Beklager, sa du foran eller bak stasjonen? Jeg hørte det ikke.",
+     "Unnskyld, sa du foran eller bak stasjonen? Jeg hørte ikke."
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Bak. Hvis du kommer til togstasjonen, har du gått litt for langt.",
+    "en": "Behind. If you get to the train station, you've gone a bit too far."
+   },
+   {
+    "who": "Du",
+    "no": "Skjønner. Men jeg har en stor koffert. Er bakken veldig bratt?",
+    "en": "Got it. But I have a big suitcase. Is the hill very steep?",
+    "alt": [
+     "Jeg skjønner. Men jeg har en stor koffert. Er bakken veldig bratt?",
+     "Skjønner. Men jeg har en tung koffert. Er bakken veldig bratt?",
+     "Forstår. Men jeg har en stor koffert. Er bakken veldig bratt?"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Ja, ganske. Da synes jeg du skal ta en taxi fra stasjonen. Det er ikke langt.",
+    "en": "Yes, quite. Then I think you should take a taxi from the station. It's not far."
+   },
+   {
+    "who": "Du",
+    "no": "God idé. Da går jeg til stasjonen og tar taxi derfra. Tusen takk!",
+    "en": "Good idea. Then I'll walk to the station and take a taxi from there. Thanks a lot!",
+    "alt": [
+     "God ide. Da går jeg til stasjonen og tar taxi derfra. Tusen takk!",
+     "God idé. Da går jeg til stasjonen og tar en taxi derfra. Tusen takk!",
+     "Lurt. Da går jeg til stasjonen og tar taxi derfra. Tusen takk!"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Bare hyggelig. Lykke til med bakken!",
+    "en": "You're welcome. Good luck with the hill!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "How do I get to …?",
+   "pattern": "[X:Hvordan] [V:kommer] [S:jeg] [R:til + place]?",
+   "map": "[X:Hvordan] [V:kommer] [S:jeg] [R:til stasjonen]",
+   "example": {
+    "no": "Hvordan kommer jeg til stasjonen?",
+    "en": "How do I get to the station?"
+   },
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Go … and turn …",
+   "pattern": "[V:Gå] [R] [K:og] [V:ta] [R:til venstre/høyre]",
+   "map": "[V:Gå] [R:rett fram til lyskrysset] [K:og] [V:ta] [R:til venstre]",
+   "example": {
+    "no": "Gå rett fram til lyskrysset og ta til venstre.",
+    "en": "Go straight on to the traffic lights and turn left."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "past the old church: forbi den gamle kirka",
+   "pattern": "[V:Gå] [R:forbi den + adj-e + noun-a/-en]",
+   "map": "[V:Gå] [R:forbi den gamle kirka]",
+   "example": {
+    "no": "Gå forbi den gamle kirka.",
+    "en": "Walk past the old church."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "If you get to …, you've …",
+   "pattern": "[C:Hvis] [S:du] [V] [R] | [V:har] [S:du] [V] [R]",
+   "map": "[C:Hvis] [S:du] [V:kommer] [R:til stasjonen] | [V:har] [S:du] [V:gått] [R:for langt]",
+   "example": {
+    "no": "Hvis du kommer til stasjonen, har du gått for langt.",
+    "en": "If you get to the station, you've gone too far."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Did you say … or …?",
+   "pattern": "[V:Sa] [S:du] [R:… eller …]?",
+   "map": "[V:Sa] [S:du] [R:foran eller bak stasjonen]",
+   "example": {
+    "no": "Sa du foran eller bak stasjonen?",
+    "en": "Did you say in front of or behind the station?"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "gå",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Gå rett fram til lyskrysset.",
+    "en": "Go straight on to the traffic lights."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Hvordan kommer jeg til stasjonen?",
+    "en": "How do I get to the station?"
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Ta til venstre ved kirka.",
+    "en": "Turn left at the church."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Sa du til høyre eller til venstre?",
+    "en": "Did you say right or left?"
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Beklager, jeg hørte det ikke.",
+    "en": "Sorry, I didn't catch that."
+   }
+  },
+  {
+   "inf": "forklare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du forklare veien en gang til?",
+    "en": "Can you explain the way one more time?"
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg finner ikke gata.",
+    "en": "I can't find the street."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du vise meg det på kartet?",
+    "en": "Can you show me on the map?"
+   }
+  },
+  {
+   "inf": "spørre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg må spørre om veien.",
+    "en": "I have to ask for directions."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "road, way",
+   "gender": "en",
+   "indef": "vei",
+   "def": "veien",
+   "plural": "veier",
+   "plural_def": "veiene",
+   "good": "Veien er smal."
+  },
+  {
+   "en": "street",
+   "gender": "ei",
+   "indef": "gate",
+   "def": "gata",
+   "alt_gender": "en",
+   "def_alt": "gaten",
+   "plural": "gater",
+   "plural_def": "gatene",
+   "good": "Gata er stengt."
+  },
+  {
+   "en": "crossroads, junction",
+   "gender": "et",
+   "indef": "kryss",
+   "def": "krysset",
+   "plural": "kryss",
+   "plural_def": "kryssene",
+   "good": null
+  },
+  {
+   "en": "traffic lights (junction)",
+   "gender": "et",
+   "indef": "lyskryss",
+   "def": "lyskrysset",
+   "plural": "lyskryss",
+   "plural_def": "lyskryssene",
+   "good": null
+  },
+  {
+   "en": "corner",
+   "gender": "et",
+   "indef": "hjørne",
+   "def": "hjørnet",
+   "plural": "hjørner",
+   "plural_def": "hjørnene",
+   "good": null
+  },
+  {
+   "en": "bridge",
+   "gender": "ei",
+   "indef": "bru",
+   "def": "brua",
+   "alt_gender": "en",
+   "def_alt": "bruen",
+   "plural": "bruer",
+   "plural_def": "bruene",
+   "good": "Brua er lang."
+  },
+  {
+   "en": "square, market",
+   "gender": "et",
+   "indef": "torg",
+   "def": "torget",
+   "plural": "torg",
+   "plural_def": "torgene",
+   "good": null
+  },
+  {
+   "en": "map",
+   "gender": "et",
+   "indef": "kart",
+   "def": "kartet",
+   "plural": "kart",
+   "plural_def": "kartene",
+   "good": null
+  },
+  {
+   "en": "direction",
+   "gender": "ei",
+   "indef": "retning",
+   "def": "retninga",
+   "alt_gender": "en",
+   "def_alt": "retningen",
+   "plural": "retninger",
+   "plural_def": "retningene",
+   "good": null
+  },
+  {
+   "en": "bus stop",
+   "gender": "en",
+   "indef": "holdeplass",
+   "def": "holdeplassen",
+   "plural": "holdeplasser",
+   "plural_def": "holdeplassene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": "Bussen er full."
+  },
+  {
+   "en": "tram",
+   "gender": "en",
+   "indef": "trikk",
+   "def": "trikken",
+   "plural": "trikker",
+   "plural_def": "trikkene",
+   "good": null
+  },
+  {
+   "en": "pavement, sidewalk",
+   "gender": "et",
+   "indef": "fortau",
+   "def": "fortauet",
+   "plural": "fortau",
+   "plural_def": "fortauene",
+   "good": null
+  },
+  {
+   "en": "hill, slope",
+   "gender": "en",
+   "indef": "bakke",
+   "def": "bakken",
+   "plural": "bakker",
+   "plural_def": "bakkene",
+   "good": "Bakken er bratt."
+  },
+  {
+   "en": "sign",
+   "gender": "et",
+   "indef": "skilt",
+   "def": "skiltet",
+   "plural": "skilt",
+   "plural_def": "skiltene",
+   "good": null
+  },
+  {
+   "en": "museum",
+   "gender": "et",
+   "indef": "museum",
+   "def": "museet",
+   "plural": "museer",
+   "plural_def": "museene",
+   "good": null
+  },
+  {
+   "en": "church",
+   "gender": "ei",
+   "indef": "kirke",
+   "def": "kirka",
+   "alt_gender": "en",
+   "def_alt": "kirken",
+   "plural": "kirker",
+   "plural_def": "kirkene",
+   "good": "Kirka er gammel."
+  },
+  {
+   "en": "park",
+   "gender": "en",
+   "indef": "park",
+   "def": "parken",
+   "plural": "parker",
+   "plural_def": "parkene",
+   "good": null
+  },
+  {
+   "en": "tunnel",
+   "gender": "en",
+   "indef": "tunnel",
+   "def": "tunnelen",
+   "plural": "tunneler",
+   "plural_def": "tunnelene",
+   "good": null
+  },
+  {
+   "en": "roundabout",
+   "gender": "ei",
+   "indef": "rundkjøring",
+   "def": "rundkjøringa",
+   "alt_gender": "en",
+   "def_alt": "rundkjøringen",
+   "plural": "rundkjøringer",
+   "plural_def": "rundkjøringene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d46-01",
+   "type": "build",
+   "en": "How do I get to the station?",
+   "tiles": [
+    "Hvordan",
+    "kommer",
+    "jeg",
+    "til",
+    "stasjonen",
+    "på",
+    "jeg kommer"
+   ],
+   "answer": "Hvordan kommer jeg til stasjonen?",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "map": "[X:Hvordan] [V:kommer] [S:jeg] [R:til stasjonen]"
+  },
+  {
+   "id": "d46-02",
+   "type": "build",
+   "en": "Go straight on to the traffic lights.",
+   "tiles": [
+    "Gå",
+    "rett fram",
+    "til",
+    "lyskrysset",
+    "i",
+    "går"
+   ],
+   "answer": "Gå rett fram til lyskrysset.",
+   "rule_ids": []
+  },
+  {
+   "id": "d46-03",
+   "type": "build",
+   "en": "Turn left at the church.",
+   "tiles": [
+    "Ta",
+    "til venstre",
+    "ved",
+    "kirka",
+    "til høyre",
+    "tar"
+   ],
+   "answer": "Ta til venstre ved kirka.",
+   "rule_ids": []
+  },
+  {
+   "id": "d46-04",
+   "type": "build",
+   "en": "Walk past the old church.",
+   "tiles": [
+    "Gå",
+    "forbi",
+    "den",
+    "gamle",
+    "kirka",
+    "gammel",
+    "det"
+   ],
+   "answer": "Gå forbi den gamle kirka.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[V:Gå] [R:forbi den gamle kirka]"
+  },
+  {
+   "id": "d46-05",
+   "type": "build",
+   "en": "If you get to the station, you've gone too far.",
+   "tiles": [
+    "Hvis",
+    "du",
+    "kommer",
+    "til",
+    "stasjonen",
+    "har",
+    "du",
+    "gått",
+    "for langt",
+    "du har"
+   ],
+   "answer": "Hvis du kommer til stasjonen, har du gått for langt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:du] [V:kommer] [R:til stasjonen] | [V:har] [S:du] [V:gått] [R:for langt]"
+  },
+  {
+   "id": "d46-06",
+   "type": "pick",
+   "prompt": "Den ligger på ___ siden av sentrum.",
+   "en": "It's on the other side of the centre.",
+   "options": [
+    "andre",
+    "annen",
+    "annet"
+   ],
+   "answer": "andre",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "annen": "'The other side' is always andre: på andre siden.",
+    "annet": "'The other' is always andre, never annet: på andre siden."
+   }
+  },
+  {
+   "id": "d46-07",
+   "type": "pick",
+   "prompt": "Hun bor ___ Kalfarveien.",
+   "en": "She lives on Kalfarveien.",
+   "options": [
+    "i",
+    "på",
+    "til"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "på": "Norwegians live i a street: i Kalfarveien, i Storgata.",
+    "til": "She's there, she isn't going there: i Kalfarveien."
+   }
+  },
+  {
+   "id": "d46-08",
+   "type": "pick",
+   "prompt": "Jeg skal ___ kusina mi.",
+   "en": "I'm going to my cousin's.",
+   "options": [
+    "til",
+    "hos",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hos": "Hos is being at someone's place. Going there → til.",
+    "på": "People take til (going) or hos (there), never på."
+   }
+  },
+  {
+   "id": "d46-09",
+   "type": "pick",
+   "prompt": "den ___ bakken",
+   "en": "the steep hill",
+   "options": [
+    "bratte",
+    "bratt",
+    "brattet"
+   ],
+   "answer": "bratte",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "bratt": "After den, always -e: den bratte bakken.",
+    "brattet": "Not a form. After den, the adjective just adds -e: bratte."
+   }
+  },
+  {
+   "id": "d46-10",
+   "type": "pick",
+   "prompt": "Jeg har gått ___ vei.",
+   "en": "I've gone the wrong way.",
+   "options": [
+    "feil",
+    "feilen",
+    "feile"
+   ],
+   "answer": "feil",
+   "rule_ids": [],
+   "wrong_notes": {
+    "feilen": "Here feil works like an adjective: feil vei, no ending.",
+    "feile": "No ending here: gå feil vei."
+   }
+  },
+  {
+   "id": "d46-11",
+   "type": "pick",
+   "prompt": "Etter brua ___ til høyre.",
+   "en": "After the bridge you turn right.",
+   "options": [
+    "tar du",
+    "du tar"
+   ],
+   "answer": "tar du",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "du tar": "Etter brua fills slot 1, so the verb comes next: Etter brua tar du."
+   }
+  },
+  {
+   "id": "d46-12",
+   "type": "pick",
+   "prompt": "Det er fint vær. Skal vi gå ___?",
+   "en": "It's nice weather. Shall we go out?",
+   "options": [
+    "ut",
+    "ute"
+   ],
+   "answer": "ut",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "ute": "Ute is being outside. Going out → ut (like hjemme/hjem)."
+   }
+  },
+  {
+   "id": "d46-13",
+   "type": "type",
+   "en": "Excuse me, how do I get to the train station?",
+   "answer": "Unnskyld, hvordan kommer jeg til togstasjonen?",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "alt": [
+    "Unnskyld, hvordan kommer jeg meg til togstasjonen?",
+    "Unnskyld, hvordan kommer jeg til jernbanestasjonen?"
+   ]
+  },
+  {
+   "id": "d46-14",
+   "type": "type",
+   "en": "Left at the traffic lights. And then?",
+   "answer": "Til venstre ved lyskrysset. Og så?",
+   "rule_ids": [],
+   "alt": [
+    "Til venstre i lyskrysset. Og så?",
+    "Til venstre ved lyskrysset, og så?"
+   ],
+   "cue": "Gå rett fram og ta til venstre ved lyskrysset.",
+   "cueEn": "Go straight on and turn left at the traffic lights."
+  },
+  {
+   "id": "d46-15",
+   "type": "type",
+   "en": "Is it far to walk?",
+   "answer": "Er det langt å gå?",
+   "rule_ids": [],
+   "alt": [
+    "Er det langt å gå dit?"
+   ]
+  },
+  {
+   "id": "d46-16",
+   "type": "type",
+   "en": "Sorry, did you say left or right?",
+   "answer": "Unnskyld, sa du venstre eller høyre?",
+   "rule_ids": [],
+   "alt": [
+    "Beklager, sa du venstre eller høyre?",
+    "Unnskyld, sa du til venstre eller til høyre?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Veibeskrivelse",
+  "role": "You are a local in Bergen at a bus stop. Helpful and chatty, gives directions quickly in everyday Bokmål (rett fram, til venstre, forbi, over brua) and sometimes too fast. The learner is lost. Use today's words and frames.",
+  "opening": "Trenger du hjelp? Du ser litt forvirret ut.",
+  "goals": [
+   "Ask how to get to a place (frame A)",
+   "Repeat the directions back to check them",
+   "Ask them to clarify something you didn't catch (frame E)",
+   "Explain a problem (e.g. a heavy suitcase) and agree on a better plan"
+  ]
+ },
+ "reviewed": false
+}

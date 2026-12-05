@@ -1,0 +1,719 @@
+{
+ "id": "day-39",
+ "day": 39,
+ "week": 6,
+ "title": "Bøker og podkaster",
+ "en": "Books and podcasts",
+ "scenario": {
+  "setting": "Your aunt asks whether you've read the crime novel she lent you, and you have to explain how you 'read' it.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Har du lest krimboka du fikk låne av meg?",
+    "en": "Have you read the crime novel you borrowed from me?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg ble ferdig i går. Den var veldig spennende!",
+    "en": "Yes, I finished it yesterday. It was really exciting!",
+    "alt": [
+     "Ja, jeg ble ferdig med den i går. Den var veldig spennende!",
+     "Ja, jeg ble ferdig i går. Den var kjempespennende!"
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "I går? Men boka har jo ligget på bordet her hele uka.",
+    "en": "Yesterday? But the book has been lying on the table here all week."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg hørte den som lydbok på telefonen.",
+    "en": "Yes, I listened to it as an audiobook on my phone.",
+    "alt": [
+     "Ja, jeg hørte på den som lydbok på telefonen.",
+     "Jeg hørte den som lydbok på telefonen."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Å, sånn! Teller det som å lese, synes du?",
+    "en": "Oh, I see! Does that count as reading, do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, det synes jeg. Jeg hører på bøker når jeg kjører til jobben.",
+    "en": "Yes, I think so. I listen to books when I drive to work.",
+    "alt": [
+     "Ja, jeg synes det. Jeg hører på bøker når jeg kjører til jobben.",
+     "Ja, det synes jeg. Jeg hører på lydbøker når jeg kjører til jobben."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Jeg foretrekker ekte bøker. Men hva syntes du om slutten?",
+    "en": "I prefer real books. But what did you think of the ending?"
+   },
+   {
+    "who": "Du",
+    "no": "Den var overraskende. Jeg trodde at naboen var tyven.",
+    "en": "It was surprising. I thought the neighbour was the thief.",
+    "alt": [
+     "Den var overraskende. Jeg trodde naboen var tyven.",
+     "Den var overraskende! Jeg trodde at naboen var tyven."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Det trodde jeg også! Hører du på podkaster også?",
+    "en": "So did I! Do you listen to podcasts too?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, mest om historie. Nå hører jeg på en norsk podkast for å lære norsk.",
+    "en": "Yes, mostly about history. Now I'm listening to a Norwegian podcast to learn Norwegian.",
+    "alt": [
+     "Ja, mest om historie. Nå hører jeg på en norsk podkast for å lære meg norsk.",
+     "Ja, mest om historie. Nå lytter jeg til en norsk podkast for å lære norsk."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Så flink du er! Hvilken anbefaler du?",
+    "en": "Good for you! Which one do you recommend?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal sende deg lenken. Jeg tror du vil like den.",
+    "en": "I'll send you the link. I think you'll like it.",
+    "alt": [
+     "Jeg sender deg lenken. Jeg tror du vil like den.",
+     "Jeg skal sende deg lenken. Jeg tror du kommer til å like den."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "What did you think of …? (synes about something you've experienced)",
+   "pattern": "[X:Hva] [V:syntes] [S:du] [R:om …]?",
+   "map": "[X:Hva] [V:syntes] [S:du] [R:om slutten]",
+   "example": {
+    "no": "Hva syntes du om slutten?",
+    "en": "What did you think of the ending?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I thought … (but I was wrong): trodde",
+   "pattern": "[S:Jeg] [V:trodde] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:trodde] | [C:at] [S:naboen] [V:var] [R:tyven]",
+   "example": {
+    "no": "Jeg trodde at naboen var tyven.",
+    "en": "I thought the neighbour was the thief."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "I listen to … when I …",
+   "pattern": "[S] [V] [rest] | [C:når] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:hører] [R:på bøker] | [C:når] [S:jeg] [V:kjører] [R:til jobben]",
+   "example": {
+    "no": "Jeg hører på bøker når jeg kjører til jobben.",
+    "en": "I listen to books when I drive to work."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "a Norwegian podcast, an exciting book",
+   "pattern": "[S] [V] [R:på] [O:en/ei + adj · et + adj-t]",
+   "map": "[S:Jeg] [V:hører] [R:på] [O:en norsk podkast]",
+   "example": {
+    "no": "Jeg hører på en norsk podkast.",
+    "en": "I listen to a Norwegian podcast."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lese",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Har du lest boka?",
+    "en": "Have you read the book?"
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg ble ferdig med boka i går.",
+    "en": "I finished the book yesterday."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva syntes du om slutten?",
+    "en": "What did you think of the ending?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg trodde at naboen var tyven.",
+    "en": "I thought the neighbour was the thief."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg hører på bøker når jeg kjører.",
+    "en": "I listen to books when I drive."
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kjører til jobben hver dag.",
+    "en": "I drive to work every day."
+   }
+  },
+  {
+   "inf": "lytte",
+   "frames": [
+    "C",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg lytter til en podkast om historie.",
+    "en": "I'm listening to a podcast about history."
+   }
+  },
+  {
+   "inf": "anbefale",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvilken podkast anbefaler du?",
+    "en": "Which podcast do you recommend?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg skal sende deg lenken.",
+    "en": "I'll send you the link."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg hører på en norsk podkast for å lære norsk.",
+    "en": "I listen to a Norwegian podcast to learn Norwegian."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "book",
+   "gender": "ei",
+   "indef": "bok",
+   "def": "boka",
+   "alt_gender": "en",
+   "def_alt": "boken",
+   "plural": "bøker",
+   "plural_def": "bøkene",
+   "good": "Boka er spennende."
+  },
+  {
+   "en": "novel",
+   "gender": "en",
+   "indef": "roman",
+   "def": "romanen",
+   "plural": "romaner",
+   "plural_def": "romanene",
+   "good": null
+  },
+  {
+   "en": "podcast",
+   "gender": "en",
+   "indef": "podkast",
+   "def": "podkasten",
+   "plural": "podkaster",
+   "plural_def": "podkastene",
+   "good": "Podkasten er morsom."
+  },
+  {
+   "en": "audiobook",
+   "gender": "ei",
+   "indef": "lydbok",
+   "def": "lydboka",
+   "alt_gender": "en",
+   "def_alt": "lydboken",
+   "plural": "lydbøker",
+   "plural_def": "lydbøkene",
+   "good": null
+  },
+  {
+   "en": "episode",
+   "gender": "en",
+   "indef": "episode",
+   "def": "episoden",
+   "plural": "episoder",
+   "plural_def": "episodene",
+   "good": "Episoden er lang."
+  },
+  {
+   "en": "author",
+   "gender": "en",
+   "indef": "forfatter",
+   "def": "forfatteren",
+   "plural": "forfattere",
+   "plural_def": "forfatterne",
+   "good": "Forfatteren er norsk."
+  },
+  {
+   "en": "page",
+   "gender": "ei",
+   "indef": "side",
+   "def": "sida",
+   "alt_gender": "en",
+   "def_alt": "siden",
+   "plural": "sider",
+   "plural_def": "sidene",
+   "good": null
+  },
+  {
+   "en": "chapter",
+   "gender": "et",
+   "indef": "kapittel",
+   "def": "kapittelet",
+   "plural": "kapitler",
+   "plural_def": "kapitlene",
+   "good": "Kapittelet er langt."
+  },
+  {
+   "en": "bookshop",
+   "gender": "en",
+   "indef": "bokhandel",
+   "def": "bokhandelen",
+   "plural": "bokhandler",
+   "plural_def": "bokhandlene",
+   "good": null
+  },
+  {
+   "en": "story, history",
+   "gender": "ei",
+   "indef": "historie",
+   "def": "historia",
+   "alt_gender": "en",
+   "def_alt": "historien",
+   "plural": "historier",
+   "plural_def": "historiene",
+   "good": null
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": null
+  },
+  {
+   "en": "magazine",
+   "gender": "et",
+   "indef": "blad",
+   "def": "bladet",
+   "plural": "blad",
+   "plural_def": "bladene",
+   "good": null
+  },
+  {
+   "en": "shelf",
+   "gender": "ei",
+   "indef": "hylle",
+   "def": "hylla",
+   "alt_gender": "en",
+   "def_alt": "hyllen",
+   "plural": "hyller",
+   "plural_def": "hyllene",
+   "good": "Hylla er full."
+  },
+  {
+   "en": "link",
+   "gender": "ei",
+   "indef": "lenke",
+   "def": "lenka",
+   "alt_gender": "en",
+   "def_alt": "lenken",
+   "plural": "lenker",
+   "plural_def": "lenkene",
+   "good": null
+  },
+  {
+   "en": "thief",
+   "gender": "en",
+   "indef": "tyv",
+   "def": "tyven",
+   "plural": "tyver",
+   "plural_def": "tyvene",
+   "good": null
+  },
+  {
+   "en": "neighbour",
+   "gender": "en",
+   "indef": "nabo",
+   "def": "naboen",
+   "plural": "naboer",
+   "plural_def": "naboene",
+   "good": "Naboen er hyggelig."
+  },
+  {
+   "en": "phone",
+   "gender": "en",
+   "indef": "telefon",
+   "def": "telefonen",
+   "plural": "telefoner",
+   "plural_def": "telefonene",
+   "good": null
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Språket er vanskelig."
+  },
+  {
+   "en": "title",
+   "gender": "en",
+   "indef": "tittel",
+   "def": "tittelen",
+   "plural": "titler",
+   "plural_def": "titlene",
+   "good": null
+  },
+  {
+   "en": "recommendation",
+   "gender": "ei",
+   "indef": "anbefaling",
+   "def": "anbefalinga",
+   "alt_gender": "en",
+   "def_alt": "anbefalingen",
+   "plural": "anbefalinger",
+   "plural_def": "anbefalingene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d39-01",
+   "type": "build",
+   "en": "What did you think of the ending?",
+   "tiles": [
+    "Hva",
+    "syntes",
+    "du",
+    "om",
+    "slutten",
+    "trodde",
+    "på"
+   ],
+   "answer": "Hva syntes du om slutten?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hva] [V:syntes] [S:du] [R:om slutten]"
+  },
+  {
+   "id": "d39-02",
+   "type": "build",
+   "en": "I thought the neighbour was the thief.",
+   "tiles": [
+    "Jeg",
+    "trodde",
+    "at",
+    "naboen",
+    "var",
+    "tyven",
+    "syntes",
+    "tyv"
+   ],
+   "answer": "Jeg trodde at naboen var tyven.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg trodde naboen var tyven."
+   ],
+   "map": "[S:Jeg] [V:trodde] | [C:at] [S:naboen] [V:var] [R:tyven]"
+  },
+  {
+   "id": "d39-03",
+   "type": "build",
+   "en": "I listen to books when I drive to work.",
+   "tiles": [
+    "Jeg",
+    "hører",
+    "på",
+    "bøker",
+    "når",
+    "jeg",
+    "kjører",
+    "til",
+    "jobben",
+    "kjøre",
+    "hvis"
+   ],
+   "answer": "Jeg hører på bøker når jeg kjører til jobben.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:hører] [R:på bøker] | [C:når] [S:jeg] [V:kjører] [R:til jobben]"
+  },
+  {
+   "id": "d39-04",
+   "type": "build",
+   "en": "I'm listening to a Norwegian podcast.",
+   "tiles": [
+    "Jeg",
+    "hører",
+    "på",
+    "en",
+    "norsk",
+    "podkast",
+    "norske",
+    "et"
+   ],
+   "answer": "Jeg hører på en norsk podkast.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d39-05",
+   "type": "pick",
+   "prompt": "Jeg ___ boka var kjedelig.",
+   "en": "I thought the book was boring (I read it).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "You read it, so it's an opinion from experience: synes. Tror would mean you're guessing.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d39-06",
+   "type": "pick",
+   "prompt": "Jeg ___ at naboen var tyven, men det var feil.",
+   "en": "I thought the neighbour was the thief, but I was wrong.",
+   "options": [
+    "trodde",
+    "syntes",
+    "tenkte"
+   ],
+   "answer": "trodde",
+   "rule_ids": [],
+   "wrong_notes": {
+    "syntes": "Syntes is an opinion. A belief that turned out wrong is trodde.",
+    "tenkte": "Tenkte at is heard in speech, but for a belief that turned out wrong, trodde is the clear choice."
+   }
+  },
+  {
+   "id": "d39-07",
+   "type": "pick",
+   "prompt": "Jeg ___ på å begynne i en bokklubb.",
+   "en": "I'm thinking about joining a book club.",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror på means 'believe in' (Jeg tror på deg). Thinking about or planning something is tenker på å.",
+    "synes": "Synes gives an opinion and is never followed by på å or å + verb. Planning: tenker (på) å."
+   }
+  },
+  {
+   "id": "d39-08",
+   "type": "pick",
+   "prompt": "Kapittelet er veldig ___.",
+   "en": "The chapter is very long.",
+   "options": [
+    "lang",
+    "langt",
+    "lange"
+   ],
+   "answer": "langt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "lang": "Kapittel is an et-word (kapittelet), so add -t: langt.",
+    "lange": "One chapter, not a plural: langt."
+   }
+  },
+  {
+   "id": "d39-09",
+   "type": "pick",
+   "prompt": "Bøkene er ___.",
+   "en": "The books are new.",
+   "options": [
+    "ny",
+    "nytt",
+    "nye"
+   ],
+   "answer": "nye",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ny": "Bøkene is plural, so add -e: nye.",
+    "nytt": "-t is for et-words. Bøkene is plural: nye."
+   }
+  },
+  {
+   "id": "d39-10",
+   "type": "pick",
+   "prompt": "Det er en ___ podkast.",
+   "en": "It's a good podcast.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "god",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "Podkast is an en-word, so no -t: en god podkast.",
+    "gode": "-e is for plurals or after den/det. En god podkast."
+   }
+  },
+  {
+   "id": "d39-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "a long book",
+   "options": [
+    "ei lang bok",
+    "ei langt bok",
+    "et langt bok"
+   ],
+   "answer": "ei lang bok",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ei langt bok": "Bok is an ei/en-word, so no -t: ei lang bok (or en lang bok).",
+    "et langt bok": "Bok is an ei/en-word, not et: ei bok, en bok."
+   }
+  },
+  {
+   "id": "d39-12",
+   "type": "type",
+   "en": "Yes, I listened to it as an audiobook.",
+   "answer": "Ja, jeg hørte den som lydbok.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, jeg hørte på den som lydbok.",
+    "Jeg hørte den som lydbok.",
+    "Ja, jeg hørte den som en lydbok."
+   ],
+   "cue": "Har du lest boka?",
+   "cueEn": "Have you read the book?"
+  },
+  {
+   "id": "d39-13",
+   "type": "type",
+   "en": "What did you think of the book?",
+   "answer": "Hva syntes du om boka?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva synes du om boka?",
+    "Hva syntes du om boken?",
+    "Hva synes du om boken?"
+   ]
+  },
+  {
+   "id": "d39-14",
+   "type": "type",
+   "en": "I thought it was the neighbour.",
+   "answer": "Jeg trodde det var naboen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg trodde at det var naboen."
+   ]
+  },
+  {
+   "id": "d39-15",
+   "type": "type",
+   "en": "I think you'll like it.",
+   "answer": "Jeg tror du vil like den.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror du kommer til å like den.",
+    "Jeg tror at du vil like den.",
+    "Jeg tror at du kommer til å like den.",
+    "Jeg tror du liker den."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Bøker og podkaster",
+  "role": "You are the learner's aunt (Tante), a keen reader who prefers paper books and is curious, a little sceptical, about podcasts and audiobooks. Warm, chatty everyday Bokmål. Ask for the learner's opinions and recommendations. Use today's words and frames.",
+  "opening": "Hei! Hva leser du for tiden?",
+  "goals": [
+   "Tell her about a book or podcast you like, with the right adjective endings",
+   "Give your opinion with synes and a reason (fordi …)",
+   "Say something you believed that turned out wrong, using trodde",
+   "Recommend something and say why you think she'll like it (tror)"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,722 @@
+{
+ "id": "day-38",
+ "day": 38,
+ "week": 6,
+ "title": "Musikk og konserter",
+ "en": "Music and concerts",
+ "scenario": {
+  "setting": "You try to persuade a friend to come to a concert with you on Friday.",
+  "lines": [
+   {
+    "who": "Marte",
+    "no": "Hva skal du gjøre på fredag?",
+    "en": "What are you doing on Friday?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal på konsert. Vil du bli med? Jeg har en ekstra billett.",
+    "en": "I'm going to a concert. Do you want to come? I have a spare ticket.",
+    "alt": [
+     "Jeg skal på konsert. Blir du med? Jeg har en ekstra billett.",
+     "Jeg skal på en konsert. Vil du bli med? Jeg har en ekstra billett."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Kanskje. Hvem er det som spiller?",
+    "en": "Maybe. Who's playing?"
+   },
+   {
+    "who": "Du",
+    "no": "Et ungt band fra Bergen. Jeg tror du kommer til å like dem.",
+    "en": "A young band from Bergen. I think you'll like them.",
+    "alt": [
+     "Et ungt band fra Bergen. Jeg tror du vil like dem.",
+     "Et ungt band fra Bergen. Jeg tror at du kommer til å like dem."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Jeg vet ikke. Jeg synes konserter ofte er for bråkete.",
+    "en": "I don't know. I think concerts are often too noisy."
+   },
+   {
+    "who": "Du",
+    "no": "Denne er ikke så bråkete. De spiller rolig musikk, mest akustisk.",
+    "en": "This one isn't that noisy. They play calm music, mostly acoustic.",
+    "alt": [
+     "Den er ikke så bråkete. De spiller rolig musikk, mest akustisk.",
+     "Denne er ikke så bråkete. De spiller rolig musikk, for det meste akustisk."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Hmm. Og hvor mye koster billetten?",
+    "en": "Hmm. And how much is the ticket?"
+   },
+   {
+    "who": "Du",
+    "no": "Ingenting! Kollegaen min kan ikke komme, så du får den gratis.",
+    "en": "Nothing! My colleague can't come, so you get it for free.",
+    "alt": [
+     "Ingenting! Kollegaen min kan ikke komme, så du får den.",
+     "Ingenting! Kollegaen min kan ikke bli med, så du får den gratis."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Gratis? Da er det vanskelig å si nei. Når begynner den?",
+    "en": "Free? Then it's hard to say no. When does it start?"
+   },
+   {
+    "who": "Du",
+    "no": "Klokka åtte, men jeg tenker å være der halv åtte for å få gode plasser.",
+    "en": "At eight, but I'm planning to be there at half past seven to get good spots.",
+    "alt": [
+     "Klokken åtte, men jeg tenker å være der halv åtte for å få gode plasser.",
+     "Klokka åtte, men jeg tenker på å være der halv åtte for å få gode plasser."
+    ]
+   },
+   {
+    "who": "Marte",
+    "no": "Greit, jeg blir med! Men hvis jeg synes det er kjedelig, går jeg hjem i pausen.",
+    "en": "OK, I'll come! But if I think it's boring, I'll go home at the break."
+   },
+   {
+    "who": "Du",
+    "no": "Avtale! Men jeg tror ikke du kommer til å kjede deg.",
+    "en": "Deal! But I don't think you'll be bored.",
+    "alt": [
+     "Avtale! Men jeg tror ikke at du kommer til å kjede deg.",
+     "Det er en avtale! Men jeg tror ikke du kommer til å kjede deg."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Do you want to come along?",
+   "pattern": "[M:Vil] [S:du] [V:bli] [R:med]?",
+   "map": "[M:Vil] [S:du] [V:bli] [R:med]",
+   "example": {
+    "no": "Vil du bli med?",
+    "en": "Do you want to come along?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I think you'll like … (tror = a guess)",
+   "pattern": "[S:Jeg] [V:tror] | [S] [V:kommer] [R:til å + verb]",
+   "map": "[S:Jeg] [V:tror] | [S:du] [V:kommer] [R:til å like dem]",
+   "example": {
+    "no": "Jeg tror du kommer til å like dem.",
+    "en": "I think you'll like them."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "I'm planning to … (tenker å)",
+   "pattern": "[S:Jeg] [V:tenker] [R:å + verb …]",
+   "map": "[S:Jeg] [V:tenker] [R:å være der halv åtte]",
+   "example": {
+    "no": "Jeg tenker å være der halv åtte.",
+    "en": "I'm planning to be there at half past seven."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "a young band, calm music, good seats",
+   "pattern": "[S:Det] [V:er] [O:et + adj-t + noun]",
+   "map": "[S:Det] [V:er] [O:et ungt band]",
+   "example": {
+    "no": "Det er et ungt band.",
+    "en": "It's a young band."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "If I think it's …, I'll …",
+   "pattern": "[C:Hvis] [S] [V:synes] | [S:det] [V:er] [R] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:jeg] [V:synes] | [S:det] [V:er] [R:kjedelig] | [V:går] [S:jeg] [R:hjem]",
+   "example": {
+    "no": "Hvis jeg synes det er kjedelig, går jeg hjem.",
+    "en": "If I think it's boring, I'll go home."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du bli med?",
+    "en": "Do you want to come along?"
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvor mye koster billetten?",
+    "en": "How much is the ticket?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg tror ikke du kommer til å kjede deg.",
+    "en": "I don't think you'll be bored."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg tror du kommer til å like dem.",
+    "en": "I think you'll like them."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Har du hørt bandet før?",
+    "en": "Have you heard the band before?"
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tenker å være der halv åtte.",
+    "en": "I'm planning to be there at half past seven."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "De spiller rolig musikk.",
+    "en": "They play calm music."
+   }
+  },
+  {
+   "inf": "synge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Sangeren synger veldig fint.",
+    "en": "The singer sings really beautifully."
+   }
+  },
+  {
+   "inf": "lytte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg lytter til musikk når jeg trener.",
+    "en": "I listen to music when I work out."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg synes konserter ofte er for bråkete.",
+    "en": "I think concerts are often too noisy."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "concert",
+   "gender": "en",
+   "indef": "konsert",
+   "def": "konserten",
+   "plural": "konserter",
+   "plural_def": "konsertene",
+   "good": "Konserten var fin."
+  },
+  {
+   "en": "band",
+   "gender": "et",
+   "indef": "band",
+   "def": "bandet",
+   "plural": "band",
+   "plural_def": "bandene",
+   "good": "Bandet er ungt."
+  },
+  {
+   "en": "singer",
+   "gender": "en",
+   "indef": "sanger",
+   "def": "sangeren",
+   "plural": "sangere",
+   "plural_def": "sangerne",
+   "good": "Sangeren er flink."
+  },
+  {
+   "en": "song",
+   "gender": "en",
+   "indef": "sang",
+   "def": "sangen",
+   "plural": "sanger",
+   "plural_def": "sangene",
+   "good": null
+  },
+  {
+   "en": "guitar",
+   "gender": "en",
+   "indef": "gitar",
+   "def": "gitaren",
+   "plural": "gitarer",
+   "plural_def": "gitarene",
+   "good": null
+  },
+  {
+   "en": "piano",
+   "gender": "et",
+   "indef": "piano",
+   "def": "pianoet",
+   "plural": "pianoer",
+   "plural_def": "pianoene",
+   "good": null
+  },
+  {
+   "en": "drum",
+   "gender": "ei",
+   "indef": "tromme",
+   "def": "tromma",
+   "alt_gender": "en",
+   "def_alt": "trommen",
+   "plural": "trommer",
+   "plural_def": "trommene",
+   "good": null
+  },
+  {
+   "en": "music",
+   "gender": "en",
+   "indef": "musikk",
+   "def": "musikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Musikken er rolig."
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": "Billetten er dyr."
+  },
+  {
+   "en": "stage",
+   "gender": "en",
+   "indef": "scene",
+   "def": "scenen",
+   "plural": "scener",
+   "plural_def": "scenene",
+   "good": null
+  },
+  {
+   "en": "seat, spot, room",
+   "gender": "en",
+   "indef": "plass",
+   "def": "plassen",
+   "plural": "plasser",
+   "plural_def": "plassene",
+   "good": null
+  },
+  {
+   "en": "audience",
+   "gender": "et",
+   "indef": "publikum",
+   "def": "publikumet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "festival",
+   "gender": "en",
+   "indef": "festival",
+   "def": "festivalen",
+   "plural": "festivaler",
+   "plural_def": "festivalene",
+   "good": null
+  },
+  {
+   "en": "record (album)",
+   "gender": "ei",
+   "indef": "plate",
+   "def": "plata",
+   "alt_gender": "en",
+   "def_alt": "platen",
+   "plural": "plater",
+   "plural_def": "platene",
+   "good": null
+  },
+  {
+   "en": "song, tune (informal)",
+   "gender": "en",
+   "indef": "låt",
+   "def": "låten",
+   "plural": "låter",
+   "plural_def": "låtene",
+   "good": null
+  },
+  {
+   "en": "lyrics, text",
+   "gender": "en",
+   "indef": "tekst",
+   "def": "teksten",
+   "plural": "tekster",
+   "plural_def": "tekstene",
+   "good": null
+  },
+  {
+   "en": "choir",
+   "gender": "et",
+   "indef": "kor",
+   "def": "koret",
+   "plural": "kor",
+   "plural_def": "korene",
+   "good": null
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": "Lyden er dårlig."
+  },
+  {
+   "en": "violin",
+   "gender": "en",
+   "indef": "fiolin",
+   "def": "fiolinen",
+   "plural": "fioliner",
+   "plural_def": "fiolinene",
+   "good": null
+  },
+  {
+   "en": "queue",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": "Køen er lang."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d38-01",
+   "type": "build",
+   "en": "Do you want to come? I have a spare ticket.",
+   "tiles": [
+    "Vil",
+    "du",
+    "bli",
+    "med",
+    "Jeg",
+    "har",
+    "en",
+    "ekstra",
+    "billett",
+    "et",
+    "blir"
+   ],
+   "answer": "Vil du bli med? Jeg har en ekstra billett.",
+   "rule_ids": []
+  },
+  {
+   "id": "d38-02",
+   "type": "build",
+   "en": "I think you'll like them.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "du",
+    "kommer",
+    "til",
+    "å",
+    "like",
+    "dem",
+    "synes",
+    "de"
+   ],
+   "answer": "Jeg tror du kommer til å like dem.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "map": "[S:Jeg] [V:tror] | [S:du] [V:kommer] [R:til å like dem]"
+  },
+  {
+   "id": "d38-03",
+   "type": "build",
+   "en": "It's a young band from Bergen.",
+   "tiles": [
+    "Det",
+    "er",
+    "et",
+    "ungt",
+    "band",
+    "fra",
+    "Bergen",
+    "ung",
+    "unge",
+    "en"
+   ],
+   "answer": "Det er et ungt band fra Bergen.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d38-04",
+   "type": "build",
+   "en": "If it's boring, I'll go home.",
+   "tiles": [
+    "Hvis",
+    "det",
+    "er",
+    "kjedelig",
+    "går",
+    "jeg",
+    "hjem",
+    "jeg går",
+    "kjedelige"
+   ],
+   "answer": "Hvis det er kjedelig, går jeg hjem.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:det] [V:er] [R:kjedelig] | [V:går] [S:jeg] [R:hjem]"
+  },
+  {
+   "id": "d38-05",
+   "type": "pick",
+   "prompt": "Jeg ___ konserten var fantastisk.",
+   "en": "I thought the concert was fantastic (I was there).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "You were there, so it's an opinion from experience: synes (or syntes). Tror would mean you're only guessing.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d38-06",
+   "type": "pick",
+   "prompt": "Jeg ___ å kjøpe billetter i morgen.",
+   "en": "I'm planning to buy tickets tomorrow.",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror is a guess or a belief, not a plan. Planning: tenker å.",
+    "synes": "Synes gives an opinion and is never followed by på å or å + verb. Planning: tenker (på) å."
+   }
+  },
+  {
+   "id": "d38-07",
+   "type": "pick",
+   "prompt": "Jeg ___ bandet kommer på scenen klokka ni.",
+   "en": "I think the band comes on stage at nine (I'm not sure).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tror",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "You're not sure, so it's a guess: tror. Synes is for your opinion.",
+    "tenker": "Tenker is about your own thoughts and plans, not a guess about someone else."
+   }
+  },
+  {
+   "id": "d38-08",
+   "type": "pick",
+   "prompt": "Musikken er ___.",
+   "en": "The music is calm.",
+   "options": [
+    "rolig",
+    "roligt",
+    "rolige"
+   ],
+   "answer": "rolig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "roligt": "Adjectives ending in -ig never take -t: rolig musikk, et rolig sted.",
+    "rolige": "One music, not a plural: rolig."
+   }
+  },
+  {
+   "id": "d38-09",
+   "type": "pick",
+   "prompt": "Bandet er ___.",
+   "en": "The band is young.",
+   "options": [
+    "ung",
+    "ungt",
+    "unge"
+   ],
+   "answer": "ungt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ung": "Band is an et-word (bandet), so add -t: ungt.",
+    "unge": "One band, not a plural: ungt."
+   }
+  },
+  {
+   "id": "d38-10",
+   "type": "pick",
+   "prompt": "Vi fikk ___ plasser.",
+   "en": "We got good seats.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Plasser is plural, so add -e: gode.",
+    "godt": "-t is for et-words. Plasser is plural: gode."
+   }
+  },
+  {
+   "id": "d38-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "a nice song",
+   "options": [
+    "en fin sang",
+    "en fint sang",
+    "et fint sang"
+   ],
+   "answer": "en fin sang",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "en fint sang": "Sang is an en-word, so no -t: en fin sang.",
+    "et fint sang": "Sang is an en-word: en sang, en fin sang."
+   }
+  },
+  {
+   "id": "d38-12",
+   "type": "type",
+   "en": "I'm going to a concert. Do you want to come?",
+   "answer": "Jeg skal på konsert. Vil du bli med?",
+   "rule_ids": [],
+   "alt": [
+    "Jeg skal på konsert. Blir du med?",
+    "Jeg skal på en konsert. Vil du bli med?",
+    "Jeg skal på en konsert. Blir du med?"
+   ],
+   "cue": "Hva skal du gjøre på fredag?",
+   "cueEn": "What are you doing on Friday?"
+  },
+  {
+   "id": "d38-13",
+   "type": "type",
+   "en": "I don't think you'll be bored.",
+   "answer": "Jeg tror ikke du kommer til å kjede deg.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke at du kommer til å kjede deg.",
+    "Jeg tror ikke du vil kjede deg."
+   ]
+  },
+  {
+   "id": "d38-14",
+   "type": "type",
+   "en": "I thought the singer was really good.",
+   "answer": "Jeg syntes sangeren var veldig flink.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes sangeren var veldig flink.",
+    "Jeg syntes sangeren var veldig god.",
+    "Jeg synes sangeren var veldig god."
+   ]
+  },
+  {
+   "id": "d38-15",
+   "type": "type",
+   "en": "The queue is long, but the music is good.",
+   "answer": "Køen er lang, men musikken er god.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Køen er lang men musikken er god."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Musikk og konserter",
+  "role": "You are Marte, the learner's friend. You're tired after a long week and not keen to go out, so the learner has to persuade you to come to a concert. Speak relaxed, everyday Bokmål and raise objections (price, noise, time). Use today's words and frames.",
+  "opening": "Fredag? Jeg tror jeg bare blir hjemme og ser en film.",
+  "goals": [
+   "Invite her to a concert (frame A)",
+   "Describe the band and the music with the right adjective endings",
+   "Answer each objection with a reason",
+   "Say what you're planning, using tenker å",
+   "Get her to say yes"
+  ]
+ },
+ "reviewed": false
+}

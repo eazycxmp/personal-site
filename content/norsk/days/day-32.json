@@ -1,0 +1,734 @@
+{
+ "id": "day-32",
+ "day": 32,
+ "week": 5,
+ "title": "Skole og utdanning",
+ "en": "School and education",
+ "scenario": {
+  "setting": "Your cousin, who teaches at a high school, tells you about a new rule at his school.",
+  "lines": [
+   {
+    "who": "Fetter",
+    "no": "Visste du at mobiler er forbudt i klasserommet på skolen min nå?",
+    "en": "Did you know that phones are banned in the classroom at my school now?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei! Synes du at det er en god regel?",
+    "en": "No! Do you think it's a good rule?",
+    "alt": [
+     "Nei! Synes du det er en god regel?",
+     "Nei! Mener du at det er en god regel?"
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Ja, elevene konsentrerer seg mye bedre. Men noen foreldre er sinte.",
+    "en": "Yes, the students concentrate much better. But some parents are angry."
+   },
+   {
+    "who": "Du",
+    "no": "Hvorfor det? Er de redde for at de ikke kan nå barna sine?",
+    "en": "Why's that? Are they worried that they can't reach their kids?",
+    "alt": [
+     "Hvorfor? Er de redde for at de ikke kan nå barna sine?",
+     "Hvorfor det? Er de redde for at de ikke får tak i barna sine?"
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Akkurat. Hvordan er det i USA? Har dere mye lekser der?",
+    "en": "Exactly. What's it like in the USA? Do you get a lot of homework there?"
+   },
+   {
+    "who": "Du",
+    "no": "Da jeg gikk på skolen, hadde vi lekser hver kveld. Det var for mye.",
+    "en": "When I was in school, we had homework every evening. It was too much.",
+    "alt": [
+     "Da jeg gikk på skolen, hadde vi lekser hver kveld. Det var altfor mye.",
+     "Vi hadde lekser hver kveld da jeg gikk på skolen. Det var for mye."
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Her mener mange at barna får for lite lekser. Det er en stor debatt.",
+    "en": "Here a lot of people think kids get too little homework. It's a big debate."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes at barn skal få leke etter skolen, ikke sitte med lekser.",
+    "en": "I think kids should get to play after school, not sit with homework.",
+    "alt": [
+     "Jeg synes barn skal få leke etter skolen, ikke sitte med lekser.",
+     "Jeg synes at barn bør få leke etter skolen, ikke sitte med lekser."
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Men hvordan skal de da lære å jobbe alene?",
+    "en": "But then how will they learn to work on their own?"
+   },
+   {
+    "who": "Du",
+    "no": "De kan lære det på skolen. Det er jo derfor vi har lærere som deg!",
+    "en": "They can learn that at school. That's why we have teachers like you!",
+    "alt": [
+     "De kan lære det på skolen. Det er derfor vi har lærere som deg!",
+     "Det kan de lære på skolen. Det er jo derfor vi har lærere som deg!"
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Ha ha, smart svar. Forresten, er det sant at studentene i USA har mye gjeld?",
+    "en": "Ha ha, clever answer. By the way, is it true that students in the USA have a lot of debt?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, mange har studielån i mange år. Her er universitetet gratis, ikke sant?",
+    "en": "Yes, many have student loans for years. Here university is free, right?",
+    "alt": [
+     "Ja, mange betaler studielån i mange år. Her er universitetet gratis, ikke sant?",
+     "Ja, mange har studielån i mange år. Her er universitetene gratis, ikke sant?"
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Ja, men de fleste tar opp lån for å betale husleia.",
+    "en": "Yes, but most people take out loans to pay the rent."
+   },
+   {
+    "who": "Du",
+    "no": "Så det er ikke helt gratis likevel. Det visste jeg ikke!",
+    "en": "So it's not completely free after all. I didn't know that!",
+    "alt": [
+     "Så det er ikke helt gratis likevel. Det hadde jeg ikke hørt!",
+     "Så det er ikke helt gratis allikevel. Det visste jeg ikke!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I think that … (opinion)",
+   "pattern": "[S:Jeg] [V:synes] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] | [C:at] [S:elevene] [V:får] [R:for mange lekser]",
+   "example": {
+    "no": "Jeg synes at elevene får for mange lekser.",
+    "en": "I think the students get too much homework."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "When I was in school, …",
+   "pattern": "[C:Da] [S:jeg] [V:gikk] [R:på skolen] | [V] [S] [N:ikke] [rest]",
+   "map": "[C:Da] [S:jeg] [V:gikk] [R:på skolen] | [V:hadde] [S:vi] [N:ikke] [O:mobiler]",
+   "example": {
+    "no": "Da jeg gikk på skolen, hadde vi ikke mobiler.",
+    "en": "When I was in school, we didn't have phones."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "It's important that … not",
+   "pattern": "[S:Det] [V:er] [R:viktig] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:viktig] | [C:at] [S:barna] [N:ikke] [V:sitter] [R:med mobilen hele dagen]",
+   "example": {
+    "no": "Det er viktig at barna ikke sitter med mobilen hele dagen.",
+    "en": "It's important that the kids don't sit with their phones all day."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Do you think that … should …?",
+   "pattern": "[V:Synes] [S:du] | [C:at] [S] [M:bør] [V] [rest]?",
+   "map": "[V:Synes] [S:du] | [C:at] [S:universitetet] [M:bør] [V:være] [R:gratis]",
+   "example": {
+    "no": "Synes du at universitetet bør være gratis?",
+    "en": "Do you think university should be free?"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "synes",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Jeg synes at elevene får for mange lekser.",
+    "en": "I think the students get too much homework."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da jeg gikk på skolen, hadde vi ikke mobiler.",
+    "en": "When I was in school, we didn't have phones."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da jeg begynte på skolen, var jeg seks år.",
+    "en": "When I started school, I was six."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da jeg gikk på skolen, skrev vi for hånd.",
+    "en": "When I was in school, we wrote by hand."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er viktig at barna lærer å lese.",
+    "en": "It's important that the kids learn to read."
+   }
+  },
+  {
+   "inf": "sitte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er viktig at barna ikke sitter inne hele dagen.",
+    "en": "It's important that the kids don't sit inside all day."
+   }
+  },
+  {
+   "inf": "leke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes at barn skal få leke etter skolen.",
+    "en": "I think kids should get to play after school."
+   }
+  },
+  {
+   "inf": "lese",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes at barna leser for lite.",
+    "en": "I think the kids read too little."
+   }
+  },
+  {
+   "inf": "studere",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Synes du at alle bør studere?",
+    "en": "Do you think everyone should go to university?"
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Synes du at studentene bør betale for universitetet?",
+    "en": "Do you think students should pay for university?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "school",
+   "gender": "en",
+   "indef": "skole",
+   "def": "skolen",
+   "plural": "skoler",
+   "plural_def": "skolene",
+   "good": "Skolen ligger i sentrum."
+  },
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": "Utdanninga er gratis."
+  },
+  {
+   "en": "pupil, student (school)",
+   "gender": "en",
+   "indef": "elev",
+   "def": "eleven",
+   "plural": "elever",
+   "plural_def": "elevene",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": "Læreren er streng."
+  },
+  {
+   "en": "student (university)",
+   "gender": "en",
+   "indef": "student",
+   "def": "studenten",
+   "plural": "studenter",
+   "plural_def": "studentene",
+   "good": null
+  },
+  {
+   "en": "university",
+   "gender": "et",
+   "indef": "universitet",
+   "def": "universitetet",
+   "plural": "universiteter",
+   "plural_def": "universitetene",
+   "good": "Universitetet er stort."
+  },
+  {
+   "en": "grade, mark",
+   "gender": "en",
+   "indef": "karakter",
+   "def": "karakteren",
+   "plural": "karakterer",
+   "plural_def": "karakterene",
+   "good": "Karakteren var god."
+  },
+  {
+   "en": "exam",
+   "gender": "en",
+   "indef": "eksamen",
+   "def": "eksamenen",
+   "plural": "eksamener",
+   "plural_def": "eksamenene",
+   "good": null
+  },
+  {
+   "en": "homework assignment",
+   "gender": "ei",
+   "indef": "lekse",
+   "def": "leksa",
+   "alt_gender": "en",
+   "def_alt": "leksen",
+   "plural": "lekser",
+   "plural_def": "leksene",
+   "good": "Leksa er vanskelig."
+  },
+  {
+   "en": "subject (at school)",
+   "gender": "et",
+   "indef": "fag",
+   "def": "faget",
+   "plural": "fag",
+   "plural_def": "fagene",
+   "good": "Hvilket fag liker du best?"
+  },
+  {
+   "en": "class",
+   "gender": "en",
+   "indef": "klasse",
+   "def": "klassen",
+   "plural": "klasser",
+   "plural_def": "klassene",
+   "good": null
+  },
+  {
+   "en": "student loan",
+   "gender": "et",
+   "indef": "studielån",
+   "def": "studielånet",
+   "plural": "studielån",
+   "plural_def": "studielånene",
+   "good": null
+  },
+  {
+   "en": "debt",
+   "gender": "ei",
+   "indef": "gjeld",
+   "def": "gjelda",
+   "alt_gender": "en",
+   "def_alt": "gjelden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "kindergarten, daycare",
+   "gender": "en",
+   "indef": "barnehage",
+   "def": "barnehagen",
+   "plural": "barnehager",
+   "plural_def": "barnehagene",
+   "good": null
+  },
+  {
+   "en": "recess, break",
+   "gender": "et",
+   "indef": "friminutt",
+   "def": "friminuttet",
+   "plural": "friminutt",
+   "plural_def": "friminuttene",
+   "good": null
+  },
+  {
+   "en": "cell phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": "Mobilen er i sekken."
+  },
+  {
+   "en": "school day",
+   "gender": "en",
+   "indef": "skoledag",
+   "def": "skoledagen",
+   "plural": "skoledager",
+   "plural_def": "skoledagene",
+   "good": "Skoledagen er lang."
+  },
+  {
+   "en": "test (at school)",
+   "gender": "ei",
+   "indef": "prøve",
+   "def": "prøva",
+   "alt_gender": "en",
+   "def_alt": "prøven",
+   "plural": "prøver",
+   "plural_def": "prøvene",
+   "good": "Prøva var lett."
+  },
+  {
+   "en": "principal",
+   "gender": "en",
+   "indef": "rektor",
+   "def": "rektoren",
+   "plural": "rektorer",
+   "plural_def": "rektorene",
+   "good": null
+  },
+  {
+   "en": "timetable, schedule",
+   "gender": "en",
+   "indef": "timeplan",
+   "def": "timeplanen",
+   "plural": "timeplaner",
+   "plural_def": "timeplanene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d32-01",
+   "type": "build",
+   "en": "I think the students get too much homework.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "at",
+    "elevene",
+    "får",
+    "for",
+    "mange",
+    "lekser",
+    "lekse"
+   ],
+   "answer": "Jeg synes at elevene får for mange lekser.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes elevene får for mange lekser."
+   ],
+   "map": "[S:Jeg] [V:synes] | [C:at] [S:elevene] [V:får] [R:for mange lekser]"
+  },
+  {
+   "id": "d32-02",
+   "type": "build",
+   "en": "When I was in school, we didn't have phones.",
+   "tiles": [
+    "Da",
+    "jeg",
+    "gikk",
+    "på",
+    "skolen",
+    "hadde",
+    "vi",
+    "ikke",
+    "mobiler",
+    "har"
+   ],
+   "answer": "Da jeg gikk på skolen, hadde vi ikke mobiler.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Vi hadde ikke mobiler da jeg gikk på skolen."
+   ],
+   "map": "[C:Da] [S:jeg] [V:gikk] [R:på skolen] | [V:hadde] [S:vi] [N:ikke] [O:mobiler]"
+  },
+  {
+   "id": "d32-03",
+   "type": "build",
+   "en": "It's important that the kids don't sit with their phones all day.",
+   "tiles": [
+    "Det",
+    "er",
+    "viktig",
+    "at",
+    "barna",
+    "ikke",
+    "sitter",
+    "med",
+    "mobilen",
+    "hele dagen",
+    "sitte"
+   ],
+   "answer": "Det er viktig at barna ikke sitter med mobilen hele dagen.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d32-04",
+   "type": "build",
+   "en": "Do you think university should be free?",
+   "tiles": [
+    "Synes",
+    "du",
+    "at",
+    "universitetet",
+    "bør",
+    "være",
+    "gratis",
+    "er"
+   ],
+   "answer": "Synes du at universitetet bør være gratis?",
+   "rule_ids": [],
+   "alt": [
+    "Synes du universitetet bør være gratis?"
+   ]
+  },
+  {
+   "id": "d32-05",
+   "type": "build",
+   "en": "Here university is free.",
+   "tiles": [
+    "Her",
+    "er",
+    "universitetet",
+    "gratis",
+    "universitet"
+   ],
+   "answer": "Her er universitetet gratis.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Universitetet er gratis her."
+   ]
+  },
+  {
+   "id": "d32-06",
+   "type": "pick",
+   "prompt": "Da jeg var liten, ___ lekser hver kveld.",
+   "en": "When I was little, we had homework every evening.",
+   "options": [
+    "hadde vi",
+    "vi hadde"
+   ],
+   "answer": "hadde vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi hadde": "The da-clause is slot 1, so the verb comes right after the comma: …, hadde vi lekser."
+   }
+  },
+  {
+   "id": "d32-07",
+   "type": "pick",
+   "prompt": "Foreldrene er redde for at de ___ barna sine.",
+   "en": "The parents are afraid that they can't reach their kids.",
+   "options": [
+    "ikke kan nå",
+    "kan ikke nå"
+   ],
+   "answer": "ikke kan nå",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kan ikke nå": "In an at-clause, ikke comes before the first verb (here kan): at de ikke kan nå."
+   }
+  },
+  {
+   "id": "d32-08",
+   "type": "pick",
+   "prompt": "Elevene konsentrerer seg ___ nå.",
+   "en": "The students concentrate better now.",
+   "options": [
+    "bedre",
+    "god",
+    "gode"
+   ],
+   "answer": "bedre",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "God describes a noun. To say HOW they concentrate, use an adverb: bra, or bedre ('better').",
+    "gode": "Gode is an adjective for plural nouns. Here you're describing the verb: bedre."
+   }
+  },
+  {
+   "id": "d32-09",
+   "type": "pick",
+   "prompt": "___ universitet",
+   "en": "a university",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Universitet is an et-word: et universitet.",
+    "ei": "Universitet is an et-word: et universitet."
+   }
+  },
+  {
+   "id": "d32-10",
+   "type": "pick",
+   "prompt": "Han er ___ på en videregående skole.",
+   "en": "He's a teacher at a high school.",
+   "options": [
+    "lærer",
+    "en lærer",
+    "læreren"
+   ],
+   "answer": "lærer",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en lærer": "For jobs after er/blir, Norwegian drops the article: Han er lærer.",
+    "læreren": "That's 'the teacher'. For a job, just the bare noun: Han er lærer."
+   }
+  },
+  {
+   "id": "d32-11",
+   "type": "pick",
+   "prompt": "Det ___ ikke!",
+   "en": "I didn't know that!",
+   "options": [
+    "visste jeg",
+    "jeg visste"
+   ],
+   "answer": "visste jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg visste": "Det is slot 1, so the verb comes next and jeg moves behind it: Det visste jeg ikke."
+   }
+  },
+  {
+   "id": "d32-12",
+   "type": "type",
+   "en": "When I was in school, we had homework every evening.",
+   "answer": "Da jeg gikk på skolen, hadde vi lekser hver kveld.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi hadde lekser hver kveld da jeg gikk på skolen."
+   ],
+   "cue": "Har dere mye lekser i USA?",
+   "cueEn": "Do you get a lot of homework in the USA?"
+  },
+  {
+   "id": "d32-13",
+   "type": "type",
+   "en": "I think that kids should get to play after school.",
+   "answer": "Jeg synes at barn skal få leke etter skolen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes barn skal få leke etter skolen.",
+    "Jeg synes at barn bør få leke etter skolen."
+   ]
+  },
+  {
+   "id": "d32-14",
+   "type": "type",
+   "en": "So it's not completely free after all.",
+   "answer": "Så det er ikke helt gratis likevel.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Så det er ikke helt gratis allikevel."
+   ]
+  },
+  {
+   "id": "d32-15",
+   "type": "type",
+   "en": "Is it true that students in the USA have a lot of debt?",
+   "answer": "Er det sant at studentene i USA har mye gjeld?",
+   "rule_ids": [],
+   "alt": [
+    "Er det sant at studenter i USA har mye gjeld?",
+    "Stemmer det at studentene i USA har mye gjeld?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Skole og utdanning",
+  "role": "You are the learner's cousin, a high-school teacher in Norway. Friendly, a bit proud of your job, and happy to argue. Speak natural, simple Bokmål. Talk about phones in class, homework, grades, the cost of university, and compare with school in the USA. Disagree with the learner at least twice and ask follow-up questions. Show that Norwegian education has costs too (rent, loans). Use today's words and frames ('Jeg synes at …', 'Da jeg gikk på skolen, …', 'Det er viktig at … ikke …').",
+  "opening": "Visste du at mobiler er forbudt i klasserommet på skolen min nå?",
+  "goals": [
+   "Give your opinion with 'Jeg synes at …'",
+   "Tell a short story from your school days with 'Da jeg gikk på skolen, …' (verb right after the comma)",
+   "Say what's important with 'Det er viktig at … ikke …'",
+   "Ask your cousin a follow-up question about Norwegian schools",
+   "Answer when he disagrees, with a reason"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,742 @@
+{
+ "id": "day-29",
+ "day": 29,
+ "week": 5,
+ "title": "Nyhetene i dag",
+ "en": "Today's news",
+ "scenario": {
+  "setting": "Over breakfast at your aunt's, she's reading the newspaper and wants to talk about the news.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Har du lest avisa i dag?",
+    "en": "Have you read the paper today?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, men jeg hørte nyhetene på radioen i bilen.",
+    "en": "No, but I heard the news on the radio in the car.",
+    "alt": [
+     "Nei, men jeg hørte på nyhetene på radioen i bilen.",
+     "Nei, men jeg hørte nyhetene på radio i bilen."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Hva sa de? Jeg leste at det kanskje blir streik.",
+    "en": "What did they say? I read that there might be a strike."
+   },
+   {
+    "who": "Du",
+    "no": "De sa at streiken ikke blir noe av. De ble enige i natt.",
+    "en": "They said that the strike isn't happening. They reached an agreement last night.",
+    "alt": [
+     "De sa at det ikke blir noen streik. De ble enige i natt.",
+     "De sa at streiken ikke blir noe av. De ble enige i går kveld."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Er du sikker? Det står i avisa at de fortsatt forhandler.",
+    "en": "Are you sure? It says in the paper that they're still negotiating."
+   },
+   {
+    "who": "Du",
+    "no": "Avisa er nok fra i går. Nyhetene på radioen var helt ferske.",
+    "en": "The paper is probably from yesterday. The news on the radio was brand new.",
+    "alt": [
+     "Avisa er sikkert fra i går. Nyhetene på radioen var helt ferske.",
+     "Avisen er nok fra i går. Nyhetene på radioen var helt ferske."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Ja, det har du rett i. Leste du om flommen på Vestlandet også?",
+    "en": "Yes, you're right about that. Did you read about the flood in western Norway too?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg leste at mange ikke kunne kjøre hjem. Veiene var stengt.",
+    "en": "Yes, I read that a lot of people couldn't drive home. The roads were closed.",
+    "alt": [
+     "Ja, jeg leste at mange ikke kunne kjøre hjem. Veiene var stengte.",
+     "Ja, jeg leste at mange ikke kom seg hjem. Veiene var stengt."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Forferdelig. Hvor får du nyhetene dine fra, egentlig? Ikke fra sosiale medier, håper jeg.",
+    "en": "Terrible. Where do you actually get your news from? Not from social media, I hope."
+   },
+   {
+    "who": "Du",
+    "no": "Litt derfra, men jeg sjekker alltid om en avis har skrevet om saken.",
+    "en": "A bit from there, but I always check whether a newspaper has written about the story.",
+    "alt": [
+     "Litt derfra, men jeg sjekker alltid om ei avis har skrevet om saken.",
+     "Litt derfra, men jeg sjekker alltid om en avis har skrevet om det."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Bra. Jeg tror at mange unge bare leser overskriftene.",
+    "en": "Good. I think a lot of young people only read the headlines."
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje, men jeg tror ikke at det bare gjelder unge folk.",
+    "en": "Maybe, but I don't think that only applies to young people.",
+    "alt": [
+     "Kanskje, men jeg tror ikke det bare gjelder unge folk.",
+     "Kanskje, men jeg tror ikke at det bare gjelder unge."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Ha ha, der tok du meg! Jeg leste bare overskriften om streiken.",
+    "en": "Ha ha, you got me there! I only read the headline about the strike."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I read that …",
+   "pattern": "[S:Jeg] [V:leste] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:leste] | [C:at] [S:strømprisen] [V:går] [R:ned]",
+   "example": {
+    "no": "Jeg leste at strømprisen går ned.",
+    "en": "I read that the electricity price is going down."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "… that it isn't: at + ikke before the verb",
+   "pattern": "[S:Jeg] [V:hørte] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Jeg] [V:hørte] | [C:at] [S:streiken] [N:ikke] [V:er] [R:over]",
+   "example": {
+    "no": "Jeg hørte at streiken ikke er over.",
+    "en": "I heard that the strike isn't over."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Have you heard that …?",
+   "pattern": "[V:Har] [S:du] [V:hørt] | [C:at] [S] [V] [rest]?",
+   "map": "[V:Har] [S:du] [V:hørt] | [C:at] [S:det] [V:var] [R:flom på Vestlandet]",
+   "example": {
+    "no": "Har du hørt at det var flom på Vestlandet?",
+    "en": "Have you heard that there was a flood in western Norway?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "According to …: verb second",
+   "pattern": "[X:Ifølge avisa] [V] [S] [rest]",
+   "map": "[X:Ifølge avisa] [V:blir] [S:det] [R:streik i morgen]",
+   "example": {
+    "no": "Ifølge avisa blir det streik i morgen.",
+    "en": "According to the paper, there'll be a strike tomorrow."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lese",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg leste at strømprisen går ned.",
+    "en": "I read that the electricity price is going down."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Har du hørt nyhetene i dag?",
+    "en": "Have you heard the news today?"
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "De sa at streiken ikke blir noe av.",
+    "en": "They said the strike isn't happening."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Avisa skriver at det blir flom.",
+    "en": "The paper writes that there'll be a flood."
+   }
+  },
+  {
+   "inf": "skje",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva skjedde på Vestlandet i går?",
+    "en": "What happened in western Norway yesterday?"
+   }
+  },
+  {
+   "inf": "stemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Stemmer det at butikkene er stengt?",
+    "en": "Is it true that the shops are closed?"
+   }
+  },
+  {
+   "inf": "øke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg leste at prisene øker igjen.",
+    "en": "I read that prices are going up again."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror at det blir streik.",
+    "en": "I think there'll be a strike."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Visste du at det var flom i Bergen?",
+    "en": "Did you know there was a flood in Bergen?"
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Så du nyhetene på TV i går?",
+    "en": "Did you see the news on TV yesterday?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "news item, piece of news",
+   "gender": "en",
+   "indef": "nyhet",
+   "def": "nyheten",
+   "plural": "nyheter",
+   "plural_def": "nyhetene",
+   "good": "Det er en stor nyhet."
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": "Avisa ligger på bordet."
+  },
+  {
+   "en": "online newspaper",
+   "gender": "ei",
+   "indef": "nettavis",
+   "def": "nettavisa",
+   "alt_gender": "en",
+   "def_alt": "nettavisen",
+   "plural": "nettaviser",
+   "plural_def": "nettavisene",
+   "good": null
+  },
+  {
+   "en": "article",
+   "gender": "en",
+   "indef": "artikkel",
+   "def": "artikkelen",
+   "plural": "artikler",
+   "plural_def": "artiklene",
+   "good": "Artikkelen er lang."
+  },
+  {
+   "en": "headline",
+   "gender": "ei",
+   "indef": "overskrift",
+   "def": "overskrifta",
+   "alt_gender": "en",
+   "def_alt": "overskriften",
+   "plural": "overskrifter",
+   "plural_def": "overskriftene",
+   "good": null
+  },
+  {
+   "en": "journalist",
+   "gender": "en",
+   "indef": "journalist",
+   "def": "journalisten",
+   "plural": "journalister",
+   "plural_def": "journalistene",
+   "good": null
+  },
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": "Intervjuet var interessant."
+  },
+  {
+   "en": "radio",
+   "gender": "en",
+   "indef": "radio",
+   "def": "radioen",
+   "plural": "radioer",
+   "plural_def": "radioene",
+   "good": null
+  },
+  {
+   "en": "podcast",
+   "gender": "en",
+   "indef": "podkast",
+   "def": "podkasten",
+   "plural": "podkaster",
+   "plural_def": "podkastene",
+   "good": null
+  },
+  {
+   "en": "story, issue, case",
+   "gender": "ei",
+   "indef": "sak",
+   "def": "saka",
+   "alt_gender": "en",
+   "def_alt": "saken",
+   "plural": "saker",
+   "plural_def": "sakene",
+   "good": "Det er en viktig sak."
+  },
+  {
+   "en": "government",
+   "gender": "ei",
+   "indef": "regjering",
+   "def": "regjeringa",
+   "alt_gender": "en",
+   "def_alt": "regjeringen",
+   "plural": "regjeringer",
+   "plural_def": "regjeringene",
+   "good": null
+  },
+  {
+   "en": "election, choice",
+   "gender": "et",
+   "indef": "valg",
+   "def": "valget",
+   "plural": "valg",
+   "plural_def": "valgene",
+   "good": "Valget er i september."
+  },
+  {
+   "en": "politician",
+   "gender": "en",
+   "indef": "politiker",
+   "def": "politikeren",
+   "plural": "politikere",
+   "plural_def": "politikerne",
+   "good": null
+  },
+  {
+   "en": "strike",
+   "gender": "en",
+   "indef": "streik",
+   "def": "streiken",
+   "plural": "streiker",
+   "plural_def": "streikene",
+   "good": "Streiken er over."
+  },
+  {
+   "en": "electricity price",
+   "gender": "en",
+   "indef": "strømpris",
+   "def": "strømprisen",
+   "plural": "strømpriser",
+   "plural_def": "strømprisene",
+   "good": "Strømprisen er høy."
+  },
+  {
+   "en": "accident",
+   "gender": "ei",
+   "indef": "ulykke",
+   "def": "ulykka",
+   "alt_gender": "en",
+   "def_alt": "ulykken",
+   "plural": "ulykker",
+   "plural_def": "ulykkene",
+   "good": null
+  },
+  {
+   "en": "flood",
+   "gender": "en",
+   "indef": "flom",
+   "def": "flommen",
+   "plural": "flommer",
+   "plural_def": "flommene",
+   "good": null
+  },
+  {
+   "en": "source",
+   "gender": "en",
+   "indef": "kilde",
+   "def": "kilden",
+   "plural": "kilder",
+   "plural_def": "kildene",
+   "good": "Kilden er god."
+  },
+  {
+   "en": "opinion",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": null
+  },
+  {
+   "en": "country",
+   "gender": "et",
+   "indef": "land",
+   "def": "landet",
+   "plural": "land",
+   "plural_def": "landene",
+   "good": "Norge er et lite land."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d29-01",
+   "type": "build",
+   "en": "I read that the electricity price is going down.",
+   "tiles": [
+    "Jeg",
+    "leste",
+    "at",
+    "strømprisen",
+    "går",
+    "ned",
+    "leser"
+   ],
+   "answer": "Jeg leste at strømprisen går ned.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg leste strømprisen går ned."
+   ],
+   "map": "[S:Jeg] [V:leste] | [C:at] [S:strømprisen] [V:går] [R:ned]"
+  },
+  {
+   "id": "d29-02",
+   "type": "build",
+   "en": "I heard that the strike isn't over.",
+   "tiles": [
+    "Jeg",
+    "hørte",
+    "at",
+    "streiken",
+    "ikke",
+    "er",
+    "over",
+    "hørt"
+   ],
+   "answer": "Jeg hørte at streiken ikke er over.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:hørte] | [C:at] [S:streiken] [N:ikke] [V:er] [R:over]"
+  },
+  {
+   "id": "d29-03",
+   "type": "build",
+   "en": "According to the paper, there'll be a flood.",
+   "tiles": [
+    "Ifølge",
+    "avisa",
+    "blir",
+    "det",
+    "flom",
+    "kommer"
+   ],
+   "answer": "Ifølge avisa blir det flom.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det blir flom ifølge avisa."
+   ],
+   "map": "[X:Ifølge avisa] [V:blir] [S:det] [R:flom]"
+  },
+  {
+   "id": "d29-04",
+   "type": "build",
+   "en": "Have you heard that there was a flood in western Norway?",
+   "tiles": [
+    "Har",
+    "du",
+    "hørt",
+    "at",
+    "det",
+    "var",
+    "flom",
+    "på",
+    "Vestlandet",
+    "hører"
+   ],
+   "answer": "Har du hørt at det var flom på Vestlandet?",
+   "rule_ids": []
+  },
+  {
+   "id": "d29-05",
+   "type": "build",
+   "en": "They said that many people couldn't drive home.",
+   "tiles": [
+    "De",
+    "sa",
+    "at",
+    "mange",
+    "ikke",
+    "kunne",
+    "kjøre",
+    "hjem",
+    "kjørte"
+   ],
+   "answer": "De sa at mange ikke kunne kjøre hjem.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:De] [V:sa] | [C:at] [S:mange] [N:ikke] [M:kunne] [V:kjøre] [R:hjem]"
+  },
+  {
+   "id": "d29-06",
+   "type": "pick",
+   "prompt": "Jeg hørte at ___.",
+   "en": "I heard that he isn't coming.",
+   "options": [
+    "han ikke kommer",
+    "han kommer ikke",
+    "ikke han kommer"
+   ],
+   "answer": "han ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "han kommer ikke": "That's main-clause order. After at, ikke goes BEFORE the verb: at han ikke kommer.",
+    "ikke han kommer": "The subject comes first after at, then ikke, then the verb: at han ikke kommer."
+   }
+  },
+  {
+   "id": "d29-07",
+   "type": "pick",
+   "prompt": "I dag ___ avisa på nett.",
+   "en": "Today I'm reading the paper online.",
+   "options": [
+    "leser jeg",
+    "jeg leser"
+   ],
+   "answer": "leser jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg leser": "I dag takes slot 1, so the verb comes next and jeg moves behind it: I dag leser jeg."
+   }
+  },
+  {
+   "id": "d29-08",
+   "type": "pick",
+   "prompt": "Ifølge radioen ___ streik i morgen.",
+   "en": "According to the radio, there'll be a strike tomorrow.",
+   "options": [
+    "blir det",
+    "det blir"
+   ],
+   "answer": "blir det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det blir": "Ifølge radioen fills slot 1, so the verb must be second: Ifølge radioen blir det …"
+   }
+  },
+  {
+   "id": "d29-09",
+   "type": "pick",
+   "prompt": "Det står i avisa ___ det blir streik.",
+   "en": "It says in the paper that there'll be a strike.",
+   "options": [
+    "at",
+    "som",
+    "om"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "som": "Som means 'who/which/that' about a noun (avisa som ligger der). For 'that + a statement', use at.",
+    "om": "Om means 'whether/if' (jeg vet ikke om det blir streik). Here it's a statement: at."
+   }
+  },
+  {
+   "id": "d29-10",
+   "type": "pick",
+   "prompt": "___ intervju",
+   "en": "an interview",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Intervju is an et-word: et intervju.",
+    "ei": "Intervju is an et-word: et intervju."
+   }
+  },
+  {
+   "id": "d29-11",
+   "type": "pick",
+   "prompt": "Har du lest ___ om flommen?",
+   "en": "Have you read the article about the flood?",
+   "options": [
+    "artikkelen",
+    "artikkel",
+    "artiklene"
+   ],
+   "answer": "artikkelen",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "artikkel": "You mean a specific article ('the article'), so add -en: artikkelen.",
+    "artiklene": "That's 'the articles' (plural). One article: artikkelen."
+   }
+  },
+  {
+   "id": "d29-12",
+   "type": "pick",
+   "prompt": "Hvor får du nyhetene ___ fra?",
+   "en": "Where do you get your news from?",
+   "options": [
+    "dine",
+    "din",
+    "ditt"
+   ],
+   "answer": "dine",
+   "rule_ids": [],
+   "wrong_notes": {
+    "din": "Nyhetene is plural, so the possessive is plural too: nyhetene dine.",
+    "ditt": "Ditt goes with et-words. Nyhetene is plural: nyhetene dine."
+   }
+  },
+  {
+   "id": "d29-13",
+   "type": "type",
+   "en": "I read that there won't be a strike.",
+   "answer": "Jeg leste at det ikke blir streik.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg leste at det ikke blir noen streik.",
+    "Jeg leste at det ikke blir noe streik."
+   ]
+  },
+  {
+   "id": "d29-14",
+   "type": "type",
+   "en": "Did you hear the news on the radio?",
+   "answer": "Hørte du nyhetene på radioen?",
+   "rule_ids": [],
+   "alt": [
+    "Hørte du på nyhetene på radioen?",
+    "Hørte du nyhetene på radio?"
+   ]
+  },
+  {
+   "id": "d29-15",
+   "type": "type",
+   "en": "Mostly from the paper. I don't trust social media.",
+   "answer": "Mest fra avisa. Jeg stoler ikke på sosiale medier.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Mest fra avisen. Jeg stoler ikke på sosiale medier.",
+    "Mest fra aviser. Jeg stoler ikke på sosiale medier."
+   ],
+   "cue": "Hvor får du nyhetene dine fra?",
+   "cueEn": "Where do you get your news from?"
+  },
+  {
+   "id": "d29-16",
+   "type": "type",
+   "en": "Today there's a lot of news about the election.",
+   "answer": "I dag er det mange nyheter om valget.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det er mange nyheter om valget i dag.",
+    "I dag er det mye nyheter om valget."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Nyhetene i dag",
+  "role": "You are the learner's aunt at the breakfast table with the newspaper. Curious and chatty, a bit old-fashioned about news (prefers the paper). Speak simple, natural Bokmål. Share a few everyday news items (a strike, a flood, the electricity price, an election coming up) without taking political sides, and ask the learner what they heard and where they get their news. Use today's words and frames, especially 'Jeg leste at …' and 'Har du hørt at …?'.",
+  "opening": "God morgen! Har du lest avisa i dag?",
+  "goals": [
+   "Report a piece of news with 'Jeg leste at …' or 'Jeg hørte at …'",
+   "Say that something is NOT happening, with ikke before the verb in the at-clause",
+   "Ask your aunt 'Har du hørt at …?' about another story",
+   "Say where you get your news from, and why"
+  ]
+ },
+ "reviewed": false
+}

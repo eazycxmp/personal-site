@@ -1,0 +1,746 @@
+{
+ "id": "day-43",
+ "day": 43,
+ "week": 7,
+ "title": "På togstasjonen",
+ "en": "At the train station",
+ "scenario": {
+  "setting": "You're at the station in Oslo buying a ticket to Bergen, but the first train is full.",
+  "lines": [
+   {
+    "who": "Ansatt",
+    "no": "Hei! Kan jeg hjelpe deg?",
+    "en": "Hi! Can I help you?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk. Jeg skal til Bergen i dag. Når går neste tog?",
+    "en": "Yes please. I'm going to Bergen today. When does the next train leave?",
+    "alt": [
+     "Ja, takk. Jeg skal til Bergen i dag. Når går neste tog?",
+     "Ja takk. Jeg skal til Bergen i dag. Når går det neste toget?",
+     "Ja takk. Jeg skal reise til Bergen i dag. Når går neste tog?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Neste avgang er klokka tolv, men det toget er dessverre fullt.",
+    "en": "The next departure is at twelve, but that train is full, unfortunately."
+   },
+   {
+    "who": "Du",
+    "no": "Å nei. Er det ledige plasser på det neste toget?",
+    "en": "Oh no. Are there free seats on the train after that?",
+    "alt": [
+     "Å nei. Er det ledige plasser på neste tog?",
+     "Å nei! Er det ledige plasser på det neste toget?",
+     "Å nei. Finnes det ledige plasser på det neste toget?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Ja, toget klokka fire har plass. Men det er fire timer senere.",
+    "en": "Yes, the four o'clock train has room. But that's four hours later."
+   },
+   {
+    "who": "Du",
+    "no": "Det går fint. Jeg skal bare til tanten min i Bergen, så jeg har god tid.",
+    "en": "That's fine. I'm just going to my aunt's in Bergen, so I have plenty of time.",
+    "alt": [
+     "Det går bra. Jeg skal bare til tanten min i Bergen, så jeg har god tid.",
+     "Det går fint. Jeg skal bare til tanta mi i Bergen, så jeg har god tid."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Skal det være én vei eller tur-retur?",
+    "en": "One way or return?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare én vei, takk. Jeg kommer tilbake med fly.",
+    "en": "Just one way, thanks. I'm coming back by plane.",
+    "alt": [
+     "Bare en vei, takk. Jeg kommer tilbake med fly.",
+     "Én vei, takk. Jeg kommer tilbake med fly.",
+     "Bare én vei, takk. Jeg flyr tilbake."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Det blir 899 kroner. Toget går fra spor 3.",
+    "en": "That'll be 899 kroner. The train leaves from track 3."
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, sa du spor 3 eller spor 13?",
+    "en": "Sorry, did you say track 3 or track 13?",
+    "alt": [
+     "Unnskyld, sa du spor tre eller spor tretten?",
+     "Unnskyld, var det spor 3 eller spor 13?",
+     "Beklager, sa du spor 3 eller spor 13?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Spor 3. Men følg med på skjermen, for sporet kan bli endret.",
+    "en": "Track 3. But keep an eye on the screen, because the track can change."
+   },
+   {
+    "who": "Du",
+    "no": "Takk for hjelpen. Hvor kan jeg vente til da?",
+    "en": "Thanks for the help. Where can I wait until then?",
+    "alt": [
+     "Tusen takk. Hvor kan jeg vente til da?",
+     "Takk for hjelpen! Hvor kan jeg vente til da?",
+     "Takk for hjelpen. Hvor kan jeg vente så lenge?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Det er et venterom ved siden av kiosken, eller du kan sitte ute i sola.",
+    "en": "There's a waiting room next to the kiosk, or you can sit outside in the sun."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "When does … leave?",
+   "pattern": "[X:Når] [V:går] [S] [R:til + place]?",
+   "map": "[X:Når] [V:går] [S:neste tog] [R:til Bergen]",
+   "example": {
+    "no": "Når går neste tog til Bergen?",
+    "en": "When does the next train to Bergen leave?"
+   },
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "the first train: det første toget",
+   "pattern": "[S:det + adj-e + noun-et] [V] [R]",
+   "map": "[S:Det første toget] [V:er] [R:fullt]",
+   "example": {
+    "no": "Det første toget er fullt.",
+    "en": "The first train is full."
+   },
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I'm going to …: skal til",
+   "pattern": "[S:Jeg] [M:skal] [R:til + place or person]",
+   "map": "[S:Jeg] [M:skal] [R:til tanten min i Bergen]",
+   "example": {
+    "no": "Jeg skal til tanten min i Bergen.",
+    "en": "I'm going to my aunt's in Bergen."
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Where can I …?",
+   "pattern": "[X:Hvor] [M:kan] [S:jeg] [V]?",
+   "map": "[X:Hvor] [M:kan] [S:jeg] [V:vente]",
+   "example": {
+    "no": "Hvor kan jeg vente?",
+    "en": "Where can I wait?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "gå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Når går neste tog til Bergen?",
+    "en": "When does the next train to Bergen leave?"
+   }
+  },
+  {
+   "inf": "reise",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg reiser til Bergen i dag.",
+    "en": "I'm travelling to Bergen today."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kommer tilbake med fly.",
+    "en": "I'm coming back by plane."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg vil kjøpe en billett til Bergen.",
+    "en": "I'd like to buy a ticket to Bergen."
+   }
+  },
+  {
+   "inf": "bestille",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har bestilt billett på nettet.",
+    "en": "I've booked a ticket online."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan jeg betale med kort?",
+    "en": "Can I pay by card?"
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvor kan jeg vente?",
+    "en": "Where can I wait?"
+   }
+  },
+  {
+   "inf": "sitte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du kan sitte ute i sola.",
+    "en": "You can sit outside in the sun."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvor finner jeg spor 3?",
+    "en": "Where do I find track 3?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget er forsinket."
+  },
+  {
+   "en": "station",
+   "gender": "en",
+   "indef": "stasjon",
+   "def": "stasjonen",
+   "plural": "stasjoner",
+   "plural_def": "stasjonene",
+   "good": "Stasjonen er stor."
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": "Billetten er dyr."
+  },
+  {
+   "en": "track, platform",
+   "gender": "et",
+   "indef": "spor",
+   "def": "sporet",
+   "plural": "spor",
+   "plural_def": "sporene",
+   "good": null
+  },
+  {
+   "en": "departure",
+   "gender": "en",
+   "indef": "avgang",
+   "def": "avgangen",
+   "plural": "avganger",
+   "plural_def": "avgangene",
+   "good": null
+  },
+  {
+   "en": "arrival",
+   "gender": "en",
+   "indef": "ankomst",
+   "def": "ankomsten",
+   "plural": "ankomster",
+   "plural_def": "ankomstene",
+   "good": null
+  },
+  {
+   "en": "delay",
+   "gender": "en",
+   "indef": "forsinkelse",
+   "def": "forsinkelsen",
+   "plural": "forsinkelser",
+   "plural_def": "forsinkelsene",
+   "good": null
+  },
+  {
+   "en": "conductor",
+   "gender": "en",
+   "indef": "konduktør",
+   "def": "konduktøren",
+   "plural": "konduktører",
+   "plural_def": "konduktørene",
+   "good": null
+  },
+  {
+   "en": "carriage",
+   "gender": "ei",
+   "indef": "vogn",
+   "def": "vogna",
+   "alt_gender": "en",
+   "def_alt": "vognen",
+   "plural": "vogner",
+   "plural_def": "vognene",
+   "good": "Vogna er full."
+  },
+  {
+   "en": "seat",
+   "gender": "et",
+   "indef": "sete",
+   "def": "setet",
+   "plural": "seter",
+   "plural_def": "setene",
+   "good": null
+  },
+  {
+   "en": "seat, space",
+   "gender": "en",
+   "indef": "plass",
+   "def": "plassen",
+   "plural": "plasser",
+   "plural_def": "plassene",
+   "good": "Plassen er ledig."
+  },
+  {
+   "en": "timetable",
+   "gender": "en",
+   "indef": "rutetabell",
+   "def": "rutetabellen",
+   "plural": "rutetabeller",
+   "plural_def": "rutetabellene",
+   "good": null
+  },
+  {
+   "en": "suitcase",
+   "gender": "en",
+   "indef": "koffert",
+   "def": "kofferten",
+   "plural": "kofferter",
+   "plural_def": "koffertene",
+   "good": "Kofferten er tung."
+  },
+  {
+   "en": "luggage",
+   "gender": "en",
+   "indef": "bagasje",
+   "def": "bagasjen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "kiosk",
+   "gender": "en",
+   "indef": "kiosk",
+   "def": "kiosken",
+   "plural": "kiosker",
+   "plural_def": "kioskene",
+   "good": null
+  },
+  {
+   "en": "waiting room",
+   "gender": "et",
+   "indef": "venterom",
+   "def": "venterommet",
+   "plural": "venterom",
+   "plural_def": "venterommene",
+   "good": null
+  },
+  {
+   "en": "machine (ticket machine)",
+   "gender": "en",
+   "indef": "automat",
+   "def": "automaten",
+   "plural": "automater",
+   "plural_def": "automatene",
+   "good": null
+  },
+  {
+   "en": "discount",
+   "gender": "en",
+   "indef": "rabatt",
+   "def": "rabatten",
+   "plural": "rabatter",
+   "plural_def": "rabattene",
+   "good": null
+  },
+  {
+   "en": "journey, trip",
+   "gender": "ei",
+   "indef": "reise",
+   "def": "reisa",
+   "alt_gender": "en",
+   "def_alt": "reisen",
+   "plural": "reiser",
+   "plural_def": "reisene",
+   "good": "Reisa tar sju timer."
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d43-01",
+   "type": "build",
+   "en": "When does the next train to Bergen leave?",
+   "tiles": [
+    "Når",
+    "går",
+    "neste",
+    "tog",
+    "til",
+    "Bergen",
+    "i"
+   ],
+   "answer": "Når går neste tog til Bergen?",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "map": "[X:Når] [V:går] [S:neste tog] [R:til Bergen]"
+  },
+  {
+   "id": "d43-02",
+   "type": "build",
+   "en": "The first train is full.",
+   "tiles": [
+    "Det",
+    "første",
+    "toget",
+    "er",
+    "fullt",
+    "full",
+    "tog"
+   ],
+   "answer": "Det første toget er fullt.",
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ],
+   "map": "[S:Det første toget] [V:er] [R:fullt]"
+  },
+  {
+   "id": "d43-03",
+   "type": "build",
+   "en": "I'm going to my aunt's in Bergen.",
+   "tiles": [
+    "Jeg",
+    "skal",
+    "til",
+    "tanten min",
+    "i",
+    "Bergen",
+    "hos"
+   ],
+   "answer": "Jeg skal til tanten min i Bergen.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "map": "[S:Jeg] [M:skal] [R:til tanten min i Bergen]"
+  },
+  {
+   "id": "d43-04",
+   "type": "build",
+   "en": "Where can I wait?",
+   "tiles": [
+    "Hvor",
+    "kan",
+    "jeg",
+    "vente",
+    "venter"
+   ],
+   "answer": "Hvor kan jeg vente?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvor] [M:kan] [S:jeg] [V:vente]"
+  },
+  {
+   "id": "d43-05",
+   "type": "build",
+   "en": "The train leaves from track 3.",
+   "tiles": [
+    "Toget",
+    "går",
+    "fra",
+    "spor 3",
+    "på",
+    "tog"
+   ],
+   "answer": "Toget går fra spor 3.",
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "d43-06",
+   "type": "pick",
+   "prompt": "Jeg venter ___ stasjonen.",
+   "en": "I'm waiting at the station.",
+   "options": [
+    "på",
+    "i",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Stasjonen is a på-place: på stasjonen.",
+    "til": "Til is for going somewhere. You're already there: på stasjonen."
+   }
+  },
+  {
+   "id": "d43-07",
+   "type": "pick",
+   "prompt": "Vi skal ___ Bergen i morgen.",
+   "en": "We're going to Bergen tomorrow.",
+   "options": [
+    "til",
+    "i",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "You're heading there, so til. I is for being there: Vi bor i Bergen.",
+    "på": "Cities take i (being there) or til (going there), not på."
+   }
+  },
+  {
+   "id": "d43-08",
+   "type": "pick",
+   "prompt": "Tanten min bor ___ Bergen.",
+   "en": "My aunt lives in Bergen.",
+   "options": [
+    "i",
+    "på",
+    "til"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "på": "Cities take i: i Bergen, i Oslo.",
+    "til": "She lives there, she isn't going there: i Bergen."
+   }
+  },
+  {
+   "id": "d43-09",
+   "type": "pick",
+   "prompt": "Jeg sover ___ tanten min i natt.",
+   "en": "I'm sleeping at my aunt's tonight.",
+   "options": [
+    "hos",
+    "til",
+    "på"
+   ],
+   "answer": "hos",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "Til is going to a person. Already at their place → hos.",
+    "på": "People take hos (there) or til (going), never på."
+   }
+  },
+  {
+   "id": "d43-10",
+   "type": "pick",
+   "prompt": "det ___ toget",
+   "en": "the late train",
+   "options": [
+    "sene",
+    "sent",
+    "sen"
+   ],
+   "answer": "sene",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "sent": "After det, always -e, never -t: det sene toget.",
+    "sen": "After det the adjective needs -e: det sene toget."
+   }
+  },
+  {
+   "id": "d43-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "the long journey",
+   "options": [
+    "den lange reisen",
+    "den lang reisen",
+    "det lange reisen"
+   ],
+   "answer": "den lange reisen",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "den lang reisen": "After den the adjective takes -e: den lange reisen.",
+    "det lange reisen": "Reise is an ei/en-word, so den, not det."
+   }
+  },
+  {
+   "id": "d43-12",
+   "type": "pick",
+   "prompt": "Billetten er ___.",
+   "en": "The ticket is cheap.",
+   "options": [
+    "billig",
+    "billigt",
+    "billige"
+   ],
+   "answer": "billig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "billigt": "Billett is an en-word, so no -t (and -ig adjectives never take -t anyway).",
+    "billige": "One ticket, not a plural: billig."
+   }
+  },
+  {
+   "id": "d43-13",
+   "type": "pick",
+   "prompt": "Jeg tar toget ___ i kveld.",
+   "en": "I'm taking the train home tonight.",
+   "options": [
+    "hjem",
+    "hjemme"
+   ],
+   "answer": "hjem",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjemme": "Hjemme is being at home. Going home → hjem."
+   }
+  },
+  {
+   "id": "d43-14",
+   "type": "type",
+   "en": "When does the next train to Oslo leave?",
+   "answer": "Når går neste tog til Oslo?",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "alt": [
+    "Når går det neste toget til Oslo?"
+   ]
+  },
+  {
+   "id": "d43-15",
+   "type": "type",
+   "en": "Just one way, thanks.",
+   "answer": "Bare én vei, takk.",
+   "rule_ids": [],
+   "alt": [
+    "Bare en vei, takk.",
+    "Én vei, takk.",
+    "En vei, takk."
+   ],
+   "cue": "Skal det være én vei eller tur-retur?",
+   "cueEn": "One way or return?"
+  },
+  {
+   "id": "d43-16",
+   "type": "type",
+   "en": "I'm waiting at the station.",
+   "answer": "Jeg venter på stasjonen.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg står og venter på stasjonen."
+   ]
+  },
+  {
+   "id": "d43-17",
+   "type": "type",
+   "en": "Is the train late?",
+   "answer": "Er toget forsinket?",
+   "rule_ids": [],
+   "alt": [
+    "Er toget sent?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "På togstasjonen",
+  "role": "You work at the ticket counter of a big Norwegian train station. Friendly and efficient, speaks clear everyday Bokmål. The learner wants a ticket to Bergen; the first trains are full or delayed, so they have to find another option. Use today's words and frames.",
+  "opening": "Hei! Hvor skal du reise i dag?",
+  "goals": [
+   "Say where you're going and ask when the next train leaves (frame A)",
+   "Find out which track the train leaves from",
+   "React to a full or late train and ask for another option",
+   "Ask where you can wait (frame D)"
+  ]
+ },
+ "reviewed": false
+}

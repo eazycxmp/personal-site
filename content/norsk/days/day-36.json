@@ -1,0 +1,724 @@
+{
+ "id": "day-36",
+ "day": 36,
+ "week": 6,
+ "title": "Ski og vinter",
+ "en": "Skiing and winter",
+ "scenario": {
+  "setting": "Your cousin calls to plan a ski trip, but the forecast keeps changing the plan.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Hei! Skal vi gå på ski på søndag? Det har kommet mye nysnø.",
+    "en": "Hi! Shall we go skiing on Sunday? Lots of fresh snow has fallen."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, gjerne! Men jeg har ikke gått på ski på mange år.",
+    "en": "Yes, I'd love to! But I haven't skied in many years.",
+    "alt": [
+     "Gjerne! Men jeg har ikke gått på ski på mange år.",
+     "Ja, gjerne! Men jeg har ikke gått på ski på flere år."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Det går fint. Vi kan ta den lette løypa rundt vannet.",
+    "en": "That's fine. We can take the easy trail around the lake."
+   },
+   {
+    "who": "Du",
+    "no": "Høres bra ut. Tror du det blir kaldt?",
+    "en": "Sounds good. Do you think it'll be cold?",
+    "alt": [
+     "Det høres bra ut. Tror du det blir kaldt?",
+     "Høres bra ut. Tror du at det blir kaldt?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Ja, de melder minus femten på søndag.",
+    "en": "Yes, they're forecasting minus fifteen on Sunday."
+   },
+   {
+    "who": "Du",
+    "no": "Minus femten? Da tror jeg vi bør dra på lørdag i stedet.",
+    "en": "Minus fifteen? Then I think we should go on Saturday instead.",
+    "alt": [
+     "Minus femten? Da tror jeg at vi bør dra på lørdag i stedet.",
+     "Minus femten! Da tror jeg vi bør dra på lørdag i stedet."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Lørdag passer ikke for meg. Jeg jobber til klokka ett.",
+    "en": "Saturday doesn't work for me. I'm working until one o'clock."
+   },
+   {
+    "who": "Du",
+    "no": "Hva med lørdag ettermiddag, da? Det er lyst til halv fire.",
+    "en": "What about Saturday afternoon, then? It's light until half past three.",
+    "alt": [
+     "Hva med lørdag ettermiddag? Det er lyst til halv fire.",
+     "Hva med lørdag ettermiddag, da? Det er lyst til klokka halv fire."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Det blir litt kort, men greit. Har du varme klær?",
+    "en": "It'll be a bit short, but OK. Do you have warm clothes?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har en tykk jakke, men jeg har ikke egne ski.",
+    "en": "I have a thick jacket, but I don't have my own skis.",
+    "alt": [
+     "Jeg har en tykk jakke, men ikke egne ski.",
+     "Jeg har ei tykk jakke, men jeg har ikke egne ski."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Du kan låne de gamle skiene til pappa. Han synes de er for tunge uansett.",
+    "en": "You can borrow Dad's old skis. He thinks they're too heavy anyway."
+   },
+   {
+    "who": "Du",
+    "no": "Perfekt! Jeg synes det er gøy å prøve noe nytt.",
+    "en": "Perfect! I think it's fun to try something new.",
+    "alt": [
+     "Perfekt! Jeg synes det er morsomt å prøve noe nytt.",
+     "Perfekt! Jeg synes at det er gøy å prøve noe nytt."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Do you think …? (tror = a guess)",
+   "pattern": "[V:Tror] [S:du] | [S] [V] [rest]?",
+   "map": "[V:Tror] [S:du] | [S:det] [V:blir] [R:kaldt]",
+   "example": {
+    "no": "Tror du det blir kaldt?",
+    "en": "Do you think it'll be cold?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Then I think we should …",
+   "pattern": "[X:Da] [V:tror] [S:jeg] | [S] [M:bør] [V] [rest]",
+   "map": "[X:Da] [V:tror] [S:jeg] | [S:vi] [M:bør] [V:dra] [R:på lørdag]",
+   "example": {
+    "no": "Da tror jeg vi bør dra på lørdag.",
+    "en": "Then I think we should go on Saturday."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I think it's fun to … (synes = my opinion)",
+   "pattern": "[S:Jeg] [V:synes] | [S:det] [V:er] [R:adj + å + verb]",
+   "map": "[S:Jeg] [V:synes] | [S:det] [V:er] [R:gøy å prøve noe nytt]",
+   "example": {
+    "no": "Jeg synes det er gøy å prøve noe nytt.",
+    "en": "I think it's fun to try something new."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "a thick jacket, a warm scarf, warm clothes",
+   "pattern": "[S] [V:har] [O:en/ei + adj · et + adj-t · plural + adj-e]",
+   "map": "[S:Jeg] [V:har] [O:en tykk jakke]",
+   "example": {
+    "no": "Jeg har en tykk jakke.",
+    "en": "I have a thick jacket."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "gå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Skal vi gå på ski på søndag?",
+    "en": "Shall we go skiing on Sunday?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Tror du det blir kaldt?",
+    "en": "Do you think it'll be cold?"
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det blir minus femten i morgen.",
+    "en": "It'll be minus fifteen tomorrow."
+   }
+  },
+  {
+   "inf": "dra",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Da tror jeg vi bør dra på lørdag.",
+    "en": "Then I think we should go on Saturday."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg synes det er gøy å gå på ski.",
+    "en": "I think skiing is fun."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er gøy å prøve noe nytt.",
+    "en": "It's fun to try something new."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Liker du vinteren?",
+    "en": "Do you like winter?"
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg har en tykk jakke.",
+    "en": "I have a thick jacket."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du trenger ei varm lue.",
+    "en": "You need a warm hat."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "ski",
+   "gender": "en",
+   "indef": "ski",
+   "def": "skien",
+   "plural": "ski",
+   "plural_def": "skiene",
+   "good": "Skiene er tunge."
+  },
+  {
+   "en": "ski pole",
+   "gender": "en",
+   "indef": "stav",
+   "def": "staven",
+   "plural": "staver",
+   "plural_def": "stavene",
+   "good": null
+  },
+  {
+   "en": "ski trail",
+   "gender": "ei",
+   "indef": "løype",
+   "def": "løypa",
+   "alt_gender": "en",
+   "def_alt": "løypen",
+   "plural": "løyper",
+   "plural_def": "løypene",
+   "good": "Løypa er fin i dag."
+  },
+  {
+   "en": "snow",
+   "gender": "en",
+   "indef": "snø",
+   "def": "snøen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Snøen er våt."
+  },
+  {
+   "en": "jacket",
+   "gender": "ei",
+   "indef": "jakke",
+   "def": "jakka",
+   "alt_gender": "en",
+   "def_alt": "jakken",
+   "plural": "jakker",
+   "plural_def": "jakkene",
+   "good": "Jakka er tykk."
+  },
+  {
+   "en": "woolly hat",
+   "gender": "ei",
+   "indef": "lue",
+   "def": "lua",
+   "alt_gender": "en",
+   "def_alt": "luen",
+   "plural": "luer",
+   "plural_def": "luene",
+   "good": "Lua er varm."
+  },
+  {
+   "en": "mitten",
+   "gender": "en",
+   "indef": "vott",
+   "def": "votten",
+   "plural": "votter",
+   "plural_def": "vottene",
+   "good": null
+  },
+  {
+   "en": "scarf",
+   "gender": "et",
+   "indef": "skjerf",
+   "def": "skjerfet",
+   "plural": "skjerf",
+   "plural_def": "skjerfene",
+   "good": "Skjerfet er varmt."
+  },
+  {
+   "en": "hill, slope",
+   "gender": "en",
+   "indef": "bakke",
+   "def": "bakken",
+   "plural": "bakker",
+   "plural_def": "bakkene",
+   "good": "Bakken er bratt."
+  },
+  {
+   "en": "ski lift",
+   "gender": "en",
+   "indef": "heis",
+   "def": "heisen",
+   "plural": "heiser",
+   "plural_def": "heisene",
+   "good": null
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta er koselig."
+  },
+  {
+   "en": "degree",
+   "gender": "en",
+   "indef": "grad",
+   "def": "graden",
+   "plural": "grader",
+   "plural_def": "gradene",
+   "good": null
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været er kaldt."
+  },
+  {
+   "en": "cold (weather)",
+   "gender": "en",
+   "indef": "kulde",
+   "def": "kulden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "winter",
+   "gender": "en",
+   "indef": "vinter",
+   "def": "vinteren",
+   "plural": "vintrer",
+   "plural_def": "vintrene",
+   "good": "Vinteren er lang."
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": "Fjellet er høyt."
+  },
+  {
+   "en": "hot chocolate",
+   "gender": "en",
+   "indef": "kakao",
+   "def": "kakaoen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kakaoen er varm."
+  },
+  {
+   "en": "thermos",
+   "gender": "en",
+   "indef": "termos",
+   "def": "termosen",
+   "plural": "termoser",
+   "plural_def": "termosene",
+   "good": null
+  },
+  {
+   "en": "packed lunch",
+   "gender": "ei",
+   "indef": "matpakke",
+   "def": "matpakka",
+   "alt_gender": "en",
+   "def_alt": "matpakken",
+   "plural": "matpakker",
+   "plural_def": "matpakkene",
+   "good": null
+  },
+  {
+   "en": "orange",
+   "gender": "en",
+   "indef": "appelsin",
+   "def": "appelsinen",
+   "plural": "appelsiner",
+   "plural_def": "appelsinene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d36-01",
+   "type": "build",
+   "en": "Do you think it'll be cold?",
+   "tiles": [
+    "Tror",
+    "du",
+    "det",
+    "blir",
+    "kaldt",
+    "kald",
+    "synes"
+   ],
+   "answer": "Tror du det blir kaldt?",
+   "rule_ids": [],
+   "map": "[V:Tror] [S:du] | [S:det] [V:blir] [R:kaldt]"
+  },
+  {
+   "id": "d36-02",
+   "type": "build",
+   "en": "Then I think we should go on Saturday.",
+   "tiles": [
+    "Da",
+    "tror",
+    "jeg",
+    "vi",
+    "bør",
+    "dra",
+    "på",
+    "lørdag",
+    "synes"
+   ],
+   "answer": "Da tror jeg vi bør dra på lørdag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [V:tror] [S:jeg] | [S:vi] [M:bør] [V:dra] [R:på lørdag]"
+  },
+  {
+   "id": "d36-03",
+   "type": "build",
+   "en": "I think it's fun to try something new.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "det",
+    "er",
+    "gøy",
+    "å",
+    "prøve",
+    "noe",
+    "nytt",
+    "ny",
+    "tror"
+   ],
+   "answer": "Jeg synes det er gøy å prøve noe nytt.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d36-04",
+   "type": "build",
+   "en": "I have a thick jacket and a warm hat.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "en",
+    "tykk",
+    "jakke",
+    "og",
+    "ei",
+    "varm",
+    "lue",
+    "tykt",
+    "en"
+   ],
+   "answer": "Jeg har en tykk jakke og ei varm lue.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg har en tykk jakke og en varm lue."
+   ]
+  },
+  {
+   "id": "d36-05",
+   "type": "pick",
+   "prompt": "Jeg ___ det blir snø i morgen.",
+   "en": "I think it'll snow tomorrow (a guess).",
+   "options": [
+    "tror",
+    "synes",
+    "tenker"
+   ],
+   "answer": "tror",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "You can't know this yet, so it's a guess: tror. Synes is an opinion from your own experience.",
+    "tenker": "Tenker is thinking about or planning something. For a guess, use tror."
+   }
+  },
+  {
+   "id": "d36-06",
+   "type": "pick",
+   "prompt": "Jeg ___ det er gøy å gå på ski.",
+   "en": "I think skiing is fun (I've tried it).",
+   "options": [
+    "tror",
+    "synes",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror is a guess or a belief. You've tried it yourself and have an opinion, so: synes.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d36-07",
+   "type": "pick",
+   "prompt": "Jeg ___ på å kjøpe nye ski.",
+   "en": "I'm thinking about buying new skis.",
+   "options": [
+    "tror",
+    "synes",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror på means 'believe in' (Jeg tror på deg). Thinking about or planning something is tenker på å.",
+    "synes": "Synes gives an opinion and is never followed by på å or å + verb. Planning: tenker (på) å."
+   }
+  },
+  {
+   "id": "d36-08",
+   "type": "pick",
+   "prompt": "Været er ___ i dag.",
+   "en": "The weather is cold today.",
+   "options": [
+    "kald",
+    "kaldt",
+    "kalde"
+   ],
+   "answer": "kaldt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "kald": "Vær is an et-word (været), so add -t: kaldt.",
+    "kalde": "-e is for plurals and after den/det. One weather: kaldt."
+   }
+  },
+  {
+   "id": "d36-09",
+   "type": "pick",
+   "prompt": "Vi tar den ___ løypa.",
+   "en": "We're taking the easy trail.",
+   "options": [
+    "lett",
+    "lette",
+    "letta"
+   ],
+   "answer": "lette",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "lett": "After den, the adjective always ends in -e: den lette løypa.",
+    "letta": "Adjectives never take the noun's -a ending. After den: lette."
+   }
+  },
+  {
+   "id": "d36-10",
+   "type": "pick",
+   "prompt": "Skiene er ___.",
+   "en": "The skis are heavy.",
+   "options": [
+    "tung",
+    "tungt",
+    "tunge"
+   ],
+   "answer": "tunge",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "tung": "Skiene is plural, so add -e: tunge.",
+    "tungt": "-t is for et-words. Skiene is plural: tunge."
+   }
+  },
+  {
+   "id": "d36-11",
+   "type": "pick",
+   "prompt": "Skjerfet er ___.",
+   "en": "The scarf is warm.",
+   "options": [
+    "varm",
+    "varmt",
+    "varme"
+   ],
+   "answer": "varmt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "varm": "Skjerf is an et-word (skjerfet), so add -t: varmt.",
+    "varme": "One scarf, not a plural: varmt."
+   }
+  },
+  {
+   "id": "d36-12",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "warm clothes",
+   "options": [
+    "varme klær",
+    "varm klær",
+    "varmt klær"
+   ],
+   "answer": "varme klær",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "varm klær": "Klær is always plural, so the adjective takes -e: varme klær.",
+    "varmt klær": "Klær is plural, not an et-word: varme klær."
+   }
+  },
+  {
+   "id": "d36-13",
+   "type": "type",
+   "en": "Do you think it'll be cold?",
+   "answer": "Tror du det blir kaldt?",
+   "rule_ids": [],
+   "alt": [
+    "Tror du at det blir kaldt?"
+   ],
+   "cue": "Vi kan ta den lette løypa.",
+   "cueEn": "We can take the easy trail."
+  },
+  {
+   "id": "d36-14",
+   "type": "type",
+   "en": "I think skiing is fun.",
+   "answer": "Jeg synes det er gøy å gå på ski.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes at det er gøy å gå på ski.",
+    "Jeg synes det er morsomt å gå på ski.",
+    "Jeg synes det er moro å gå på ski."
+   ]
+  },
+  {
+   "id": "d36-15",
+   "type": "type",
+   "en": "I'm thinking about going to the cabin.",
+   "answer": "Jeg tenker på å dra på hytta.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tenker på å dra til hytta.",
+    "Jeg tenker på å dra på hytten.",
+    "Jeg tenker på å dra til hytten."
+   ]
+  },
+  {
+   "id": "d36-16",
+   "type": "type",
+   "en": "The snow is wet today.",
+   "answer": "Snøen er våt i dag.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "I dag er snøen våt."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Ski og vinter",
+  "role": "You are Ingrid, the learner's cousin, who loves cross-country skiing. Friendly and practical, you speak natural everyday Bokmål at a moderate pace. Plans keep changing because of the weather. Use today's words and frames.",
+  "opening": "Hei! Har du lyst til å gå på ski i helga?",
+  "goals": [
+   "Say what you think of winter or skiing, using synes",
+   "Guess what the weather will be like, using tror",
+   "Describe your clothes with the right adjective endings (en tykk jakke, et varmt skjerf, varme klær)",
+   "Suggest a different day and give a reason"
+  ]
+ },
+ "reviewed": false
+}

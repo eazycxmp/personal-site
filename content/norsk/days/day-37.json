@@ -1,0 +1,735 @@
+{
+ "id": "day-37",
+ "day": 37,
+ "week": 6,
+ "title": "Fotball og sport",
+ "en": "Football and sport",
+ "scenario": {
+  "setting": "You watch a football match with your cousin's husband, who is sure his team will win.",
+  "lines": [
+   {
+    "who": "Lars",
+    "no": "Kom og sett deg! Kampen begynner om fem minutter.",
+    "en": "Come and sit down! The match starts in five minutes."
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Hvem tror du vinner i dag?",
+    "en": "Thanks! Who do you think will win today?",
+    "alt": [
+     "Takk! Hvem tror du kommer til å vinne i dag?",
+     "Takk! Hvem tror du vinner?"
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Vi, selvfølgelig. Laget vårt er veldig godt i år.",
+    "en": "We will, of course. Our team is really good this year."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ikke så sikker. Jeg synes forsvaret var svakt forrige uke.",
+    "en": "I'm not so sure. I thought the defence was weak last week.",
+    "alt": [
+     "Jeg er ikke så sikker. Jeg syntes forsvaret var svakt forrige uke.",
+     "Jeg er ikke så sikker. Jeg synes at forsvaret var svakt forrige uke."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Det var bare én dårlig kamp. Keeperen var syk.",
+    "en": "That was just one bad match. The goalkeeper was ill."
+   },
+   {
+    "who": "Du",
+    "no": "Men hvis keeperen er syk igjen, tror jeg vi taper.",
+    "en": "But if the goalkeeper is ill again, I think we'll lose.",
+    "alt": [
+     "Men hvis keeperen er syk igjen, tror jeg at vi taper.",
+     "Hvis keeperen er syk igjen, tror jeg vi taper."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Han er frisk nå. Spiller du fotball selv, forresten?",
+    "en": "He's well now. Do you play football yourself, by the way?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, ikke lenger. Nå klatrer jeg tre ganger i uka.",
+    "en": "No, not any more. Now I climb three times a week.",
+    "alt": [
+     "Nei, ikke lenger. Nå klatrer jeg tre ganger i uken.",
+     "Nei, ikke nå lenger. Nå klatrer jeg tre ganger i uka."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Klatring? Jeg synes ikke det er en ekte sport.",
+    "en": "Climbing? I don't think it's a real sport."
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det er det! Det er en olympisk øvelse nå.",
+    "en": "Yes, it is! It's an Olympic event now.",
+    "alt": [
+     "Jo, det er det! Det er en olympisk gren nå.",
+     "Jo, det er det! Nå er det en olympisk øvelse."
+    ]
+   },
+   {
+    "who": "Lars",
+    "no": "Ok, ok. Men du må innrømme at fotball er mer spennende.",
+    "en": "OK, OK. But you have to admit football is more exciting."
+   },
+   {
+    "who": "Du",
+    "no": "Det kommer an på kampen. Og denne har ikke begynt ennå!",
+    "en": "That depends on the match. And this one hasn't even started yet!",
+    "alt": [
+     "Det kommer an på kampen. Denne har ikke begynt ennå!",
+     "Det kommer an på kampen. Og den har ikke begynt ennå!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Who do you think will win?",
+   "pattern": "[X:Hvem] [V:tror] [S:du] | [V] [rest]?",
+   "map": "[X:Hvem] [V:tror] [S:du] | [V:vinner] [R:i dag]",
+   "example": {
+    "no": "Hvem tror du vinner i dag?",
+    "en": "Who do you think will win today?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "If …, I think … (hvis-clause first)",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V:tror] [S:jeg] | [S] [V]",
+   "map": "[C:Hvis] [S:keeperen] [V:er] [R:syk] | [V:tror] [S:jeg] | [S:vi] [V:taper]",
+   "example": {
+    "no": "Hvis keeperen er syk, tror jeg vi taper.",
+    "en": "If the goalkeeper is ill, I think we'll lose."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I don't think … (synes ikke)",
+   "pattern": "[S:Jeg] [V:synes] [N:ikke] | [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] [N:ikke] | [S:det] [V:er] [R:en ekte sport]",
+   "example": {
+    "no": "Jeg synes ikke det er en ekte sport.",
+    "en": "I don't think it's a real sport."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "The team is good: laget er godt",
+   "pattern": "[S:et-word] [V:er] [R:adj + t]",
+   "map": "[S:Laget vårt] [V:er] [R:veldig godt]",
+   "example": {
+    "no": "Laget vårt er veldig godt.",
+    "en": "Our team is really good."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "vinne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvem tror du vinner?",
+    "en": "Who do you think will win?"
+   }
+  },
+  {
+   "inf": "tape",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvis keeperen er syk, tror jeg vi taper.",
+    "en": "If the goalkeeper is ill, I think we'll lose."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Jeg tror vi vinner i kveld.",
+    "en": "I think we'll win tonight."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg synes ikke det er en ekte sport.",
+    "en": "I don't think it's a real sport."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Skal vi se kampen sammen?",
+    "en": "Shall we watch the match together?"
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kampen begynner om fem minutter.",
+    "en": "The match starts in five minutes."
+   }
+  },
+  {
+   "inf": "spille",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Spiller du fotball selv?",
+    "en": "Do you play football yourself?"
+   }
+  },
+  {
+   "inf": "heie",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvem heier du på?",
+    "en": "Who do you support?"
+   }
+  },
+  {
+   "inf": "trene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Laget trener tre ganger i uka.",
+    "en": "The team trains three times a week."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Nå klatrer jeg tre ganger i uka.",
+    "en": "Now I climb three times a week."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "football",
+   "gender": "en",
+   "indef": "fotball",
+   "def": "fotballen",
+   "plural": "fotballer",
+   "plural_def": "fotballene",
+   "good": null
+  },
+  {
+   "en": "match, game",
+   "gender": "en",
+   "indef": "kamp",
+   "def": "kampen",
+   "plural": "kamper",
+   "plural_def": "kampene",
+   "good": "Kampen var spennende."
+  },
+  {
+   "en": "team",
+   "gender": "et",
+   "indef": "lag",
+   "def": "laget",
+   "plural": "lag",
+   "plural_def": "lagene",
+   "good": "Laget er godt i år."
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": "Målet var fint."
+  },
+  {
+   "en": "goalkeeper",
+   "gender": "en",
+   "indef": "keeper",
+   "def": "keeperen",
+   "plural": "keepere",
+   "plural_def": "keeperne",
+   "good": null
+  },
+  {
+   "en": "player",
+   "gender": "en",
+   "indef": "spiller",
+   "def": "spilleren",
+   "plural": "spillere",
+   "plural_def": "spillerne",
+   "good": "Spillerne er raske."
+  },
+  {
+   "en": "coach",
+   "gender": "en",
+   "indef": "trener",
+   "def": "treneren",
+   "plural": "trenere",
+   "plural_def": "trenerne",
+   "good": null
+  },
+  {
+   "en": "referee",
+   "gender": "en",
+   "indef": "dommer",
+   "def": "dommeren",
+   "plural": "dommere",
+   "plural_def": "dommerne",
+   "good": "Dommeren er streng."
+  },
+  {
+   "en": "pitch, field",
+   "gender": "en",
+   "indef": "bane",
+   "def": "banen",
+   "plural": "baner",
+   "plural_def": "banene",
+   "good": "Banen er våt."
+  },
+  {
+   "en": "ball",
+   "gender": "en",
+   "indef": "ball",
+   "def": "ballen",
+   "plural": "baller",
+   "plural_def": "ballene",
+   "good": null
+  },
+  {
+   "en": "loss, defeat",
+   "gender": "et",
+   "indef": "tap",
+   "def": "tapet",
+   "plural": "tap",
+   "plural_def": "tapene",
+   "good": null
+  },
+  {
+   "en": "fan, supporter",
+   "gender": "en",
+   "indef": "supporter",
+   "def": "supporteren",
+   "plural": "supportere",
+   "plural_def": "supporterne",
+   "good": null
+  },
+  {
+   "en": "league table",
+   "gender": "en",
+   "indef": "tabell",
+   "def": "tabellen",
+   "plural": "tabeller",
+   "plural_def": "tabellene",
+   "good": null
+  },
+  {
+   "en": "kit, jersey",
+   "gender": "ei",
+   "indef": "drakt",
+   "def": "drakta",
+   "alt_gender": "en",
+   "def_alt": "drakten",
+   "plural": "drakter",
+   "plural_def": "draktene",
+   "good": "Drakta er rød."
+  },
+  {
+   "en": "break, half-time",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": null
+  },
+  {
+   "en": "sport",
+   "gender": "en",
+   "indef": "idrett",
+   "def": "idretten",
+   "plural": "idretter",
+   "plural_def": "idrettene",
+   "good": null
+  },
+  {
+   "en": "training, practice",
+   "gender": "ei",
+   "indef": "trening",
+   "def": "treninga",
+   "alt_gender": "en",
+   "def_alt": "treningen",
+   "plural": "treninger",
+   "plural_def": "treningene",
+   "good": null
+  },
+  {
+   "en": "defence",
+   "gender": "et",
+   "indef": "forsvar",
+   "def": "forsvaret",
+   "plural": "forsvar",
+   "plural_def": "forsvarene",
+   "good": "Forsvaret var svakt."
+  },
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": null
+  },
+  {
+   "en": "spectator",
+   "gender": "en",
+   "indef": "tilskuer",
+   "def": "tilskueren",
+   "plural": "tilskuere",
+   "plural_def": "tilskuerne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d37-01",
+   "type": "build",
+   "en": "Who do you think will win today?",
+   "tiles": [
+    "Hvem",
+    "tror",
+    "du",
+    "vinner",
+    "i",
+    "dag",
+    "synes",
+    "vinne"
+   ],
+   "answer": "Hvem tror du vinner i dag?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvem] [V:tror] [S:du] | [V:vinner] [R:i dag]"
+  },
+  {
+   "id": "d37-02",
+   "type": "build",
+   "en": "If the goalkeeper is ill, I think we'll lose.",
+   "tiles": [
+    "Hvis",
+    "keeperen",
+    "er",
+    "syk",
+    "tror",
+    "jeg",
+    "vi",
+    "taper",
+    "jeg tror",
+    "syke"
+   ],
+   "answer": "Hvis keeperen er syk, tror jeg vi taper.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:keeperen] [V:er] [R:syk] | [V:tror] [S:jeg] | [S:vi] [V:taper]"
+  },
+  {
+   "id": "d37-03",
+   "type": "build",
+   "en": "I don't think it's a real sport.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "ikke",
+    "det",
+    "er",
+    "en",
+    "ekte",
+    "sport",
+    "tror",
+    "et"
+   ],
+   "answer": "Jeg synes ikke det er en ekte sport.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:synes] [N:ikke] | [S:det] [V:er] [R:en ekte sport]"
+  },
+  {
+   "id": "d37-04",
+   "type": "build",
+   "en": "Our team is really good this year.",
+   "tiles": [
+    "Laget",
+    "vårt",
+    "er",
+    "veldig",
+    "godt",
+    "i",
+    "år",
+    "god",
+    "gode"
+   ],
+   "answer": "Laget vårt er veldig godt i år.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "I år er laget vårt veldig godt."
+   ]
+  },
+  {
+   "id": "d37-05",
+   "type": "pick",
+   "prompt": "Jeg ___ fotball er kjedelig.",
+   "en": "I think football is boring (my opinion).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror is a guess. You've watched football and have an opinion: synes.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d37-06",
+   "type": "pick",
+   "prompt": "Jeg ___ vi vinner i kveld.",
+   "en": "I think we'll win tonight (a guess).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tror",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "Nobody knows the result yet, so it's a guess: tror. Synes needs experience.",
+    "tenker": "Tenker is thinking about or planning something. For a guess, use tror."
+   }
+  },
+  {
+   "id": "d37-07",
+   "type": "pick",
+   "prompt": "Hva ___ du på?",
+   "en": "What are you thinking about?",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "Synes never takes på. Thinking about something is tenke på.",
+    "tror": "Tror på means 'believe in'. Thinking about something is tenker på."
+   }
+  },
+  {
+   "id": "d37-08",
+   "type": "pick",
+   "prompt": "Jeg ___ på å begynne å spille fotball igjen.",
+   "en": "I'm thinking about starting to play football again.",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "Synes gives an opinion and is never followed by på å or å + verb. Planning: tenker (på) å.",
+    "tror": "Tror på means 'believe in' (Jeg tror på deg). Thinking about or planning something is tenker på å."
+   }
+  },
+  {
+   "id": "d37-09",
+   "type": "pick",
+   "prompt": "Laget er ___.",
+   "en": "The team is good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "god": "Lag is an et-word (laget), so add -t: godt.",
+    "gode": "One team, not a plural: godt."
+   }
+  },
+  {
+   "id": "d37-10",
+   "type": "pick",
+   "prompt": "Spillerne er ___.",
+   "en": "The players are fast.",
+   "options": [
+    "rask",
+    "raskt",
+    "raske"
+   ],
+   "answer": "raske",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "rask": "Spillerne is plural, so add -e: raske.",
+    "raskt": "-t is for et-words. Spillerne is plural: raske."
+   }
+  },
+  {
+   "id": "d37-11",
+   "type": "pick",
+   "prompt": "Det var en ___ kamp.",
+   "en": "It was a good match.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "god",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "Kamp is an en-word (en kamp), so no -t: en god kamp.",
+    "gode": "-e is for plurals or after den/det. En god kamp."
+   }
+  },
+  {
+   "id": "d37-12",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "a new football",
+   "options": [
+    "en ny fotball",
+    "et nytt fotball",
+    "en nytt fotball"
+   ],
+   "answer": "en ny fotball",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "et nytt fotball": "Fotball is an en-word: en fotball, so en ny fotball.",
+    "en nytt fotball": "With an en-word, no -t on the adjective: en ny fotball."
+   }
+  },
+  {
+   "id": "d37-13",
+   "type": "type",
+   "en": "Who do you think will win?",
+   "answer": "Hvem tror du vinner?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvem tror du kommer til å vinne?",
+    "Hvem tror du vil vinne?"
+   ],
+   "cue": "Kampen begynner snart.",
+   "cueEn": "The match starts soon."
+  },
+  {
+   "id": "d37-14",
+   "type": "type",
+   "en": "I don't think it's a real sport.",
+   "answer": "Jeg synes ikke det er en ekte sport.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg synes ikke at det er en ekte sport."
+   ]
+  },
+  {
+   "id": "d37-15",
+   "type": "type",
+   "en": "Yes, it is! I climb three times a week.",
+   "answer": "Jo, det er det! Jeg klatrer tre ganger i uka.",
+   "rule_ids": [],
+   "alt": [
+    "Jo, det er det! Jeg klatrer tre ganger i uken."
+   ],
+   "cue": "Klatring er ikke en sport.",
+   "cueEn": "Climbing isn't a sport."
+  },
+  {
+   "id": "d37-16",
+   "type": "type",
+   "en": "The pitch is wet and the ball is heavy.",
+   "answer": "Banen er våt og ballen er tung.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Banen er våt, og ballen er tung."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Fotball og sport",
+  "role": "You are Lars, the learner's cousin's husband: a loud, cheerful football fan who is sure his team is the best and thinks climbing isn't a real sport. Push back on the learner's opinions in friendly everyday Bokmål. Use today's words and frames.",
+  "opening": "Så du kampen i går? Vi vant tre–null!",
+  "goals": [
+   "Guess who will win the next match, using tror",
+   "Give your opinion of a match, team or player, using synes",
+   "Disagree with him using Jo, and give a reason",
+   "Describe a team or player with the right adjective ending"
+  ]
+ },
+ "reviewed": false
+}

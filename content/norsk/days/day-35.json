@@ -1,0 +1,761 @@
+{
+ "id": "day-35",
+ "day": 35,
+ "week": 5,
+ "title": "Repetisjon",
+ "en": "Review: news, society and opinions",
+ "scenario": {
+  "setting": "Sunday dinner at your aunt's with your grandmother and cousin, where the talk jumps from the news to work and health.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Velkommen! Har dere hørt nyhetene? Strømprisen går opp igjen i vinter.",
+    "en": "Welcome! Have you heard the news? The electricity price is going up again this winter."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg leste det i morges. Jeg tror at mange er bekymret.",
+    "en": "Yes, I read it this morning. I think a lot of people are worried.",
+    "alt": [
+     "Ja, jeg leste det i dag tidlig. Jeg tror at mange er bekymret.",
+     "Ja, jeg leste det i morges. Jeg tror mange er bekymret."
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Hvis vi bygger flere vindmøller, blir strømmen billigere. Så enkelt er det.",
+    "en": "If we build more wind turbines, electricity gets cheaper. It's that simple."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ikke sikker på at det er så enkelt. Mange vil ikke ha dem.",
+    "en": "I'm not sure it's that simple. A lot of people don't want them.",
+    "alt": [
+     "Jeg er ikke sikker på at det er så lett. Mange vil ikke ha dem.",
+     "Jeg er ikke sikker på at det er så enkelt. Mange vil ikke ha vindmøller."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Nei, ikke på fjellet mitt i hvert fall! Hvordan er det i USA, da?",
+    "en": "No, not on my mountain anyway! What's it like in the USA, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er veldig forskjellig fra delstat til delstat. Noen steder er strømmen billig.",
+    "en": "It's very different from state to state. In some places electricity is cheap.",
+    "alt": [
+     "Det er veldig ulikt fra delstat til delstat. Noen steder er strømmen billig.",
+     "Det er veldig forskjellig fra stat til stat. Noen steder er strømmen billig."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Nok om strøm! Sover du bedre nå enn sist?",
+    "en": "Enough about electricity! Are you sleeping better now than last time?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, mye bedre. Problemet var at jeg ikke trente nok.",
+    "en": "Yes, much better. The problem was that I wasn't exercising enough.",
+    "alt": [
+     "Ja, mye bedre. Problemet var at jeg ikke trente nok før.",
+     "Ja, mye bedre nå. Problemet var at jeg ikke trente nok."
+    ]
+   },
+   {
+    "who": "Fetter",
+    "no": "Klatrer du igjen? Jeg leste at klatring er bra for både kroppen og hodet.",
+    "en": "Are you climbing again? I read that climbing is good for both body and mind."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, to ganger i uka. Og jeg jobber hjemme på fredager nå.",
+    "en": "Yes, twice a week. And I work from home on Fridays now.",
+    "alt": [
+     "Ja, to ganger i uken. Og jeg jobber hjemme på fredager nå.",
+     "Ja, to ganger i uka. Og nå jobber jeg hjemme på fredager."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Hjemme? Mener du at du ikke ser kollegaene dine på fredager?",
+    "en": "At home? Do you mean that you don't see your colleagues on Fridays?"
+   },
+   {
+    "who": "Du",
+    "no": "Ikke på fredager, nei. Men vi møtes på kontoret tre dager i uka.",
+    "en": "Not on Fridays, no. But we meet at the office three days a week.",
+    "alt": [
+     "Ikke på fredager, nei. Men vi møtes på kontoret tre dager i uken.",
+     "Ikke på fredag, nei. Men vi møtes på kontoret tre dager i uka."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "I min tid gikk alle på jobb hver dag. Ingen klaget.",
+    "en": "In my day everyone went to work every day. Nobody complained."
+   },
+   {
+    "who": "Du",
+    "no": "Det tror jeg ikke helt på, mormor! Jeg tror at alle klager litt på jobben.",
+    "en": "I don't quite believe that, Grandma! I think everyone complains a bit about work.",
+    "alt": [
+     "Jeg tror ikke helt på det, mormor! Jeg tror at alle klager litt på jobben.",
+     "Det tror jeg ikke helt på, mormor! Jeg tror alle klager litt på jobben."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I read that … (day 29)",
+   "pattern": "[S:Jeg] [V:leste] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:leste] | [C:at] [S:strømprisen] [V:går] [R:opp igjen]",
+   "example": {
+    "no": "Jeg leste at strømprisen går opp igjen.",
+    "en": "I read that the electricity price is going up again."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "If …, then verb second (day 30)",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:vi] [V:bygger] [R:flere vindmøller] | [V:blir] [S:strømmen] [R:billigere]",
+   "example": {
+    "no": "Hvis vi bygger flere vindmøller, blir strømmen billigere.",
+    "en": "If we build more wind turbines, electricity gets cheaper."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "It's strange that … not (day 31)",
+   "pattern": "[S:Det] [V:er] [R:rart] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:rart] | [C:at] [S:amerikanere] [N:ikke] [V:har] [R:lengre ferie]",
+   "example": {
+    "no": "Det er rart at amerikanere ikke har lengre ferie.",
+    "en": "It's strange that Americans don't have longer vacations."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "The problem is/was that … not (day 33)",
+   "pattern": "[S:Problemet] [V:var] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Problemet] [V:var] | [C:at] [S:jeg] [N:ikke] [V:trente] [R:nok]",
+   "example": {
+    "no": "Problemet var at jeg ikke trente nok.",
+    "en": "The problem was that I wasn't exercising enough."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "On the one hand …, on the other hand … (day 34)",
+   "pattern": "[X:På den ene siden] [V] [S] [rest] | [X:på den andre siden] [V] [S] [rest]",
+   "map": "[X:På den ene siden] [V:er] [S:det] [R:praktisk] | [X:på den andre siden] [V:er] [S:det] [R:ensomt]",
+   "example": {
+    "no": "På den ene siden er det praktisk, på den andre siden er det ensomt.",
+    "en": "On the one hand it's practical, on the other hand it's lonely."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lese",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg leste at strømprisen går opp igjen.",
+    "en": "I read that the electricity price is going up again."
+   }
+  },
+  {
+   "inf": "øke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg leste at prisene øker i vinter.",
+    "en": "I read that prices are rising this winter."
+   }
+  },
+  {
+   "inf": "skje",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Har du hørt hva som skjedde i går?",
+    "en": "Have you heard what happened yesterday?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror at mange er bekymret.",
+    "en": "I think a lot of people are worried."
+   }
+  },
+  {
+   "inf": "bygge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Hvis vi bygger flere vindmøller, blir strømmen billigere.",
+    "en": "If we build more wind turbines, electricity gets cheaper."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Mener du at det er rart?",
+    "en": "Do you mean that it's strange?"
+   }
+  },
+  {
+   "inf": "trene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Problemet var at jeg ikke trente nok.",
+    "en": "The problem was that I wasn't exercising enough."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Problemet er at jeg ikke klatrer nok.",
+    "en": "The problem is that I don't climb enough."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "På den ene siden jobber jeg bedre hjemme.",
+    "en": "On the one hand I work better at home."
+   }
+  },
+  {
+   "inf": "diskutere",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi diskuterer alltid nyhetene under middagen.",
+    "en": "We always discuss the news over dinner."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "news item, piece of news",
+   "gender": "en",
+   "indef": "nyhet",
+   "def": "nyheten",
+   "plural": "nyheter",
+   "plural_def": "nyhetene",
+   "good": "Det er en stor nyhet."
+  },
+  {
+   "en": "newspaper",
+   "gender": "ei",
+   "indef": "avis",
+   "def": "avisa",
+   "alt_gender": "en",
+   "def_alt": "avisen",
+   "plural": "aviser",
+   "plural_def": "avisene",
+   "good": "Avisa ligger på bordet."
+  },
+  {
+   "en": "government",
+   "gender": "ei",
+   "indef": "regjering",
+   "def": "regjeringa",
+   "alt_gender": "en",
+   "def_alt": "regjeringen",
+   "plural": "regjeringer",
+   "plural_def": "regjeringene",
+   "good": null
+  },
+  {
+   "en": "election, choice",
+   "gender": "et",
+   "indef": "valg",
+   "def": "valget",
+   "plural": "valg",
+   "plural_def": "valgene",
+   "good": "Valget er i september."
+  },
+  {
+   "en": "climate",
+   "gender": "et",
+   "indef": "klima",
+   "def": "klimaet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Klimaet endrer seg."
+  },
+  {
+   "en": "electric car",
+   "gender": "en",
+   "indef": "elbil",
+   "def": "elbilen",
+   "plural": "elbiler",
+   "plural_def": "elbilene",
+   "good": "Elbilen er ny."
+  },
+  {
+   "en": "glacier",
+   "gender": "en",
+   "indef": "isbre",
+   "def": "isbreen",
+   "plural": "isbreer",
+   "plural_def": "isbreene",
+   "good": "Isbreen er mindre nå."
+  },
+  {
+   "en": "wind turbine",
+   "gender": "ei",
+   "indef": "vindmølle",
+   "def": "vindmølla",
+   "alt_gender": "en",
+   "def_alt": "vindmøllen",
+   "plural": "vindmøller",
+   "plural_def": "vindmøllene",
+   "good": null
+  },
+  {
+   "en": "tax",
+   "gender": "en",
+   "indef": "skatt",
+   "def": "skatten",
+   "plural": "skatter",
+   "plural_def": "skattene",
+   "good": "Skatten er høy i Norge."
+  },
+  {
+   "en": "salary, pay",
+   "gender": "ei",
+   "indef": "lønn",
+   "def": "lønna",
+   "alt_gender": "en",
+   "def_alt": "lønnen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Lønna er god."
+  },
+  {
+   "en": "health care system",
+   "gender": "et",
+   "indef": "helsevesen",
+   "def": "helsevesenet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": "Læreren er streng."
+  },
+  {
+   "en": "exam",
+   "gender": "en",
+   "indef": "eksamen",
+   "def": "eksamenen",
+   "plural": "eksamener",
+   "plural_def": "eksamenene",
+   "good": null
+  },
+  {
+   "en": "doctor",
+   "gender": "en",
+   "indef": "lege",
+   "def": "legen",
+   "plural": "leger",
+   "plural_def": "legene",
+   "good": "Legen er snill."
+  },
+  {
+   "en": "sleep",
+   "gender": "en",
+   "indef": "søvn",
+   "def": "søvnen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Søvn er viktig."
+  },
+  {
+   "en": "waiting time",
+   "gender": "ei",
+   "indef": "ventetid",
+   "def": "ventetida",
+   "alt_gender": "en",
+   "def_alt": "ventetiden",
+   "plural": "ventetider",
+   "plural_def": "ventetidene",
+   "good": "Ventetida er lang."
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": null
+  },
+  {
+   "en": "disadvantage, drawback",
+   "gender": "ei",
+   "indef": "ulempe",
+   "def": "ulempa",
+   "alt_gender": "en",
+   "def_alt": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  },
+  {
+   "en": "opinion",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": null
+  },
+  {
+   "en": "society, community",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d35-01",
+   "type": "build",
+   "en": "I read that the electricity price is going up again.",
+   "tiles": [
+    "Jeg",
+    "leste",
+    "at",
+    "strømprisen",
+    "går",
+    "opp",
+    "igjen",
+    "gikk"
+   ],
+   "answer": "Jeg leste at strømprisen går opp igjen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg leste strømprisen går opp igjen."
+   ],
+   "map": "[S:Jeg] [V:leste] | [C:at] [S:strømprisen] [V:går] [R:opp igjen]"
+  },
+  {
+   "id": "d35-02",
+   "type": "build",
+   "en": "If we build more wind turbines, electricity gets cheaper.",
+   "tiles": [
+    "Hvis",
+    "vi",
+    "bygger",
+    "flere",
+    "vindmøller",
+    "blir",
+    "strømmen",
+    "billigere",
+    "bygge"
+   ],
+   "answer": "Hvis vi bygger flere vindmøller, blir strømmen billigere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Strømmen blir billigere hvis vi bygger flere vindmøller."
+   ],
+   "map": "[C:Hvis] [S:vi] [V:bygger] [R:flere vindmøller] | [V:blir] [S:strømmen] [R:billigere]"
+  },
+  {
+   "id": "d35-03",
+   "type": "build",
+   "en": "The problem was that I wasn't exercising enough.",
+   "tiles": [
+    "Problemet",
+    "var",
+    "at",
+    "jeg",
+    "ikke",
+    "trente",
+    "nok",
+    "trener"
+   ],
+   "answer": "Problemet var at jeg ikke trente nok.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Problemet] [V:var] | [C:at] [S:jeg] [N:ikke] [V:trente] [R:nok]"
+  },
+  {
+   "id": "d35-04",
+   "type": "build",
+   "en": "I'm not sure that it's that simple.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "sikker",
+    "på",
+    "at",
+    "det",
+    "er",
+    "så",
+    "enkelt",
+    "enkel"
+   ],
+   "answer": "Jeg er ikke sikker på at det er så enkelt.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d35-05",
+   "type": "build",
+   "en": "In my day everyone went to work every day.",
+   "tiles": [
+    "I min tid",
+    "gikk",
+    "alle",
+    "på jobb",
+    "hver dag",
+    "går"
+   ],
+   "answer": "I min tid gikk alle på jobb hver dag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Alle gikk på jobb hver dag i min tid."
+   ],
+   "map": "[X:I min tid] [V:gikk] [S:alle] [R:på jobb hver dag]"
+  },
+  {
+   "id": "d35-06",
+   "type": "pick",
+   "prompt": "Noen steder ___ billig.",
+   "en": "In some places electricity is cheap.",
+   "options": [
+    "er strømmen",
+    "strømmen er"
+   ],
+   "answer": "er strømmen",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "strømmen er": "Noen steder is slot 1, so the verb comes next: Noen steder er strømmen billig."
+   }
+  },
+  {
+   "id": "d35-07",
+   "type": "pick",
+   "prompt": "Mener du at du ___ kollegaene dine?",
+   "en": "Do you mean that you don't see your colleagues?",
+   "options": [
+    "ikke ser",
+    "ser ikke"
+   ],
+   "answer": "ikke ser",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ser ikke": "In an at-clause, ikke goes before the verb: at du ikke ser …"
+   }
+  },
+  {
+   "id": "d35-08",
+   "type": "pick",
+   "prompt": "Det er synd at det ___ i vinter.",
+   "en": "It's a shame that it didn't snow this winter.",
+   "options": [
+    "ikke snødde",
+    "snødde ikke"
+   ],
+   "answer": "ikke snødde",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "snødde ikke": "After at, ikke comes before the verb: at det ikke snødde."
+   }
+  },
+  {
+   "id": "d35-09",
+   "type": "pick",
+   "prompt": "I dag ___ om valget.",
+   "en": "Today all the papers are writing about the election.",
+   "options": [
+    "skriver alle avisene",
+    "alle avisene skriver"
+   ],
+   "answer": "skriver alle avisene",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "alle avisene skriver": "I dag is slot 1, so the verb (skriver) comes second, before the subject."
+   }
+  },
+  {
+   "id": "d35-10",
+   "type": "pick",
+   "prompt": "Jeg er enig ___ deg.",
+   "en": "I agree with you.",
+   "options": [
+    "med",
+    "i"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "Enig i is for a statement or idea (enig i at …). With a person, use enig med."
+   }
+  },
+  {
+   "id": "d35-11",
+   "type": "pick",
+   "prompt": "___ valg",
+   "en": "an election",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Valg is an et-word: et valg.",
+    "ei": "Valg is an et-word: et valg."
+   }
+  },
+  {
+   "id": "d35-12",
+   "type": "type",
+   "en": "Yes, much better. The problem was that I wasn't exercising enough.",
+   "answer": "Ja, mye bedre. Problemet var at jeg ikke trente nok.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Ja, mye bedre. Problemet var at jeg ikke trente nok før."
+   ],
+   "cue": "Sover du bedre nå enn sist?",
+   "cueEn": "Are you sleeping better now than last time?"
+  },
+  {
+   "id": "d35-13",
+   "type": "type",
+   "en": "I don't quite believe that, Grandma!",
+   "answer": "Det tror jeg ikke helt på, mormor!",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke helt på det, mormor!"
+   ]
+  },
+  {
+   "id": "d35-14",
+   "type": "type",
+   "en": "It's very different from state to state.",
+   "answer": "Det er veldig forskjellig fra delstat til delstat.",
+   "rule_ids": [],
+   "alt": [
+    "Det er veldig ulikt fra delstat til delstat.",
+    "Det er veldig forskjellig fra stat til stat."
+   ]
+  },
+  {
+   "id": "d35-15",
+   "type": "type",
+   "en": "On the one hand it's practical, on the other hand it's lonely.",
+   "answer": "På den ene siden er det praktisk, på den andre siden er det ensomt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "På den ene siden er det praktisk, men på den andre siden er det ensomt."
+   ]
+  },
+  {
+   "id": "d35-16",
+   "type": "type",
+   "en": "Have you heard that there won't be a strike?",
+   "answer": "Har du hørt at det ikke blir streik?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Har du hørt at det ikke blir noen streik?",
+    "Har du hørt at det ikke blir noe streik?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Søndagsmiddag",
+  "role": "You play the whole family at Sunday dinner: the aunt (hostess, practical), the grandmother (old-fashioned, teasing) and the cousin (opinionated). Mark who is speaking, e.g. 'Mormor: …'. Speak natural Bokmål. Jump between this week's topics: a news story, climate and energy, Norway vs. the USA, school, health, and working from home. Each family member has a different opinion; keep it friendly and avoid party politics. Make the learner give opinions, disagree, and tell a short story in the past tense. Use this week's words and frames ('Jeg leste at …', 'Hvis …, …', 'Det er rart at … ikke …', 'Problemet er at … ikke …', 'På den ene siden …').",
+  "opening": "Velkommen! Har dere hørt nyhetene? Strømprisen går opp igjen i vinter.",
+  "goals": [
+   "Report a piece of news with an at-clause",
+   "Disagree with one family member and give a reason",
+   "Compare something in Norway and the USA",
+   "Explain a problem with 'Problemet er at … ikke …'",
+   "Tell a short story about your week in the past tense"
+  ]
+ },
+ "reviewed": false
+}

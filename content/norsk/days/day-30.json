@@ -1,0 +1,738 @@
+{
+ "id": "day-30",
+ "day": 30,
+ "week": 5,
+ "title": "Klima og natur",
+ "en": "Climate and nature",
+ "scenario": {
+  "setting": "You're hiking to a glacier with your cousin, and she starts talking about the climate.",
+  "lines": [
+   {
+    "who": "Kusine",
+    "no": "Se på isbreen! Den er mye mindre enn på bildene til mormor.",
+    "en": "Look at the glacier! It's much smaller than in Grandma's photos."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg leste at isbreene i Norge blir mindre hvert år.",
+    "en": "Yes, I read that the glaciers in Norway get smaller every year.",
+    "alt": [
+     "Ja, jeg leste at isbreene i Norge blir mindre for hvert år.",
+     "Ja, jeg leste at breene i Norge blir mindre hvert år."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Tror du at det er for sent å gjøre noe med det?",
+    "en": "Do you think it's too late to do anything about it?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg tror ikke at det er for sent. Men vi må gjøre mer.",
+    "en": "No, I don't think it's too late. But we have to do more.",
+    "alt": [
+     "Nei, jeg tror ikke det er for sent. Men vi må gjøre mer.",
+     "Nei, jeg tror ikke at det er for seint. Men vi må gjøre mer."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Hva gjør folk i USA? Kjører alle fortsatt store biler der?",
+    "en": "What are people in the USA doing? Does everyone still drive big cars there?"
+   },
+   {
+    "who": "Du",
+    "no": "Mange gjør det, men flere og flere kjøper elbil. Avstandene er lange, vet du.",
+    "en": "Many do, but more and more people are buying electric cars. The distances are long, you know.",
+    "alt": [
+     "Mange gjør det, men stadig flere kjøper elbil. Avstandene er lange, vet du.",
+     "Mange gjør det, men flere og flere kjøper elbiler. Avstandene er lange, vet du."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Her har nesten alle elbil. Det burde være lett for dere også.",
+    "en": "Here almost everyone has an electric car. It ought to be easy for you too."
+   },
+   {
+    "who": "Du",
+    "no": "Det er ikke så enkelt. På landsbygda er det få steder å lade.",
+    "en": "It's not that simple. In the countryside there are few places to charge.",
+    "alt": [
+     "Det er ikke så lett. På landsbygda er det få steder å lade.",
+     "Det er ikke så enkelt. På landet er det få steder å lade."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Greit nok. Men folk her klager på vindmøllene også, så vi er ikke perfekte.",
+    "en": "Fair enough. But people here complain about the wind turbines too, so we're not perfect."
+   },
+   {
+    "who": "Du",
+    "no": "Synes du at vindmøllene ødelegger naturen?",
+    "en": "Do you think the wind turbines ruin nature?",
+    "alt": [
+     "Synes du vindmøllene ødelegger naturen?",
+     "Mener du at vindmøllene ødelegger naturen?"
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Noen steder, ja. Jeg synes det er synd at de ikke bygger flere på havet.",
+    "en": "In some places, yes. I think it's a shame that they don't build more at sea."
+   },
+   {
+    "who": "Du",
+    "no": "Enig. Hvis de bygger dem på havet, slipper vi å se dem fra fjellet.",
+    "en": "Agreed. If they build them at sea, we don't have to see them from the mountains.",
+    "alt": [
+     "Enig. Hvis de bygger dem på havet, trenger vi ikke å se dem fra fjellet.",
+     "Enig. Hvis de bygger dem på havet, slipper vi å se dem fra fjellene."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Nettopp! Kom, vi går videre før det begynner å regne.",
+    "en": "Exactly! Come on, let's keep going before it starts to rain."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I think that …",
+   "pattern": "[S:Jeg] [V:tror] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] | [C:at] [S:isbreene] [V:blir] [R:mindre]",
+   "example": {
+    "no": "Jeg tror at isbreene blir mindre.",
+    "en": "I think the glaciers are getting smaller."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "It's a shame that … not",
+   "pattern": "[S:Det] [V:er] [R:synd] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:synd] | [C:at] [S:det] [N:ikke] [V:snør] [R:mer]",
+   "example": {
+    "no": "Det er synd at det ikke snør mer.",
+    "en": "It's a shame that it doesn't snow more."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If …, then verb second",
+   "pattern": "[C:Hvis] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Hvis] [S:vi] [V:kjører] [R:mindre] | [V:blir] [S:lufta] [R:renere]",
+   "example": {
+    "no": "Hvis vi kjører mindre, blir lufta renere.",
+    "en": "If we drive less, the air gets cleaner."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "In my opinion …",
+   "pattern": "[X:Etter min mening] [M] [S] [V] [rest]",
+   "map": "[X:Etter min mening] [M:må] [S:vi] [V:gjøre] [R:mer]",
+   "example": {
+    "no": "Etter min mening må vi gjøre mer.",
+    "en": "In my opinion we have to do more."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror at isbreene blir mindre.",
+    "en": "I think the glaciers are getting smaller."
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tror at klimaet endrer seg raskt.",
+    "en": "I think the climate is changing fast."
+   }
+  },
+  {
+   "inf": "snø",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det er synd at det ikke snør mer.",
+    "en": "It's a shame it doesn't snow more."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis det regner, blir vi hjemme.",
+    "en": "If it rains, we'll stay home."
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvis vi kjører mindre, blir lufta renere.",
+    "en": "If we drive less, the air gets cleaner."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Flere og flere kjøper elbil.",
+    "en": "More and more people are buying electric cars."
+   }
+  },
+  {
+   "inf": "bygge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det er synd at de ikke bygger flere vindmøller på havet.",
+    "en": "It's a shame they don't build more wind turbines at sea."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Etter min mening bruker vi for mye plast.",
+    "en": "In my opinion we use too much plastic."
+   }
+  },
+  {
+   "inf": "måtte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Etter min mening må vi gjøre mer.",
+    "en": "In my opinion we have to do more."
+   }
+  },
+  {
+   "inf": "burde",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Etter min mening burde vi reise mer med tog.",
+    "en": "In my opinion we ought to travel more by train."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "climate",
+   "gender": "et",
+   "indef": "klima",
+   "def": "klimaet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Klimaet endrer seg."
+  },
+  {
+   "en": "nature",
+   "gender": "en",
+   "indef": "natur",
+   "def": "naturen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Naturen i Norge er vakker."
+  },
+  {
+   "en": "environment",
+   "gender": "et",
+   "indef": "miljø",
+   "def": "miljøet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "temperature",
+   "gender": "en",
+   "indef": "temperatur",
+   "def": "temperaturen",
+   "plural": "temperaturer",
+   "plural_def": "temperaturene",
+   "good": "Temperaturen er høy i dag."
+  },
+  {
+   "en": "glacier",
+   "gender": "en",
+   "indef": "isbre",
+   "def": "isbreen",
+   "plural": "isbreer",
+   "plural_def": "isbreene",
+   "good": "Isbreen er mindre nå."
+  },
+  {
+   "en": "forest",
+   "gender": "en",
+   "indef": "skog",
+   "def": "skogen",
+   "plural": "skoger",
+   "plural_def": "skogene",
+   "good": null
+  },
+  {
+   "en": "river",
+   "gender": "ei",
+   "indef": "elv",
+   "def": "elva",
+   "alt_gender": "en",
+   "def_alt": "elven",
+   "plural": "elver",
+   "plural_def": "elvene",
+   "good": "Elva er stor i dag."
+  },
+  {
+   "en": "sea, ocean",
+   "gender": "et",
+   "indef": "hav",
+   "def": "havet",
+   "plural": "hav",
+   "plural_def": "havene",
+   "good": "Havet er kaldt."
+  },
+  {
+   "en": "wind turbine",
+   "gender": "ei",
+   "indef": "vindmølle",
+   "def": "vindmølla",
+   "alt_gender": "en",
+   "def_alt": "vindmøllen",
+   "plural": "vindmøller",
+   "plural_def": "vindmøllene",
+   "good": null
+  },
+  {
+   "en": "electricity, current",
+   "gender": "en",
+   "indef": "strøm",
+   "def": "strømmen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Strømmen er dyr i vinter."
+  },
+  {
+   "en": "electric car",
+   "gender": "en",
+   "indef": "elbil",
+   "def": "elbilen",
+   "plural": "elbiler",
+   "plural_def": "elbilene",
+   "good": "Elbilen er ny."
+  },
+  {
+   "en": "bicycle",
+   "gender": "en",
+   "indef": "sykkel",
+   "def": "sykkelen",
+   "plural": "sykler",
+   "plural_def": "syklene",
+   "good": null
+  },
+  {
+   "en": "plastic",
+   "gender": "en",
+   "indef": "plast",
+   "def": "plasten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "oil",
+   "gender": "en",
+   "indef": "olje",
+   "def": "oljen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "emission, discharge",
+   "gender": "et",
+   "indef": "utslipp",
+   "def": "utslippet",
+   "plural": "utslipp",
+   "plural_def": "utslippene",
+   "good": null
+  },
+  {
+   "en": "storm",
+   "gender": "en",
+   "indef": "storm",
+   "def": "stormen",
+   "plural": "stormer",
+   "plural_def": "stormene",
+   "good": "Stormen var kraftig."
+  },
+  {
+   "en": "winter",
+   "gender": "en",
+   "indef": "vinter",
+   "def": "vinteren",
+   "plural": "vintrer",
+   "plural_def": "vintrene",
+   "good": "Vinteren var mild."
+  },
+  {
+   "en": "snow",
+   "gender": "en",
+   "indef": "snø",
+   "def": "snøen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Snøen er borte."
+  },
+  {
+   "en": "energy",
+   "gender": "en",
+   "indef": "energi",
+   "def": "energien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Det er en god løsning."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d30-01",
+   "type": "build",
+   "en": "I think that the glaciers are getting smaller.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "at",
+    "isbreene",
+    "blir",
+    "mindre",
+    "liten"
+   ],
+   "answer": "Jeg tror at isbreene blir mindre.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror isbreene blir mindre."
+   ],
+   "map": "[S:Jeg] [V:tror] | [C:at] [S:isbreene] [V:blir] [R:mindre]"
+  },
+  {
+   "id": "d30-02",
+   "type": "build",
+   "en": "It's a shame that it doesn't snow more.",
+   "tiles": [
+    "Det",
+    "er",
+    "synd",
+    "at",
+    "det",
+    "ikke",
+    "snør",
+    "mer",
+    "snødde"
+   ],
+   "answer": "Det er synd at det ikke snør mer.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Det] [V:er] [R:synd] | [C:at] [S:det] [N:ikke] [V:snør] [R:mer]"
+  },
+  {
+   "id": "d30-03",
+   "type": "build",
+   "en": "If we drive less, the air gets cleaner.",
+   "tiles": [
+    "Hvis",
+    "vi",
+    "kjører",
+    "mindre",
+    "blir",
+    "lufta",
+    "renere",
+    "kjøre"
+   ],
+   "answer": "Hvis vi kjører mindre, blir lufta renere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Lufta blir renere hvis vi kjører mindre."
+   ],
+   "map": "[C:Hvis] [S:vi] [V:kjører] [R:mindre] | [V:blir] [S:lufta] [R:renere]"
+  },
+  {
+   "id": "d30-04",
+   "type": "build",
+   "en": "In my opinion we have to do more.",
+   "tiles": [
+    "Etter",
+    "min",
+    "mening",
+    "må",
+    "vi",
+    "gjøre",
+    "mer",
+    "gjør"
+   ],
+   "answer": "Etter min mening må vi gjøre mer.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi må gjøre mer etter min mening."
+   ]
+  },
+  {
+   "id": "d30-05",
+   "type": "build",
+   "en": "I don't think that it's too late.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "ikke",
+    "at",
+    "det",
+    "er",
+    "for",
+    "sent",
+    "sen"
+   ],
+   "answer": "Jeg tror ikke at det er for sent.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke det er for sent."
+   ]
+  },
+  {
+   "id": "d30-06",
+   "type": "pick",
+   "prompt": "Hvis det regner, ___ hjemme.",
+   "en": "If it rains, we'll stay home.",
+   "options": [
+    "blir vi",
+    "vi blir"
+   ],
+   "answer": "blir vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi blir": "The whole hvis-clause is slot 1, so the verb comes right after the comma: …, blir vi hjemme."
+   }
+  },
+  {
+   "id": "d30-07",
+   "type": "pick",
+   "prompt": "Det er synd at de ___ flere vindmøller på havet.",
+   "en": "It's a shame that they don't build more wind turbines at sea.",
+   "options": [
+    "ikke bygger",
+    "bygger ikke"
+   ],
+   "answer": "ikke bygger",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "bygger ikke": "In an at-clause, ikke goes before the verb: at de ikke bygger."
+   }
+  },
+  {
+   "id": "d30-08",
+   "type": "pick",
+   "prompt": "___ hav",
+   "en": "an ocean",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Hav is an et-word: et hav.",
+    "ei": "Hav is an et-word: et hav."
+   }
+  },
+  {
+   "id": "d30-09",
+   "type": "pick",
+   "prompt": "Isbreen er mye ___ enn før.",
+   "en": "The glacier is much smaller than before.",
+   "options": [
+    "mindre",
+    "minst",
+    "liten"
+   ],
+   "answer": "mindre",
+   "rule_ids": [],
+   "wrong_notes": {
+    "minst": "Minst is 'smallest'. With enn ('than'), use mindre.",
+    "liten": "Liten is just 'small'. To compare with enn, use mindre ('smaller')."
+   }
+  },
+  {
+   "id": "d30-10",
+   "type": "pick",
+   "prompt": "Etter min mening ___ mindre plast.",
+   "en": "In my opinion we should use less plastic.",
+   "options": [
+    "bør vi bruke",
+    "vi bør bruke"
+   ],
+   "answer": "bør vi bruke",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi bør bruke": "Etter min mening is slot 1, so the verb (bør) comes next and vi moves behind it."
+   }
+  },
+  {
+   "id": "d30-11",
+   "type": "pick",
+   "prompt": "Tror du ___ det er for sent?",
+   "en": "Do you think that it's too late?",
+   "options": [
+    "at",
+    "som",
+    "hvis"
+   ],
+   "answer": "at",
+   "rule_ids": [],
+   "wrong_notes": {
+    "som": "Som points back to a noun ('who/which'). To introduce what you think, use at.",
+    "hvis": "Hvis means 'if' as a condition. Here it's 'that': Tror du at …?"
+   }
+  },
+  {
+   "id": "d30-12",
+   "type": "pick",
+   "prompt": "Vi går videre før det ___ å regne.",
+   "en": "Let's keep going before it starts to rain.",
+   "options": [
+    "begynner",
+    "begynne",
+    "begynte"
+   ],
+   "answer": "begynner",
+   "rule_ids": [],
+   "wrong_notes": {
+    "begynne": "After det you need the present tense: det begynner.",
+    "begynte": "That's past tense ('started'). This is about now/soon: begynner."
+   }
+  },
+  {
+   "id": "d30-13",
+   "type": "type",
+   "en": "I read that the glaciers in Norway are getting smaller every year.",
+   "answer": "Jeg leste at isbreene i Norge blir mindre hvert år.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg leste at isbreene i Norge blir mindre for hvert år.",
+    "Jeg leste at breene i Norge blir mindre hvert år."
+   ]
+  },
+  {
+   "id": "d30-14",
+   "type": "type",
+   "en": "No, I don't think it's too late. But we have to do more.",
+   "answer": "Nei, jeg tror ikke at det er for sent. Men vi må gjøre mer.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Nei, jeg tror ikke det er for sent. Men vi må gjøre mer.",
+    "Nei, jeg tror ikke at det er for seint. Men vi må gjøre mer."
+   ],
+   "cue": "Tror du at det er for sent å gjøre noe med det?",
+   "cueEn": "Do you think it's too late to do anything about it?"
+  },
+  {
+   "id": "d30-15",
+   "type": "type",
+   "en": "It's a shame that it didn't snow this winter.",
+   "answer": "Det er synd at det ikke snødde i vinter.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Det er synd at det ikke snødde denne vinteren."
+   ]
+  },
+  {
+   "id": "d30-16",
+   "type": "type",
+   "en": "If they build them at sea, we don't have to see them.",
+   "answer": "Hvis de bygger dem på havet, slipper vi å se dem.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hvis de bygger dem på havet, trenger vi ikke å se dem.",
+    "Vi slipper å se dem hvis de bygger dem på havet."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Klima og natur",
+  "role": "You are the learner's Norwegian cousin on a hike near a glacier. Outdoorsy and direct, you like to debate. Speak natural, simple Bokmål. Talk about the glacier, the weather, electric cars, wind turbines and what people in Norway and the USA do; push back on what the learner says so they have to defend their view, but keep it friendly and don't take party-political sides. Use today's words and frames ('Jeg tror at …', 'Det er synd at … ikke …', 'Hvis …, …').",
+  "opening": "Se på isbreen! Den er mye mindre enn på bildene til mormor.",
+  "goals": [
+   "Say what you think with 'Jeg tror at …'",
+   "Say that something is a shame, with ikke before the verb in the at-clause",
+   "Make a suggestion with 'Hvis …,' and put the verb right after the comma",
+   "Disagree with your cousin once and give a reason"
+  ]
+ },
+ "reviewed": false
+}

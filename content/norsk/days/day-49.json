@@ -1,0 +1,762 @@
+{
+ "id": "day-49",
+ "day": 49,
+ "week": 7,
+ "title": "Repetisjon",
+ "en": "Review: a trip that goes wrong",
+ "scenario": {
+  "setting": "Your train to the airport is cancelled, and you have to catch your flight and warn your hotel.",
+  "lines": [
+   {
+    "who": "Ansatt",
+    "no": "Beklager, toget til flyplassen er innstilt på grunn av en feil på sporet.",
+    "en": "Sorry, the train to the airport is cancelled because of a fault on the track."
+   },
+   {
+    "who": "Du",
+    "no": "Innstilt? Men flyet mitt går om to timer! Hva skal jeg gjøre nå?",
+    "en": "Cancelled? But my flight leaves in two hours! What am I supposed to do now?",
+    "alt": [
+     "Innstilt? Men flyet mitt går om to timer. Hva skal jeg gjøre nå?",
+     "Innstilt? Flyet mitt går om to timer! Hva skal jeg gjøre nå?",
+     "Innstilt? Men flyet går om to timer! Hva gjør jeg nå?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Det går buss for tog fra andre siden av stasjonen om ti minutter.",
+    "en": "There's a replacement bus from the other side of the station in ten minutes."
+   },
+   {
+    "who": "Du",
+    "no": "Hvordan kommer jeg dit? Jeg er ikke herfra.",
+    "en": "How do I get there? I'm not from here.",
+    "alt": [
+     "Hvordan kommer jeg meg dit? Jeg er ikke herfra.",
+     "Hvordan kommer jeg dit? Jeg er ikke fra her.",
+     "Hvor er det? Jeg er ikke herfra."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Gå ned trappa, gjennom tunnelen, og ta til høyre ved kiosken.",
+    "en": "Go down the stairs, through the tunnel, and turn right at the kiosk."
+   },
+   {
+    "who": "Du",
+    "no": "Ned trappa, gjennom tunnelen og til høyre. Rekker jeg flyet da?",
+    "en": "Down the stairs, through the tunnel and right. Will I make my flight then?",
+    "alt": [
+     "Ned trappa, gjennom tunnelen, og til høyre. Rekker jeg flyet da?",
+     "Ned trappen, gjennom tunnelen og til høyre. Rekker jeg flyet da?",
+     "Ned trappa, gjennom tunnelen og til høyre. Rekker jeg flyet?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Bussen bruker cirka førti minutter, så det burde gå.",
+    "en": "The bus takes about forty minutes, so it should be fine."
+   },
+   {
+    "who": "Du",
+    "no": "Og hvis bussen er full? Får jeg pengene tilbake for billetten?",
+    "en": "And if the bus is full? Do I get my money back for the ticket?",
+    "alt": [
+     "Og hvis bussen er full? Får jeg pengene for billetten tilbake?",
+     "Hva hvis bussen er full? Får jeg pengene tilbake for billetten?",
+     "Og hvis bussen er full? Får jeg pengene tilbake?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Da kan du ta taxi og søke om refusjon på nettsidene våre.",
+    "en": "Then you can take a taxi and apply for a refund on our website."
+   },
+   {
+    "who": "Du",
+    "no": "Greit. Kan jeg få det på papir? Det er ikke første gang dette skjer.",
+    "en": "OK. Can I get that on paper? This isn't the first time this has happened.",
+    "alt": [
+     "Greit. Kan jeg få det skriftlig? Det er ikke første gang dette skjer.",
+     "Ok. Kan jeg få det på papir? Det er ikke første gang dette skjer.",
+     "Greit. Kan jeg få det på papir? Dette er ikke første gang det skjer."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Ja, her er en lapp med saksnummeret. Jeg er lei meg for det.",
+    "en": "Yes, here's a note with the case number. I'm sorry about it."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Jeg må også ringe hotellet i Tromsø og si at jeg kommer sent.",
+    "en": "Thanks. I also have to call the hotel in Tromsø and tell them I'll be late.",
+    "alt": [
+     "Takk. Jeg må også ringe hotellet i Tromsø og si at jeg kommer seint.",
+     "Takk. Jeg må ringe hotellet i Tromsø og si at jeg kommer sent.",
+     "Takk! Jeg må også ringe hotellet i Tromsø og si at jeg kommer sent."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Lurt. Noen hoteller gir bort rommet hvis du ikke har sjekket inn før midnatt.",
+    "en": "Smart. Some hotels give the room away if you haven't checked in by midnight."
+   },
+   {
+    "who": "Du",
+    "no": "Da ringer jeg dem med en gang, fra bussen. Takk for hjelpen!",
+    "en": "Then I'll call them right away, from the bus. Thanks for your help!",
+    "alt": [
+     "Da ringer jeg dem med en gang fra bussen. Takk for hjelpen!",
+     "Da ringer jeg dem med én gang, fra bussen. Takk for hjelpen!",
+     "Da ringer jeg dem fra bussen med en gang. Takk for hjelpen!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "When does … leave? (day 43)",
+   "pattern": "[X:Når] [V:går] [S] [R:til + place]?",
+   "map": "[X:Når] [V:går] [S:neste tog] [R:til flyplassen]",
+   "example": {
+    "no": "Når går neste tog til flyplassen?",
+    "en": "When does the next train to the airport leave?"
+   },
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Can I get …? (day 44)",
+   "pattern": "[M:Kan] [S:jeg] [V:få] [O] [R]?",
+   "map": "[M:Kan] [S:jeg] [V:få] [O:pengene] [R:tilbake]",
+   "example": {
+    "no": "Kan jeg få pengene tilbake?",
+    "en": "Can I get my money back?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "the new hotel: det nye hotellet (day 45)",
+   "pattern": "[S:det + adj-e + noun-et] [V] [R]",
+   "map": "[S:Det nye hotellet] [V:ligger] [R:på andre siden av byen]",
+   "example": {
+    "no": "Det nye hotellet ligger på andre siden av byen.",
+    "en": "The new hotel is on the other side of town."
+   },
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "How do I get there? (day 46)",
+   "pattern": "[X:Hvordan] [V:kommer] [S:jeg] [R:dit/til + place]?",
+   "map": "[X:Hvordan] [V:kommer] [S:jeg] [R:dit]",
+   "example": {
+    "no": "Hvordan kommer jeg dit?",
+    "en": "How do I get there?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "if … hasn't …: ikke before the verb (day 48)",
+   "pattern": "[S] [V] [O] | [C:hvis] [S] [N:ikke] [V] [V]",
+   "map": "[S:Hotellet] [V:gir bort] [O:rommet] | [C:hvis] [S:du] [N:ikke] [V:har sjekket inn]",
+   "example": {
+    "no": "Hotellet gir bort rommet hvis du ikke har sjekket inn.",
+    "en": "The hotel gives the room away if you haven't checked in."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "gå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Flyet mitt går om to timer.",
+    "en": "My flight leaves in two hours."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvordan kommer jeg dit?",
+    "en": "How do I get there?"
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Ta til høyre ved kiosken.",
+    "en": "Turn right at the kiosk."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Får jeg pengene tilbake?",
+    "en": "Do I get my money back?"
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg må ringe hotellet.",
+    "en": "I have to call the hotel."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg har ikke sjekket inn ennå.",
+    "en": "I haven't checked in yet."
+   }
+  },
+  {
+   "inf": "bestille",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har bestilt rom på et nytt hotell.",
+    "en": "I've booked a room at a new hotel."
+   }
+  },
+  {
+   "inf": "klage",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg vil klage på forsinkelsen.",
+    "en": "I want to complain about the delay."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Si at jeg kommer sent.",
+    "en": "Tell them I'll be late."
+   }
+  },
+  {
+   "inf": "gjøre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva skal jeg gjøre nå?",
+    "en": "What am I supposed to do now?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget er innstilt."
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": null
+  },
+  {
+   "en": "departure",
+   "gender": "en",
+   "indef": "avgang",
+   "def": "avgangen",
+   "plural": "avganger",
+   "plural_def": "avgangene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": "Bussen er full."
+  },
+  {
+   "en": "plane, flight",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": null
+  },
+  {
+   "en": "passport",
+   "gender": "et",
+   "indef": "pass",
+   "def": "passet",
+   "plural": "pass",
+   "plural_def": "passene",
+   "good": null
+  },
+  {
+   "en": "gate (at an airport), exit",
+   "gender": "en",
+   "indef": "utgang",
+   "def": "utgangen",
+   "plural": "utganger",
+   "plural_def": "utgangene",
+   "good": null
+  },
+  {
+   "en": "hotel",
+   "gender": "et",
+   "indef": "hotell",
+   "def": "hotellet",
+   "plural": "hoteller",
+   "plural_def": "hotellene",
+   "good": null
+  },
+  {
+   "en": "room",
+   "gender": "et",
+   "indef": "rom",
+   "def": "rommet",
+   "plural": "rom",
+   "plural_def": "rommene",
+   "good": null
+  },
+  {
+   "en": "key",
+   "gender": "en",
+   "indef": "nøkkel",
+   "def": "nøkkelen",
+   "plural": "nøkler",
+   "plural_def": "nøklene",
+   "good": null
+  },
+  {
+   "en": "booking, order",
+   "gender": "ei",
+   "indef": "bestilling",
+   "def": "bestillinga",
+   "alt_gender": "en",
+   "def_alt": "bestillingen",
+   "plural": "bestillinger",
+   "plural_def": "bestillingene",
+   "good": null
+  },
+  {
+   "en": "stairs",
+   "gender": "ei",
+   "indef": "trapp",
+   "def": "trappa",
+   "alt_gender": "en",
+   "def_alt": "trappen",
+   "plural": "trapper",
+   "plural_def": "trappene",
+   "good": null
+  },
+  {
+   "en": "crossroads, junction",
+   "gender": "et",
+   "indef": "kryss",
+   "def": "krysset",
+   "plural": "kryss",
+   "plural_def": "kryssene",
+   "good": null
+  },
+  {
+   "en": "corner",
+   "gender": "et",
+   "indef": "hjørne",
+   "def": "hjørnet",
+   "plural": "hjørner",
+   "plural_def": "hjørnene",
+   "good": null
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": null
+  },
+  {
+   "en": "suitcase",
+   "gender": "en",
+   "indef": "koffert",
+   "def": "kofferten",
+   "plural": "kofferter",
+   "plural_def": "koffertene",
+   "good": null
+  },
+  {
+   "en": "compensation",
+   "gender": "ei",
+   "indef": "erstatning",
+   "def": "erstatninga",
+   "alt_gender": "en",
+   "def_alt": "erstatningen",
+   "plural": "erstatninger",
+   "plural_def": "erstatningene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": null
+  },
+  {
+   "en": "taxi",
+   "gender": "en",
+   "indef": "taxi",
+   "def": "taxien",
+   "plural": "taxier",
+   "plural_def": "taxiene",
+   "good": null
+  },
+  {
+   "en": "refund",
+   "gender": "en",
+   "indef": "refusjon",
+   "def": "refusjonen",
+   "plural": "refusjoner",
+   "plural_def": "refusjonene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d49-01",
+   "type": "build",
+   "en": "When does the next train to the airport leave?",
+   "tiles": [
+    "Når",
+    "går",
+    "neste",
+    "tog",
+    "til",
+    "flyplassen",
+    "på"
+   ],
+   "answer": "Når går neste tog til flyplassen?",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "map": "[X:Når] [V:går] [S:neste tog] [R:til flyplassen]"
+  },
+  {
+   "id": "d49-02",
+   "type": "build",
+   "en": "Can I get my money back?",
+   "tiles": [
+    "Kan",
+    "jeg",
+    "få",
+    "pengene",
+    "tilbake",
+    "penger"
+   ],
+   "answer": "Kan jeg få pengene tilbake?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:jeg] [V:få] [O:pengene] [R:tilbake]"
+  },
+  {
+   "id": "d49-03",
+   "type": "build",
+   "en": "The new hotel is on the other side of town.",
+   "tiles": [
+    "Det",
+    "nye",
+    "hotellet",
+    "ligger",
+    "på",
+    "andre",
+    "siden",
+    "av",
+    "byen",
+    "nytt"
+   ],
+   "answer": "Det nye hotellet ligger på andre siden av byen.",
+   "rule_ids": [
+    "double-def"
+   ],
+   "map": "[S:Det nye hotellet] [V:ligger] [R:på andre siden av byen]"
+  },
+  {
+   "id": "d49-04",
+   "type": "build",
+   "en": "Go down the stairs and turn right.",
+   "tiles": [
+    "Gå",
+    "ned",
+    "trappa",
+    "og",
+    "ta",
+    "til høyre",
+    "tar"
+   ],
+   "answer": "Gå ned trappa og ta til høyre.",
+   "rule_ids": []
+  },
+  {
+   "id": "d49-05",
+   "type": "build",
+   "en": "Some hotels give the room away if you haven't checked in.",
+   "tiles": [
+    "Noen",
+    "hoteller",
+    "gir bort",
+    "rommet",
+    "hvis",
+    "du",
+    "ikke",
+    "har",
+    "sjekket inn",
+    "har ikke"
+   ],
+   "answer": "Noen hoteller gir bort rommet hvis du ikke har sjekket inn.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Noen hoteller] [V:gir bort] [O:rommet] | [C:hvis] [S:du] [N:ikke] [V:har sjekket inn]"
+  },
+  {
+   "id": "d49-06",
+   "type": "pick",
+   "prompt": "Jeg står ___ stasjonen nå.",
+   "en": "I'm at the station now.",
+   "options": [
+    "på",
+    "i",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Stasjonen is a på-place: på stasjonen.",
+    "til": "You're already there: på stasjonen."
+   }
+  },
+  {
+   "id": "d49-07",
+   "type": "pick",
+   "prompt": "Jeg sover ___ hotellet i Tromsø i natt.",
+   "en": "I'm sleeping at the hotel in Tromsø tonight.",
+   "options": [
+    "på",
+    "hos",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hos": "Hos is for people (hos tanten min), not places.",
+    "til": "You'll be there, not going there: på hotellet."
+   }
+  },
+  {
+   "id": "d49-08",
+   "type": "pick",
+   "prompt": "Vi skal ___ Tromsø.",
+   "en": "We're going to Tromsø.",
+   "options": [
+    "til",
+    "i",
+    "på"
+   ],
+   "answer": "til",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "You're heading there, so til. I is for being there: i Tromsø.",
+    "på": "Cities take i or til, not på."
+   }
+  },
+  {
+   "id": "d49-09",
+   "type": "pick",
+   "prompt": "Kom ___ når du er ferdig!",
+   "en": "Come home when you're done!",
+   "options": [
+    "hjem",
+    "hjemme"
+   ],
+   "answer": "hjem",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjemme": "Hjemme is being at home. Coming home → hjem."
+   }
+  },
+  {
+   "id": "d49-10",
+   "type": "pick",
+   "prompt": "den ___ bussen",
+   "en": "the full bus",
+   "options": [
+    "fulle",
+    "full",
+    "fullt"
+   ],
+   "answer": "fulle",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "full": "After den, always -e: den fulle bussen.",
+    "fullt": "After den, always -e, never -t."
+   }
+  },
+  {
+   "id": "d49-11",
+   "type": "pick",
+   "prompt": "Ring hotellet hvis du ___ sjekket inn.",
+   "en": "Call the hotel if you haven't checked in.",
+   "options": [
+    "ikke har",
+    "har ikke"
+   ],
+   "answer": "ikke har",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "har ikke": "After hvis you're in a sub-clause, so ikke goes before the verb: hvis du ikke har."
+   }
+  },
+  {
+   "id": "d49-12",
+   "type": "pick",
+   "prompt": "I morgen ___ til Tromsø.",
+   "en": "Tomorrow I'm flying to Tromsø.",
+   "options": [
+    "flyr jeg",
+    "jeg flyr"
+   ],
+   "answer": "flyr jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg flyr": "I morgen fills slot 1, so the verb comes next: I morgen flyr jeg."
+   }
+  },
+  {
+   "id": "d49-13",
+   "type": "type",
+   "en": "The train is cancelled.",
+   "answer": "Toget er innstilt.",
+   "rule_ids": [],
+   "alt": [
+    "Toget er kansellert."
+   ]
+  },
+  {
+   "id": "d49-14",
+   "type": "type",
+   "en": "How do I get there? I'm not from here.",
+   "answer": "Hvordan kommer jeg dit? Jeg er ikke herfra.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Hvordan kommer jeg meg dit? Jeg er ikke herfra."
+   ]
+  },
+  {
+   "id": "d49-15",
+   "type": "type",
+   "en": "I'll be late.",
+   "answer": "Jeg kommer sent.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg kommer seint.",
+    "Jeg blir sen."
+   ],
+   "cue": "Når kommer du til hotellet?",
+   "cueEn": "When are you getting to the hotel?"
+  },
+  {
+   "id": "d49-16",
+   "type": "type",
+   "en": "I'm staying at my aunt's in Bergen.",
+   "answer": "Jeg bor hos tanten min i Bergen.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg bor hos tanta mi i Bergen."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "En reise som går galt",
+  "role": "You play the staff the learner meets on a trip that goes wrong: first at a train station (the train is cancelled), then on the phone at a hotel in Tromsø (they will arrive late). Polite, a little rushed, speaks everyday Bokmål. Make the learner handle each problem. Use this week's words and frames (station, airport, hotel, directions, plans, problems).",
+  "opening": "Beklager, toget til flyplassen er innstilt.",
+  "goals": [
+   "React to the cancelled train and ask what to do",
+   "Ask for directions and repeat them back",
+   "Ask about a refund and get it in writing",
+   "Call the hotel, explain you'll be late, and make sure they keep the room"
+  ]
+ },
+ "reviewed": false
+}

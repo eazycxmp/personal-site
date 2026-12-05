@@ -1,0 +1,767 @@
+{
+ "id": "day-48",
+ "day": 48,
+ "week": 7,
+ "title": "Noe gikk galt",
+ "en": "Something went wrong",
+ "scenario": {
+  "setting": "You've landed in Bergen, but your suitcase hasn't, and you're due at a wedding tomorrow.",
+  "lines": [
+   {
+    "who": "Ansatt",
+    "no": "Hei, kan jeg hjelpe deg?",
+    "en": "Hi, can I help you?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, kofferten min kom ikke på bagasjebåndet. Jeg har ventet i over en time.",
+    "en": "Yes, my suitcase didn't come out on the baggage belt. I've been waiting for over an hour.",
+    "alt": [
+     "Ja. Kofferten min kom ikke på båndet. Jeg har ventet i over en time.",
+     "Ja, kofferten min kom ikke. Jeg har ventet i mer enn en time.",
+     "Ja, kofferten min kom ikke på bagasjebåndet. Jeg har ventet over en time."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Det beklager jeg. Hvilket fly kom du med?",
+    "en": "I'm sorry about that. Which flight did you come on?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kom fra London, med mellomlanding i Oslo. Her er bagasjelappen.",
+    "en": "I came from London, with a layover in Oslo. Here's the baggage tag.",
+    "alt": [
+     "Jeg kom fra London via Oslo. Her er bagasjelappen.",
+     "Fra London, med mellomlanding i Oslo. Her er bagasjelappen.",
+     "Jeg kom fra London, med mellomlanding i Oslo. Her er lappen."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Takk. Jeg ser at kofferten fortsatt står i Oslo. Den kommer sannsynligvis med siste fly i kveld.",
+    "en": "Thanks. I can see your suitcase is still in Oslo. It'll probably come on the last flight tonight."
+   },
+   {
+    "who": "Du",
+    "no": "I kveld? Men jeg har ingen klær og ingen tannbørste. Jeg skal i bryllup i morgen tidlig!",
+    "en": "Tonight? But I have no clothes and no toothbrush. I'm going to a wedding early tomorrow!",
+    "alt": [
+     "I kveld? Men jeg har ikke klær eller tannbørste. Jeg skal i bryllup i morgen tidlig!",
+     "I kveld? Men jeg har ingen klær eller tannbørste. Jeg skal i bryllup i morgen tidlig!",
+     "I kveld? Jeg har ingen klær og ingen tannbørste. Jeg skal i bryllup tidlig i morgen!"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Jeg forstår. Vi kan sende kofferten hjem til deg, eller til hotellet. Hvor bor du?",
+    "en": "I understand. We can send the suitcase to your home, or to your hotel. Where are you staying?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg bor hos tanten min i Fana. Kan dere love at den kommer før klokka ni?",
+    "en": "I'm staying at my aunt's in Fana. Can you promise it'll be there before nine?",
+    "alt": [
+     "Jeg bor hos tanta mi i Fana. Kan dere love at den kommer før klokka ni?",
+     "Jeg bor hos tanten min i Fana. Kan dere love at den er der før klokka ni?",
+     "Hos tanten min i Fana. Kan dere love at den kommer før klokka ni?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Det kan jeg dessverre ikke love. Men du kan kjøpe det du trenger, og sende oss kvitteringene.",
+    "en": "Unfortunately I can't promise that. But you can buy what you need and send us the receipts."
+   },
+   {
+    "who": "Du",
+    "no": "Hvor mye kan jeg bruke? Jeg må kanskje kjøpe en dress til bryllupet også.",
+    "en": "How much can I spend? I might have to buy a suit for the wedding too.",
+    "alt": [
+     "Hvor mye kan jeg bruke? Kanskje jeg må kjøpe en dress til bryllupet også.",
+     "Hvor mye får jeg bruke? Jeg må kanskje kjøpe en dress til bryllupet også.",
+     "Hvor mye kan jeg bruke? Jeg må kanskje kjøpe dress til bryllupet også."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Vanligvis dekker vi opptil tusen kroner det første døgnet.",
+    "en": "We usually cover up to a thousand kroner for the first 24 hours."
+   },
+   {
+    "who": "Du",
+    "no": "Det holder ikke til en dress. Kan jeg få det skriftlig, så jeg kan klage senere?",
+    "en": "That's not enough for a suit. Can I get that in writing, so I can complain later?",
+    "alt": [
+     "Det holder ikke til en dress. Kan jeg få det skriftlig, slik at jeg kan klage senere?",
+     "Det er ikke nok til en dress. Kan jeg få det skriftlig, så jeg kan klage senere?",
+     "Det holder ikke til en dress. Kan jeg få det på papir, så jeg kan klage senere?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Selvfølgelig. Her er saksnummeret ditt. Ring oss hvis kofferten ikke har kommet i morgen tidlig.",
+    "en": "Of course. Here's your case number. Call us if the suitcase hasn't arrived by tomorrow morning."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Jeg håper den kommer i kveld, ellers går jeg i bryllup i joggebukse!",
+    "en": "Thanks. I hope it comes tonight, otherwise I'm going to the wedding in sweatpants!",
+    "alt": [
+     "Takk. Jeg håper at den kommer i kveld, ellers går jeg i bryllup i joggebukse!",
+     "Takk! Jeg håper den kommer i kveld, ellers går jeg i bryllup i joggebukse!",
+     "Takk. Jeg håper den kommer i kveld, ellers må jeg gå i bryllup i joggebukse!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "… didn't come: ikke after the verb",
+   "pattern": "[S] [V] [N:ikke] [R]",
+   "map": "[S:Kofferten min] [V:kom] [N:ikke] [R:på bagasjebåndet]",
+   "example": {
+    "no": "Kofferten min kom ikke på bagasjebåndet.",
+    "en": "My suitcase didn't come out on the baggage belt."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I'm staying at …: hos",
+   "pattern": "[S:Jeg] [V:bor] [R:hos + person] [R:i + place]",
+   "map": "[S:Jeg] [V:bor] [R:hos tanten min] [R:i Fana]",
+   "example": {
+    "no": "Jeg bor hos tanten min i Fana.",
+    "en": "I'm staying at my aunt's in Fana."
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "That I can't …: det first",
+   "pattern": "[O:Det] [M:kan] [S:jeg] [N:ikke] [V]",
+   "map": "[O:Det] [M:kan] [S:jeg] [N:dessverre ikke] [V:love]",
+   "example": {
+    "no": "Det kan jeg dessverre ikke love.",
+    "en": "Unfortunately I can't promise that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Call us if … hasn't …",
+   "pattern": "[V:Ring] [O:oss] | [C:hvis] [S] [N:ikke] [V] [V]",
+   "map": "[V:Ring] [O:oss] | [C:hvis] [S:kofferten] [N:ikke] [V:har kommet]",
+   "example": {
+    "no": "Ring oss hvis kofferten ikke har kommet.",
+    "en": "Call us if the suitcase hasn't arrived."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Can I get it in writing?",
+   "pattern": "[M:Kan] [S:jeg] [V:få] [O:det] [R:skriftlig] | [C:så] [S:jeg] [M:kan] [V]",
+   "map": "[M:Kan] [S:jeg] [V:få] [O:det] [R:skriftlig] | [C:så] [S:jeg] [M:kan] [V:klage]",
+   "example": {
+    "no": "Kan jeg få det skriftlig, så jeg kan klage?",
+    "en": "Can I get it in writing, so I can complain?"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "miste",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Flyselskapet har mistet kofferten min.",
+    "en": "The airline has lost my suitcase."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Kofferten min kom ikke.",
+    "en": "My suitcase didn't come."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg har ventet i over en time.",
+    "en": "I've been waiting for over an hour."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg bor hos tanten min.",
+    "en": "I'm staying at my aunt's."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi sender kofferten hjem til deg.",
+    "en": "We'll send the suitcase to your home."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Du kan kjøpe det du trenger.",
+    "en": "You can buy what you need."
+   }
+  },
+  {
+   "inf": "klage",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg vil klage på dette.",
+    "en": "I want to make a complaint about this."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Kan jeg få det skriftlig?",
+    "en": "Can I get that in writing?"
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Ring oss hvis kofferten ikke har kommet.",
+    "en": "Call us if the suitcase hasn't arrived."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvor mye kan jeg bruke?",
+    "en": "How much can I spend?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "problem",
+   "gender": "et",
+   "indef": "problem",
+   "def": "problemet",
+   "plural": "problemer",
+   "plural_def": "problemene",
+   "good": "Problemet er løst."
+  },
+  {
+   "en": "suit",
+   "gender": "en",
+   "indef": "dress",
+   "def": "dressen",
+   "plural": "dresser",
+   "plural_def": "dressene",
+   "good": "Dressen er for liten."
+  },
+  {
+   "en": "form (to fill in)",
+   "gender": "et",
+   "indef": "skjema",
+   "def": "skjemaet",
+   "plural": "skjemaer",
+   "plural_def": "skjemaene",
+   "good": null
+  },
+  {
+   "en": "compensation",
+   "gender": "ei",
+   "indef": "erstatning",
+   "def": "erstatninga",
+   "alt_gender": "en",
+   "def_alt": "erstatningen",
+   "plural": "erstatninger",
+   "plural_def": "erstatningene",
+   "good": null
+  },
+  {
+   "en": "refund",
+   "gender": "en",
+   "indef": "refusjon",
+   "def": "refusjonen",
+   "plural": "refusjoner",
+   "plural_def": "refusjonene",
+   "good": null
+  },
+  {
+   "en": "complaint",
+   "gender": "en",
+   "indef": "klage",
+   "def": "klagen",
+   "plural": "klager",
+   "plural_def": "klagene",
+   "good": null
+  },
+  {
+   "en": "customer service",
+   "gender": "en",
+   "indef": "kundeservice",
+   "def": "kundeservicen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "message",
+   "gender": "en",
+   "indef": "beskjed",
+   "def": "beskjeden",
+   "plural": "beskjeder",
+   "plural_def": "beskjedene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Løsninga er enkel."
+  },
+  {
+   "en": "apology",
+   "gender": "ei",
+   "indef": "unnskyldning",
+   "def": "unnskyldninga",
+   "alt_gender": "en",
+   "def_alt": "unnskyldningen",
+   "plural": "unnskyldninger",
+   "plural_def": "unnskyldningene",
+   "good": null
+  },
+  {
+   "en": "wedding",
+   "gender": "et",
+   "indef": "bryllup",
+   "def": "bryllupet",
+   "plural": "bryllup",
+   "plural_def": "bryllupene",
+   "good": "Bryllupet er i morgen."
+  },
+  {
+   "en": "toothbrush",
+   "gender": "en",
+   "indef": "tannbørste",
+   "def": "tannbørsten",
+   "plural": "tannbørster",
+   "plural_def": "tannbørstene",
+   "good": null
+  },
+  {
+   "en": "sweater",
+   "gender": "en",
+   "indef": "genser",
+   "def": "genseren",
+   "plural": "gensere",
+   "plural_def": "genserne",
+   "good": null
+  },
+  {
+   "en": "charger",
+   "gender": "en",
+   "indef": "lader",
+   "def": "laderen",
+   "plural": "ladere",
+   "plural_def": "laderne",
+   "good": null
+  },
+  {
+   "en": "bill",
+   "gender": "ei",
+   "indef": "regning",
+   "def": "regninga",
+   "alt_gender": "en",
+   "def_alt": "regningen",
+   "plural": "regninger",
+   "plural_def": "regningene",
+   "good": null
+  },
+  {
+   "en": "label, tag",
+   "gender": "en",
+   "indef": "merkelapp",
+   "def": "merkelappen",
+   "plural": "merkelapper",
+   "plural_def": "merkelappene",
+   "good": null
+  },
+  {
+   "en": "damage",
+   "gender": "en",
+   "indef": "skade",
+   "def": "skaden",
+   "plural": "skader",
+   "plural_def": "skadene",
+   "good": null
+  },
+  {
+   "en": "receipt",
+   "gender": "ei",
+   "indef": "kvittering",
+   "def": "kvitteringa",
+   "alt_gender": "en",
+   "def_alt": "kvitteringen",
+   "plural": "kvitteringer",
+   "plural_def": "kvitteringene",
+   "good": null
+  },
+  {
+   "en": "meal voucher",
+   "gender": "en",
+   "indef": "matkupong",
+   "def": "matkupongen",
+   "plural": "matkuponger",
+   "plural_def": "matkupongene",
+   "good": null
+  },
+  {
+   "en": "day and night (24 hours)",
+   "gender": "et",
+   "indef": "døgn",
+   "def": "døgnet",
+   "plural": "døgn",
+   "plural_def": "døgnene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d48-01",
+   "type": "build",
+   "en": "My suitcase didn't come.",
+   "tiles": [
+    "Kofferten",
+    "min",
+    "kom",
+    "ikke",
+    "kommer",
+    "mitt"
+   ],
+   "answer": "Kofferten min kom ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Kofferten min] [V:kom] [N:ikke]"
+  },
+  {
+   "id": "d48-02",
+   "type": "build",
+   "en": "I've been waiting for over an hour.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "ventet",
+    "i",
+    "over",
+    "en time",
+    "venter"
+   ],
+   "answer": "Jeg har ventet i over en time.",
+   "rule_ids": []
+  },
+  {
+   "id": "d48-03",
+   "type": "build",
+   "en": "I'm staying at my aunt's.",
+   "tiles": [
+    "Jeg",
+    "bor",
+    "hos",
+    "tanten min",
+    "til",
+    "på"
+   ],
+   "answer": "Jeg bor hos tanten min.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "map": "[S:Jeg] [V:bor] [R:hos tanten min]"
+  },
+  {
+   "id": "d48-04",
+   "type": "build",
+   "en": "Unfortunately I can't promise that.",
+   "tiles": [
+    "Det",
+    "kan",
+    "jeg",
+    "dessverre",
+    "ikke",
+    "love",
+    "jeg kan"
+   ],
+   "answer": "Det kan jeg dessverre ikke love.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg kan dessverre ikke love det."
+   ],
+   "map": "[O:Det] [M:kan] [S:jeg] [N:dessverre ikke] [V:love]"
+  },
+  {
+   "id": "d48-05",
+   "type": "build",
+   "en": "Call us if the suitcase hasn't arrived.",
+   "tiles": [
+    "Ring",
+    "oss",
+    "hvis",
+    "kofferten",
+    "ikke",
+    "har",
+    "kommet",
+    "vi",
+    "har ikke"
+   ],
+   "answer": "Ring oss hvis kofferten ikke har kommet.",
+   "rule_ids": [
+    "ikke",
+    "pron-subj-obj"
+   ],
+   "map": "[V:Ring] [O:oss] | [C:hvis] [S:kofferten] [N:ikke] [V:har kommet]"
+  },
+  {
+   "id": "d48-06",
+   "type": "pick",
+   "prompt": "Vi kan sende kofferten ___ til deg.",
+   "en": "We can send the suitcase to your home.",
+   "options": [
+    "hjem",
+    "hjemme"
+   ],
+   "answer": "hjem",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjemme": "The suitcase is going there, so hjem: hjem til deg."
+   }
+  },
+  {
+   "id": "d48-07",
+   "type": "pick",
+   "prompt": "Jeg er ___ tanten min nå.",
+   "en": "I'm at my aunt's now.",
+   "options": [
+    "hos",
+    "til",
+    "på"
+   ],
+   "answer": "hos",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "Til is going to a person. Already there → hos.",
+    "på": "People take hos (there) or til (going), never på."
+   }
+  },
+  {
+   "id": "d48-08",
+   "type": "pick",
+   "prompt": "Kofferten står fortsatt ___ Oslo.",
+   "en": "The suitcase is still in Oslo.",
+   "options": [
+    "i",
+    "på",
+    "til"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "på": "Cities take i: i Oslo.",
+    "til": "It's sitting there, not going there: i Oslo."
+   }
+  },
+  {
+   "id": "d48-09",
+   "type": "pick",
+   "prompt": "Ring meg hvis kofferten ___.",
+   "en": "Call me if the suitcase doesn't come.",
+   "options": [
+    "ikke kommer",
+    "kommer ikke"
+   ],
+   "answer": "ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommer ikke": "After hvis you're in a sub-clause, so ikke goes before the verb: hvis kofferten ikke kommer."
+   }
+  },
+  {
+   "id": "d48-10",
+   "type": "pick",
+   "prompt": "den ___ dressen",
+   "en": "the black suit",
+   "options": [
+    "svarte",
+    "svart",
+    "svarta"
+   ],
+   "answer": "svarte",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "svart": "After den, always -e: den svarte dressen.",
+    "svarta": "Adjectives take -e, not -a: den svarte dressen."
+   }
+  },
+  {
+   "id": "d48-11",
+   "type": "pick",
+   "prompt": "Det første døgnet ___ opptil tusen kroner.",
+   "en": "For the first 24 hours we cover up to a thousand kroner.",
+   "options": [
+    "dekker vi",
+    "vi dekker"
+   ],
+   "answer": "dekker vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi dekker": "Det første døgnet fills slot 1, so the verb comes next: dekker vi."
+   }
+  },
+  {
+   "id": "d48-12",
+   "type": "pick",
+   "prompt": "Jeg skal ___ bryllup i morgen.",
+   "en": "I'm going to a wedding tomorrow.",
+   "options": [
+    "i",
+    "på",
+    "til"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "på": "Some events take i: i bryllup, i bursdag, i begravelse.",
+    "til": "Without 'the' it's i bryllup. (With 'the' you can say til bryllupet.)"
+   }
+  },
+  {
+   "id": "d48-13",
+   "type": "type",
+   "en": "My suitcase didn't come out on the baggage belt.",
+   "answer": "Kofferten min kom ikke på bagasjebåndet.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Kofferten min kom ikke på båndet.",
+    "Kofferten min kom ikke ut på bagasjebåndet."
+   ]
+  },
+  {
+   "id": "d48-14",
+   "type": "type",
+   "en": "Can I get that in writing?",
+   "answer": "Kan jeg få det skriftlig?",
+   "rule_ids": [],
+   "alt": [
+    "Kan jeg få det på papir?",
+    "Kan jeg få det skriftlig, takk?"
+   ]
+  },
+  {
+   "id": "d48-15",
+   "type": "type",
+   "en": "I'm staying at my aunt's in Fana.",
+   "answer": "Jeg bor hos tanten min i Fana.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg bor hos tanta mi i Fana."
+   ],
+   "cue": "Hvor bor du?",
+   "cueEn": "Where are you staying?"
+  },
+  {
+   "id": "d48-16",
+   "type": "type",
+   "en": "That's not enough.",
+   "answer": "Det holder ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Det er ikke nok.",
+    "Det holder ikke!"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Noe gikk galt",
+  "role": "You work at the lost-luggage desk at a Norwegian airport. Polite but bound by rules, a bit tired, speaks everyday Bokmål. You can't promise much at first; give in a little only if the learner stays polite but firm and gives good reasons. Use today's words and frames.",
+  "opening": "Hei, kan jeg hjelpe deg?",
+  "goals": [
+   "Explain what went wrong (frame A)",
+   "Say where you're staying, with hos (frame B)",
+   "Push back politely but firmly when the offer isn't good enough",
+   "Get something in writing or a clear next step (frame E)"
+  ]
+ },
+ "reviewed": false
+}

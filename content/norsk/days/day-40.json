@@ -1,0 +1,730 @@
+{
+ "id": "day-40",
+ "day": 40,
+ "week": 6,
+ "title": "Friluftsliv",
+ "en": "The outdoor life",
+ "scenario": {
+  "setting": "On Monday a Norwegian colleague asks about your weekend: you went climbing outdoors.",
+  "lines": [
+   {
+    "who": "Jonas",
+    "no": "Hei! Hva gjorde du i helga?",
+    "en": "Hi! What did you do at the weekend?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg dro på klatretur med noen venner. Vi var ute begge dagene.",
+    "en": "I went on a climbing trip with some friends. We were outdoors both days.",
+    "alt": [
+     "Jeg dro på klatretur med et par venner. Vi var ute begge dagene.",
+     "Jeg var på klatretur med noen venner. Vi var ute begge dagene."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Så gøy! Hvor klatret dere?",
+    "en": "How fun! Where did you climb?"
+   },
+   {
+    "who": "Du",
+    "no": "På et lite klatrefelt ved fjorden, en time fra byen.",
+    "en": "At a small crag by the fjord, an hour from town.",
+    "alt": [
+     "Vi klatret på et lite klatrefelt ved fjorden, en time fra byen.",
+     "På et lite klatrefelt ved fjorden, en time utenfor byen."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Var ikke været dårlig på lørdag?",
+    "en": "Wasn't the weather bad on Saturday?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, det regnet om morgenen, så vi ventet i teltet til klokka elleve.",
+    "en": "Yes, it rained in the morning, so we waited in the tent until eleven.",
+    "alt": [
+     "Jo, det regnet om morgenen, så vi ventet i teltet til elleve.",
+     "Jo, det regnet om morgenen, så vi ventet i teltet til klokken elleve."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Er det ikke farlig å klatre når fjellet er vått?",
+    "en": "Isn't it dangerous to climb when the rock is wet?"
+   },
+   {
+    "who": "Du",
+    "no": "Jo, derfor ventet vi. Vi begynte ikke før fjellet var tørt.",
+    "en": "Yes, that's why we waited. We didn't start until the rock was dry.",
+    "alt": [
+     "Jo, det er derfor vi ventet. Vi begynte ikke før fjellet var tørt.",
+     "Jo, derfor ventet vi. Vi begynte ikke før det var tørt."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Smart. Og dere sov i telt? Var det ikke kaldt?",
+    "en": "Smart. And you slept in a tent? Wasn't it cold?"
+   },
+   {
+    "who": "Du",
+    "no": "Litt, men vi hadde varme soveposer. Jeg synes det er fint å sove ute.",
+    "en": "A bit, but we had warm sleeping bags. I think it's lovely to sleep outdoors.",
+    "alt": [
+     "Litt, men vi hadde varme soveposer. Jeg synes det er deilig å sove ute.",
+     "Litt, men vi hadde varme soveposer. Jeg synes at det er fint å sove ute."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Jeg tenker på å prøve klatring selv. Er det vanskelig å begynne?",
+    "en": "I'm thinking about trying climbing myself. Is it hard to get started?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, og jeg tror du vil like det. Bli med oss neste gang!",
+    "en": "No, and I think you'd like it. Come with us next time!",
+    "alt": [
+     "Nei, og jeg tror du kommer til å like det. Bli med oss neste gang!",
+     "Nei, jeg tror du vil like det. Bli med oss neste gang!"
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Gjerne, hvis jeg kan låne utstyr av dere.",
+    "en": "I'd love to, if I can borrow some gear from you."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Du kan låne skoene mine og selen min.",
+    "en": "Of course. You can borrow my shoes and my harness.",
+    "alt": [
+     "Selvfølgelig. Du kan få låne skoene mine og selen min.",
+     "Selvfølgelig! Du kan låne skoene mine og selen min."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Telling the weekend: dro, klatret, var",
+   "pattern": "[S] [V:past] [rest]",
+   "map": "[S:Jeg] [V:dro] [R:på klatretur] [R:med noen venner]",
+   "example": {
+    "no": "Jeg dro på klatretur med noen venner.",
+    "en": "I went on a climbing trip with some friends."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "…, so … (så keeps subject first)",
+   "pattern": "[S] [V] [rest] | [K:så] [S] [V] [rest]",
+   "map": "[S:Det] [V:regnet] [R:om morgenen] | [K:så] [S:vi] [V:ventet] [R:i teltet]",
+   "example": {
+    "no": "Det regnet om morgenen, så vi ventet i teltet.",
+    "en": "It rained in the morning, so we waited in the tent."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "We didn't … until … (ikke før)",
+   "pattern": "[S] [V] [N:ikke] | [C:før] [S] [V] [rest]",
+   "map": "[S:Vi] [V:begynte] [N:ikke] | [C:før] [S:fjellet] [V:var] [R:tørt]",
+   "example": {
+    "no": "Vi begynte ikke før fjellet var tørt.",
+    "en": "We didn't start until the rock was dry."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "warm sleeping bags, a small tent",
+   "pattern": "[S] [V:hadde] [O:adj-e + plural · et + adj-t + noun]",
+   "map": "[S:Vi] [V:hadde] [O:varme soveposer]",
+   "example": {
+    "no": "Vi hadde varme soveposer.",
+    "en": "We had warm sleeping bags."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "I'm thinking about trying … (tenker på å)",
+   "pattern": "[S] [V:tenker] [R:på å + verb]",
+   "map": "[S:Jeg] [V:tenker] [R:på å prøve klatring]",
+   "example": {
+    "no": "Jeg tenker på å prøve klatring.",
+    "en": "I'm thinking about trying climbing."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "dra",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg dro på klatretur med noen venner.",
+    "en": "I went on a climbing trip with some friends."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvor klatret dere?",
+    "en": "Where did you climb?"
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi gikk opp til toppen.",
+    "en": "We walked up to the top."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det regnet om morgenen.",
+    "en": "It rained in the morning."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi ventet i teltet.",
+    "en": "We waited in the tent."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi begynte ikke før fjellet var tørt.",
+    "en": "We didn't start until the rock was dry."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi sov i telt.",
+    "en": "We slept in a tent."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi hadde varme soveposer.",
+    "en": "We had warm sleeping bags."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg tenker på å prøve klatring.",
+    "en": "I'm thinking about trying climbing."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vil du prøve å klatre?",
+    "en": "Do you want to try climbing?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var lang."
+  },
+  {
+   "en": "tent",
+   "gender": "et",
+   "indef": "telt",
+   "def": "teltet",
+   "plural": "telt",
+   "plural_def": "teltene",
+   "good": "Teltet er tørt."
+  },
+  {
+   "en": "sleeping bag",
+   "gender": "en",
+   "indef": "sovepose",
+   "def": "soveposen",
+   "plural": "soveposer",
+   "plural_def": "soveposene",
+   "good": "Soveposen er varm."
+  },
+  {
+   "en": "rope",
+   "gender": "et",
+   "indef": "tau",
+   "def": "tauet",
+   "plural": "tau",
+   "plural_def": "tauene",
+   "good": "Tauet er langt."
+  },
+  {
+   "en": "climbing harness",
+   "gender": "en",
+   "indef": "sele",
+   "def": "selen",
+   "plural": "seler",
+   "plural_def": "selene",
+   "good": null
+  },
+  {
+   "en": "shoe",
+   "gender": "en",
+   "indef": "sko",
+   "def": "skoen",
+   "plural": "sko",
+   "plural_def": "skoene",
+   "good": null
+  },
+  {
+   "en": "gear, equipment",
+   "gender": "et",
+   "indef": "utstyr",
+   "def": "utstyret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Utstyret er nytt."
+  },
+  {
+   "en": "fjord",
+   "gender": "en",
+   "indef": "fjord",
+   "def": "fjorden",
+   "plural": "fjorder",
+   "plural_def": "fjordene",
+   "good": null
+  },
+  {
+   "en": "climbing area, crag",
+   "gender": "et",
+   "indef": "klatrefelt",
+   "def": "klatrefeltet",
+   "plural": "klatrefelt",
+   "plural_def": "klatrefeltene",
+   "good": null
+  },
+  {
+   "en": "path",
+   "gender": "en",
+   "indef": "sti",
+   "def": "stien",
+   "plural": "stier",
+   "plural_def": "stiene",
+   "good": "Stien er bratt."
+  },
+  {
+   "en": "forest",
+   "gender": "en",
+   "indef": "skog",
+   "def": "skogen",
+   "plural": "skoger",
+   "plural_def": "skogene",
+   "good": null
+  },
+  {
+   "en": "backpack",
+   "gender": "en",
+   "indef": "sekk",
+   "def": "sekken",
+   "plural": "sekker",
+   "plural_def": "sekkene",
+   "good": "Sekken er tung."
+  },
+  {
+   "en": "campfire",
+   "gender": "et",
+   "indef": "bål",
+   "def": "bålet",
+   "plural": "bål",
+   "plural_def": "bålene",
+   "good": null
+  },
+  {
+   "en": "rain",
+   "gender": "et",
+   "indef": "regn",
+   "def": "regnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "wind",
+   "gender": "en",
+   "indef": "vind",
+   "def": "vinden",
+   "plural": "vinder",
+   "plural_def": "vindene",
+   "good": "Vinden er kald."
+  },
+  {
+   "en": "top, summit",
+   "gender": "en",
+   "indef": "topp",
+   "def": "toppen",
+   "plural": "topper",
+   "plural_def": "toppene",
+   "good": null
+  },
+  {
+   "en": "map",
+   "gender": "et",
+   "indef": "kart",
+   "def": "kartet",
+   "plural": "kart",
+   "plural_def": "kartene",
+   "good": null
+  },
+  {
+   "en": "helmet",
+   "gender": "en",
+   "indef": "hjelm",
+   "def": "hjelmen",
+   "plural": "hjelmer",
+   "plural_def": "hjelmene",
+   "good": null
+  },
+  {
+   "en": "nature",
+   "gender": "en",
+   "indef": "natur",
+   "def": "naturen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "view",
+   "gender": "en",
+   "indef": "utsikt",
+   "def": "utsikten",
+   "plural": "utsikter",
+   "plural_def": "utsiktene",
+   "good": "Utsikten er fin."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d40-01",
+   "type": "build",
+   "en": "I went on a climbing trip with some friends.",
+   "tiles": [
+    "Jeg",
+    "dro",
+    "på",
+    "klatretur",
+    "med",
+    "noen",
+    "venner",
+    "drar",
+    "gikk"
+   ],
+   "answer": "Jeg dro på klatretur med noen venner.",
+   "rule_ids": []
+  },
+  {
+   "id": "d40-02",
+   "type": "build",
+   "en": "It rained, so we waited in the tent.",
+   "tiles": [
+    "Det",
+    "regnet",
+    "så",
+    "vi",
+    "ventet",
+    "i",
+    "teltet",
+    "venter",
+    "telt"
+   ],
+   "answer": "Det regnet, så vi ventet i teltet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[S:Det] [V:regnet] | [K:så] [S:vi] [V:ventet] [R:i teltet]"
+  },
+  {
+   "id": "d40-03",
+   "type": "build",
+   "en": "We didn't start until the rock was dry.",
+   "tiles": [
+    "Vi",
+    "begynte",
+    "ikke",
+    "før",
+    "fjellet",
+    "var",
+    "tørt",
+    "tørre",
+    "tørr"
+   ],
+   "answer": "Vi begynte ikke før fjellet var tørt.",
+   "rule_ids": [
+    "ikke",
+    "adj-agree"
+   ],
+   "map": "[S:Vi] [V:begynte] [N:ikke] | [C:før] [S:fjellet] [V:var] [R:tørt]"
+  },
+  {
+   "id": "d40-04",
+   "type": "build",
+   "en": "We had warm sleeping bags and a small tent.",
+   "tiles": [
+    "Vi",
+    "hadde",
+    "varme",
+    "soveposer",
+    "og",
+    "et",
+    "lite",
+    "telt",
+    "liten",
+    "varmt"
+   ],
+   "answer": "Vi hadde varme soveposer og et lite telt.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d40-05",
+   "type": "pick",
+   "prompt": "Jeg ___ det er deilig å sove ute.",
+   "en": "I think it's lovely to sleep outdoors (I've done it).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "synes",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror is a guess or a belief. You've tried it yourself and have an opinion, so: synes.",
+    "tenker": "Tenker is thinking about something or planning it. For an opinion, use synes."
+   }
+  },
+  {
+   "id": "d40-06",
+   "type": "pick",
+   "prompt": "Jeg ___ på å prøve klatring.",
+   "en": "I'm thinking about trying climbing.",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tenker",
+   "rule_ids": [],
+   "wrong_notes": {
+    "tror": "Tror på means 'believe in' (Jeg tror på deg). Thinking about or planning something is tenker på å.",
+    "synes": "Synes gives an opinion and is never followed by på å or å + verb. Planning: tenker (på) å."
+   }
+  },
+  {
+   "id": "d40-07",
+   "type": "pick",
+   "prompt": "Jeg ___ det blir regn på lørdag.",
+   "en": "I think it'll rain on Saturday (a guess).",
+   "options": [
+    "synes",
+    "tror",
+    "tenker"
+   ],
+   "answer": "tror",
+   "rule_ids": [],
+   "wrong_notes": {
+    "synes": "You can't know this yet, so it's a guess: tror. Synes is an opinion from your own experience.",
+    "tenker": "Tenker is thinking about or planning something. For a guess, use tror."
+   }
+  },
+  {
+   "id": "d40-08",
+   "type": "pick",
+   "prompt": "Teltet er ___.",
+   "en": "The tent is dry.",
+   "options": [
+    "tørr",
+    "tørt",
+    "tørre"
+   ],
+   "answer": "tørt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "tørr": "Telt is an et-word (teltet), so add -t: tørt (the double r drops before -t).",
+    "tørre": "One tent, not a plural: tørt."
+   }
+  },
+  {
+   "id": "d40-09",
+   "type": "pick",
+   "prompt": "Vi sov i et ___ telt.",
+   "en": "We slept in a small tent.",
+   "options": [
+    "liten",
+    "lite",
+    "små"
+   ],
+   "answer": "lite",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "liten": "Telt is an et-word: et lite telt.",
+    "små": "Små is the plural: små telt (several tents)."
+   }
+  },
+  {
+   "id": "d40-10",
+   "type": "pick",
+   "prompt": "Stiene var ___.",
+   "en": "The paths were steep.",
+   "options": [
+    "bratt",
+    "bratte"
+   ],
+   "answer": "bratte",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "bratt": "Stiene is plural, so add -e: bratte."
+   }
+  },
+  {
+   "id": "d40-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "a long rope",
+   "options": [
+    "et langt tau",
+    "en lang tau",
+    "et lang tau"
+   ],
+   "answer": "et langt tau",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "en lang tau": "Tau is an et-word: et tau, tauet. So: et langt tau.",
+    "et lang tau": "With an et-word, add -t to the adjective: et langt tau."
+   }
+  },
+  {
+   "id": "d40-12",
+   "type": "type",
+   "en": "I went on a climbing trip with some friends.",
+   "answer": "Jeg dro på klatretur med noen venner.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg var på klatretur med noen venner.",
+    "Jeg dro på klatretur med et par venner.",
+    "Jeg dro og klatret med noen venner."
+   ],
+   "cue": "Hva gjorde du i helga?",
+   "cueEn": "What did you do at the weekend?"
+  },
+  {
+   "id": "d40-13",
+   "type": "type",
+   "en": "Yes, it rained, so we waited.",
+   "answer": "Jo, det regnet, så vi ventet.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jo, det regnet så vi ventet."
+   ],
+   "cue": "Var ikke været dårlig?",
+   "cueEn": "Wasn't the weather bad?"
+  },
+  {
+   "id": "d40-14",
+   "type": "type",
+   "en": "We didn't start until it was dry.",
+   "answer": "Vi begynte ikke før det var tørt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": []
+  },
+  {
+   "id": "d40-15",
+   "type": "type",
+   "en": "I think you'd like it. Come with us next time!",
+   "answer": "Jeg tror du vil like det. Bli med oss neste gang!",
+   "rule_ids": [],
+   "alt": [
+    "Jeg tror du kommer til å like det. Bli med oss neste gang!",
+    "Jeg tror at du vil like det. Bli med oss neste gang!"
+   ],
+   "cue": "Jeg tenker på å prøve klatring.",
+   "cueEn": "I'm thinking about trying climbing."
+  }
+ ],
+ "talk": {
+  "title": "Friluftsliv",
+  "role": "You are Jonas, a Norwegian colleague who loves hiking but has never climbed. It's Monday morning by the coffee machine. Ask lots of follow-up questions about the learner's weekend (where, weather, sleeping, safety) in natural everyday Bokmål. Use today's words and frames.",
+  "opening": "God morgen! Hadde du en fin helg?",
+  "goals": [
+   "Tell what you did last weekend in the past tense (dro, klatret, sov)",
+   "Explain a problem you had and what you did about it (…, så …)",
+   "Describe the gear or the place with the right adjective endings",
+   "Say what you think of sleeping outdoors, using synes",
+   "Invite him along next time and reassure him (tror)"
+  ]
+ },
+ "reviewed": false
+}

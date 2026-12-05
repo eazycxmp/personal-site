@@ -1,0 +1,727 @@
+{
+ "id": "day-44",
+ "day": 44,
+ "week": 7,
+ "title": "På flyplassen",
+ "en": "At the airport",
+ "scenario": {
+  "setting": "You check in at the airport for a flight to Tromsø, and your suitcase is too heavy.",
+  "lines": [
+   {
+    "who": "Ansatt",
+    "no": "God morgen! Hvor skal du reise i dag?",
+    "en": "Good morning! Where are you flying today?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal til Tromsø, med mellomlanding i Oslo. Her er passet mitt.",
+    "en": "I'm going to Tromsø, with a layover in Oslo. Here's my passport.",
+    "alt": [
+     "Til Tromsø, med mellomlanding i Oslo. Her er passet mitt.",
+     "Jeg skal til Tromsø via Oslo. Her er passet mitt.",
+     "Jeg skal til Tromsø, med mellomlanding i Oslo. Her er passet."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Takk. Kan du sette kofferten på vekta?",
+    "en": "Thanks. Can you put your suitcase on the scale?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja. Den er nok litt tung, tror jeg.",
+    "en": "Sure. It's probably a bit heavy, I think.",
+    "alt": [
+     "Ja. Jeg tror den er litt tung.",
+     "Ja. Den er litt tung, tror jeg.",
+     "Ja, den er nok litt tung."
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Den veier 26 kilo. Grensen er 23, så det koster 500 kroner ekstra.",
+    "en": "It weighs 26 kilos. The limit is 23, so it costs 500 kroner extra."
+   },
+   {
+    "who": "Du",
+    "no": "Kan jeg ikke bare flytte noen ting over i håndbagasjen?",
+    "en": "Can't I just move a few things over to my carry-on?",
+    "alt": [
+     "Kan jeg ikke flytte noen ting over i håndbagasjen?",
+     "Kan jeg ikke bare flytte noen ting til håndbagasjen?",
+     "Kan jeg ikke bare legge noen ting i håndbagasjen?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Jo, det kan du. Men husk at væsker må ligge i en egen pose.",
+    "en": "Yes, you can. But remember that liquids have to go in a separate bag."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig. Sånn, nå veier den 22 kilo. Kan jeg få vindusplass?",
+    "en": "Of course. There, now it weighs 22 kilos. Can I get a window seat?",
+    "alt": [
+     "Selvfølgelig. Sånn, nå er den 22 kilo. Kan jeg få vindusplass?",
+     "Klart. Sånn, nå veier den 22 kilo. Kan jeg få vindusplass?",
+     "Selvfølgelig. Nå veier den 22 kilo. Kan jeg få en vindusplass?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Beklager, det er bare plasser ved midtgangen igjen. Men flyet fra Oslo har ledige vindusplasser.",
+    "en": "Sorry, there are only aisle seats left. But the flight from Oslo has free window seats."
+   },
+   {
+    "who": "Du",
+    "no": "Da tar jeg midtgangen nå og vinduet fra Oslo. Hvilken utgang er det?",
+    "en": "Then I'll take the aisle now and the window from Oslo. Which gate is it?",
+    "alt": [
+     "Greit, da tar jeg midtgangen nå og vinduet fra Oslo. Hvilken utgang er det?",
+     "Da tar jeg midtgangen nå og vinduet fra Oslo. Hvilken gate er det?",
+     "Da tar jeg midtgang nå og vindu fra Oslo. Hvilken utgang er det?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Utgang 12. Boarding starter kvart over ni, men følg med på skjermene.",
+    "en": "Gate 12. Boarding starts at quarter past nine, but keep an eye on the screens."
+   },
+   {
+    "who": "Du",
+    "no": "Hvis flyet til Oslo er forsinket, rekker jeg da flyet videre?",
+    "en": "If the flight to Oslo is delayed, will I still make my connection?",
+    "alt": [
+     "Hvis flyet til Oslo er forsinket, rekker jeg flyet videre da?",
+     "Rekker jeg flyet videre hvis flyet til Oslo er forsinket?",
+     "Hvis flyet er forsinket, rekker jeg da flyet videre?"
+    ]
+   },
+   {
+    "who": "Ansatt",
+    "no": "Ja, du har en time i Oslo, og kofferten går helt til Tromsø. God tur!",
+    "en": "Yes, you have an hour in Oslo, and your suitcase goes all the way to Tromsø. Have a good trip!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Can I get …?",
+   "pattern": "[M:Kan] [S:jeg] [V:få] [O]?",
+   "map": "[M:Kan] [S:jeg] [V:få] [O:vindusplass]",
+   "example": {
+    "no": "Kan jeg få vindusplass?",
+    "en": "Can I get a window seat?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Can't I just …?",
+   "pattern": "[M:Kan] [S:jeg] [N:ikke bare] [V] [O]?",
+   "map": "[M:Kan] [S:jeg] [N:ikke bare] [V:flytte] [O:noen ting] [R:over i håndbagasjen]",
+   "example": {
+    "no": "Kan jeg ikke bare flytte noen ting over i håndbagasjen?",
+    "en": "Can't I just move a few things over to my carry-on?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "If …, will I …?",
+   "pattern": "[C:Hvis] [S] [V] [R] | [V] [S] [R]?",
+   "map": "[C:Hvis] [S:flyet] [V:er] [R:forsinket] | [V:rekker] [S:jeg] [R:da flyet videre]",
+   "example": {
+    "no": "Hvis flyet er forsinket, rekker jeg da flyet videre?",
+    "en": "If the flight is delayed, will I still make my connection?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "til Tromsø, i Oslo",
+   "pattern": "[S:Jeg] [M:skal] [R:til + city], [R:med mellomlanding i + city]",
+   "map": "[S:Jeg] [M:skal] [R:til Tromsø] [R:med mellomlanding i Oslo]",
+   "example": {
+    "no": "Jeg skal til Tromsø, med mellomlanding i Oslo.",
+    "en": "I'm going to Tromsø, with a layover in Oslo."
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "sjekke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg vil sjekke inn kofferten.",
+    "en": "I'd like to check in my suitcase."
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan jeg få vindusplass?",
+    "en": "Can I get a window seat?"
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Kan jeg ikke bare flytte noen ting?",
+    "en": "Can't I just move a few things?"
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Sett kofferten på vekta.",
+    "en": "Put your suitcase on the scale."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Da tar jeg midtgangen.",
+    "en": "Then I'll take the aisle."
+   }
+  },
+  {
+   "inf": "lande",
+   "frames": [
+    "C",
+    "D"
+   ],
+   "example": {
+    "no": "Flyet lander i Tromsø klokka ett.",
+    "en": "The plane lands in Tromsø at one."
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det koster 500 kroner ekstra.",
+    "en": "It costs 500 kroner extra."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har glemt passet hjemme!",
+    "en": "I've left my passport at home!"
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du vise meg boardingkortet?",
+    "en": "Can you show me your boarding pass?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "plane, flight",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": "Flyet er forsinket."
+  },
+  {
+   "en": "airport",
+   "gender": "en",
+   "indef": "flyplass",
+   "def": "flyplassen",
+   "plural": "flyplasser",
+   "plural_def": "flyplassene",
+   "good": null
+  },
+  {
+   "en": "passport",
+   "gender": "et",
+   "indef": "pass",
+   "def": "passet",
+   "plural": "pass",
+   "plural_def": "passene",
+   "good": null
+  },
+  {
+   "en": "gate (at an airport), exit",
+   "gender": "en",
+   "indef": "utgang",
+   "def": "utgangen",
+   "plural": "utganger",
+   "plural_def": "utgangene",
+   "good": null
+  },
+  {
+   "en": "check-in",
+   "gender": "ei",
+   "indef": "innsjekking",
+   "def": "innsjekkinga",
+   "alt_gender": "en",
+   "def_alt": "innsjekkingen",
+   "plural": "innsjekkinger",
+   "plural_def": "innsjekkingene",
+   "good": null
+  },
+  {
+   "en": "security check",
+   "gender": "en",
+   "indef": "sikkerhetskontroll",
+   "def": "sikkerhetskontrollen",
+   "plural": "sikkerhetskontroller",
+   "plural_def": "sikkerhetskontrollene",
+   "good": null
+  },
+  {
+   "en": "boarding pass",
+   "gender": "et",
+   "indef": "boardingkort",
+   "def": "boardingkortet",
+   "plural": "boardingkort",
+   "plural_def": "boardingkortene",
+   "good": null
+  },
+  {
+   "en": "carry-on luggage",
+   "gender": "en",
+   "indef": "håndbagasje",
+   "def": "håndbagasjen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "scale; weight",
+   "gender": "ei",
+   "indef": "vekt",
+   "def": "vekta",
+   "alt_gender": "en",
+   "def_alt": "vekten",
+   "plural": "vekter",
+   "plural_def": "vektene",
+   "good": null
+  },
+  {
+   "en": "window seat",
+   "gender": "en",
+   "indef": "vindusplass",
+   "def": "vindusplassen",
+   "plural": "vindusplasser",
+   "plural_def": "vindusplassene",
+   "good": null
+  },
+  {
+   "en": "aisle",
+   "gender": "en",
+   "indef": "midtgang",
+   "def": "midtgangen",
+   "plural": "midtganger",
+   "plural_def": "midtgangene",
+   "good": null
+  },
+  {
+   "en": "pilot",
+   "gender": "en",
+   "indef": "pilot",
+   "def": "piloten",
+   "plural": "piloter",
+   "plural_def": "pilotene",
+   "good": null
+  },
+  {
+   "en": "landing",
+   "gender": "ei",
+   "indef": "landing",
+   "def": "landinga",
+   "alt_gender": "en",
+   "def_alt": "landingen",
+   "plural": "landinger",
+   "plural_def": "landingene",
+   "good": "Landinga var fin."
+  },
+  {
+   "en": "baggage belt",
+   "gender": "et",
+   "indef": "bagasjebånd",
+   "def": "bagasjebåndet",
+   "plural": "bagasjebånd",
+   "plural_def": "bagasjebåndene",
+   "good": null
+  },
+  {
+   "en": "counter, desk",
+   "gender": "en",
+   "indef": "skranke",
+   "def": "skranken",
+   "plural": "skranker",
+   "plural_def": "skrankene",
+   "good": null
+  },
+  {
+   "en": "(plastic) bag",
+   "gender": "en",
+   "indef": "pose",
+   "def": "posen",
+   "plural": "poser",
+   "plural_def": "posene",
+   "good": null
+  },
+  {
+   "en": "liquid",
+   "gender": "ei",
+   "indef": "væske",
+   "def": "væska",
+   "alt_gender": "en",
+   "def_alt": "væsken",
+   "plural": "væsker",
+   "plural_def": "væskene",
+   "good": null
+  },
+  {
+   "en": "hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "layover",
+   "gender": "ei",
+   "indef": "mellomlanding",
+   "def": "mellomlandinga",
+   "alt_gender": "en",
+   "def_alt": "mellomlandingen",
+   "plural": "mellomlandinger",
+   "plural_def": "mellomlandingene",
+   "good": null
+  },
+  {
+   "en": "airline",
+   "gender": "et",
+   "indef": "flyselskap",
+   "def": "flyselskapet",
+   "plural": "flyselskap",
+   "plural_def": "flyselskapene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d44-01",
+   "type": "build",
+   "en": "Can I get a window seat?",
+   "tiles": [
+    "Kan",
+    "jeg",
+    "få",
+    "vindusplass",
+    "får"
+   ],
+   "answer": "Kan jeg få vindusplass?",
+   "rule_ids": [],
+   "map": "[M:Kan] [S:jeg] [V:få] [O:vindusplass]"
+  },
+  {
+   "id": "d44-02",
+   "type": "build",
+   "en": "Can't I just move a few things?",
+   "tiles": [
+    "Kan",
+    "jeg",
+    "ikke",
+    "bare",
+    "flytte",
+    "noen ting",
+    "flytter"
+   ],
+   "answer": "Kan jeg ikke bare flytte noen ting?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[M:Kan] [S:jeg] [N:ikke bare] [V:flytte] [O:noen ting]"
+  },
+  {
+   "id": "d44-03",
+   "type": "build",
+   "en": "If the flight is delayed, I'll call you.",
+   "tiles": [
+    "Hvis",
+    "flyet",
+    "er",
+    "forsinket",
+    "ringer",
+    "jeg",
+    "deg",
+    "jeg ringer"
+   ],
+   "answer": "Hvis flyet er forsinket, ringer jeg deg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:flyet] [V:er] [R:forsinket] | [V:ringer] [S:jeg] [O:deg]"
+  },
+  {
+   "id": "d44-04",
+   "type": "build",
+   "en": "I'm going to Tromsø, with a layover in Oslo.",
+   "tiles": [
+    "Jeg",
+    "skal",
+    "til",
+    "Tromsø",
+    "med",
+    "mellomlanding",
+    "i",
+    "Oslo",
+    "på"
+   ],
+   "answer": "Jeg skal til Tromsø, med mellomlanding i Oslo.",
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "d44-05",
+   "type": "build",
+   "en": "The heavy suitcase is mine.",
+   "tiles": [
+    "Den",
+    "tunge",
+    "kofferten",
+    "er",
+    "min",
+    "tung",
+    "mitt"
+   ],
+   "answer": "Den tunge kofferten er min.",
+   "rule_ids": [
+    "double-def"
+   ]
+  },
+  {
+   "id": "d44-06",
+   "type": "pick",
+   "prompt": "Vi møtes ___ flyplassen.",
+   "en": "We'll meet at the airport.",
+   "options": [
+    "på",
+    "i",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Flyplassen is a på-place: på flyplassen.",
+    "til": "You'll be there, not on your way: på flyplassen."
+   }
+  },
+  {
+   "id": "d44-07",
+   "type": "pick",
+   "prompt": "Flyet lander ___ Tromsø klokka ti.",
+   "en": "The plane lands in Tromsø at ten.",
+   "options": [
+    "i",
+    "på",
+    "til"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "på": "Cities take i: i Tromsø.",
+    "til": "Landing means being there: i Tromsø. (Flyet går til Tromsø.)"
+   }
+  },
+  {
+   "id": "d44-08",
+   "type": "pick",
+   "prompt": "Jeg tror at kofferten ___ for tung.",
+   "en": "I think the suitcase isn't too heavy.",
+   "options": [
+    "ikke er",
+    "er ikke"
+   ],
+   "answer": "ikke er",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "er ikke": "After at you're in a sub-clause, so ikke goes before the verb: at kofferten ikke er."
+   }
+  },
+  {
+   "id": "d44-09",
+   "type": "pick",
+   "prompt": "den ___ kofferten",
+   "en": "the heavy suitcase",
+   "options": [
+    "tunge",
+    "tung",
+    "tungt"
+   ],
+   "answer": "tunge",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "tung": "After den, always -e: den tunge kofferten.",
+    "tungt": "After den, always -e, never -t."
+   }
+  },
+  {
+   "id": "d44-10",
+   "type": "pick",
+   "prompt": "det ___ flyet",
+   "en": "the big plane",
+   "options": [
+    "store",
+    "stort",
+    "stor"
+   ],
+   "answer": "store",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "stort": "After det, always -e, never -t: det store flyet.",
+    "stor": "After det the adjective needs -e: det store flyet."
+   }
+  },
+  {
+   "id": "d44-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "the long queues",
+   "options": [
+    "de lange køene",
+    "de lange køer",
+    "den lange køene"
+   ],
+   "answer": "de lange køene",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "de lange køer": "With de + adjective, the noun keeps its 'the' ending too: køene.",
+    "den lange køene": "Plural takes de, not den."
+   }
+  },
+  {
+   "id": "d44-12",
+   "type": "pick",
+   "prompt": "Kan jeg ikke ta med vann? – ___, det kan du.",
+   "en": "Can't I bring water? – Yes, you can.",
+   "options": [
+    "Jo",
+    "Ja"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "To say yes to a question with ikke in it, Norwegians say jo."
+   }
+  },
+  {
+   "id": "d44-13",
+   "type": "type",
+   "en": "Can I get an aisle seat?",
+   "answer": "Kan jeg få plass ved midtgangen?",
+   "rule_ids": [],
+   "alt": [
+    "Kan jeg få midtgang?",
+    "Kan jeg få en plass ved midtgangen?",
+    "Kan jeg få sitte ved midtgangen?"
+   ]
+  },
+  {
+   "id": "d44-14",
+   "type": "type",
+   "en": "Here's my passport.",
+   "answer": "Her er passet mitt.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Her er passet.",
+    "Her er mitt pass."
+   ],
+   "cue": "Kan jeg få se passet ditt?",
+   "cueEn": "Can I see your passport?"
+  },
+  {
+   "id": "d44-15",
+   "type": "type",
+   "en": "Which gate is it?",
+   "answer": "Hvilken utgang er det?",
+   "rule_ids": [],
+   "alt": [
+    "Hvilken gate er det?"
+   ]
+  },
+  {
+   "id": "d44-16",
+   "type": "type",
+   "en": "I'm at the airport.",
+   "answer": "Jeg er på flyplassen.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg er på flyplassen nå.",
+    "Nå er jeg på flyplassen."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "På flyplassen",
+  "role": "You work at the check-in desk at a Norwegian airport. Polite but sticks to the rules, speaks everyday Bokmål. The learner's bag is overweight and the seat they want is taken, so they have to negotiate. Use today's words and frames.",
+  "opening": "God morgen! Hvor skal du reise i dag?",
+  "goals": [
+   "Say where you're flying and where you change planes (frame D)",
+   "Push back on the extra fee and suggest a solution (frame B)",
+   "Ask for the seat you want (frame A)",
+   "Ask what happens if the first flight is late (frame C)"
+  ]
+ },
+ "reviewed": false
+}

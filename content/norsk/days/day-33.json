@@ -1,0 +1,728 @@
+{
+ "id": "day-33",
+ "day": 33,
+ "week": 5,
+ "title": "Helse",
+ "en": "Health",
+ "scenario": {
+  "setting": "Your aunt thinks you look tired and starts asking about your sleep, stress and health.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Du ser sliten ut. Sover du nok for tiden?",
+    "en": "You look tired. Are you getting enough sleep these days?"
+   },
+   {
+    "who": "Du",
+    "no": "Ikke egentlig. Jeg har mye stress på jobben, så jeg sover dårlig.",
+    "en": "Not really. I have a lot of stress at work, so I'm sleeping badly.",
+    "alt": [
+     "Ikke egentlig. Jeg har mye stress på jobb, så jeg sover dårlig.",
+     "Egentlig ikke. Jeg har mye stress på jobben, så jeg sover dårlig."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Jeg leste at mange ikke får nok søvn fordi de ser på mobilen i senga.",
+    "en": "I read that a lot of people don't get enough sleep because they look at their phones in bed."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tror ikke at det er problemet. Jeg legger alltid mobilen i stua.",
+    "en": "I don't think that's the problem. I always leave my phone in the living room.",
+    "alt": [
+     "Jeg tror ikke det er problemet. Jeg legger alltid mobilen i stua.",
+     "Jeg tror ikke at det er problemet. Jeg legger alltid mobilen i stuen."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Så bra. Trener du noe? Klatring er vel bra mot stress?",
+    "en": "Good. Do you get any exercise? Climbing must be good for stress?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, men jeg har ikke klatret på tre uker. Jeg har ikke hatt tid.",
+    "en": "Yes, but I haven't climbed in three weeks. I haven't had time.",
+    "alt": [
+     "Ja, men jeg har ikke klatret på tre uker. Jeg har ikke hatt tid til det.",
+     "Ja, men jeg har ikke klatra på tre uker. Jeg har ikke hatt tid."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Det høres ikke bra ut. Kanskje du burde snakke med en lege?",
+    "en": "That doesn't sound good. Maybe you should talk to a doctor?"
+   },
+   {
+    "who": "Du",
+    "no": "I USA er det dyrt å gå til legen, så jeg venter ofte for lenge.",
+    "en": "In the USA it's expensive to go to the doctor, so I often wait too long.",
+    "alt": [
+     "I USA er det dyrt å gå til lege, så jeg venter ofte for lenge.",
+     "I USA koster det mye å gå til legen, så jeg venter ofte for lenge."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Her er det billig, men det kan ta flere uker å få time hos fastlegen.",
+    "en": "Here it's cheap, but it can take several weeks to get an appointment with your GP."
+   },
+   {
+    "who": "Du",
+    "no": "Det er rart. Jeg trodde at helsevesenet i Norge var perfekt!",
+    "en": "That's strange. I thought the health care system in Norway was perfect!",
+    "alt": [
+     "Det er rart. Jeg trodde helsevesenet i Norge var perfekt!",
+     "Så rart. Jeg trodde at helsevesenet i Norge var perfekt!"
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Ingenting er perfekt. Men hos oss trenger ingen å være redd for regningen.",
+    "en": "Nothing is perfect. But here nobody needs to be afraid of the bill."
+   },
+   {
+    "who": "Du",
+    "no": "Det er en stor fordel. Men jeg tror at problemet mitt er jobben, ikke helsa.",
+    "en": "That's a big advantage. But I think my problem is work, not my health.",
+    "alt": [
+     "Det er en stor fordel. Men jeg tror problemet mitt er jobben, ikke helsa.",
+     "Det er en stor fordel. Men jeg tror at problemet mitt er jobben, ikke helsen."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Da foreslår jeg en tur på fjellet i helga. Uten mobil!",
+    "en": "Then I suggest a hike in the mountains this weekend. Without your phone!"
+   },
+   {
+    "who": "Du",
+    "no": "Avtale! Selv om jeg er sliten, blir jeg med.",
+    "en": "Deal! Even though I'm tired, I'll come along.",
+    "alt": [
+     "Det er en avtale! Selv om jeg er sliten, blir jeg med.",
+     "Avtale! Jeg blir med selv om jeg er sliten."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I've read that …",
+   "pattern": "[S:Jeg] [V:har lest] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:har lest] | [C:at] [S:søvn] [V:er] [R:viktig for helsa]",
+   "example": {
+    "no": "Jeg har lest at søvn er viktig for helsa.",
+    "en": "I've read that sleep is important for your health."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "The problem is that … not",
+   "pattern": "[S:Problemet] [V:er] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Problemet] [V:er] | [C:at] [S:mange] [N:ikke] [V:får] [R:nok søvn]",
+   "example": {
+    "no": "Problemet er at mange ikke får nok søvn.",
+    "en": "The problem is that a lot of people don't get enough sleep."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Even though …, verb second",
+   "pattern": "[C:Selv om] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Selv om] [S:jeg] [V:er] [R:sliten] | [V:trener] [S:jeg]",
+   "example": {
+    "no": "Selv om jeg er sliten, trener jeg.",
+    "en": "Even though I'm tired, I work out."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "In the USA you have to …",
+   "pattern": "[X:I USA] [M:må] [S:man] [V] [rest]",
+   "map": "[X:I USA] [M:må] [S:man] [V:betale] [R:mye for legen]",
+   "example": {
+    "no": "I USA må man betale mye for legen.",
+    "en": "In the USA you have to pay a lot for the doctor."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "lese",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg har lest at søvn er viktig for helsa.",
+    "en": "I've read that sleep is important for your health."
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg har lest at vi spiser for mye sukker.",
+    "en": "I've read that we eat too much sugar."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Problemet er at jeg ikke sover nok.",
+    "en": "The problem is that I don't sleep enough."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Du trenger ikke å være redd for regningen.",
+    "en": "You don't need to be afraid of the bill."
+   }
+  },
+  {
+   "inf": "hvile",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Problemet er at jeg aldri hviler.",
+    "en": "The problem is that I never rest."
+   }
+  },
+  {
+   "inf": "trene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selv om jeg er sliten, trener jeg.",
+    "en": "Even though I'm tired, I work out."
+   }
+  },
+  {
+   "inf": "føle",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selv om jeg føler meg syk, går jeg på jobb.",
+    "en": "Even though I feel sick, I go to work."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "I USA må man betale mye for legen.",
+    "en": "In the USA you have to pay a lot for the doctor."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "I Norge må man ofte vente lenge på fastlegen.",
+    "en": "In Norway you often have to wait a long time for your GP."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Om natta må man ringe legevakta.",
+    "en": "At night you have to call the emergency clinic."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "health",
+   "gender": "ei",
+   "indef": "helse",
+   "def": "helsa",
+   "alt_gender": "en",
+   "def_alt": "helsen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Helsa er viktig."
+  },
+  {
+   "en": "doctor",
+   "gender": "en",
+   "indef": "lege",
+   "def": "legen",
+   "plural": "leger",
+   "plural_def": "legene",
+   "good": "Legen er snill."
+  },
+  {
+   "en": "GP, regular doctor",
+   "gender": "en",
+   "indef": "fastlege",
+   "def": "fastlegen",
+   "plural": "fastleger",
+   "plural_def": "fastlegene",
+   "good": null
+  },
+  {
+   "en": "hospital",
+   "gender": "et",
+   "indef": "sykehus",
+   "def": "sykehuset",
+   "plural": "sykehus",
+   "plural_def": "sykehusene",
+   "good": "Sykehuset ligger i byen."
+  },
+  {
+   "en": "emergency clinic (after hours)",
+   "gender": "ei",
+   "indef": "legevakt",
+   "def": "legevakta",
+   "alt_gender": "en",
+   "def_alt": "legevakten",
+   "plural": "legevakter",
+   "plural_def": "legevaktene",
+   "good": null
+  },
+  {
+   "en": "sleep",
+   "gender": "en",
+   "indef": "søvn",
+   "def": "søvnen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Søvn er viktig."
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "diet (what you eat)",
+   "gender": "et",
+   "indef": "kosthold",
+   "def": "kostholdet",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kostholdet mitt er bra."
+  },
+  {
+   "en": "training, exercise",
+   "gender": "ei",
+   "indef": "trening",
+   "def": "treninga",
+   "alt_gender": "en",
+   "def_alt": "treningen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Treninga var tung i dag."
+  },
+  {
+   "en": "vaccine",
+   "gender": "en",
+   "indef": "vaksine",
+   "def": "vaksinen",
+   "plural": "vaksiner",
+   "plural_def": "vaksinene",
+   "good": null
+  },
+  {
+   "en": "flu",
+   "gender": "en",
+   "indef": "influensa",
+   "def": "influensaen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "cold (illness)",
+   "gender": "en",
+   "indef": "forkjølelse",
+   "def": "forkjølelsen",
+   "plural": "forkjølelser",
+   "plural_def": "forkjølelsene",
+   "good": null
+  },
+  {
+   "en": "line, queue",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": "Køen er lang."
+  },
+  {
+   "en": "waiting time",
+   "gender": "ei",
+   "indef": "ventetid",
+   "def": "ventetida",
+   "alt_gender": "en",
+   "def_alt": "ventetiden",
+   "plural": "ventetider",
+   "plural_def": "ventetidene",
+   "good": "Ventetida er lang."
+  },
+  {
+   "en": "co-pay, patient fee",
+   "gender": "en",
+   "indef": "egenandel",
+   "def": "egenandelen",
+   "plural": "egenandeler",
+   "plural_def": "egenandelene",
+   "good": null
+  },
+  {
+   "en": "prescription",
+   "gender": "en",
+   "indef": "resept",
+   "def": "resepten",
+   "plural": "resepter",
+   "plural_def": "reseptene",
+   "good": null
+  },
+  {
+   "en": "pharmacy",
+   "gender": "et",
+   "indef": "apotek",
+   "def": "apoteket",
+   "plural": "apotek",
+   "plural_def": "apotekene",
+   "good": "Apoteket er stengt."
+  },
+  {
+   "en": "screen time",
+   "gender": "ei",
+   "indef": "skjermtid",
+   "def": "skjermtida",
+   "alt_gender": "en",
+   "def_alt": "skjermtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "body",
+   "gender": "en",
+   "indef": "kropp",
+   "def": "kroppen",
+   "plural": "kropper",
+   "plural_def": "kroppene",
+   "good": null
+  },
+  {
+   "en": "hike, trip, walk",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var fin."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d33-01",
+   "type": "build",
+   "en": "I've read that sleep is important for your health.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "lest",
+    "at",
+    "søvn",
+    "er",
+    "viktig",
+    "for",
+    "helsa",
+    "leste"
+   ],
+   "answer": "Jeg har lest at søvn er viktig for helsa.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:har lest] | [C:at] [S:søvn] [V:er] [R:viktig for helsa]"
+  },
+  {
+   "id": "d33-02",
+   "type": "build",
+   "en": "The problem is that a lot of people don't get enough sleep.",
+   "tiles": [
+    "Problemet",
+    "er",
+    "at",
+    "mange",
+    "ikke",
+    "får",
+    "nok",
+    "søvn",
+    "problem"
+   ],
+   "answer": "Problemet er at mange ikke får nok søvn.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Problemet] [V:er] | [C:at] [S:mange] [N:ikke] [V:får] [R:nok søvn]"
+  },
+  {
+   "id": "d33-03",
+   "type": "build",
+   "en": "Even though I'm tired, I work out.",
+   "tiles": [
+    "Selv om",
+    "jeg",
+    "er",
+    "sliten",
+    "trener",
+    "jeg",
+    "trene"
+   ],
+   "answer": "Selv om jeg er sliten, trener jeg.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg trener selv om jeg er sliten."
+   ],
+   "map": "[C:Selv om] [S:jeg] [V:er] [R:sliten] | [V:trener] [S:jeg]"
+  },
+  {
+   "id": "d33-04",
+   "type": "build",
+   "en": "In the USA you have to pay a lot for the doctor.",
+   "tiles": [
+    "I USA",
+    "må",
+    "man",
+    "betale",
+    "mye",
+    "for",
+    "legen",
+    "betaler"
+   ],
+   "answer": "I USA må man betale mye for legen.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Man må betale mye for legen i USA."
+   ]
+  },
+  {
+   "id": "d33-05",
+   "type": "build",
+   "en": "I don't think that's the problem.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "ikke",
+    "at",
+    "det",
+    "er",
+    "problemet",
+    "problem"
+   ],
+   "answer": "Jeg tror ikke at det er problemet.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke det er problemet."
+   ]
+  },
+  {
+   "id": "d33-06",
+   "type": "pick",
+   "prompt": "Selv om jeg er sliten, ___ med.",
+   "en": "Even though I'm tired, I'll come along.",
+   "options": [
+    "blir jeg",
+    "jeg blir"
+   ],
+   "answer": "blir jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg blir": "The selv om-clause is slot 1, so the verb comes right after the comma: …, blir jeg med."
+   }
+  },
+  {
+   "id": "d33-07",
+   "type": "pick",
+   "prompt": "Jeg leste at mange ___ nok søvn.",
+   "en": "I read that a lot of people don't get enough sleep.",
+   "options": [
+    "ikke får",
+    "får ikke"
+   ],
+   "answer": "ikke får",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "får ikke": "In an at-clause, ikke goes before the verb: at mange ikke får nok søvn."
+   }
+  },
+  {
+   "id": "d33-08",
+   "type": "pick",
+   "prompt": "Jeg sover ___ for tiden.",
+   "en": "I'm sleeping badly these days.",
+   "options": [
+    "dårlig",
+    "dårlige",
+    "dårligere"
+   ],
+   "answer": "dårlig",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "dårlige": "Dårlige is an adjective for plural nouns. To say HOW you sleep, use the adverb: dårlig.",
+    "dårligere": "Dårligere means 'worse'. Plain 'badly' is dårlig."
+   }
+  },
+  {
+   "id": "d33-09",
+   "type": "pick",
+   "prompt": "Hos oss trenger ingen å være ___ for regningen.",
+   "en": "Here nobody needs to be afraid of the bill.",
+   "options": [
+    "redd",
+    "redde"
+   ],
+   "answer": "redd",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "redde": "Ingen ('nobody') counts as singular, so no plural -e: ingen er redd."
+   }
+  },
+  {
+   "id": "d33-10",
+   "type": "pick",
+   "prompt": "___ apotek",
+   "en": "a pharmacy",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "et",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "en": "Apotek is an et-word: et apotek.",
+    "ei": "Apotek is an et-word: et apotek."
+   }
+  },
+  {
+   "id": "d33-11",
+   "type": "pick",
+   "prompt": "Her ___ billig å gå til legen.",
+   "en": "Here it's cheap to go to the doctor.",
+   "options": [
+    "er det",
+    "det er"
+   ],
+   "answer": "er det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det er": "Her is slot 1, so the verb comes second and det moves behind it: Her er det billig."
+   }
+  },
+  {
+   "id": "d33-12",
+   "type": "type",
+   "en": "Not really. I have a lot of stress at work.",
+   "answer": "Ikke egentlig. Jeg har mye stress på jobben.",
+   "rule_ids": [],
+   "alt": [
+    "Ikke egentlig. Jeg har mye stress på jobb.",
+    "Egentlig ikke. Jeg har mye stress på jobben."
+   ],
+   "cue": "Sover du nok for tiden?",
+   "cueEn": "Are you getting enough sleep these days?"
+  },
+  {
+   "id": "d33-13",
+   "type": "type",
+   "en": "I thought that the health care system in Norway was perfect.",
+   "answer": "Jeg trodde at helsevesenet i Norge var perfekt.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg trodde helsevesenet i Norge var perfekt."
+   ]
+  },
+  {
+   "id": "d33-14",
+   "type": "type",
+   "en": "I haven't climbed in three weeks.",
+   "answer": "Jeg har ikke klatret på tre uker.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg har ikke klatra på tre uker."
+   ]
+  },
+  {
+   "id": "d33-15",
+   "type": "type",
+   "en": "It can take several weeks to get an appointment with the GP.",
+   "answer": "Det kan ta flere uker å få time hos fastlegen.",
+   "rule_ids": [],
+   "alt": [
+    "Det kan ta mange uker å få time hos fastlegen."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Helse",
+  "role": "You are the learner's aunt, caring and a little bossy about health. Speak warm, natural Bokmål. Ask about their sleep, stress, exercise (they rock-climb) and eating, share something you read about health, and compare going to the doctor in Norway and the USA (cost vs. waiting time, both sides fairly). When they make an excuse, push back. Use today's words and frames ('Jeg har lest at …', 'Problemet er at … ikke …', 'Selv om …, …').",
+  "opening": "Du ser sliten ut. Sover du nok for tiden?",
+  "goals": [
+   "Explain a problem with 'Problemet er at … ikke …'",
+   "Share something you've read with 'Jeg har lest at …'",
+   "Compare seeing a doctor in Norway and the USA",
+   "Use 'Selv om …,' with the verb right after the comma"
+  ]
+ },
+ "reviewed": false
+}

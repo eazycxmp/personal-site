@@ -1,0 +1,716 @@
+{
+ "id": "day-31",
+ "day": 31,
+ "week": 5,
+ "title": "Norge og USA",
+ "en": "Norway and the USA",
+ "scenario": {
+  "setting": "At dinner, your grandmother wants to know how life in the USA compares to Norway.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Fortell meg, er det sant at amerikanere nesten ikke har ferie?",
+    "en": "Tell me, is it true that Americans hardly get any vacation?"
+   },
+   {
+    "who": "Du",
+    "no": "Mange har bare to uker. I Norge har folk fem uker, ikke sant?",
+    "en": "Many only get two weeks. In Norway people get five weeks, right?",
+    "alt": [
+     "Mange har bare to uker ferie. I Norge har folk fem uker, ikke sant?",
+     "Mange har bare to uker. I Norge har man fem uker, ikke sant?"
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Jo, og sommerferien er hellig! Men dere tjener vel mer penger?",
+    "en": "Yes, and the summer holiday is sacred! But you earn more money, surely?"
+   },
+   {
+    "who": "Du",
+    "no": "Noen gjør det, men i USA betaler man mye for helse og skole.",
+    "en": "Some do, but in the USA you pay a lot for health care and school.",
+    "alt": [
+     "Noen gjør det, men i USA må man betale mye for helse og skole.",
+     "Noen gjør det, men i USA betaler folk mye for helse og skole."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Her betaler vi jo høy skatt, så det er ikke gratis her heller.",
+    "en": "Well, here we pay high taxes, so it's not free here either."
+   },
+   {
+    "who": "Du",
+    "no": "Det er sant. Jeg har lagt merke til at nordmenn ikke klager så mye på skatten.",
+    "en": "That's true. I've noticed that Norwegians don't complain much about taxes.",
+    "alt": [
+     "Det stemmer. Jeg har lagt merke til at nordmenn ikke klager så mye på skatten.",
+     "Det er sant. Jeg har merket at nordmenn ikke klager så mye på skatten."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Nei, vi får jo mye tilbake. Men hva liker du best med USA?",
+    "en": "No, we get a lot back. But what do you like best about the USA?"
+   },
+   {
+    "who": "Du",
+    "no": "Folk er veldig åpne. Det er lett å snakke med fremmede der.",
+    "en": "People are very open. It's easy to talk to strangers there.",
+    "alt": [
+     "Folk er veldig åpne. Det er lett å prate med fremmede der.",
+     "Folk er så åpne. Det er lett å snakke med fremmede der."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Mener du at nordmenn ikke er åpne? Det er jeg ikke enig i!",
+    "en": "Do you mean that Norwegians aren't open? I don't agree with that!"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg mener at det tar lengre tid å bli kjent med dem.",
+    "en": "No, I mean that it takes longer to get to know them.",
+    "alt": [
+     "Nei, jeg mener det tar lengre tid å bli kjent med dem.",
+     "Nei, jeg mener at det tar lenger tid å bli kjent med dem."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Ja vel. Det kan stemme. Men når vi først blir venner, er det for livet.",
+    "en": "I see. That may be true. But once we become friends, it's for life."
+   },
+   {
+    "who": "Du",
+    "no": "Det har jeg sett. Dere har vært så snille mot meg fra første dag.",
+    "en": "I've seen that. You've been so kind to me from day one.",
+    "alt": [
+     "Det har jeg sett. Dere har vært så snille med meg fra første dag.",
+     "Det har jeg merket. Dere har vært så snille mot meg fra første dag."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Det er fordi du er familie, vennen min.",
+    "en": "That's because you're family, my dear."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "In Norway …: place first, verb second",
+   "pattern": "[X:I Norge] [V] [S] [rest]",
+   "map": "[X:I Norge] [V:har] [S:folk] [R:fem uker ferie]",
+   "example": {
+    "no": "I Norge har folk fem uker ferie.",
+    "en": "In Norway people get five weeks of vacation."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I've noticed that …",
+   "pattern": "[S:Jeg] [V:har lagt merke til] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:har lagt merke til] | [C:at] [S:nordmenn] [V:går] [R:mye på tur]",
+   "example": {
+    "no": "Jeg har lagt merke til at nordmenn går mye på tur.",
+    "en": "I've noticed that Norwegians go hiking a lot."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "It's strange that … not",
+   "pattern": "[S:Det] [V:er] [R:rart] | [C:at] [S] [N:ikke] [V] [rest]",
+   "map": "[S:Det] [V:er] [R:rart] | [C:at] [S:amerikanere] [N:ikke] [V:har] [R:lengre ferie]",
+   "example": {
+    "no": "Det er rart at amerikanere ikke har lengre ferie.",
+    "en": "It's strange that Americans don't have longer vacations."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Higher in … than in …",
+   "pattern": "[S] [V:er] [R:høyere i … enn i …]",
+   "map": "[S:Skatten] [V:er] [R:høyere i Norge enn i USA]",
+   "example": {
+    "no": "Skatten er høyere i Norge enn i USA.",
+    "en": "Taxes are higher in Norway than in the USA."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "ha",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I Norge har folk fem uker ferie.",
+    "en": "In Norway people get five weeks of vacation."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I USA betaler man mye for helse.",
+    "en": "In the USA you pay a lot for health care."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I USA bor mange langt fra jobben.",
+    "en": "In the USA many people live far from work."
+   }
+  },
+  {
+   "inf": "legge",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har lagt merke til at folk sier «takk for sist».",
+    "en": "I've noticed that people say 'thanks for last time'."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har lagt merke til at nordmenn går mye på tur.",
+    "en": "I've noticed that Norwegians go hiking a lot."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er rart at folk ikke snakker sammen på bussen.",
+    "en": "It's strange that people don't talk to each other on the bus."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg mener at begge land har mye bra.",
+    "en": "I think both countries have a lot of good things."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det tar tid å bli kjent med nordmenn.",
+    "en": "It takes time to get to know Norwegians."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Amerikanere jobber flere timer enn nordmenn.",
+    "en": "Americans work more hours than Norwegians."
+   }
+  },
+  {
+   "inf": "koste",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Bensin koster mer i Norge enn i USA.",
+    "en": "Gas costs more in Norway than in the USA."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "difference",
+   "gender": "en",
+   "indef": "forskjell",
+   "def": "forskjellen",
+   "plural": "forskjeller",
+   "plural_def": "forskjellene",
+   "good": "Forskjellen er stor."
+  },
+  {
+   "en": "culture",
+   "gender": "en",
+   "indef": "kultur",
+   "def": "kulturen",
+   "plural": "kulturer",
+   "plural_def": "kulturene",
+   "good": null
+  },
+  {
+   "en": "tax",
+   "gender": "en",
+   "indef": "skatt",
+   "def": "skatten",
+   "plural": "skatter",
+   "plural_def": "skattene",
+   "good": "Skatten er høy i Norge."
+  },
+  {
+   "en": "salary, pay",
+   "gender": "ei",
+   "indef": "lønn",
+   "def": "lønna",
+   "alt_gender": "en",
+   "def_alt": "lønnen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Lønna er god."
+  },
+  {
+   "en": "vacation, holiday",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": "Ferien var for kort."
+  },
+  {
+   "en": "working day",
+   "gender": "en",
+   "indef": "arbeidsdag",
+   "def": "arbeidsdagen",
+   "plural": "arbeidsdager",
+   "plural_def": "arbeidsdagene",
+   "good": null
+  },
+  {
+   "en": "health care system",
+   "gender": "et",
+   "indef": "helsevesen",
+   "def": "helsevesenet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "insurance",
+   "gender": "ei",
+   "indef": "forsikring",
+   "def": "forsikringa",
+   "alt_gender": "en",
+   "def_alt": "forsikringen",
+   "plural": "forsikringer",
+   "plural_def": "forsikringene",
+   "good": "Forsikringa er dyr."
+  },
+  {
+   "en": "distance",
+   "gender": "en",
+   "indef": "avstand",
+   "def": "avstanden",
+   "plural": "avstander",
+   "plural_def": "avstandene",
+   "good": "Avstandene er lange i USA."
+  },
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget er forsinket."
+  },
+  {
+   "en": "state (in the USA)",
+   "gender": "en",
+   "indef": "delstat",
+   "def": "delstaten",
+   "plural": "delstater",
+   "plural_def": "delstatene",
+   "good": null
+  },
+  {
+   "en": "municipality",
+   "gender": "en",
+   "indef": "kommune",
+   "def": "kommunen",
+   "plural": "kommuner",
+   "plural_def": "kommunene",
+   "good": null
+  },
+  {
+   "en": "inhabitant, resident",
+   "gender": "en",
+   "indef": "innbygger",
+   "def": "innbyggeren",
+   "plural": "innbyggere",
+   "plural_def": "innbyggerne",
+   "good": null
+  },
+  {
+   "en": "population",
+   "gender": "ei",
+   "indef": "befolkning",
+   "def": "befolkninga",
+   "alt_gender": "en",
+   "def_alt": "befolkningen",
+   "plural": "befolkninger",
+   "plural_def": "befolkningene",
+   "good": null
+  },
+  {
+   "en": "welfare",
+   "gender": "en",
+   "indef": "velferd",
+   "def": "velferden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "law",
+   "gender": "en",
+   "indef": "lov",
+   "def": "loven",
+   "plural": "lover",
+   "plural_def": "lovene",
+   "good": null
+  },
+  {
+   "en": "flag",
+   "gender": "et",
+   "indef": "flagg",
+   "def": "flagget",
+   "plural": "flagg",
+   "plural_def": "flaggene",
+   "good": "Flagget er rødt, hvitt og blått."
+  },
+  {
+   "en": "national day",
+   "gender": "en",
+   "indef": "nasjonaldag",
+   "def": "nasjonaldagen",
+   "plural": "nasjonaldager",
+   "plural_def": "nasjonaldagene",
+   "good": null
+  },
+  {
+   "en": "packed lunch",
+   "gender": "ei",
+   "indef": "matpakke",
+   "def": "matpakka",
+   "alt_gender": "en",
+   "def_alt": "matpakken",
+   "plural": "matpakker",
+   "plural_def": "matpakkene",
+   "good": "Matpakka er i sekken."
+  },
+  {
+   "en": "tip (money)",
+   "gender": "et",
+   "indef": "tips",
+   "def": "tipset",
+   "plural": "tips",
+   "plural_def": "tipsene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d31-01",
+   "type": "build",
+   "en": "In Norway people get five weeks of vacation.",
+   "tiles": [
+    "I",
+    "Norge",
+    "har",
+    "folk",
+    "fem",
+    "uker",
+    "ferie",
+    "ferien"
+   ],
+   "answer": "I Norge har folk fem uker ferie.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Folk har fem uker ferie i Norge."
+   ],
+   "map": "[X:I Norge] [V:har] [S:folk] [R:fem uker ferie]"
+  },
+  {
+   "id": "d31-02",
+   "type": "build",
+   "en": "I've noticed that Norwegians don't complain much.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "lagt merke til",
+    "at",
+    "nordmenn",
+    "ikke",
+    "klager",
+    "så mye",
+    "klaget"
+   ],
+   "answer": "Jeg har lagt merke til at nordmenn ikke klager så mye.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:har lagt merke til] | [C:at] [S:nordmenn] [N:ikke] [V:klager] [R:så mye]"
+  },
+  {
+   "id": "d31-03",
+   "type": "build",
+   "en": "It's strange that Americans don't have longer vacations.",
+   "tiles": [
+    "Det",
+    "er",
+    "rart",
+    "at",
+    "amerikanere",
+    "ikke",
+    "har",
+    "lengre",
+    "ferie",
+    "lang"
+   ],
+   "answer": "Det er rart at amerikanere ikke har lengre ferie.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d31-04",
+   "type": "build",
+   "en": "Taxes are higher in Norway than in the USA.",
+   "tiles": [
+    "Skatten",
+    "er",
+    "høyere",
+    "i Norge",
+    "enn",
+    "i USA",
+    "høy"
+   ],
+   "answer": "Skatten er høyere i Norge enn i USA.",
+   "rule_ids": [],
+   "map": "[S:Skatten] [V:er] [R:høyere i Norge enn i USA]"
+  },
+  {
+   "id": "d31-05",
+   "type": "build",
+   "en": "I don't agree with that!",
+   "tiles": [
+    "Det",
+    "er",
+    "jeg",
+    "ikke",
+    "enig",
+    "i",
+    "enige"
+   ],
+   "answer": "Det er jeg ikke enig i!",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er ikke enig i det!"
+   ]
+  },
+  {
+   "id": "d31-06",
+   "type": "pick",
+   "prompt": "I USA ___ mye for helse.",
+   "en": "In the USA you pay a lot for health care.",
+   "options": [
+    "betaler man",
+    "man betaler"
+   ],
+   "answer": "betaler man",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "man betaler": "I USA is slot 1, so the verb comes second and man moves behind it: I USA betaler man …"
+   }
+  },
+  {
+   "id": "d31-07",
+   "type": "pick",
+   "prompt": "Mener du at nordmenn ___ åpne?",
+   "en": "Do you mean that Norwegians aren't open?",
+   "options": [
+    "ikke er",
+    "er ikke"
+   ],
+   "answer": "ikke er",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "er ikke": "After at, ikke goes before the verb: at nordmenn ikke er åpne."
+   }
+  },
+  {
+   "id": "d31-08",
+   "type": "pick",
+   "prompt": "Det er ikke gratis her ___.",
+   "en": "It's not free here either.",
+   "options": [
+    "heller",
+    "også",
+    "ikke"
+   ],
+   "answer": "heller",
+   "rule_ids": [],
+   "wrong_notes": {
+    "også": "Også is 'too/also' in positive sentences. In a negative sentence, 'either' is heller.",
+    "ikke": "The sentence already has ikke. 'Either' after a negative is heller."
+   }
+  },
+  {
+   "id": "d31-09",
+   "type": "pick",
+   "prompt": "Har ikke nordmenn fem uker ferie? – ___, det har de.",
+   "en": "Don't Norwegians get five weeks of vacation? – Yes, they do.",
+   "options": [
+    "Jo",
+    "Ja",
+    "Nei"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "The question has ikke in it, so 'yes' is jo, not ja.",
+    "Nei": "Nei would mean they don't. The answer agrees they do: Jo."
+   }
+  },
+  {
+   "id": "d31-10",
+   "type": "pick",
+   "prompt": "___ kommune",
+   "en": "a municipality",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "en",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "ei": "Kommune is an en-word: en kommune.",
+    "et": "Kommune is an en-word: en kommune."
+   }
+  },
+  {
+   "id": "d31-11",
+   "type": "pick",
+   "prompt": "Når vi først blir venner, ___ for livet.",
+   "en": "Once we become friends, it's for life.",
+   "options": [
+    "er det",
+    "det er"
+   ],
+   "answer": "er det",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det er": "The når-clause is slot 1, so the verb comes right after the comma: …, er det for livet."
+   }
+  },
+  {
+   "id": "d31-12",
+   "type": "type",
+   "en": "People are very open. It's easy to talk to strangers.",
+   "answer": "Folk er veldig åpne. Det er lett å snakke med fremmede.",
+   "rule_ids": [],
+   "alt": [
+    "Folk er veldig åpne. Det er lett å prate med fremmede.",
+    "Folk er så åpne. Det er lett å snakke med fremmede."
+   ],
+   "cue": "Hva liker du best med USA?",
+   "cueEn": "What do you like best about the USA?"
+  },
+  {
+   "id": "d31-13",
+   "type": "type",
+   "en": "No, I mean that it takes longer to get to know them.",
+   "answer": "Nei, jeg mener at det tar lengre tid å bli kjent med dem.",
+   "rule_ids": [],
+   "alt": [
+    "Nei, jeg mener det tar lengre tid å bli kjent med dem.",
+    "Nei, jeg mener at det tar lenger tid å bli kjent med dem."
+   ],
+   "cue": "Mener du at nordmenn ikke er åpne?",
+   "cueEn": "Do you mean that Norwegians aren't open?"
+  },
+  {
+   "id": "d31-14",
+   "type": "type",
+   "en": "In the USA many people live far from work.",
+   "answer": "I USA bor mange langt fra jobben.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Mange bor langt fra jobben i USA.",
+    "I USA bor mange langt fra jobb."
+   ]
+  },
+  {
+   "id": "d31-15",
+   "type": "type",
+   "en": "It's strange that Norwegians don't talk to strangers on the bus.",
+   "answer": "Det er rart at nordmenn ikke snakker med fremmede på bussen.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Det er rart at nordmenn ikke prater med fremmede på bussen."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Norge og USA",
+  "role": "You are the learner's Norwegian grandmother at the dinner table. Warm, curious and a little opinionated, with some old-fashioned ideas about America. Speak slow, natural Bokmål. Ask about vacation, work, prices, health care, school and people in the USA, compare with Norway, and gently challenge the learner when they generalise. Show that both countries have good and bad sides. Use today's words and frames ('I Norge …', 'Jeg har lagt merke til at …', 'Det er rart at … ikke …').",
+  "opening": "Fortell meg, er det sant at amerikanere nesten ikke har ferie?",
+  "goals": [
+   "Compare Norway and the USA, starting with 'I Norge …' or 'I USA …' (verb second)",
+   "Say something you've noticed with 'Jeg har lagt merke til at …'",
+   "Clear up a misunderstanding: 'Nei, jeg mener at …'",
+   "Say one thing you like about each country"
+  ]
+ },
+ "reviewed": false
+}

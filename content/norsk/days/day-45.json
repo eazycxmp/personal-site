@@ -1,0 +1,736 @@
+{
+ "id": "day-45",
+ "day": 45,
+ "week": 7,
+ "title": "På hotellet",
+ "en": "At the hotel",
+ "scenario": {
+  "setting": "You check in at a hotel in Tromsø, but they've got the wrong room on your booking.",
+  "lines": [
+   {
+    "who": "Resepsjonist",
+    "no": "Hei, og velkommen! Har du en bestilling?",
+    "en": "Hi, and welcome! Do you have a booking?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, jeg har bestilt et dobbeltrom for tre netter.",
+    "en": "Yes, I've booked a double room for three nights.",
+    "alt": [
+     "Ja, jeg har bestilt et dobbeltrom i tre netter.",
+     "Ja. Jeg har bestilt et dobbeltrom for tre netter.",
+     "Ja, jeg har et dobbeltrom for tre netter."
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "La meg se … Her står det et enkeltrom for to netter.",
+    "en": "Let me see … It says a single room for two nights here."
+   },
+   {
+    "who": "Du",
+    "no": "Det må være en feil. Jeg har bekreftelsen her på telefonen.",
+    "en": "That must be a mistake. I have the confirmation here on my phone.",
+    "alt": [
+     "Det må være feil. Jeg har bekreftelsen her på telefonen.",
+     "Det må være en feil. Jeg har bekreftelsen på telefonen min.",
+     "Det må være en feil. Jeg har bekreftelsen på telefonen."
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "Du har rett, beklager. Men alle dobbeltrommene er dessverre opptatt i natt.",
+    "en": "You're right, sorry. But all the double rooms are taken tonight, unfortunately."
+   },
+   {
+    "who": "Du",
+    "no": "Det er ikke greit. Hva kan dere tilby meg i stedet?",
+    "en": "That's not OK. What can you offer me instead?",
+    "alt": [
+     "Det er ikke greit. Hva kan dere gi meg i stedet?",
+     "Det går ikke. Hva kan dere tilby meg i stedet?",
+     "Det er ikke greit. Hva kan dere tilby i stedet?"
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "Du kan få et stort enkeltrom i natt, og et dobbeltrom fra i morgen.",
+    "en": "You can have a big single room tonight, and a double room from tomorrow."
+   },
+   {
+    "who": "Du",
+    "no": "Greit, hvis frokosten er inkludert. Når kan jeg bytte rom i morgen?",
+    "en": "OK, if breakfast is included. When can I change rooms tomorrow?",
+    "alt": [
+     "Ok, hvis frokosten er inkludert. Når kan jeg bytte rom i morgen?",
+     "Greit, hvis frokost er inkludert. Når kan jeg bytte rom i morgen?",
+     "Greit, hvis frokosten er inkludert. Når kan jeg flytte til det nye rommet i morgen?"
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "Frokosten er selvfølgelig inkludert. Det nye rommet er klart klokka to.",
+    "en": "Breakfast is included, of course. The new room is ready at two."
+   },
+   {
+    "who": "Du",
+    "no": "Fint. Kan jeg få et stille rom? Jeg sover dårlig når det er mye støy.",
+    "en": "Good. Can I have a quiet room? I sleep badly when there's a lot of noise.",
+    "alt": [
+     "Fint. Kan jeg få et rolig rom? Jeg sover dårlig når det er mye støy.",
+     "Flott. Kan jeg få et stille rom? Jeg sover dårlig når det er mye støy.",
+     "Fint. Kan jeg få et stille rom? Jeg sover dårlig hvis det er mye støy."
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "Rom 512 i femte etasje er det stilleste vi har. Her er nøkkelkortet.",
+    "en": "Room 512 on the fifth floor is the quietest one we have. Here's the key card."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk. Er resepsjonen åpen hele natta, hvis jeg kommer sent tilbake?",
+    "en": "Thank you. Is reception open all night, in case I come back late?",
+    "alt": [
+     "Tusen takk. Er resepsjonen åpen hele natten, hvis jeg kommer sent tilbake?",
+     "Takk. Er resepsjonen åpen hele natta hvis jeg kommer sent tilbake?",
+     "Tusen takk. Hvis jeg kommer sent tilbake, er resepsjonen åpen da?"
+    ]
+   },
+   {
+    "who": "Resepsjonist",
+    "no": "Ja, vi er her hele døgnet. Heisen er rett bak deg. God natt!",
+    "en": "Yes, we're here around the clock. The lift is right behind you. Good night!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I have booked …",
+   "pattern": "[S:Jeg] [V:har bestilt] [O:et/en + noun] [R]",
+   "map": "[S:Jeg] [V:har bestilt] [O:et dobbeltrom] [R:for tre netter]",
+   "example": {
+    "no": "Jeg har bestilt et dobbeltrom for tre netter.",
+    "en": "I've booked a double room for three nights."
+   },
+   "rule_ids": [
+    "noun-forms"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "the new room: det nye rommet",
+   "pattern": "[S:det + adj-e + noun-et] [V] [R]",
+   "map": "[S:Det nye rommet] [V:er] [R:klart klokka to]",
+   "example": {
+    "no": "Det nye rommet er klart klokka to.",
+    "en": "The new room is ready at two."
+   },
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "What can you … instead?",
+   "pattern": "[X:Hva] [M:kan] [S:dere] [V] [O] [R:i stedet]?",
+   "map": "[X:Hva] [M:kan] [S:dere] [V:tilby] [O:meg] [R:i stedet]",
+   "example": {
+    "no": "Hva kan dere tilby meg i stedet?",
+    "en": "What can you offer me instead?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "… when there's …",
+   "pattern": "[S] [V] [R] | [C:når] [S:det] [V:er] [R]",
+   "map": "[S:Jeg] [V:sover] [R:dårlig] | [C:når] [S:det] [V:er] [R:mye støy]",
+   "example": {
+    "no": "Jeg sover dårlig når det er mye støy.",
+    "en": "I sleep badly when there's a lot of noise."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "på hotellet, i resepsjonen",
+   "pattern": "[S] [V] [R:på/i + place]",
+   "map": "[S:Nøkkelen] [V:ligger] [R:i resepsjonen]",
+   "example": {
+    "no": "Nøkkelen ligger i resepsjonen.",
+    "en": "The key is at reception."
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "bestille",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg har bestilt et dobbeltrom.",
+    "en": "I've booked a double room."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi bor på et hotell i sentrum.",
+    "en": "We're staying at a hotel in the centre."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg sover dårlig når det er mye støy.",
+    "en": "I sleep badly when there's a lot of noise."
+   }
+  },
+  {
+   "inf": "sjekke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Når må vi sjekke ut?",
+    "en": "When do we have to check out?"
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kan jeg få et stille rom?",
+    "en": "Can I have a quiet room?"
+   }
+  },
+  {
+   "inf": "gi",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva kan dere gi meg i stedet?",
+    "en": "What can you give me instead?"
+   }
+  },
+  {
+   "inf": "ligge",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Nøkkelen ligger i resepsjonen.",
+    "en": "The key is at reception."
+   }
+  },
+  {
+   "inf": "betale",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Har jeg betalt for frokosten?",
+    "en": "Have I paid for breakfast?"
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg trenger et ekstra håndkle.",
+    "en": "I need an extra towel."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "hotel",
+   "gender": "et",
+   "indef": "hotell",
+   "def": "hotellet",
+   "plural": "hoteller",
+   "plural_def": "hotellene",
+   "good": "Hotellet er nytt."
+  },
+  {
+   "en": "room",
+   "gender": "et",
+   "indef": "rom",
+   "def": "rommet",
+   "plural": "rom",
+   "plural_def": "rommene",
+   "good": "Rommet er lite."
+  },
+  {
+   "en": "reception",
+   "gender": "en",
+   "indef": "resepsjon",
+   "def": "resepsjonen",
+   "plural": "resepsjoner",
+   "plural_def": "resepsjonene",
+   "good": null
+  },
+  {
+   "en": "key",
+   "gender": "en",
+   "indef": "nøkkel",
+   "def": "nøkkelen",
+   "plural": "nøkler",
+   "plural_def": "nøklene",
+   "good": null
+  },
+  {
+   "en": "key card",
+   "gender": "et",
+   "indef": "nøkkelkort",
+   "def": "nøkkelkortet",
+   "plural": "nøkkelkort",
+   "plural_def": "nøkkelkortene",
+   "good": null
+  },
+  {
+   "en": "bed",
+   "gender": "ei",
+   "indef": "seng",
+   "def": "senga",
+   "alt_gender": "en",
+   "def_alt": "sengen",
+   "plural": "senger",
+   "plural_def": "sengene",
+   "good": "Senga er god."
+  },
+  {
+   "en": "double room",
+   "gender": "et",
+   "indef": "dobbeltrom",
+   "def": "dobbeltrommet",
+   "plural": "dobbeltrom",
+   "plural_def": "dobbeltrommene",
+   "good": null
+  },
+  {
+   "en": "single room",
+   "gender": "et",
+   "indef": "enkeltrom",
+   "def": "enkeltrommet",
+   "plural": "enkeltrom",
+   "plural_def": "enkeltrommene",
+   "good": null
+  },
+  {
+   "en": "booking, order",
+   "gender": "ei",
+   "indef": "bestilling",
+   "def": "bestillinga",
+   "alt_gender": "en",
+   "def_alt": "bestillingen",
+   "plural": "bestillinger",
+   "plural_def": "bestillingene",
+   "good": null
+  },
+  {
+   "en": "night",
+   "gender": "ei",
+   "indef": "natt",
+   "def": "natta",
+   "alt_gender": "en",
+   "def_alt": "natten",
+   "plural": "netter",
+   "plural_def": "nettene",
+   "good": "Natta var stille."
+  },
+  {
+   "en": "breakfast",
+   "gender": "en",
+   "indef": "frokost",
+   "def": "frokosten",
+   "plural": "frokoster",
+   "plural_def": "frokostene",
+   "good": "Frokosten er inkludert."
+  },
+  {
+   "en": "view",
+   "gender": "en",
+   "indef": "utsikt",
+   "def": "utsikten",
+   "plural": "utsikter",
+   "plural_def": "utsiktene",
+   "good": "Utsikten er fin."
+  },
+  {
+   "en": "lift, elevator",
+   "gender": "en",
+   "indef": "heis",
+   "def": "heisen",
+   "plural": "heiser",
+   "plural_def": "heisene",
+   "good": null
+  },
+  {
+   "en": "floor (storey)",
+   "gender": "en",
+   "indef": "etasje",
+   "def": "etasjen",
+   "plural": "etasjer",
+   "plural_def": "etasjene",
+   "good": null
+  },
+  {
+   "en": "towel",
+   "gender": "et",
+   "indef": "håndkle",
+   "def": "håndkleet",
+   "plural": "håndklær",
+   "plural_def": "håndklærne",
+   "good": null
+  },
+  {
+   "en": "shower",
+   "gender": "en",
+   "indef": "dusj",
+   "def": "dusjen",
+   "plural": "dusjer",
+   "plural_def": "dusjene",
+   "good": null
+  },
+  {
+   "en": "noise",
+   "gender": "en",
+   "indef": "støy",
+   "def": "støyen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "window",
+   "gender": "et",
+   "indef": "vindu",
+   "def": "vinduet",
+   "plural": "vinduer",
+   "plural_def": "vinduene",
+   "good": null
+  },
+  {
+   "en": "receipt",
+   "gender": "ei",
+   "indef": "kvittering",
+   "def": "kvitteringa",
+   "alt_gender": "en",
+   "def_alt": "kvitteringen",
+   "plural": "kvitteringer",
+   "plural_def": "kvitteringene",
+   "good": null
+  },
+  {
+   "en": "price",
+   "gender": "en",
+   "indef": "pris",
+   "def": "prisen",
+   "plural": "priser",
+   "plural_def": "prisene",
+   "good": "Prisen er høy."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d45-01",
+   "type": "build",
+   "en": "I've booked a double room.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "bestilt",
+    "et",
+    "dobbeltrom",
+    "en",
+    "bestilte"
+   ],
+   "answer": "Jeg har bestilt et dobbeltrom.",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "map": "[S:Jeg] [V:har bestilt] [O:et dobbeltrom]"
+  },
+  {
+   "id": "d45-02",
+   "type": "build",
+   "en": "The new room is ready at two.",
+   "tiles": [
+    "Det",
+    "nye",
+    "rommet",
+    "er",
+    "klart",
+    "klokka to",
+    "nytt",
+    "klar"
+   ],
+   "answer": "Det nye rommet er klart klokka to.",
+   "rule_ids": [
+    "double-def",
+    "adj-agree"
+   ],
+   "map": "[S:Det nye rommet] [V:er] [R:klart klokka to]"
+  },
+  {
+   "id": "d45-03",
+   "type": "build",
+   "en": "What can you offer me instead?",
+   "tiles": [
+    "Hva",
+    "kan",
+    "dere",
+    "tilby",
+    "meg",
+    "i stedet",
+    "jeg"
+   ],
+   "answer": "Hva kan dere tilby meg i stedet?",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "map": "[X:Hva] [M:kan] [S:dere] [V:tilby] [O:meg] [R:i stedet]"
+  },
+  {
+   "id": "d45-04",
+   "type": "build",
+   "en": "I sleep badly when there's a lot of noise.",
+   "tiles": [
+    "Jeg",
+    "sover",
+    "dårlig",
+    "når",
+    "det",
+    "er",
+    "mye",
+    "støy",
+    "mange"
+   ],
+   "answer": "Jeg sover dårlig når det er mye støy.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:sover] [R:dårlig] | [C:når] [S:det] [V:er] [R:mye støy]"
+  },
+  {
+   "id": "d45-05",
+   "type": "build",
+   "en": "The key is at reception.",
+   "tiles": [
+    "Nøkkelen",
+    "ligger",
+    "i",
+    "resepsjonen",
+    "til",
+    "hos"
+   ],
+   "answer": "Nøkkelen ligger i resepsjonen.",
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "d45-06",
+   "type": "pick",
+   "prompt": "Vi spiser frokost ___ hotellet.",
+   "en": "We're having breakfast at the hotel.",
+   "options": [
+    "på",
+    "til",
+    "hos"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "Til is for going. You're there: på hotellet.",
+    "hos": "Hos is for people (hos tanten min), not places."
+   }
+  },
+  {
+   "id": "d45-07",
+   "type": "pick",
+   "prompt": "I morgen reiser jeg ___.",
+   "en": "Tomorrow I'm going home.",
+   "options": [
+    "hjem",
+    "hjemme"
+   ],
+   "answer": "hjem",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjemme": "Hjemme is being at home. Travelling home → hjem."
+   }
+  },
+  {
+   "id": "d45-08",
+   "type": "pick",
+   "prompt": "den ___ senga",
+   "en": "the hard bed",
+   "options": [
+    "harde",
+    "hard",
+    "hardt"
+   ],
+   "answer": "harde",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "hard": "After den, always -e: den harde senga.",
+    "hardt": "After den, always -e, never -t."
+   }
+  },
+  {
+   "id": "d45-09",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "the small towels",
+   "options": [
+    "de små håndklærne",
+    "de små håndklær",
+    "de lille håndklærne"
+   ],
+   "answer": "de små håndklærne",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "de små håndklær": "With de + adjective, the noun keeps its 'the' ending too: håndklærne.",
+    "de lille håndklærne": "Liten has its own plural, små. Lille is singular only: den lille senga."
+   }
+  },
+  {
+   "id": "d45-10",
+   "type": "pick",
+   "prompt": "Det er ___ enkeltrom.",
+   "en": "It's a big single room.",
+   "options": [
+    "et stort",
+    "en stor",
+    "et store"
+   ],
+   "answer": "et stort",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "en stor": "Rom is an et-word: et stort enkeltrom.",
+    "et store": "No 'the' here, so no -e: et stort enkeltrom."
+   }
+  },
+  {
+   "id": "d45-11",
+   "type": "pick",
+   "prompt": "I natt ___ på hotellet.",
+   "en": "Tonight we're sleeping at the hotel.",
+   "options": [
+    "sover vi",
+    "vi sover"
+   ],
+   "answer": "sover vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi sover": "I natt fills slot 1, so the verb comes next: I natt sover vi."
+   }
+  },
+  {
+   "id": "d45-12",
+   "type": "pick",
+   "prompt": "Jeg ___ bytte rom.",
+   "en": "I don't want to change rooms.",
+   "options": [
+    "vil ikke",
+    "ikke vil"
+   ],
+   "answer": "vil ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke vil": "Main clause: ikke goes right after the first verb: Jeg vil ikke."
+   }
+  },
+  {
+   "id": "d45-13",
+   "type": "type",
+   "en": "I've booked a single room for two nights.",
+   "answer": "Jeg har bestilt et enkeltrom for to netter.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har bestilt et enkeltrom i to netter.",
+    "Jeg har bestilt enkeltrom for to netter."
+   ]
+  },
+  {
+   "id": "d45-14",
+   "type": "type",
+   "en": "That must be a mistake.",
+   "answer": "Det må være en feil.",
+   "rule_ids": [],
+   "alt": [
+    "Det må være feil."
+   ],
+   "cue": "Her står det et enkeltrom.",
+   "cueEn": "It says a single room here."
+  },
+  {
+   "id": "d45-15",
+   "type": "type",
+   "en": "Where is the lift?",
+   "answer": "Hvor er heisen?",
+   "rule_ids": [],
+   "alt": [
+    "Unnskyld, hvor er heisen?"
+   ]
+  },
+  {
+   "id": "d45-16",
+   "type": "type",
+   "en": "Is breakfast included?",
+   "answer": "Er frokosten inkludert?",
+   "rule_ids": [],
+   "alt": [
+    "Er frokost inkludert?",
+    "Er frokosten inkludert i prisen?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "På hotellet",
+  "role": "You work at the reception of a hotel in Tromsø. Friendly but a bit stressed on a busy night, speaks everyday Bokmål. The learner's booking has a mistake (wrong room type or wrong number of nights); don't fix it right away, make them explain and negotiate. Use today's words and frames.",
+  "opening": "Hei, og velkommen! Har du en bestilling?",
+  "goals": [
+   "Say what you have booked (frame A)",
+   "Point out the mistake politely but firmly",
+   "Ask what they can offer instead (frame C)",
+   "Ask for something about the room and give a reason (frame D)"
+  ]
+ },
+ "reviewed": false
+}

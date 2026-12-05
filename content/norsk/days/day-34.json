@@ -1,0 +1,749 @@
+{
+ "id": "day-34",
+ "day": 34,
+ "week": 5,
+ "title": "Hva synes du?",
+ "en": "What do you think?",
+ "scenario": {
+  "setting": "At lunch, a Norwegian colleague asks your opinion on the new rule about coming into the office.",
+  "lines": [
+   {
+    "who": "Kollega",
+    "no": "Sjefen vil at alle skal komme på kontoret tre dager i uka. Hva synes du?",
+    "en": "The boss wants everyone to come into the office three days a week. What do you think?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg synes det er for mye. Jeg jobber bedre hjemme.",
+    "en": "I think it's too much. I work better at home.",
+    "alt": [
+     "Jeg synes at det er for mye. Jeg jobber bedre hjemme.",
+     "Jeg synes det er litt for mye. Jeg jobber bedre hjemme."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Er du sikker på det? Jeg synes at vi samarbeider mye bedre når vi sitter sammen.",
+    "en": "Are you sure about that? I think we work together much better when we sit together."
+   },
+   {
+    "who": "Du",
+    "no": "På den ene siden har du rett. På den andre siden sparer jeg to timer på bussen.",
+    "en": "On the one hand you're right. On the other hand I save two hours on the bus.",
+    "alt": [
+     "På den ene siden har du rett, men på den andre siden sparer jeg to timer på bussen.",
+     "På den ene siden har du rett. På den andre siden sparer jeg to timer på buss."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Men du kan jo jobbe på bussen. Det gjør jeg hver dag.",
+    "en": "But you can work on the bus. I do that every day."
+   },
+   {
+    "who": "Du",
+    "no": "Det kan jeg ikke. Jeg blir kvalm hvis jeg leser på bussen.",
+    "en": "I can't. I get carsick if I read on the bus.",
+    "alt": [
+     "Jeg kan ikke det. Jeg blir kvalm hvis jeg leser på bussen.",
+     "Det klarer jeg ikke. Jeg blir kvalm hvis jeg leser på bussen."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Ha ha, ok. Men mener du at vi ikke trenger å møtes i det hele tatt?",
+    "en": "Ha ha, okay. But do you mean that we don't need to meet at all?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, det mener jeg ikke. Jeg er enig i at møter er bedre på kontoret.",
+    "en": "No, that's not what I mean. I agree that meetings are better at the office.",
+    "alt": [
+     "Nei, det mener jeg ikke. Jeg er enig i at møtene er bedre på kontoret.",
+     "Nei, det mener jeg ikke. Jeg er enig i at det er bedre med møter på kontoret."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Så hva er problemet ditt med tre dager?",
+    "en": "So what's your problem with three days?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vil velge dagene selv, fordi folk jobber på forskjellige måter.",
+    "en": "I want to choose the days myself, because people work in different ways.",
+    "alt": [
+     "Jeg vil velge dagene selv, for folk jobber på forskjellige måter.",
+     "Jeg vil velge dagene selv, fordi folk jobber på ulike måter."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss til sjefen?",
+    "en": "That's a good point. Maybe we can suggest a compromise to the boss?"
+   },
+   {
+    "who": "Du",
+    "no": "God idé! For eksempel to faste dager, og så velger hver person den tredje.",
+    "en": "Good idea! For example two fixed days, and then each person picks the third.",
+    "alt": [
+     "God idé! For eksempel to faste dager, og så velger alle den tredje selv.",
+     "Godt forslag! For eksempel to faste dager, og så velger hver person den tredje."
+    ]
+   },
+   {
+    "who": "Kollega",
+    "no": "Jeg tror ikke at sjefen sier ja, men vi kan prøve.",
+    "en": "I don't think the boss will say yes, but we can try."
+   },
+   {
+    "who": "Du",
+    "no": "Vi har ingenting å tape. Jeg skriver en e-post i ettermiddag.",
+    "en": "We have nothing to lose. I'll write an email this afternoon.",
+    "alt": [
+     "Vi har ikke noe å tape. Jeg skriver en e-post i ettermiddag.",
+     "Vi har ingenting å tape. Jeg skriver en mail i ettermiddag."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I agree that …",
+   "pattern": "[S:Jeg] [V:er] [R:enig i] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [R:enig i] | [C:at] [S:møter] [V:er] [R:bedre på kontoret]",
+   "example": {
+    "no": "Jeg er enig i at møter er bedre på kontoret.",
+    "en": "I agree that meetings are better at the office."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I'm not sure that …",
+   "pattern": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S:det] [V:stemmer]",
+   "example": {
+    "no": "Jeg er ikke sikker på at det stemmer.",
+    "en": "I'm not sure that's right."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "What do you think about …?",
+   "pattern": "[X:Hva] [V:synes] [S:du] [R:om …]?",
+   "map": "[X:Hva] [V:synes] [S:du] [R:om hjemmekontor]",
+   "example": {
+    "no": "Hva synes du om hjemmekontor?",
+    "en": "What do you think about working from home?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "On the one hand …, on the other hand …",
+   "pattern": "[X:På den ene siden] [V] [S] [rest] | [X:på den andre siden] [V] [S] [rest]",
+   "map": "[X:På den ene siden] [V:sparer] [S:jeg] [R:tid] | [X:på den andre siden] [V:blir] [S:jeg] [R:ensom]",
+   "example": {
+    "no": "På den ene siden sparer jeg tid, på den andre siden blir jeg ensom.",
+    "en": "On the one hand I save time, on the other hand I get lonely."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Do you mean that … not …?",
+   "pattern": "[V:Mener] [S:du] | [C:at] [S] [N:ikke] [V] [rest]?",
+   "map": "[V:Mener] [S:du] | [C:at] [S:vi] [N:ikke] [M:bør] [V:møtes]",
+   "example": {
+    "no": "Mener du at vi ikke bør møtes?",
+    "en": "Do you mean that we shouldn't meet?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Mener du at vi ikke bør møtes?",
+    "en": "Do you mean that we shouldn't meet?"
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva synes du om hjemmekontor?",
+    "en": "What do you think about working from home?"
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva tenker du om det nye forslaget?",
+    "en": "What are your thoughts on the new proposal?"
+   }
+  },
+  {
+   "inf": "diskutere",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi diskuterte hjemmekontor i lunsjen.",
+    "en": "We discussed working from home at lunch."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Jeg er enig i at møter er bedre på kontoret.",
+    "en": "I agree that meetings are better at the office."
+   }
+  },
+  {
+   "inf": "stemme",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg er ikke sikker på at det stemmer.",
+    "en": "I'm not sure that's right."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "På den ene siden jobber jeg bedre hjemme.",
+    "en": "On the one hand I work better at home."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg er enig i det du sier.",
+    "en": "I agree with what you're saying."
+   }
+  },
+  {
+   "inf": "endre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg er ikke sikker på at sjefen endrer mening.",
+    "en": "I'm not sure the boss will change their mind."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi kan prøve, men jeg er ikke sikker på at det går.",
+    "en": "We can try, but I'm not sure it'll work."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "argument (reason)",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Det er et godt argument."
+  },
+  {
+   "en": "debate",
+   "gender": "en",
+   "indef": "debatt",
+   "def": "debatten",
+   "plural": "debatter",
+   "plural_def": "debattene",
+   "good": null
+  },
+  {
+   "en": "discussion",
+   "gender": "en",
+   "indef": "diskusjon",
+   "def": "diskusjonen",
+   "plural": "diskusjoner",
+   "plural_def": "diskusjonene",
+   "good": "Diskusjonen var lang."
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": null
+  },
+  {
+   "en": "disadvantage, drawback",
+   "gender": "ei",
+   "indef": "ulempe",
+   "def": "ulempa",
+   "alt_gender": "en",
+   "def_alt": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  },
+  {
+   "en": "home office, working from home",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": "Kontoret er stort og lyst."
+  },
+  {
+   "en": "technology",
+   "gender": "en",
+   "indef": "teknologi",
+   "def": "teknologien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "tourist",
+   "gender": "en",
+   "indef": "turist",
+   "def": "turisten",
+   "plural": "turister",
+   "plural_def": "turistene",
+   "good": null
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta ligger ved sjøen."
+  },
+  {
+   "en": "future",
+   "gender": "ei",
+   "indef": "framtid",
+   "def": "framtida",
+   "alt_gender": "en",
+   "def_alt": "framtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "generation",
+   "gender": "en",
+   "indef": "generasjon",
+   "def": "generasjonen",
+   "plural": "generasjoner",
+   "plural_def": "generasjonene",
+   "good": null
+  },
+  {
+   "en": "attitude",
+   "gender": "ei",
+   "indef": "holdning",
+   "def": "holdninga",
+   "alt_gender": "en",
+   "def_alt": "holdningen",
+   "plural": "holdninger",
+   "plural_def": "holdningene",
+   "good": null
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": "Det var en god erfaring."
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": "Grunnen er enkel."
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": null
+  },
+  {
+   "en": "point (in an argument)",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "society, community",
+   "gender": "et",
+   "indef": "samfunn",
+   "def": "samfunnet",
+   "plural": "samfunn",
+   "plural_def": "samfunnene",
+   "good": null
+  },
+  {
+   "en": "compromise",
+   "gender": "et",
+   "indef": "kompromiss",
+   "def": "kompromisset",
+   "plural": "kompromisser",
+   "plural_def": "kompromissene",
+   "good": null
+  },
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": "Regelen er ny."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d34-01",
+   "type": "build",
+   "en": "I agree that meetings are better at the office.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "enig",
+    "i",
+    "at",
+    "møter",
+    "er",
+    "bedre",
+    "på kontoret",
+    "god"
+   ],
+   "answer": "Jeg er enig i at møter er bedre på kontoret.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:er] [R:enig i] | [C:at] [S:møter] [V:er] [R:bedre på kontoret]"
+  },
+  {
+   "id": "d34-02",
+   "type": "build",
+   "en": "I'm not sure that's right.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "sikker",
+    "på",
+    "at",
+    "det",
+    "stemmer",
+    "sikkert"
+   ],
+   "answer": "Jeg er ikke sikker på at det stemmer.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:sikker på] | [C:at] [S:det] [V:stemmer]"
+  },
+  {
+   "id": "d34-03",
+   "type": "build",
+   "en": "What do you think about working from home?",
+   "tiles": [
+    "Hva",
+    "synes",
+    "du",
+    "om",
+    "hjemmekontor",
+    "tror"
+   ],
+   "answer": "Hva synes du om hjemmekontor?",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d34-04",
+   "type": "build",
+   "en": "On the one hand you're right, on the other hand I save time.",
+   "tiles": [
+    "På den ene siden",
+    "har",
+    "du",
+    "rett",
+    "på den andre siden",
+    "sparer",
+    "jeg",
+    "tid",
+    "sparte"
+   ],
+   "answer": "På den ene siden har du rett, på den andre siden sparer jeg tid.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:På den ene siden] [V:har] [S:du] [R:rett] | [X:på den andre siden] [V:sparer] [S:jeg] [R:tid]"
+  },
+  {
+   "id": "d34-05",
+   "type": "build",
+   "en": "Do you mean that we shouldn't meet?",
+   "tiles": [
+    "Mener",
+    "du",
+    "at",
+    "vi",
+    "ikke",
+    "bør",
+    "møtes",
+    "møte"
+   ],
+   "answer": "Mener du at vi ikke bør møtes?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[V:Mener] [S:du] | [C:at] [S:vi] [N:ikke] [M:bør] [V:møtes]"
+  },
+  {
+   "id": "d34-06",
+   "type": "pick",
+   "prompt": "Nei, det ___ ikke.",
+   "en": "No, that's not what I mean.",
+   "options": [
+    "mener jeg",
+    "jeg mener"
+   ],
+   "answer": "mener jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg mener": "Det is slot 1, so the verb comes second: Det mener jeg ikke."
+   }
+  },
+  {
+   "id": "d34-07",
+   "type": "pick",
+   "prompt": "Jeg tror at sjefen ___ ja.",
+   "en": "I think the boss won't say yes.",
+   "options": [
+    "ikke sier",
+    "sier ikke"
+   ],
+   "answer": "ikke sier",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "sier ikke": "After at, ikke goes before the verb: at sjefen ikke sier ja."
+   }
+  },
+  {
+   "id": "d34-08",
+   "type": "pick",
+   "prompt": "Jeg er enig ___ at møter er bedre på kontoret.",
+   "en": "I agree that meetings are better at the office.",
+   "options": [
+    "i",
+    "med",
+    "på"
+   ],
+   "answer": "i",
+   "rule_ids": [],
+   "wrong_notes": {
+    "med": "Enig med is for a person (enig med deg). For a statement or idea: enig i at …",
+    "på": "Enig doesn't take på. For a statement: enig i at …"
+   }
+  },
+  {
+   "id": "d34-09",
+   "type": "pick",
+   "prompt": "Det er et godt ___.",
+   "en": "That's a good point.",
+   "options": [
+    "poeng",
+    "poenget",
+    "poenger"
+   ],
+   "answer": "poeng",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "poenget": "After et godt, the noun stays indefinite: et godt poeng.",
+    "poenger": "Et means one, so no plural: et godt poeng."
+   }
+  },
+  {
+   "id": "d34-10",
+   "type": "pick",
+   "prompt": "Jeg blir kvalm hvis jeg ___ på bussen.",
+   "en": "I get carsick if I read on the bus.",
+   "options": [
+    "leser",
+    "lese",
+    "leste"
+   ],
+   "answer": "leser",
+   "rule_ids": [],
+   "wrong_notes": {
+    "lese": "After jeg you need the present tense, not the infinitive: jeg leser.",
+    "leste": "That's past tense. This is something that always happens: leser."
+   }
+  },
+  {
+   "id": "d34-11",
+   "type": "pick",
+   "prompt": "___ fordel",
+   "en": "an advantage",
+   "options": [
+    "en",
+    "ei",
+    "et"
+   ],
+   "answer": "en",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "ei": "Fordel is an en-word: en fordel.",
+    "et": "Fordel is an en-word: en fordel."
+   }
+  },
+  {
+   "id": "d34-12",
+   "type": "type",
+   "en": "I think it's too much. I work better at home.",
+   "answer": "Jeg synes det er for mye. Jeg jobber bedre hjemme.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes at det er for mye. Jeg jobber bedre hjemme."
+   ],
+   "cue": "Sjefen vil at alle skal komme på kontoret tre dager i uka. Hva synes du?",
+   "cueEn": "The boss wants everyone in the office three days a week. What do you think?"
+  },
+  {
+   "id": "d34-13",
+   "type": "type",
+   "en": "I can't do that. I get carsick if I read on the bus.",
+   "answer": "Det kan jeg ikke. Jeg blir kvalm hvis jeg leser på bussen.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg kan ikke det. Jeg blir kvalm hvis jeg leser på bussen.",
+    "Det klarer jeg ikke. Jeg blir kvalm hvis jeg leser på bussen."
+   ]
+  },
+  {
+   "id": "d34-14",
+   "type": "type",
+   "en": "That's a good point. Maybe we can suggest a compromise?",
+   "answer": "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss?",
+   "rule_ids": [],
+   "alt": [
+    "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss til sjefen?"
+   ]
+  },
+  {
+   "id": "d34-15",
+   "type": "type",
+   "en": "I don't think the boss will say yes, but we can try.",
+   "answer": "Jeg tror ikke at sjefen sier ja, men vi kan prøve.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke sjefen sier ja, men vi kan prøve.",
+    "Jeg tror ikke at sjefen vil si ja, men vi kan prøve."
+   ]
+  },
+  {
+   "id": "d34-16",
+   "type": "type",
+   "en": "We have nothing to lose.",
+   "answer": "Vi har ingenting å tape.",
+   "rule_ids": [],
+   "alt": [
+    "Vi har ikke noe å tape."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hva synes du?",
+  "role": "You are a Norwegian colleague at lunch in the office canteen. Friendly but with firm opinions, you like a good argument. Speak natural, everyday Bokmål at a normal pace. Ask the learner's opinion on topics like working from home, office rules, technology at work, or tourists at the cabin; disagree, ask 'Mener du at …?', and make them defend their view. Be open to a compromise at the end. Use today's words and frames ('Jeg er enig i at …', 'Jeg er ikke sikker på at …', 'På den ene siden …').",
+  "opening": "Sjefen vil at alle skal komme på kontoret tre dager i uka. Hva synes du?",
+  "goals": [
+   "Give your opinion and a reason with fordi",
+   "Weigh both sides with 'På den ene siden …, på den andre siden …'",
+   "Disagree politely: 'Jeg er ikke sikker på at …'",
+   "Clear up a misunderstanding: 'Nei, det mener jeg ikke. Jeg mener at …'",
+   "Suggest a compromise"
+  ]
+ },
+ "reviewed": false
+}

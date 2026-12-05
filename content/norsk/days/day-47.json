@@ -1,0 +1,775 @@
+{
+ "id": "day-47",
+ "day": 47,
+ "week": 7,
+ "title": "Ferieplaner",
+ "en": "Holiday plans",
+ "scenario": {
+  "setting": "Your cousin asks about your summer plans, and she has opinions about them.",
+  "lines": [
+   {
+    "who": "Kusine",
+    "no": "Har du bestemt deg for hva du skal gjøre i sommerferien?",
+    "en": "Have you decided what you're doing for the summer holiday?"
+   },
+   {
+    "who": "Du",
+    "no": "Nesten. Jeg har lyst til å dra til Lofoten og klatre i en uke.",
+    "en": "Almost. I want to go to Lofoten and climb for a week.",
+    "alt": [
+     "Nesten. Jeg vil dra til Lofoten og klatre i en uke.",
+     "Nesten! Jeg har lyst til å reise til Lofoten og klatre i en uke.",
+     "Nesten. Jeg har lyst til å dra til Lofoten for å klatre i en uke."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Lofoten i juli? Det er fullt av turister der, og det er dyrt.",
+    "en": "Lofoten in July? It's full of tourists there, and it's expensive."
+   },
+   {
+    "who": "Du",
+    "no": "Det vet jeg, men jeg synes at fjellene der er helt fantastiske.",
+    "en": "I know, but I think the mountains there are absolutely amazing.",
+    "alt": [
+     "Det vet jeg, men jeg synes fjellene der er helt fantastiske.",
+     "Jeg vet det, men jeg synes at fjellene der er helt fantastiske.",
+     "Jeg vet det, men jeg synes fjellene der er helt fantastiske."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Mormor håper at du kommer på hytta på Sunnmøre også. Hun spør om deg hver uke.",
+    "en": "Grandma hopes you'll come to the cabin in Sunnmøre too. She asks about you every week."
+   },
+   {
+    "who": "Du",
+    "no": "Selvfølgelig! Kanskje jeg kan være i Lofoten først og så dra på hytta?",
+    "en": "Of course! Maybe I can be in Lofoten first and then go to the cabin?",
+    "alt": [
+     "Selvfølgelig! Kanskje kan jeg være i Lofoten først og så dra på hytta?",
+     "Selvfølgelig! Kanskje jeg kan være i Lofoten først og så dra til hytta?",
+     "Klart! Kanskje jeg kan være i Lofoten først og så dra på hytta?"
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Det går, men husk at det er langt fra Lofoten til Sunnmøre. Hvordan skal du reise?",
+    "en": "That works, but remember it's a long way from Lofoten to Sunnmøre. How are you going to travel?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg tenkte å fly til Bodø og ta ferja over. Etterpå kan jeg leie en bil.",
+    "en": "I was thinking of flying to Bodø and taking the ferry over. Afterwards I can rent a car.",
+    "alt": [
+     "Jeg tenkte å fly til Bodø og ta ferja over. Etterpå kan jeg leie bil.",
+     "Jeg tenkte å fly til Bodø og ta ferja. Etterpå kan jeg leie en bil.",
+     "Jeg tenkte å ta fly til Bodø og ferja over. Etterpå kan jeg leie en bil."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Leiebil er dyrt i sommer. Hvis du venter til august, blir det både billigere og roligere.",
+    "en": "Rental cars are expensive this summer. If you wait until August, it'll be both cheaper and quieter."
+   },
+   {
+    "who": "Du",
+    "no": "Men i august har vi mye på jobben. Da kan jeg ikke ta fri.",
+    "en": "But in August we have a lot going on at work. I can't take time off then.",
+    "alt": [
+     "Men i august har vi mye å gjøre på jobben. Da kan jeg ikke ta fri.",
+     "Men i august har vi mye på jobb. Da kan jeg ikke ta fri.",
+     "Men i august har vi mye på jobben, så da kan jeg ikke ta fri."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Hva med å bli med meg til Lofoten i juni i stedet? Jeg har en venn med hytte i Henningsvær.",
+    "en": "How about coming with me to Lofoten in June instead? I have a friend with a cabin in Henningsvær."
+   },
+   {
+    "who": "Du",
+    "no": "Det høres perfekt ut! Da sparer vi penger, selv om det kan være kaldt i juni.",
+    "en": "That sounds perfect! Then we'll save money, even though it can be cold in June.",
+    "alt": [
+     "Det høres perfekt ut. Da sparer vi penger, selv om det kan være kaldt i juni.",
+     "Det høres perfekt ut! Da sparer vi penger, selv om det kan bli kaldt i juni.",
+     "Det høres perfekt ut! Da sparer vi penger, selv om juni kan være kald."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Bra! Jeg sender deg datoene i kveld, så kan du bestille flybilletter.",
+    "en": "Great! I'll send you the dates tonight, and then you can book plane tickets."
+   },
+   {
+    "who": "Du",
+    "no": "Supert. Og jeg ringer mormor og sier at jeg kommer på hytta i juli.",
+    "en": "Great. And I'll call Grandma and tell her I'm coming to the cabin in July.",
+    "alt": [
+     "Supert! Og jeg ringer mormor og sier at jeg kommer på hytta i juli.",
+     "Supert. Og jeg ringer mormor og sier at jeg kommer til hytta i juli.",
+     "Supert. Jeg ringer mormor og sier at jeg kommer på hytta i juli."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I want to: har lyst til å …",
+   "pattern": "[S:Jeg] [V:har] [R:lyst til å + verb …]",
+   "map": "[S:Jeg] [V:har] [R:lyst til å dra til Lofoten]",
+   "example": {
+    "no": "Jeg har lyst til å dra til Lofoten.",
+    "en": "I want to go to Lofoten."
+   },
+   "rule_ids": [
+    "prep-place"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I think that …",
+   "pattern": "[S:Jeg] [V:synes] | [C:at] [S] [V] [R]",
+   "map": "[S:Jeg] [V:synes] | [C:at] [S:fjellene der] [V:er] [R:fantastiske]",
+   "example": {
+    "no": "Jeg synes at fjellene der er fantastiske.",
+    "en": "I think the mountains there are amazing."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Maybe I can …",
+   "pattern": "[X:Kanskje] [S:jeg] [M:kan] [V] [R]",
+   "map": "[X:Kanskje] [S:jeg] [M:kan] [V:dra] [R:på hytta]",
+   "example": {
+    "no": "Kanskje jeg kan dra på hytta?",
+    "en": "Maybe I can go to the cabin?"
+   },
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "If you wait …, it gets …",
+   "pattern": "[C:Hvis] [S] [V] [R] | [V:blir] [S:det] [R]",
+   "map": "[C:Hvis] [S:du] [V:venter] [R:til august] | [V:blir] [S:det] [R:billigere]",
+   "example": {
+    "no": "Hvis du venter til august, blir det billigere.",
+    "en": "If you wait until August, it gets cheaper."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "even though: selv om",
+   "pattern": "[S] [V] [R] | [C:selv om] [S] [M] [V] [R]",
+   "map": "[S:Vi] [V:drar] [R:i juni] | [C:selv om] [S:det] [M:kan] [V:være] [R:kaldt]",
+   "example": {
+    "no": "Vi drar i juni, selv om det kan være kaldt.",
+    "en": "We're going in June, even though it can be cold."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "dra",
+   "frames": [
+    "A",
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har lyst til å dra til Lofoten.",
+    "en": "I want to go to Lofoten."
+   }
+  },
+  {
+   "inf": "reise",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hvordan skal du reise?",
+    "en": "How are you going to travel?"
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi skal klatre i en uke.",
+    "en": "We're going to climb for a week."
+   }
+  },
+  {
+   "inf": "leie",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kanskje vi kan leie en bil?",
+    "en": "Maybe we can rent a car?"
+   }
+  },
+  {
+   "inf": "bestille",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du kan bestille flybilletter i kveld.",
+    "en": "You can book plane tickets tonight."
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvis du venter til august, blir det billigere.",
+    "en": "If you wait until August, it gets cheaper."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg synes at Lofoten er fantastisk.",
+    "en": "I think Lofoten is amazing."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "D",
+    "E"
+   ],
+   "example": {
+    "no": "Blir du med til Lofoten?",
+    "en": "Are you coming along to Lofoten?"
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg sender deg datoene i kveld.",
+    "en": "I'll send you the dates tonight."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": "Ferien er for kort."
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta ligger ved sjøen."
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": null
+  },
+  {
+   "en": "fjord",
+   "gender": "en",
+   "indef": "fjord",
+   "def": "fjorden",
+   "plural": "fjorder",
+   "plural_def": "fjordene",
+   "good": null
+  },
+  {
+   "en": "ferry",
+   "gender": "ei",
+   "indef": "ferje",
+   "def": "ferja",
+   "alt_gender": "en",
+   "def_alt": "ferjen",
+   "plural": "ferjer",
+   "plural_def": "ferjene",
+   "good": "Ferja går hver time."
+  },
+  {
+   "en": "tent",
+   "gender": "et",
+   "indef": "telt",
+   "def": "teltet",
+   "plural": "telt",
+   "plural_def": "teltene",
+   "good": null
+  },
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var lang."
+  },
+  {
+   "en": "summer",
+   "gender": "en",
+   "indef": "sommer",
+   "def": "sommeren",
+   "plural": "somrer",
+   "plural_def": "somrene",
+   "good": null
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været er fint."
+  },
+  {
+   "en": "beach",
+   "gender": "ei",
+   "indef": "strand",
+   "def": "stranda",
+   "alt_gender": "en",
+   "def_alt": "stranden",
+   "plural": "strender",
+   "plural_def": "strendene",
+   "good": null
+  },
+  {
+   "en": "island",
+   "gender": "ei",
+   "indef": "øy",
+   "def": "øya",
+   "alt_gender": "en",
+   "def_alt": "øyen",
+   "plural": "øyer",
+   "plural_def": "øyene",
+   "good": null
+  },
+  {
+   "en": "rental car",
+   "gender": "en",
+   "indef": "leiebil",
+   "def": "leiebilen",
+   "plural": "leiebiler",
+   "plural_def": "leiebilene",
+   "good": null
+  },
+  {
+   "en": "route",
+   "gender": "ei",
+   "indef": "rute",
+   "def": "ruta",
+   "alt_gender": "en",
+   "def_alt": "ruten",
+   "plural": "ruter",
+   "plural_def": "rutene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": null
+  },
+  {
+   "en": "place",
+   "gender": "et",
+   "indef": "sted",
+   "def": "stedet",
+   "plural": "steder",
+   "plural_def": "stedene",
+   "good": "Stedet er populært."
+  },
+  {
+   "en": "tourist",
+   "gender": "en",
+   "indef": "turist",
+   "def": "turisten",
+   "plural": "turister",
+   "plural_def": "turistene",
+   "good": null
+  },
+  {
+   "en": "budget",
+   "gender": "et",
+   "indef": "budsjett",
+   "def": "budsjettet",
+   "plural": "budsjetter",
+   "plural_def": "budsjettene",
+   "good": null
+  },
+  {
+   "en": "accommodation, overnight stay",
+   "gender": "ei",
+   "indef": "overnatting",
+   "def": "overnattinga",
+   "alt_gender": "en",
+   "def_alt": "overnattingen",
+   "plural": "overnattinger",
+   "plural_def": "overnattingene",
+   "good": null
+  },
+  {
+   "en": "coast",
+   "gender": "en",
+   "indef": "kyst",
+   "def": "kysten",
+   "plural": "kyster",
+   "plural_def": "kystene",
+   "good": null
+  },
+  {
+   "en": "date (day)",
+   "gender": "en",
+   "indef": "dato",
+   "def": "datoen",
+   "plural": "datoer",
+   "plural_def": "datoene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d47-01",
+   "type": "build",
+   "en": "I want to go to Lofoten.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "lyst",
+    "til",
+    "å",
+    "dra",
+    "til",
+    "Lofoten",
+    "på"
+   ],
+   "answer": "Jeg har lyst til å dra til Lofoten.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "map": "[S:Jeg] [V:har] [R:lyst til å dra til Lofoten]"
+  },
+  {
+   "id": "d47-02",
+   "type": "build",
+   "en": "Maybe I can go to the cabin afterwards.",
+   "tiles": [
+    "Kanskje",
+    "jeg",
+    "kan",
+    "dra",
+    "på",
+    "hytta",
+    "etterpå",
+    "hos"
+   ],
+   "answer": "Kanskje jeg kan dra på hytta etterpå.",
+   "rule_ids": [
+    "v2",
+    "prep-place"
+   ],
+   "alt": [
+    "Kanskje kan jeg dra på hytta etterpå."
+   ]
+  },
+  {
+   "id": "d47-03",
+   "type": "build",
+   "en": "If you wait until August, it gets cheaper.",
+   "tiles": [
+    "Hvis",
+    "du",
+    "venter",
+    "til",
+    "august",
+    "blir",
+    "det",
+    "billigere",
+    "det blir"
+   ],
+   "answer": "Hvis du venter til august, blir det billigere.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[C:Hvis] [S:du] [V:venter] [R:til august] | [V:blir] [S:det] [R:billigere]"
+  },
+  {
+   "id": "d47-04",
+   "type": "build",
+   "en": "I think the mountains are amazing.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "at",
+    "fjellene",
+    "er",
+    "fantastiske",
+    "fantastisk"
+   ],
+   "answer": "Jeg synes at fjellene er fantastiske.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg synes fjellene er fantastiske."
+   ]
+  },
+  {
+   "id": "d47-05",
+   "type": "build",
+   "en": "We're going in June, even though it can be cold.",
+   "tiles": [
+    "Vi",
+    "drar",
+    "i juni",
+    "selv om",
+    "det",
+    "kan",
+    "være",
+    "kaldt",
+    "kald"
+   ],
+   "answer": "Vi drar i juni, selv om det kan være kaldt.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d47-06",
+   "type": "pick",
+   "prompt": "Mormor er ___ hytta hele sommeren.",
+   "en": "Grandma is at the cabin all summer.",
+   "options": [
+    "på",
+    "i",
+    "til"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Hytta is a på-place: på hytta.",
+    "til": "She's there, not on her way: på hytta."
+   }
+  },
+  {
+   "id": "d47-07",
+   "type": "pick",
+   "prompt": "Hytta ligger ___ Sunnmøre.",
+   "en": "The cabin is in Sunnmøre.",
+   "options": [
+    "på",
+    "i"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "i": "Some regions take på: på Sunnmøre, på Vestlandet, på Østlandet."
+   }
+  },
+  {
+   "id": "d47-08",
+   "type": "pick",
+   "prompt": "Vi skal ___ ferie i juli.",
+   "en": "We're going on holiday in July.",
+   "options": [
+    "på",
+    "til",
+    "i"
+   ],
+   "answer": "på",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "til": "Ferie is a på-word, for going and being: på ferie.",
+    "i": "Ferie is a på-word: på ferie."
+   }
+  },
+  {
+   "id": "d47-09",
+   "type": "pick",
+   "prompt": "Jeg vil heller være ___ i sommer.",
+   "en": "I'd rather be at home this summer.",
+   "options": [
+    "hjemme",
+    "hjem"
+   ],
+   "answer": "hjemme",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "hjem": "Hjem is going home. Being at home → hjemme."
+   }
+  },
+  {
+   "id": "d47-10",
+   "type": "pick",
+   "prompt": "I august ___ mye på jobben.",
+   "en": "In August we have a lot on at work.",
+   "options": [
+    "har vi",
+    "vi har"
+   ],
+   "answer": "har vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi har": "I august fills slot 1, so the verb comes next: I august har vi."
+   }
+  },
+  {
+   "id": "d47-11",
+   "type": "pick",
+   "prompt": "det ___ været",
+   "en": "the nice weather",
+   "options": [
+    "fine",
+    "fint",
+    "fin"
+   ],
+   "answer": "fine",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "fint": "After det, always -e, never -t: det fine været.",
+    "fin": "After det the adjective needs -e: det fine været."
+   }
+  },
+  {
+   "id": "d47-12",
+   "type": "pick",
+   "prompt": "Leiebil er ___.",
+   "en": "Rental cars are expensive.",
+   "options": [
+    "dyrt",
+    "dyr",
+    "dyre"
+   ],
+   "answer": "dyrt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "dyr": "In a general statement like this the adjective takes -t: Leiebil er dyrt (like Fisk er sunt).",
+    "dyre": "It's not about particular cars; general statements take -t: dyrt."
+   }
+  },
+  {
+   "id": "d47-13",
+   "type": "type",
+   "en": "That sounds perfect!",
+   "answer": "Det høres perfekt ut!",
+   "rule_ids": [],
+   "alt": [
+    "Det høres perfekt ut."
+   ]
+  },
+  {
+   "id": "d47-14",
+   "type": "type",
+   "en": "I'm going to the cabin in July.",
+   "answer": "Jeg skal på hytta i juli.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Jeg drar på hytta i juli.",
+    "Jeg skal til hytta i juli.",
+    "I juli skal jeg på hytta.",
+    "Jeg kommer på hytta i juli."
+   ]
+  },
+  {
+   "id": "d47-15",
+   "type": "type",
+   "en": "We're going to Lofoten in June.",
+   "answer": "Vi drar til Lofoten i juni.",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "alt": [
+    "Vi skal til Lofoten i juni.",
+    "I juni drar vi til Lofoten.",
+    "Vi reiser til Lofoten i juni."
+   ]
+  },
+  {
+   "id": "d47-16",
+   "type": "type",
+   "en": "I think it's too expensive.",
+   "answer": "Jeg synes det er for dyrt.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg synes at det er for dyrt."
+   ],
+   "cue": "Leiebilen koster 900 kroner dagen.",
+   "cueEn": "The rental car costs 900 kroner a day."
+  }
+ ],
+ "talk": {
+  "title": "Ferieplaner",
+  "role": "You are the learner's Norwegian cousin, about the same age, relaxed and opinionated. You talk about summer plans in everyday Bokmål and question their ideas (too expensive, too many tourists, what about Grandma's cabin?). Use today's words and frames.",
+  "opening": "Har du bestemt deg for hva du skal gjøre i sommerferien?",
+  "goals": [
+   "Say what you want to do and where (frame A)",
+   "Give your opinion and defend it (frame B)",
+   "Answer a condition with your own reason (frame D)",
+   "Agree on a compromise, using selv om (frame E)"
+  ]
+ },
+ "reviewed": false
+}
