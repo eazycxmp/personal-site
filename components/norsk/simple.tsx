@@ -124,11 +124,13 @@ export function SimpleHome({
   onTalk,
   onCheckup,
   onInterview,
+  onCharts,
   onFull,
 }: {
   due: number;
   onCheckup: () => void;
   onInterview: () => void;
+  onCharts: () => void;
   onLesson: (day: D.Day) => void;
   onReview: () => void;
   onTalk: (day: D.Day) => void;
@@ -195,13 +197,14 @@ export function SimpleHome({
             </span>
           </button>
 
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
             {[
               { id: "simple-review", icon: "🔁", title: "Practise old words", sub: due ? `${due} ready to practise` : "Nothing to practise yet", on: onReview, off: due === 0 },
               { id: "simple-talk", icon: "💬", title: "Talk with your tutor", sub: talkDay.talk.title, on: () => onTalk(talkDay), day: talkDay.id, nb: true },
               { id: "simple-checkup", icon: "🩺", title: "Check-up", sub: "What should I work on?", on: onCheckup },
+              { id: "simple-charts", icon: "📊", title: "My charts", sub: "Every verb and noun so far, plus your own", on: onCharts },
               { id: "simple-interview", icon: "💼", title: "Job interview", sub: "Practise for an interview in Norwegian", on: onInterview },
-            ].map((t) => (
+            ].map((t, i) => (
               <button
                 key={t.id}
                 type="button"
@@ -209,7 +212,7 @@ export function SimpleHome({
                 data-day={t.day}
                 disabled={t.off}
                 onClick={t.on}
-                className={`${GLASS} rounded-[22px] p-5 text-left hover:bg-white/90 disabled:opacity-60 disabled:hover:bg-white/70`}
+                className={`${GLASS} rounded-[22px] p-5 text-left hover:bg-white/90 disabled:opacity-60 disabled:hover:bg-white/70 ${i < 3 ? "xl:col-span-2" : "xl:col-span-3"} ${i === 4 ? "sm:col-span-2 xl:col-span-3" : ""}`}
               >
                 <span className="w-11 h-11 rounded-xl bg-[#d9e7fd] inline-flex items-center justify-center text-2xl">{t.icon}</span>
                 <span className="block text-lg md:text-xl font-medium mt-3">{t.title}</span>

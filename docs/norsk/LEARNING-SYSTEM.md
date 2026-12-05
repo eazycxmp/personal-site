@@ -22,6 +22,14 @@ A visitor sees the **simple view** unless they chose otherwise (saved in `norsk:
 - **Your turn** (`components/norsk/dialogue.ts`): the scene again, but now you are "Du". It shows the situation ("You're buying a warm jacket…; you answer N times"), the other person's line (read aloud), and asks "What do you say?", once for each of your lines in the scene, with the conversation building up above. How you answer grows with the course: **week 1 pick** (three of the scene's own lines to choose from; the English is hidden behind "Show a hint"), **week 2 build** (drag your line together from its words, with the English as the cue), **week 3 on write** (type it from the English cue; æ, ø and å typed as ae, o/oe and a/aa count as right, one small slip per five words is "close", and a missing or extra *ikke* is never close).
 - **Check-up** (`components/norsk/checkup.ts`, `checkup-view.tsx`): 18 multiple-choice questions, 3 from each of six areas: Word order (v2, ikke), Verbs (generated gap sentences: the right form for now / yesterday / have done), I/me he/him (pron-subj-obj), "A" and "the" (noun-forms, double-def), Describing words (adj-agree, adj-vs-adv), Place words (prep-place). Areas with two rules get questions from both; no area twice in a row. Results: the score, a bar per area (weakest first), and for each area under 2 of 3, "What you're struggling with": what the area is, which verbs were missed, the open lessons that practise it most (by the number of drills tagged with its rules, or for verbs the lessons that use the missed verbs) plus the next locked one, and "Practise 8 more now" (fresh questions from that area). Missed rules are flagged for Rules review the same way tutor corrections are. Results are kept (`norsk:checkup`, last 20) and the next check-up shows "last time". Also reachable from the full view's 🩺 button.
 
+### My charts (`components/norsk/my-charts.ts`, `components/norsk/my-charts-view.tsx`)
+
+The 📊 tile on Home. One place for every verb and noun from the lessons you've reached (finished days plus the one you're on), each listed once under the week it first came up, plus words you add yourself.
+
+- **Study**: the full conjugation chart (å …, nå, i går, har …) or noun chart (en/ei/et, the …, plural, the …s). Verbs and nouns are separate tabs, with a week filter ("My own words" is one option) and a search over every form and the English. Click a word to hear all its forms.
+- **Practise**: a batch of 8 rows with every form blanked out, typed with the same keys as the lesson charts (Tab, Enter, retry the red ones). Each row's **first** check is remembered in `norsk:chart-stats` as right / wrong / streak; a retry doesn't count. Rows are ordered needs work (missed last time) → new → learning → known (3 clean fills in a row), and oldest first within each, so "Next batch" brings back what you missed. A dot on each row shows where it stands.
+- **Add a word**: a verb (infinitive, English, present, past, perfect) or a noun (en/ei/et, noun, English, the …, plural, the …s; leave both plurals empty for a word without one). A leading *å*, *har*, *en/ei/et* or *to* is dropped, and each form must be one word. If the course already has the word, "fill in its forms" copies them. An ei-word also accepts its -en form, as in the course (*hytta* / *hytten*; a one-syllable word keeps its e: *skjeen*). Your words live in `norsk:my-words`, are tagged "mine", can be removed, and replace the course's row if you add one the course has. **Your own forms aren't checked against a dictionary**: the chart drills what you typed.
+
 ### Job interview (`components/norsk/interview.ts`, `components/norsk/interview-view.tsx`)
 
 A 💼 tile on the simple Home opens a corner for a job interview in Norwegian, outside the 16-week course. It has:
@@ -147,6 +155,7 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 - **Browser tests** (Playwright against the dev server) for:
   - every flow: lessons with deliberate mistakes, the review schedule, speaking with a simulated recognizer, locked units, primers;
   - the tutor, against a fake API;
+  - My charts: word counts, week filter and practice batches compared with the pure module, results remembered, own words added, reloaded, practised and removed;
   - the verb drills and the rule drills, including the walk-back step;
   - tutor corrections → rule review;
   - every screen fitting a 375 px phone.

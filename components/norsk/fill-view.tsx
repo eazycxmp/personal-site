@@ -11,17 +11,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Day, Noun } from "./days";
 import type { Voice } from "./today";
 import * as F from "./fill";
+import * as K from "./my-charts";
 
 const BTN = "rounded-full px-6 py-3 text-lg font-medium transition-colors";
 const PRIMARY = `${BTN} bg-[#0f1f3d] text-white hover:bg-[#2456c9]`;
 const SECONDARY = `${BTN} bg-white/90 border border-white shadow-sm hover:bg-white`;
 const GLASS = "rounded-[28px] bg-white/70 backdrop-blur-xl border border-white shadow-[0_18px_50px_-24px_rgba(30,60,120,0.30)]";
 
-type Cell = { id: string; grade: (given: string) => F.CellVerdict; answer: string };
+export type Cell = { id: string; grade: (given: string) => F.CellVerdict; answer: string };
 type State = "open" | "right" | "nordic" | "wrong";
 
 /** Values, verdicts and focus for a set of typed cells. */
-function useCells(cells: Cell[]) {
+export function useCells(cells: Cell[]) {
   const [vals, setVals] = useState<Record<string, string>>({});
   const [state, setState] = useState<Record<string, State>>({});
   const [checked, setChecked] = useState(false);
@@ -62,10 +63,10 @@ function useCells(cells: Cell[]) {
     focusFirst,
   };
 }
-type Cells = ReturnType<typeof useCells>;
+export type Cells = ReturnType<typeof useCells>;
 
 /** One gap: an input sized to its answer, coloured by its verdict, with the answer shown under a miss. */
-function Gap({ cell, c, label, hint, width }: { cell: Cell; c: Cells; label: string; hint?: string; width?: number }) {
+export function Gap({ cell, c, label, hint, width }: { cell: Cell; c: Cells; label: string; hint?: string; width?: number }) {
   const st = c.state[cell.id] ?? "open";
   const locked = st === "right" || st === "nordic";
   const ring =
@@ -113,7 +114,7 @@ function Gap({ cell, c, label, hint, width }: { cell: Cell; c: Cells; label: str
 }
 
 /** Score, then: retry the misses / continue. The main button takes Enter. */
-function CheckBar({ c, onDone, doneLabel, testid }: { c: Cells; onDone: () => void; doneLabel: string; testid: string }) {
+export function CheckBar({ c, onDone, doneLabel, testid }: { c: Cells; onDone: () => void; doneLabel: string; testid: string }) {
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (c.allRight) next.current?.focus();
@@ -148,7 +149,7 @@ function CheckBar({ c, onDone, doneLabel, testid }: { c: Cells; onDone: () => vo
   );
 }
 
-const KEYS_TIP = "No Norwegian keys? On a Mac: ⌥' æ · ⌥o ø · ⌥a å. Or type ae, oe, aa.";
+export const KEYS_TIP = "No Norwegian keys? On a Mac: ⌥' æ · ⌥o ø · ⌥a å. Or type ae, oe, aa.";
 
 /* ---------- fill in the scene ---------- */
 
@@ -234,15 +235,157 @@ const NOUN_HEAD: Record<F.NounCol, { no: string; en: string }> = {
   plural_def: { no: "the …s", en: "definite plural" },
 };
 
+export const verbKey = (v: F.ChartVerb) => K.verbKey(v.inf);
+export const nounKey = (n: Noun) => K.nounKey(n.indef);
+
+/** The typed cells for a set of chart rows. Cell ids are `<row key>:<column>`. */
+export function chartCells(verbs: F.ChartVerb[], nouns: Noun[]): Cell[] {
+  return [
+    ...verbs.flatMap((v) => F.CHART_TENSES.map((t) => ({ id: `${verbKey(v)}:${t}`, answer: v[t], grade: (g: string) => F.gradeVerb(v, t, g) }))),
+    ...nouns.flatMap((n) =>
+      F.NOUN_COLS.filter((col) => F.nounAnswers(n, col)).map((col) => ({ id: `${nounKey(n)}:${col}`, answer: F.nounAnswers(n, col)!.join(" / "), grade: (g: string) => F.gradeNoun(n, col, g) })),
+    ),
+  ];
+}
+
+const TH = "px-3 py-2 text-left font-medium align-bottom";
+const TD = "px-3 py-2 align-top";
+const SUB = "block text-xs font-normal text-[var(--color-ink-soft)]";
+
+type TableProps<R> = {
+  rows: R[];
+  voice: Voice;
+  /** Show the forms (study) instead of gaps. */
+  study: boolean;
+  c?: Cells;
+  byId?: Map<string, Cell>;
+  title?: string;
+  /** An extra first-column note under the English (e.g. "Week 3" or "Mine"). */
+  note?: (r: R) => React.ReactNode;
+  /** An extra last column (e.g. a delete button). */
+  tail?: { head: string; cell: (r: R) => React.ReactNode };
+  testid: string;
+};
+
+export function VerbTable({ rows, voice, study, c, byId, title = "Verbs", note, tail, testid }: TableProps<F.ChartVerb>) {
+  return (
+    <div className="overflow-x-auto rounded-2xl bg-white/80 border border-white">
+      <table className="w-full text-lg" data-testid={testid}>
+        <caption className="text-left px-3 pt-3 font-medium text-xl">{title}</caption>
+        <thead className="border-b border-[#dfe8f7]">
+          <tr>
+            <th className={TH}>Verb</th>
+            {F.CHART_TENSES.map((t) => (
+              <th key={t} className={TH}>
+                <span lang="nb">{TENSE_HEAD[t].no}</span>
+                <span className={SUB}>{TENSE_HEAD[t].en}</span>
+              </th>
+            ))}
+            {tail && <th className={TH}>{tail.head}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((v) => (
+            <tr key={v.inf} className="border-b border-[#eef3fb] last:border-0" data-verb={v.inf}>
+              <td className={TD}>
+                <button type="button" tabIndex={-1} onClick={() => voice.speak(`å ${v.inf}, ${v.pres}, ${v.past}, har ${v.perf}`)} className="text-left hover:text-[#2456c9]">
+                  <span className="block font-medium" lang="nb">
+                    å {v.inf} <span aria-hidden>🔊</span>
+                  </span>
+                  <span className={SUB}>to {v.en}</span>
+                </button>
+                {note?.(v)}
+              </td>
+              {F.CHART_TENSES.map((t) => {
+                const cell = byId?.get(`${verbKey(v)}:${t}`);
+                return (
+                  <td key={t} className={TD}>
+                    {t === "perf" && <span className="text-[var(--color-ink-soft)] mr-1">har</span>}
+                    {study || !cell || !c ? (
+                      <span className="font-medium text-[#1f47a8]" lang="nb">
+                        {F.chartForms(v, t).join(" / ")}
+                      </span>
+                    ) : (
+                      <Gap cell={cell} c={c} label={`${v.inf}: ${TENSE_HEAD[t].en}`} width={Math.max(v[t].length, 5) + (t === "perf" ? 6 : 3)} />
+                    )}
+                  </td>
+                );
+              })}
+              {tail && <td className={TD}>{tail.cell(v)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function NounTable({ rows, voice, study, c, byId, title = "Nouns", note, tail, testid }: TableProps<Noun>) {
+  return (
+    <div className="overflow-x-auto rounded-2xl bg-white/80 border border-white">
+      <table className="w-full text-lg" data-testid={testid}>
+        <caption className="text-left px-3 pt-3 font-medium text-xl">{title}</caption>
+        <thead className="border-b border-[#dfe8f7]">
+          <tr>
+            <th className={TH}>Noun</th>
+            {F.NOUN_COLS.map((col) => (
+              <th key={col} className={TH}>
+                <span lang="nb">{NOUN_HEAD[col].no}</span>
+                <span className={SUB}>{NOUN_HEAD[col].en}</span>
+              </th>
+            ))}
+            {tail && <th className={TH}>{tail.head}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((n) => (
+            <tr key={n.indef} className="border-b border-[#eef3fb] last:border-0" data-noun={n.indef}>
+              <td className={TD}>
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => voice.speak([`${n.gender} ${n.indef}`, n.def, n.plural, n.plural_def].filter(Boolean).join(", "))}
+                  className="text-left hover:text-[#2456c9]"
+                >
+                  <span className="block font-medium" lang="nb">
+                    {n.indef} <span aria-hidden>🔊</span>
+                  </span>
+                  <span className={SUB}>{n.en}</span>
+                </button>
+                {note?.(n)}
+              </td>
+              {F.NOUN_COLS.map((col) => {
+                const a = F.nounAnswers(n, col);
+                const cell = byId?.get(`${nounKey(n)}:${col}`);
+                return (
+                  <td key={col} className={TD}>
+                    {!a ? (
+                      <span className="text-[var(--color-ink-soft)]" title="No plural">
+                        —
+                      </span>
+                    ) : study || !cell || !c ? (
+                      <span className="font-medium text-[#1f47a8]" lang="nb">
+                        {a.join(" / ")}
+                      </span>
+                    ) : (
+                      <Gap cell={cell} c={c} label={`${n.indef}: ${NOUN_HEAD[col].en}`} width={col === "gender" ? 5 : Math.max(a[0].length, 5) + 3} />
+                    )}
+                  </td>
+                );
+              })}
+              {tail && <td className={TD}>{tail.cell(n)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="px-3 pb-3 pt-1 text-sm text-[var(--color-ink-soft)]">ei-words take -a or -en: boka or boken both count.</p>
+    </div>
+  );
+}
+
 export function Charts({ day, nouns, voice, onDone }: { day: Day; nouns: Noun[]; voice: Voice; onDone: () => void }) {
   const verbs = useMemo(() => F.verbRows(day), [day]);
-  const cells = useMemo<Cell[]>(
-    () => [
-      ...verbs.flatMap((v) => F.CHART_TENSES.map((t) => ({ id: `v:${v.inf}:${t}`, answer: t === "perf" ? v.perf : v[t], grade: (g: string) => F.gradeVerb(v, t, g) }))),
-      ...nouns.flatMap((n) => F.NOUN_COLS.filter((col) => F.nounAnswers(n, col)).map((col) => ({ id: `n:${n.indef}:${col}`, answer: F.nounAnswers(n, col)!.join(" / "), grade: (g: string) => F.gradeNoun(n, col, g) }))),
-    ],
-    [verbs, nouns],
-  );
+  const cells = useMemo(() => chartCells(verbs, nouns), [verbs, nouns]);
   const byId = useMemo(() => new Map(cells.map((x) => [x.id, x])), [cells]);
   const c = useCells(cells);
   const [study, setStudy] = useState(false);
@@ -250,10 +393,6 @@ export function Charts({ day, nouns, voice, onDone }: { day: Day; nouns: Noun[];
   useEffect(() => {
     if (!study) focusFirst(cells.map((x) => x.id));
   }, [cells, focusFirst, study]);
-
-  const th = "px-3 py-2 text-left font-medium align-bottom";
-  const td = "px-3 py-2 align-top";
-  const sub = "block text-xs font-normal text-[var(--color-ink-soft)]";
 
   return (
     <form
@@ -274,113 +413,16 @@ export function Charts({ day, nouns, voice, onDone }: { day: Day; nouns: Noun[];
           {study ? "Hide it and fill in ✍️" : "👀 Show the chart"}
         </button>
       </div>
-
       {verbs.length > 0 && (
-        <div className="mt-5 overflow-x-auto rounded-2xl bg-white/80 border border-white">
-          <table className="w-full text-lg" data-testid="chart-verbs">
-            <caption className="text-left px-3 pt-3 font-medium text-xl">Verbs</caption>
-            <thead className="border-b border-[#dfe8f7]">
-              <tr>
-                <th className={th}>Verb</th>
-                {F.CHART_TENSES.map((t) => (
-                  <th key={t} className={th}>
-                    <span lang="nb">{TENSE_HEAD[t].no}</span>
-                    <span className={sub}>{TENSE_HEAD[t].en}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {verbs.map((v) => (
-                <tr key={v.inf} className="border-b border-[#eef3fb] last:border-0" data-verb={v.inf}>
-                  <td className={td}>
-                    <button type="button" tabIndex={-1} onClick={() => voice.speak(`å ${v.inf}, ${v.pres}, ${v.past}, har ${v.perf}`)} className="text-left hover:text-[#2456c9]">
-                      <span className="block font-medium" lang="nb">
-                        å {v.inf} <span aria-hidden>🔊</span>
-                      </span>
-                      <span className={sub}>to {v.en}</span>
-                    </button>
-                  </td>
-                  {F.CHART_TENSES.map((t) => {
-                    const cell = byId.get(`v:${v.inf}:${t}`)!;
-                    return (
-                      <td key={t} className={td}>
-                        {t === "perf" && <span className="text-[var(--color-ink-soft)] mr-1">har</span>}
-                        {study ? (
-                          <span className="font-medium text-[#1f47a8]" lang="nb">
-                            {[v[t], ...(v.alt?.[t] ?? [])].join(" / ")}
-                          </span>
-                        ) : (
-                          <Gap cell={cell} c={c} label={`${v.inf}: ${TENSE_HEAD[t].en}`} width={Math.max(v[t].length, 5) + (t === "perf" ? 6 : 3)} />
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-5">
+          <VerbTable rows={verbs} voice={voice} study={study} c={c} byId={byId} testid="chart-verbs" />
         </div>
       )}
-
       {nouns.length > 0 && (
-        <div className="mt-5 overflow-x-auto rounded-2xl bg-white/80 border border-white">
-          <table className="w-full text-lg" data-testid="chart-nouns">
-            <caption className="text-left px-3 pt-3 font-medium text-xl">Nouns</caption>
-            <thead className="border-b border-[#dfe8f7]">
-              <tr>
-                <th className={th}>Noun</th>
-                {F.NOUN_COLS.map((col) => (
-                  <th key={col} className={th}>
-                    <span lang="nb">{NOUN_HEAD[col].no}</span>
-                    <span className={sub}>{NOUN_HEAD[col].en}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {nouns.map((n) => (
-                <tr key={n.indef} className="border-b border-[#eef3fb] last:border-0" data-noun={n.indef}>
-                  <td className={td}>
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => voice.speak([`${n.gender} ${n.indef}`, n.def, n.plural, n.plural_def].filter(Boolean).join(", "))}
-                      className="text-left hover:text-[#2456c9]"
-                    >
-                      <span className="block font-medium" lang="nb">
-                        {n.indef} <span aria-hidden>🔊</span>
-                      </span>
-                      <span className={sub}>{n.en}</span>
-                    </button>
-                  </td>
-                  {F.NOUN_COLS.map((col) => {
-                    const a = F.nounAnswers(n, col);
-                    const cell = byId.get(`n:${n.indef}:${col}`);
-                    return (
-                      <td key={col} className={td}>
-                        {!a || !cell ? (
-                          <span className="text-[var(--color-ink-soft)]" title="No plural">
-                            —
-                          </span>
-                        ) : study ? (
-                          <span className="font-medium text-[#1f47a8]" lang="nb">
-                            {a.join(" / ")}
-                          </span>
-                        ) : (
-                          <Gap cell={cell} c={c} label={`${n.indef}: ${NOUN_HEAD[col].en}`} width={col === "gender" ? 5 : Math.max(a[0].length, 5) + 3} />
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="px-3 pb-3 pt-1 text-sm text-[var(--color-ink-soft)]">ei-words take -a or -en: boka or boken both count.</p>
+        <div className="mt-5">
+          <NounTable rows={nouns} voice={voice} study={study} c={c} byId={byId} testid="chart-nouns" />
         </div>
       )}
-
       <p className="mt-5 text-sm text-[var(--color-ink-soft)] text-center">{KEYS_TIP}</p>
       {study ? (
         <div className="mt-6 flex justify-center">

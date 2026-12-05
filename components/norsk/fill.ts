@@ -142,10 +142,14 @@ export function verbRows(day: Day): Verb[] {
   return day.verbs.map((dv) => VERB_BY_INF.get(dv.inf)).filter((v): v is Verb => !!v);
 }
 
+/** What a chart row needs from a verb: the course's verbs and the learner's own both fit. */
+export type ChartVerb = Pick<Verb, "inf" | "pres" | "past" | "perf" | "en" | "alt">;
+export const chartForms = (v: ChartVerb, t: Tense): string[] => [v[t], ...(v.alt?.[t] ?? [])];
+
 /** A perfect typed with its har (har spist) counts too. */
-export function gradeVerb(v: Verb, t: ChartTense, given: string): CellVerdict {
+export function gradeVerb(v: ChartVerb, t: ChartTense, given: string): CellVerdict {
   const g = t === "perf" ? given.trim().replace(/^har\s+/i, "") : given;
-  return typedVerdict(g, { answer: v[t], alt: formsOf(v, t) });
+  return typedVerdict(g, { answer: v[t], alt: chartForms(v, t) });
 }
 
 export const NOUN_COLS = ["gender", "def", "plural", "plural_def"] as const;
