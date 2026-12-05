@@ -11,13 +11,13 @@ import * as D from "./days";
 import { DAYS, DAY_BY_ID, loadDayProgress, saveDayProgress } from "./day-data";
 import { BuildRound, type Voice } from "./today";
 import { TalkGame } from "./talk-game";
-import { gloss } from "./picture";
 import * as G from "./dialogue";
 import { WordSlots } from "./word-slots";
 import { mulberry32 } from "./engine";
 import type { Card } from "./content";
 import * as PL from "./plan";
 import { completeInterview, loadInterview, saveInterview } from "./interview";
+import { Charts, FillIn } from "./fill-view";
 
 /** Nouns shown on the Words screen. */
 export const SIMPLE_WORDS = 6;
@@ -36,8 +36,8 @@ const SECONDARY = `${BIG_BTN} bg-white/90 border border-white shadow-sm hover:bg
 const chip = (you: boolean) => `inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${you ? "bg-[#fde7c2] text-[#8a5300]" : "bg-[#d9e7fd] text-[#1f47a8]"}`;
 const who = (w: string) => (w === "Du" ? "You" : w);
 /** A day's rough length in the simple lesson, for the outline. */
-const STEP_MIN = { listen: 3, words: 2, practice: 6, yourturn: 4, talk: 5 } as const;
-const LESSON_MIN = STEP_MIN.listen + STEP_MIN.words + STEP_MIN.practice + STEP_MIN.yourturn + STEP_MIN.talk;
+const STEP_MIN = { listen: 3, fill: 3, charts: 4, practice: 5, yourturn: 4, talk: 5 } as const;
+const LESSON_MIN = Object.values(STEP_MIN).reduce((a, b) => a + b, 0);
 
 function tickHour(block: string) {
   try {
@@ -265,10 +265,11 @@ export function SimpleHome({
 
 /* ---------- a lesson, one screen at a time ---------- */
 
-type Step = "listen" | "words" | "practice" | "yourturn" | "ask-talk" | "talk" | "done";
-const STEP_NAMES: { id: "listen" | "words" | "practice" | "yourturn" | "talk"; label: string; heading: string }[] = [
+type Step = "listen" | "fill" | "charts" | "practice" | "yourturn" | "ask-talk" | "talk" | "done";
+const STEP_NAMES: { id: keyof typeof STEP_MIN; label: string; heading: string }[] = [
   { id: "listen", label: "Listen", heading: "Listen to the conversation" },
-  { id: "words", label: "Words", heading: "New words" },
+  { id: "fill", label: "Fill in", heading: "Fill in the missing words" },
+  { id: "charts", label: "Charts", heading: "Fill in the charts" },
   { id: "practice", label: "Practise", heading: "Practise" },
   { id: "yourturn", label: "Your turn", heading: "Your turn" },
   { id: "talk", label: "Talk", heading: "Talk with your tutor" },
@@ -411,47 +412,16 @@ export function SimpleLesson({
               </div>
               <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
                 <Hear voice={voice} text={lines[line].no} />
-                <button type="button" data-testid="simple-next" onClick={() => (line + 1 < lines.length ? setLine(line + 1) : go("words"))} className={PRIMARY}>
+                <button type="button" data-testid="simple-next" onClick={() => (line + 1 < lines.length ? setLine(line + 1) : go("fill"))} className={PRIMARY}>
                   Next →
                 </button>
               </div>
             </section>
           )}
 
-          {step === "words" && (
-            <section className={`${GLASS} p-4 md:p-6`} data-testid="simple-words">
-              <p className="text-[var(--color-ink-soft)] text-lg mb-4">{voice.hasVoice ? "Tap a word to hear it." : "Say each word out loud."}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {words.map((n) => {
-                  const icon = gloss(n.indef)?.icon ?? gloss(n.def)?.icon;
-                  return (
-                    <button
-                      key={n.indef}
-                      type="button"
-                      data-word={n.indef}
-                      onClick={() => voice.speak(n.def)}
-                      className="flex items-center gap-4 rounded-2xl bg-white/85 border border-white p-4 text-left shadow-sm hover:bg-white"
-                    >
-                      <span className="w-14 h-14 rounded-2xl bg-[#e3eefc] text-3xl inline-flex items-center justify-center shrink-0" aria-hidden>
-                        {icon ?? "🔊"}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-2xl md:text-3xl font-medium" lang="nb">
-                          {n.def}
-                        </span>
-                        <span className="block text-lg text-[var(--color-ink-soft)]">the {n.en}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-6 flex justify-center">
-                <button type="button" data-testid="simple-next" onClick={() => go("practice")} className={PRIMARY}>
-                  Let&apos;s practise →
-                </button>
-              </div>
-            </section>
-          )}
+          {step === "fill" && <FillIn day={day} voice={voice} onDone={() => go("charts")} />}
+
+          {step === "charts" && <Charts day={day} nouns={words} voice={voice} onDone={() => go("practice")} />}
 
           {step === "practice" && <BuildRound day={day} voice={voice} simple onDone={() => go("yourturn")} />}
 
