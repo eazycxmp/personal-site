@@ -1,0 +1,712 @@
+{
+ "id": "day-28",
+ "day": 28,
+ "week": 4,
+ "title": "Repetisjon",
+ "en": "Review: a family evening",
+ "scenario": {
+  "setting": "At a family dinner, your aunt asks about your week; you tell a story, disagree a little and get invited to something.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Hei! Du ser glad ut. Hvordan har du hatt det denne uka?",
+    "en": "Hi! You look happy. How has your week been?"
+   },
+   {
+    "who": "Du",
+    "no": "Veldig bra, takk! Men jeg er litt sliten.",
+    "en": "Really good, thanks! But I'm a bit tired.",
+    "alt": [
+     "Veldig fint, takk! Men jeg er litt sliten.",
+     "Kjempebra, takk! Men jeg er litt sliten."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Sliten? Hva skjedde?",
+    "en": "Tired? What happened?"
+   },
+   {
+    "who": "Du",
+    "no": "I går klatret vi, og jeg sov dårlig etterpå.",
+    "en": "Yesterday we climbed, and I slept badly afterwards.",
+    "alt": [
+     "Vi klatret i går, og jeg sov dårlig etterpå.",
+     "I går klatra vi, og jeg sov dårlig etterpå."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Jeg synes du klatrer altfor mye.",
+    "en": "I think you climb way too much."
+   },
+   {
+    "who": "Du",
+    "no": "Der er jeg ikke enig! Det er godt for kroppen.",
+    "en": "I don't agree there! It's good for the body.",
+    "alt": [
+     "Det er jeg ikke enig i! Det er bra for kroppen.",
+     "Jeg er ikke enig! Det er godt for kroppen."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Ha ha, kanskje. Forresten feirer vi mormor på søndag. Kommer du?",
+    "en": "Ha ha, maybe. By the way, we're celebrating grandma on Sunday. Are you coming?"
+   },
+   {
+    "who": "Du",
+    "no": "Så hyggelig! Ja, hvis jeg ikke må jobbe.",
+    "en": "How nice! Yes, if I don't have to work.",
+    "alt": [
+     "Så hyggelig! Ja, hvis jeg ikke trenger å jobbe.",
+     "Så hyggelig, ja, hvis jeg ikke må jobbe."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Flott! Og takk for at du hjalp meg i forrige uke.",
+    "en": "Great! And thanks for helping me last week."
+   },
+   {
+    "who": "Du",
+    "no": "Bare hyggelig! Det var gøy.",
+    "en": "You're welcome! It was fun.",
+    "alt": [
+     "Bare hyggelig! Det var morsomt.",
+     "Ingen årsak! Det var gøy."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "You look …: ser … ut (day 22)",
+   "pattern": "[S] [V:ser] [R:adjective + ut]",
+   "map": "[S:Du] [V:ser] [R:glad ut]",
+   "example": {
+    "no": "Du ser glad ut.",
+    "en": "You look happy."
+   },
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I don't agree (day 23)",
+   "pattern": "[S:Jeg] [V:er] [N:ikke] [R:enig]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig]",
+   "example": {
+    "no": "Jeg er ikke enig.",
+    "en": "I don't agree."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Yesterday we …: time first, past tense (day 24)",
+   "pattern": "[X:I går] [V:past] [S] [rest]",
+   "map": "[X:I går] [V:klatret] [S:vi]",
+   "example": {
+    "no": "I går klatret vi.",
+    "en": "Yesterday we climbed."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Sorry I didn't … (day 25)",
+   "pattern": "[V:Beklager] | [C:at] [S] [N:ikke] [V]",
+   "map": "[V:Beklager] | [C:at] [S:jeg] [N:ikke] [V:ringte]",
+   "example": {
+    "no": "Beklager at jeg ikke ringte.",
+    "en": "Sorry I didn't call."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Yes, if I don't …: hvis … ikke (day 27)",
+   "pattern": "[R:Ja] | [C:hvis] [S] [N:ikke] [M/V] [rest]",
+   "map": "[R:Ja] | [C:hvis] [S:jeg] [N:ikke] [M:må] [V:jobbe]",
+   "example": {
+    "no": "Ja, hvis jeg ikke må jobbe.",
+    "en": "Yes, if I don't have to work."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "føle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg føler meg litt sliten.",
+    "en": "I feel a bit tired."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du ser glad ut!",
+    "en": "You look happy!"
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg synes ikke det er farlig.",
+    "en": "I don't think it's dangerous."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I går klatret vi i fire timer.",
+    "en": "Yesterday we climbed for four hours."
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg sov dårlig i natt.",
+    "en": "I slept badly last night."
+   }
+  },
+  {
+   "inf": "beklage",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Beklager at jeg ikke ringte.",
+    "en": "Sorry I didn't call."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg glemte å spørre deg.",
+    "en": "I forgot to ask you."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Takk for at du hjalp meg!",
+    "en": "Thanks for helping me!"
+   }
+  },
+  {
+   "inf": "feire",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi feirer mormor på søndag.",
+    "en": "We're celebrating grandma on Sunday."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg kommer hvis jeg ikke må jobbe.",
+    "en": "I'll come if I don't have to work."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "feeling",
+   "gender": "en",
+   "indef": "følelse",
+   "def": "følelsen",
+   "plural": "følelser",
+   "plural_def": "følelsene",
+   "good": "Det er en god følelse."
+  },
+  {
+   "en": "mood",
+   "gender": "et",
+   "indef": "humør",
+   "def": "humøret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Hun er i godt humør."
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": "Sjefen er fornøyd."
+  },
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": "Presentasjonen gikk bra."
+  },
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Det er en god idé."
+  },
+  {
+   "en": "gear, equipment",
+   "gender": "et",
+   "indef": "utstyr",
+   "def": "utstyret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Utstyret er dyrt."
+  },
+  {
+   "en": "rope",
+   "gender": "et",
+   "indef": "tau",
+   "def": "tauet",
+   "plural": "tau",
+   "plural_def": "tauene",
+   "good": null
+  },
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var fin."
+  },
+  {
+   "en": "trail, path",
+   "gender": "en",
+   "indef": "sti",
+   "def": "stien",
+   "plural": "stier",
+   "plural_def": "stiene",
+   "good": null
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været var fint."
+  },
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": "Gaven er fin."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "indef": "kake",
+   "def": "kaka",
+   "alt_gender": "en",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka smaker godt."
+  },
+  {
+   "en": "dinner",
+   "gender": "en",
+   "indef": "middag",
+   "def": "middagen",
+   "plural": "middager",
+   "plural_def": "middagene",
+   "good": "Middagen var god."
+  },
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget er forsinket."
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Norsk er et fint språk."
+  },
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": "Festen var morsom."
+  },
+  {
+   "en": "invitation",
+   "gender": "en",
+   "indef": "invitasjon",
+   "def": "invitasjonen",
+   "plural": "invitasjoner",
+   "plural_def": "invitasjonene",
+   "good": null
+  },
+  {
+   "en": "friend",
+   "gender": "en",
+   "indef": "venn",
+   "def": "vennen",
+   "plural": "venner",
+   "plural_def": "vennene",
+   "good": null
+  },
+  {
+   "en": "body",
+   "gender": "en",
+   "indef": "kropp",
+   "def": "kroppen",
+   "plural": "kropper",
+   "plural_def": "kroppene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d28-01",
+   "type": "build",
+   "en": "You look happy.",
+   "tiles": [
+    "Du",
+    "ser",
+    "glad",
+    "ut",
+    "glade",
+    "på"
+   ],
+   "answer": "Du ser glad ut.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Du] [V:ser] [R:glad ut]"
+  },
+  {
+   "id": "d28-02",
+   "type": "build",
+   "en": "I don't agree.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "enig",
+    "ikke er",
+    "enige"
+   ],
+   "answer": "Jeg er ikke enig.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig]"
+  },
+  {
+   "id": "d28-03",
+   "type": "build",
+   "en": "Yesterday we climbed.",
+   "tiles": [
+    "I går",
+    "klatret",
+    "vi",
+    "vi klatret",
+    "klatrer"
+   ],
+   "answer": "I går klatret vi.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi klatret i går."
+   ],
+   "map": "[X:I går] [V:klatret] [S:vi]"
+  },
+  {
+   "id": "d28-04",
+   "type": "build",
+   "en": "Sorry I didn't call.",
+   "tiles": [
+    "Beklager",
+    "at",
+    "jeg",
+    "ikke",
+    "ringte",
+    "ringte ikke",
+    "ringer"
+   ],
+   "answer": "Beklager at jeg ikke ringte.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[V:Beklager] | [C:at] [S:jeg] [N:ikke] [V:ringte]"
+  },
+  {
+   "id": "d28-05",
+   "type": "build",
+   "en": "Yes, if I don't have to work.",
+   "tiles": [
+    "Ja",
+    "hvis",
+    "jeg",
+    "ikke",
+    "må",
+    "jobbe",
+    "må ikke",
+    "jobber"
+   ],
+   "answer": "Ja, hvis jeg ikke må jobbe.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[R:Ja] | [C:hvis] [S:jeg] [N:ikke] [M:må] [V:jobbe]"
+  },
+  {
+   "id": "d28-06",
+   "type": "pick",
+   "prompt": "Suppa lukter ___.",
+   "en": "The soup smells good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "With lukte (and smake), use the -t form: lukter godt.",
+    "gode": "No plural here, and with lukte it's always godt."
+   }
+  },
+  {
+   "id": "d28-07",
+   "type": "pick",
+   "prompt": "Jeg føler meg ___.",
+   "en": "I feel tired.",
+   "options": [
+    "sliten",
+    "slitent",
+    "slitne"
+   ],
+   "answer": "sliten",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "slitent": "føle seg works like er: match the person. Jeg is one person: sliten.",
+    "slitne": "slitne is the plural. Jeg is one person: sliten."
+   }
+  },
+  {
+   "id": "d28-08",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't think so.",
+   "options": [
+    "Jeg tror ikke det.",
+    "Jeg ikke tror det."
+   ],
+   "answer": "Jeg tror ikke det.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg ikke tror det.": "Main clause: ikke comes after the verb: Jeg tror ikke det."
+   }
+  },
+  {
+   "id": "d28-09",
+   "type": "pick",
+   "prompt": "Vi ___ hjem sent i går.",
+   "en": "We came home late yesterday.",
+   "options": [
+    "kom",
+    "kommer",
+    "kommet"
+   ],
+   "answer": "kom",
+   "rule_ids": [],
+   "wrong_notes": {
+    "kommer": "i går means it's over: use the past tense, kom.",
+    "kommet": "kommet needs har or er. The simple past is kom."
+   }
+  },
+  {
+   "id": "d28-10",
+   "type": "pick",
+   "prompt": "Takk for at du ___ meg!",
+   "en": "Thanks for helping me!",
+   "options": [
+    "hjalp",
+    "hjelpet",
+    "hjelper"
+   ],
+   "answer": "hjalp",
+   "rule_ids": [],
+   "wrong_notes": {
+    "hjelpet": "hjelpe is a strong verb: hjalp, har hjulpet.",
+    "hjelper": "It already happened: use the past tense, hjalp."
+   }
+  },
+  {
+   "id": "d28-11",
+   "type": "pick",
+   "prompt": "Han sier at han ___.",
+   "en": "He says he isn't coming.",
+   "options": [
+    "ikke kommer",
+    "kommer ikke"
+   ],
+   "answer": "ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommer ikke": "After at, ikke goes before the verb: at han ikke kommer."
+   }
+  },
+  {
+   "id": "d28-12",
+   "type": "type",
+   "en": "Really good, thanks! But I'm a bit tired.",
+   "answer": "Veldig bra, takk! Men jeg er litt sliten.",
+   "rule_ids": [],
+   "alt": [
+    "Veldig fint, takk! Men jeg er litt sliten.",
+    "Kjempebra, takk! Men jeg er litt sliten."
+   ],
+   "cue": "Hvordan har du hatt det?",
+   "cueEn": "How have you been?"
+  },
+  {
+   "id": "d28-13",
+   "type": "type",
+   "en": "It's good for the body.",
+   "answer": "Det er godt for kroppen.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er bra for kroppen."
+   ]
+  },
+  {
+   "id": "d28-14",
+   "type": "type",
+   "en": "You're welcome!",
+   "answer": "Bare hyggelig!",
+   "rule_ids": [],
+   "alt": [
+    "Ingen årsak!"
+   ],
+   "cue": "Takk for hjelpen!",
+   "cueEn": "Thanks for the help!"
+  },
+  {
+   "id": "d28-15",
+   "type": "type",
+   "en": "Sorry I'm late.",
+   "answer": "Unnskyld at jeg er sen.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Beklager at jeg er sen.",
+    "Unnskyld at jeg er sent ute."
+   ]
+  },
+  {
+   "id": "d28-16",
+   "type": "type",
+   "en": "Do you want to come on Sunday?",
+   "answer": "Vil du komme på søndag?",
+   "rule_ids": [],
+   "alt": [
+    "Har du lyst til å komme på søndag?",
+    "Kommer du på søndag?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "En familiekveld",
+  "role": "You are the learner's aunt at a family dinner. Ask how their week was and react to their stories; disagree a little about something (climbing, work, the weather); apologise for forgetting something; invite them to grandma's celebration on Sunday. Warm, simple Bokmål. Use this week's words and frames.",
+  "opening": "Hei! Du ser glad ut. Hvordan har du hatt det denne uka?",
+  "goals": [
+   "Say how you feel and why",
+   "Tell what happened yesterday, in the past tense",
+   "Disagree politely and give a reason",
+   "Accept an invitation with a condition (hvis … ikke)",
+   "Thank someone, and answer a thank-you"
+  ]
+ },
+ "reviewed": false
+}

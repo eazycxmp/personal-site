@@ -1,0 +1,703 @@
+{
+ "id": "day-23",
+ "day": 23,
+ "week": 4,
+ "title": "Enig eller uenig",
+ "en": "Agree or disagree",
+ "scenario": {
+  "setting": "At dinner, your uncle says climbing is far too dangerous, and you don't agree.",
+  "lines": [
+   {
+    "who": "Onkel",
+    "no": "Jeg synes klatring er altfor farlig.",
+    "en": "I think climbing is way too dangerous."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ikke enig. Det er ganske trygt.",
+    "en": "I don't agree. It's pretty safe.",
+    "alt": [
+     "Det er jeg ikke enig i. Det er ganske trygt.",
+     "Jeg er uenig. Det er ganske trygt."
+    ]
+   },
+   {
+    "who": "Onkel",
+    "no": "Trygt? Folk faller jo hele tiden!",
+    "en": "Safe? People fall all the time!"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, men vi bruker tau, og vi er forsiktige.",
+    "en": "Yes, but we use ropes, and we're careful.",
+    "alt": [
+     "Ja, men vi bruker tau og er forsiktige.",
+     "Ja, men vi bruker tau, og vi er veldig forsiktige."
+    ]
+   },
+   {
+    "who": "Onkel",
+    "no": "Hmm. Men det er vel dyrt også?",
+    "en": "Hmm. But it's expensive too, isn't it?"
+   },
+   {
+    "who": "Du",
+    "no": "Der har du et poeng. Utstyret er ikke billig.",
+    "en": "You have a point there. The gear isn't cheap.",
+    "alt": [
+     "Der har du rett. Utstyret er ikke billig.",
+     "Du har et poeng der. Utstyret er ikke billig."
+    ]
+   },
+   {
+    "who": "Onkel",
+    "no": "Uansett tror jeg ikke jeg vil prøve.",
+    "en": "Anyway, I don't think I want to try."
+   },
+   {
+    "who": "Du",
+    "no": "Du kan bli med meg en gang! Det er gøy.",
+    "en": "You can come with me sometime! It's fun.",
+    "alt": [
+     "Bli med meg en gang! Det er gøy.",
+     "Du kan bli med meg en dag! Det er gøy."
+    ]
+   },
+   {
+    "who": "Onkel",
+    "no": "Kanskje. Men bare hvis du holder tauet!",
+    "en": "Maybe. But only if you hold the rope!"
+   },
+   {
+    "who": "Du",
+    "no": "Det er en avtale!",
+    "en": "It's a deal!",
+    "alt": [
+     "Avtale!",
+     "Greit, det er en avtale!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I think (opinion): Jeg synes at …",
+   "pattern": "[S:Jeg] [V:synes] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:synes] | [C:at] [S:klatring] [V:er] [R:farlig]",
+   "example": {
+    "no": "Jeg synes at klatring er farlig.",
+    "en": "I think climbing is dangerous."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I don't agree: Jeg er ikke enig",
+   "pattern": "[S:Jeg] [V:er] [N:ikke] [R:enig]",
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig]",
+   "example": {
+    "no": "Jeg er ikke enig.",
+    "en": "I don't agree."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "I don't think …: Jeg tror ikke (at) …",
+   "pattern": "[S:Jeg] [V:tror] [N:ikke] | [C:at] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:tror] [N:ikke] | [C:at] [S:det] [V:er] [R:farlig]",
+   "example": {
+    "no": "Jeg tror ikke at det er farlig.",
+    "en": "I don't think it's dangerous."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "You have a point there: Der har du …",
+   "pattern": "[X:Der] [V:har] [S:du] [O]",
+   "map": "[X:Der] [V:har] [S:du] [O:et poeng]",
+   "example": {
+    "no": "Der har du et poeng.",
+    "en": "You have a point there."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "It's …: Det er + adjective-t",
+   "pattern": "[S:Det] [V:er] [R:adjective with -t]",
+   "map": "[S:Det] [V:er] [R:ganske trygt]",
+   "example": {
+    "no": "Det er ganske trygt.",
+    "en": "It's pretty safe."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "synes",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg synes at det er gøy.",
+    "en": "I think it's fun."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva mener du om det?",
+    "en": "What's your view on that?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tror ikke det.",
+    "en": "I don't think so."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi er ikke enige.",
+    "en": "We don't agree."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Der har du rett.",
+    "en": "You're right there."
+   }
+  },
+  {
+   "inf": "prøve",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tror ikke jeg vil prøve.",
+    "en": "I don't think I want to try."
+   }
+  },
+  {
+   "inf": "falle",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Det er farlig å falle.",
+    "en": "It's dangerous to fall."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Det er trygt fordi vi bruker tau.",
+    "en": "It's safe because we use ropes."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du bli med?",
+    "en": "Do you want to come along?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "point",
+   "gender": "et",
+   "indef": "poeng",
+   "def": "poenget",
+   "plural": "poeng",
+   "plural_def": "poengene",
+   "good": "Det er et godt poeng."
+  },
+  {
+   "en": "rope",
+   "gender": "et",
+   "indef": "tau",
+   "def": "tauet",
+   "plural": "tau",
+   "plural_def": "tauene",
+   "good": null
+  },
+  {
+   "en": "gear, equipment",
+   "gender": "et",
+   "indef": "utstyr",
+   "def": "utstyret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Utstyret er dyrt."
+  },
+  {
+   "en": "danger",
+   "gender": "en",
+   "indef": "fare",
+   "def": "faren",
+   "plural": "farer",
+   "plural_def": "farene",
+   "good": null
+  },
+  {
+   "en": "argument",
+   "gender": "et",
+   "indef": "argument",
+   "def": "argumentet",
+   "plural": "argumenter",
+   "plural_def": "argumentene",
+   "good": "Det er et godt argument."
+  },
+  {
+   "en": "discussion",
+   "gender": "en",
+   "indef": "diskusjon",
+   "def": "diskusjonen",
+   "plural": "diskusjoner",
+   "plural_def": "diskusjonene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Det er et godt spørsmål."
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "idea",
+   "gender": "en",
+   "indef": "idé",
+   "def": "ideen",
+   "plural": "ideer",
+   "plural_def": "ideene",
+   "good": "Det er en god idé."
+  },
+  {
+   "en": "helmet",
+   "gender": "en",
+   "indef": "hjelm",
+   "def": "hjelmen",
+   "plural": "hjelmer",
+   "plural_def": "hjelmene",
+   "good": null
+  },
+  {
+   "en": "wall",
+   "gender": "en",
+   "indef": "vegg",
+   "def": "veggen",
+   "plural": "vegger",
+   "plural_def": "veggene",
+   "good": "Veggen er høy."
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": "Fjellet er høyt."
+  },
+  {
+   "en": "film, movie",
+   "gender": "en",
+   "indef": "film",
+   "def": "filmen",
+   "plural": "filmer",
+   "plural_def": "filmene",
+   "good": "Filmen var spennende."
+  },
+  {
+   "en": "book",
+   "gender": "ei",
+   "indef": "bok",
+   "def": "boka",
+   "alt_gender": "en",
+   "def_alt": "boken",
+   "plural": "bøker",
+   "plural_def": "bøkene",
+   "good": "Boka var kjedelig."
+  },
+  {
+   "en": "problem",
+   "gender": "et",
+   "indef": "problem",
+   "def": "problemet",
+   "plural": "problemer",
+   "plural_def": "problemene",
+   "good": null
+  },
+  {
+   "en": "choice",
+   "gender": "et",
+   "indef": "valg",
+   "def": "valget",
+   "plural": "valg",
+   "plural_def": "valgene",
+   "good": null
+  },
+  {
+   "en": "reason",
+   "gender": "en",
+   "indef": "grunn",
+   "def": "grunnen",
+   "plural": "grunner",
+   "plural_def": "grunnene",
+   "good": null
+  },
+  {
+   "en": "suggestion",
+   "gender": "et",
+   "indef": "forslag",
+   "def": "forslaget",
+   "plural": "forslag",
+   "plural_def": "forslagene",
+   "good": "Det er et godt forslag."
+  },
+  {
+   "en": "advantage",
+   "gender": "en",
+   "indef": "fordel",
+   "def": "fordelen",
+   "plural": "fordeler",
+   "plural_def": "fordelene",
+   "good": null
+  },
+  {
+   "en": "disadvantage",
+   "gender": "en",
+   "indef": "ulempe",
+   "def": "ulempen",
+   "plural": "ulemper",
+   "plural_def": "ulempene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d23-01",
+   "type": "build",
+   "en": "I don't agree.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "enig",
+    "enige",
+    "har"
+   ],
+   "answer": "Jeg er ikke enig.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:er] [N:ikke] [R:enig]"
+  },
+  {
+   "id": "d23-02",
+   "type": "build",
+   "en": "I don't think so.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "ikke",
+    "det",
+    "synes",
+    "er"
+   ],
+   "answer": "Jeg tror ikke det.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d23-03",
+   "type": "build",
+   "en": "You have a point there.",
+   "tiles": [
+    "Der",
+    "har",
+    "du",
+    "et",
+    "poeng",
+    "du har"
+   ],
+   "answer": "Der har du et poeng.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Du har et poeng der."
+   ],
+   "map": "[X:Der] [V:har] [S:du] [O:et poeng]"
+  },
+  {
+   "id": "d23-04",
+   "type": "build",
+   "en": "I don't think it's dangerous.",
+   "tiles": [
+    "Jeg",
+    "tror",
+    "ikke",
+    "at",
+    "det",
+    "er",
+    "farlig",
+    "farlige"
+   ],
+   "answer": "Jeg tror ikke at det er farlig.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke det er farlig."
+   ],
+   "map": "[S:Jeg] [V:tror] [N:ikke] | [C:at] [S:det] [V:er] [R:farlig]"
+  },
+  {
+   "id": "d23-05",
+   "type": "build",
+   "en": "I think climbing is fun.",
+   "tiles": [
+    "Jeg",
+    "synes",
+    "at",
+    "klatring",
+    "er",
+    "gøy",
+    "meg"
+   ],
+   "answer": "Jeg synes at klatring er gøy.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes klatring er gøy."
+   ]
+  },
+  {
+   "id": "d23-06",
+   "type": "pick",
+   "prompt": "Det er ___.",
+   "en": "It's safe.",
+   "options": [
+    "trygg",
+    "trygt",
+    "trygge"
+   ],
+   "answer": "trygt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "trygg": "After det er, use the -t form: Det er trygt.",
+    "trygge": "-e is for plurals or after den/det + noun. Here: Det er trygt."
+   }
+  },
+  {
+   "id": "d23-07",
+   "type": "pick",
+   "prompt": "Vi er ___.",
+   "en": "We agree.",
+   "options": [
+    "enig",
+    "enige",
+    "enigt"
+   ],
+   "answer": "enige",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "enig": "Vi is plural, so add -e: Vi er enige.",
+    "enigt": "enig never takes -t, and vi is plural: enige."
+   }
+  },
+  {
+   "id": "d23-08",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't think it's expensive.",
+   "options": [
+    "Jeg tror ikke at det er dyrt.",
+    "Jeg ikke tror at det er dyrt."
+   ],
+   "answer": "Jeg tror ikke at det er dyrt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg ikke tror at det er dyrt.": "Main clause: ikke comes after the verb: Jeg tror ikke."
+   }
+  },
+  {
+   "id": "d23-09",
+   "type": "pick",
+   "prompt": "Hun sier at hun ___ enig.",
+   "en": "She says she doesn't agree.",
+   "options": [
+    "ikke er",
+    "er ikke"
+   ],
+   "answer": "ikke er",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "er ikke": "After at, ikke goes before the verb: at hun ikke er enig."
+   }
+  },
+  {
+   "id": "d23-10",
+   "type": "pick",
+   "prompt": "Utstyret er ___.",
+   "en": "The gear is expensive.",
+   "options": [
+    "dyr",
+    "dyrt",
+    "dyre"
+   ],
+   "answer": "dyrt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "dyr": "Utstyr is an et-word, so add -t: dyrt.",
+    "dyre": "It's one thing (utstyret), not a plural: dyrt."
+   }
+  },
+  {
+   "id": "d23-11",
+   "type": "pick",
+   "prompt": "Der ___ du rett.",
+   "en": "You're right there.",
+   "options": [
+    "har",
+    "er"
+   ],
+   "answer": "har",
+   "rule_ids": [],
+   "wrong_notes": {
+    "er": "In Norwegian you 'have' right: ha rett. Der har du rett."
+   }
+  },
+  {
+   "id": "d23-12",
+   "type": "type",
+   "en": "I don't agree.",
+   "answer": "Jeg er ikke enig.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er uenig.",
+    "Det er jeg ikke enig i."
+   ],
+   "cue": "Jeg synes klatring er farlig.",
+   "cueEn": "I think climbing is dangerous."
+  },
+  {
+   "id": "d23-13",
+   "type": "type",
+   "en": "That's a good idea.",
+   "answer": "Det er en god idé.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Det er en god ide.",
+    "Det var en god idé."
+   ]
+  },
+  {
+   "id": "d23-14",
+   "type": "type",
+   "en": "What do you think?",
+   "answer": "Hva synes du?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva mener du?",
+    "Hva tror du?"
+   ]
+  },
+  {
+   "id": "d23-15",
+   "type": "type",
+   "en": "I agree with you.",
+   "answer": "Jeg er enig med deg.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d23-16",
+   "type": "type",
+   "en": "The book was boring.",
+   "answer": "Boka var kjedelig.",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Boken var kjedelig."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Enig eller uenig?",
+  "role": "You are the learner's uncle at the dinner table: friendly, with strong opinions, and he likes a good argument (about climbing, the weather, cities, films). Push back once or twice, then admit they have a point. Simple Bokmål. Use today's words and frames.",
+  "opening": "Jeg synes klatring er altfor farlig. Hva synes du?",
+  "goals": [
+   "Give your opinion with jeg synes at …",
+   "Disagree politely and give a reason",
+   "Admit when your uncle has a point (Der har du …)",
+   "Say you don't think something is true (jeg tror ikke at …)"
+  ]
+ },
+ "reviewed": false
+}

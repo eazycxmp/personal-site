@@ -1,0 +1,696 @@
+{
+ "id": "day-24",
+ "day": 24,
+ "week": 4,
+ "title": "Fortell en historie",
+ "en": "Tell a story",
+ "scenario": {
+  "setting": "Your grandmother asks about your weekend, and you tell her about a climbing trip that didn't go to plan.",
+  "lines": [
+   {
+    "who": "Mormor",
+    "no": "Fortell! Hva gjorde dere i helga?",
+    "en": "Tell me! What did you do at the weekend?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi dro til fjells for å klatre.",
+    "en": "We went to the mountains to climb.",
+    "alt": [
+     "Vi dro på fjellet for å klatre.",
+     "Vi kjørte til fjells for å klatre."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Så koselig! Var været fint?",
+    "en": "How nice! Was the weather nice?"
+   },
+   {
+    "who": "Du",
+    "no": "Først var det sol, men så begynte det å regne.",
+    "en": "First it was sunny, but then it started to rain.",
+    "alt": [
+     "Først var det fint, men så begynte det å regne.",
+     "Først var det sol, men så regnet det."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Å nei! Hva gjorde dere da?",
+    "en": "Oh no! What did you do then?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi gikk ned, men jeg mistet telefonen min.",
+    "en": "We went down, but I lost my phone.",
+    "alt": [
+     "Vi gikk ned, men jeg mista telefonen min.",
+     "Vi gikk ned, men jeg mistet mobilen min."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Mistet du den? Fant du den igjen?",
+    "en": "You lost it? Did you find it again?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja! En hyggelig mann fant den på stien.",
+    "en": "Yes! A nice man found it on the trail.",
+    "alt": [
+     "Ja, en hyggelig mann fant den på stien.",
+     "Ja! En snill mann fant den på stien."
+    ]
+   },
+   {
+    "who": "Mormor",
+    "no": "Så heldig du var!",
+    "en": "How lucky you were!"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, men jeg kom hjem våt og sliten.",
+    "en": "Yes, but I got home wet and tired.",
+    "alt": [
+     "Ja, men jeg kom hjem våt og trøtt.",
+     "Ja, men jeg var våt og sliten da jeg kom hjem."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "What did you do? Hva gjorde dere?",
+   "pattern": "[X:Hva] [V:past] [S] [rest]?",
+   "map": "[X:Hva] [V:gjorde] [S:dere] [R:i helga]",
+   "example": {
+    "no": "Hva gjorde dere i helga?",
+    "en": "What did you do at the weekend?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "First …, then …: Først …, så …",
+   "pattern": "[X:Først] [V] [S] … | [K:men] [X:så] [V] [S] …",
+   "map": "[X:Først] [V:var] [S:det] [R:sol] | [K:men] [X:så] [V:begynte] [S:det] [R:å regne]",
+   "example": {
+    "no": "Først var det sol, men så begynte det å regne.",
+    "en": "First it was sunny, but then it started to rain."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "When (one time in the past): da",
+   "pattern": "[main clause] | [C:da] [S] [V:past] [rest]",
+   "map": "[S:Jeg] [V:var] [R:sliten] | [C:da] [S:vi] [V:kom] [R:hjem]",
+   "example": {
+    "no": "Jeg var sliten da vi kom hjem.",
+    "en": "I was tired when we got home."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Past tense: I lost …",
+   "pattern": "[S] [V:past] [O]",
+   "map": "[S:Jeg] [V:mistet] [O:telefonen min]",
+   "example": {
+    "no": "Jeg mistet telefonen min.",
+    "en": "I lost my phone."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "We didn't have …: Vi hadde ikke …",
+   "pattern": "[S] [V:past] [N:ikke] [O]",
+   "map": "[S:Vi] [V:hadde] [N:ikke] [O:regntøy]",
+   "example": {
+    "no": "Vi hadde ikke regntøy.",
+    "en": "We didn't have rain gear."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "gjøre",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hva gjorde dere i helga?",
+    "en": "What did you do at the weekend?"
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Fortell hva som skjedde!",
+    "en": "Tell me what happened!"
+   }
+  },
+  {
+   "inf": "dra",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi dro til fjells på lørdag.",
+    "en": "We went to the mountains on Saturday."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Så begynte det å regne.",
+    "en": "Then it started to rain."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det regnet hele dagen.",
+    "en": "It rained all day."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi gikk ned med en gang.",
+    "en": "We went down right away."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi kom hjem sent.",
+    "en": "We got home late."
+   }
+  },
+  {
+   "inf": "miste",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg mistet telefonen min.",
+    "en": "I lost my phone."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "En mann fant den på stien.",
+    "en": "A man found it on the trail."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi hadde ikke regntøy.",
+    "en": "We didn't have rain gear."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "story",
+   "gender": "en",
+   "indef": "historie",
+   "def": "historien",
+   "plural": "historier",
+   "plural_def": "historiene",
+   "good": "Historien er morsom."
+  },
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": "Turen var fin."
+  },
+  {
+   "en": "trail, path",
+   "gender": "en",
+   "indef": "sti",
+   "def": "stien",
+   "plural": "stier",
+   "plural_def": "stiene",
+   "good": null
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været var fint."
+  },
+  {
+   "en": "rain",
+   "gender": "et",
+   "indef": "regn",
+   "def": "regnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "sun",
+   "gender": "ei",
+   "indef": "sol",
+   "def": "sola",
+   "alt_gender": "en",
+   "def_alt": "solen",
+   "plural": "soler",
+   "plural_def": "solene",
+   "good": "Sola skinte."
+  },
+  {
+   "en": "wind",
+   "gender": "en",
+   "indef": "vind",
+   "def": "vinden",
+   "plural": "vinder",
+   "plural_def": "vindene",
+   "good": null
+  },
+  {
+   "en": "top, summit",
+   "gender": "en",
+   "indef": "topp",
+   "def": "toppen",
+   "plural": "topper",
+   "plural_def": "toppene",
+   "good": null
+  },
+  {
+   "en": "man",
+   "gender": "en",
+   "indef": "mann",
+   "def": "mannen",
+   "plural": "menn",
+   "plural_def": "mennene",
+   "good": "Mannen var hyggelig."
+  },
+  {
+   "en": "phone",
+   "gender": "en",
+   "indef": "telefon",
+   "def": "telefonen",
+   "plural": "telefoner",
+   "plural_def": "telefonene",
+   "good": null
+  },
+  {
+   "en": "backpack",
+   "gender": "en",
+   "indef": "sekk",
+   "def": "sekken",
+   "plural": "sekker",
+   "plural_def": "sekkene",
+   "good": "Sekken var tung."
+  },
+  {
+   "en": "sweater",
+   "gender": "en",
+   "indef": "genser",
+   "def": "genseren",
+   "plural": "gensere",
+   "plural_def": "genserne",
+   "good": "Genseren er varm."
+  },
+  {
+   "en": "rain gear",
+   "gender": "et",
+   "indef": "regntøy",
+   "def": "regntøyet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "morning",
+   "gender": "en",
+   "indef": "morgen",
+   "def": "morgenen",
+   "plural": "morgener",
+   "plural_def": "morgenene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": "Kvelden var rolig."
+  },
+  {
+   "en": "shoe",
+   "gender": "en",
+   "indef": "sko",
+   "def": "skoen",
+   "plural": "sko",
+   "plural_def": "skoene",
+   "good": null
+  },
+  {
+   "en": "memory",
+   "gender": "et",
+   "indef": "minne",
+   "def": "minnet",
+   "plural": "minner",
+   "plural_def": "minnene",
+   "good": "Det er et fint minne."
+  },
+  {
+   "en": "cabin",
+   "gender": "ei",
+   "indef": "hytte",
+   "def": "hytta",
+   "alt_gender": "en",
+   "def_alt": "hytten",
+   "plural": "hytter",
+   "plural_def": "hyttene",
+   "good": "Hytta er liten."
+  },
+  {
+   "en": "map",
+   "gender": "et",
+   "indef": "kart",
+   "def": "kartet",
+   "plural": "kart",
+   "plural_def": "kartene",
+   "good": null
+  },
+  {
+   "en": "car",
+   "gender": "en",
+   "indef": "bil",
+   "def": "bilen",
+   "plural": "biler",
+   "plural_def": "bilene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d24-01",
+   "type": "build",
+   "en": "What did you do at the weekend? (to several people)",
+   "tiles": [
+    "Hva",
+    "gjorde",
+    "dere",
+    "i helga",
+    "gjør",
+    "dere gjorde"
+   ],
+   "answer": "Hva gjorde dere i helga?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hva] [V:gjorde] [S:dere] [R:i helga]"
+  },
+  {
+   "id": "d24-02",
+   "type": "build",
+   "en": "Then it started to rain.",
+   "tiles": [
+    "Så",
+    "begynte",
+    "det",
+    "å",
+    "regne",
+    "det begynte",
+    "begynner"
+   ],
+   "answer": "Så begynte det å regne.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d24-03",
+   "type": "build",
+   "en": "I lost my phone.",
+   "tiles": [
+    "Jeg",
+    "mistet",
+    "telefonen",
+    "min",
+    "mister",
+    "telefon"
+   ],
+   "answer": "Jeg mistet telefonen min.",
+   "rule_ids": []
+  },
+  {
+   "id": "d24-04",
+   "type": "build",
+   "en": "We didn't have rain gear.",
+   "tiles": [
+    "Vi",
+    "hadde",
+    "ikke",
+    "regntøy",
+    "ikke hadde",
+    "har"
+   ],
+   "answer": "Vi hadde ikke regntøy.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Vi] [V:hadde] [N:ikke] [O:regntøy]"
+  },
+  {
+   "id": "d24-05",
+   "type": "build",
+   "en": "I was tired when we got home.",
+   "tiles": [
+    "Jeg",
+    "var",
+    "sliten",
+    "da",
+    "vi",
+    "kom",
+    "hjem",
+    "når",
+    "hjemme"
+   ],
+   "answer": "Jeg var sliten da vi kom hjem.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:var] [R:sliten] | [C:da] [S:vi] [V:kom] [R:hjem]"
+  },
+  {
+   "id": "d24-06",
+   "type": "pick",
+   "prompt": "I går ___ vi til fjells.",
+   "en": "Yesterday we went to the mountains.",
+   "options": [
+    "dro",
+    "drar",
+    "dratt"
+   ],
+   "answer": "dro",
+   "rule_ids": [],
+   "wrong_notes": {
+    "drar": "I går means it's over: use the past tense, dro.",
+    "dratt": "dratt needs har (har dratt). The simple past is dro."
+   }
+  },
+  {
+   "id": "d24-07",
+   "type": "pick",
+   "prompt": "Jeg var glad ___ vi kom hjem.",
+   "en": "I was happy when we got home.",
+   "options": [
+    "da",
+    "når"
+   ],
+   "answer": "da",
+   "rule_ids": [],
+   "wrong_notes": {
+    "når": "For one time in the past, use da. når is for now, the future, or 'every time'."
+   }
+  },
+  {
+   "id": "d24-08",
+   "type": "pick",
+   "prompt": "Været var ___.",
+   "en": "The weather was nice.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fin": "Vær is an et-word, so add -t: fint.",
+    "fine": "There's one weather, not a plural: fint."
+   }
+  },
+  {
+   "id": "d24-09",
+   "type": "pick",
+   "prompt": "Turen gikk ___.",
+   "en": "The trip went well.",
+   "options": [
+    "fint",
+    "fin",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fin": "gikk is an action verb, not er: how it went takes -t: fint.",
+    "fine": "No plural here, and after gå it's the -t form: fint."
+   }
+  },
+  {
+   "id": "d24-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Then we didn't find the trail.",
+   "options": [
+    "Da fant vi ikke stien.",
+    "Da vi fant ikke stien."
+   ],
+   "answer": "Da fant vi ikke stien.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Da vi fant ikke stien.": "Da (then) takes slot 1, so the verb comes next, then the subject, then ikke: Da fant vi ikke."
+   }
+  },
+  {
+   "id": "d24-11",
+   "type": "pick",
+   "prompt": "Han ___ telefonen på stien.",
+   "en": "He found the phone on the trail.",
+   "options": [
+    "fant",
+    "finnet",
+    "fann"
+   ],
+   "answer": "fant",
+   "rule_ids": [],
+   "wrong_notes": {
+    "finnet": "finne is a strong verb: fant, har funnet.",
+    "fann": "That's Nynorsk. In Bokmål it's fant."
+   }
+  },
+  {
+   "id": "d24-12",
+   "type": "type",
+   "en": "We went to the mountains to climb.",
+   "answer": "Vi dro til fjells for å klatre.",
+   "rule_ids": [],
+   "alt": [
+    "Vi dro på fjellet for å klatre.",
+    "Vi dro til fjellet for å klatre."
+   ],
+   "cue": "Hva gjorde dere i helga?",
+   "cueEn": "What did you do at the weekend?"
+  },
+  {
+   "id": "d24-13",
+   "type": "type",
+   "en": "It rained all day.",
+   "answer": "Det regnet hele dagen.",
+   "rule_ids": [],
+   "alt": [
+    "Det regna hele dagen."
+   ]
+  },
+  {
+   "id": "d24-14",
+   "type": "type",
+   "en": "We didn't find the trail.",
+   "answer": "Vi fant ikke stien.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d24-15",
+   "type": "type",
+   "en": "Was the weather nice?",
+   "answer": "Var været fint?",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Var det fint vær?"
+   ]
+  },
+  {
+   "id": "d24-16",
+   "type": "type",
+   "en": "I didn't have my phone.",
+   "answer": "Jeg hadde ikke telefonen min.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg hadde ikke mobilen min."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hva skjedde?",
+  "role": "You are the learner's grandmother (mormor): warm, curious, speaks slowly in simple Bokmål. Ask about their weekend trip and keep the story going with 'Og så?' and 'Hva gjorde dere da?'. Use the past tense and today's words and frames.",
+  "opening": "Hei, vennen! Fortell, hva gjorde dere i helga?",
+  "goals": [
+   "Tell what you did, in the past tense",
+   "Put events in order with først … så …",
+   "Say something you didn't have or didn't do (ikke)",
+   "Say how you felt when it was over, using da"
+  ]
+ },
+ "reviewed": false
+}

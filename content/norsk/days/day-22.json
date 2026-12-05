@@ -1,0 +1,702 @@
+{
+ "id": "day-22",
+ "day": 22,
+ "week": 4,
+ "title": "Hvordan føler du deg?",
+ "en": "How are you feeling?",
+ "scenario": {
+  "setting": "Your cousin picks you up after a long day and asks how you're doing.",
+  "lines": [
+   {
+    "who": "Kusine",
+    "no": "Du ser sliten ut. Hvordan føler du deg?",
+    "en": "You look tired. How are you feeling?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg føler meg litt sliten, men glad.",
+    "en": "I feel a bit tired, but happy.",
+    "alt": [
+     "Jeg føler meg litt trøtt, men glad.",
+     "Litt sliten, men glad."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Hvorfor det? Sov du ikke godt i natt?",
+    "en": "Why's that? Didn't you sleep well last night?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg sov dårlig fordi jeg var nervøs.",
+    "en": "No, I slept badly because I was nervous.",
+    "alt": [
+     "Nei, jeg sov ikke godt fordi jeg var nervøs.",
+     "Nei, jeg sov dårlig, for jeg var nervøs."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Nervøs? Det ligner ikke deg.",
+    "en": "Nervous? That's not like you."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg hadde en stor presentasjon på jobben i dag.",
+    "en": "I had a big presentation at work today.",
+    "alt": [
+     "Jeg hadde en stor presentasjon på jobb i dag.",
+     "I dag hadde jeg en stor presentasjon på jobben."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Å ja! Og hvordan gikk det?",
+    "en": "Oh right! And how did it go?"
+   },
+   {
+    "who": "Du",
+    "no": "Det gikk faktisk veldig bra. Sjefen var fornøyd.",
+    "en": "It actually went really well. The boss was pleased.",
+    "alt": [
+     "Det gikk faktisk veldig fint. Sjefen var fornøyd.",
+     "Det gikk veldig bra. Sjefen var fornøyd."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Så flott! Det må vi feire.",
+    "en": "How great! We have to celebrate that."
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I feel …: Jeg føler meg + adjective",
+   "pattern": "[S:Jeg] [V:føler] [O:meg] [R:adjective]",
+   "map": "[S:Jeg] [V:føler] [O:meg] [R:litt sliten]",
+   "example": {
+    "no": "Jeg føler meg litt sliten.",
+    "en": "I feel a bit tired."
+   },
+   "rule_ids": [
+    "adj-vs-adv",
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "You look …: Du ser + adjective + ut",
+   "pattern": "[S] [V:ser] [R:adjective + ut]",
+   "map": "[S:Du] [V:ser] [R:sliten ut]",
+   "example": {
+    "no": "Du ser sliten ut.",
+    "en": "You look tired."
+   },
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "It went well: Det gikk bra / godt",
+   "pattern": "[S:Det] [V:gikk] [R:bra / godt / dårlig]",
+   "map": "[S:Det] [V:gikk] [R:veldig bra]",
+   "example": {
+    "no": "Det gikk veldig bra.",
+    "en": "It went really well."
+   },
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Didn't you …? Sov du ikke …?",
+   "pattern": "[V] [S:du] [N:ikke] [rest]?",
+   "map": "[V:Sov] [S:du] [N:ikke] [R:godt]",
+   "example": {
+    "no": "Sov du ikke godt?",
+    "en": "Didn't you sleep well?"
+   },
+   "rule_ids": [
+    "ikke",
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "… because …: fordi",
+   "pattern": "[main clause] | [C:fordi] [S] [V] [rest]",
+   "map": "[S:Jeg] [V:sov] [R:dårlig] | [C:fordi] [S:jeg] [V:var] [R:nervøs]",
+   "example": {
+    "no": "Jeg sov dårlig fordi jeg var nervøs.",
+    "en": "I slept badly because I was nervous."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "føle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg føler meg mye bedre nå.",
+    "en": "I feel much better now."
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Mormor ser glad ut i dag.",
+    "en": "Grandma looks happy today."
+   }
+  },
+  {
+   "inf": "gå",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvordan gikk det på jobben?",
+    "en": "How did it go at work?"
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Sov du ikke godt i natt?",
+    "en": "Didn't you sleep well last night?"
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg var nervøs fordi jeg hadde en presentasjon.",
+    "en": "I was nervous because I had a presentation."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg hadde en lang dag.",
+    "en": "I had a long day."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg blir lei meg når det regner.",
+    "en": "I get sad when it rains."
+   }
+  },
+  {
+   "inf": "hvile",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Skal du ikke hvile deg i helga?",
+    "en": "Aren't you going to rest this weekend?"
+   }
+  },
+  {
+   "inf": "feire",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det må vi feire!",
+    "en": "We have to celebrate that!"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "feeling",
+   "gender": "en",
+   "indef": "følelse",
+   "def": "følelsen",
+   "plural": "følelser",
+   "plural_def": "følelsene",
+   "good": "Det er en god følelse."
+  },
+  {
+   "en": "mood",
+   "gender": "et",
+   "indef": "humør",
+   "def": "humøret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Hun er i godt humør."
+  },
+  {
+   "en": "energy",
+   "gender": "en",
+   "indef": "energi",
+   "def": "energien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "presentation",
+   "gender": "en",
+   "indef": "presentasjon",
+   "def": "presentasjonen",
+   "plural": "presentasjoner",
+   "plural_def": "presentasjonene",
+   "good": "Presentasjonen gikk bra."
+  },
+  {
+   "en": "boss",
+   "gender": "en",
+   "indef": "sjef",
+   "def": "sjefen",
+   "plural": "sjefer",
+   "plural_def": "sjefene",
+   "good": "Sjefen er fornøyd."
+  },
+  {
+   "en": "sleep",
+   "gender": "en",
+   "indef": "søvn",
+   "def": "søvnen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "night",
+   "gender": "ei",
+   "indef": "natt",
+   "def": "natta",
+   "alt_gender": "en",
+   "def_alt": "natten",
+   "plural": "netter",
+   "plural_def": "nettene",
+   "good": null
+  },
+  {
+   "en": "smile",
+   "gender": "et",
+   "indef": "smil",
+   "def": "smilet",
+   "plural": "smil",
+   "plural_def": "smilene",
+   "good": "Smilet er fint."
+  },
+  {
+   "en": "tear (crying)",
+   "gender": "en",
+   "indef": "tåre",
+   "def": "tåren",
+   "plural": "tårer",
+   "plural_def": "tårene",
+   "good": null
+  },
+  {
+   "en": "joy",
+   "gender": "en",
+   "indef": "glede",
+   "def": "gleden",
+   "plural": "gleder",
+   "plural_def": "gledene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": "Uka var lang."
+  },
+  {
+   "en": "day",
+   "gender": "en",
+   "indef": "dag",
+   "def": "dagen",
+   "plural": "dager",
+   "plural_def": "dagene",
+   "good": "Dagen var lang."
+  },
+  {
+   "en": "weekend",
+   "gender": "ei",
+   "indef": "helg",
+   "def": "helga",
+   "alt_gender": "en",
+   "def_alt": "helgen",
+   "plural": "helger",
+   "plural_def": "helgene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var langt."
+  },
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": null
+  },
+  {
+   "en": "heart",
+   "gender": "et",
+   "indef": "hjerte",
+   "def": "hjertet",
+   "plural": "hjerter",
+   "plural_def": "hjertene",
+   "good": null
+  },
+  {
+   "en": "head",
+   "gender": "et",
+   "indef": "hode",
+   "def": "hodet",
+   "plural": "hoder",
+   "plural_def": "hodene",
+   "good": null
+  },
+  {
+   "en": "body",
+   "gender": "en",
+   "indef": "kropp",
+   "def": "kroppen",
+   "plural": "kropper",
+   "plural_def": "kroppene",
+   "good": null
+  },
+  {
+   "en": "break",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": "Pausen var kort."
+  }
+ ],
+ "drills": [
+  {
+   "id": "d22-01",
+   "type": "build",
+   "en": "I feel a bit tired.",
+   "tiles": [
+    "Jeg",
+    "føler",
+    "meg",
+    "litt",
+    "sliten",
+    "slitent",
+    "føle"
+   ],
+   "answer": "Jeg føler meg litt sliten.",
+   "rule_ids": [
+    "adj-vs-adv",
+    "pron-subj-obj"
+   ],
+   "map": "[S:Jeg] [V:føler] [O:meg] [R:litt sliten]"
+  },
+  {
+   "id": "d22-02",
+   "type": "build",
+   "en": "You look tired.",
+   "tiles": [
+    "Du",
+    "ser",
+    "sliten",
+    "ut",
+    "slitent",
+    "på"
+   ],
+   "answer": "Du ser sliten ut.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Du] [V:ser] [R:sliten ut]"
+  },
+  {
+   "id": "d22-03",
+   "type": "build",
+   "en": "Didn't you sleep well?",
+   "tiles": [
+    "Sov",
+    "du",
+    "ikke",
+    "godt",
+    "god",
+    "sover"
+   ],
+   "answer": "Sov du ikke godt?",
+   "rule_ids": [
+    "ikke",
+    "adj-vs-adv"
+   ],
+   "map": "[V:Sov] [S:du] [N:ikke] [R:godt]"
+  },
+  {
+   "id": "d22-04",
+   "type": "build",
+   "en": "I slept badly because I was nervous.",
+   "tiles": [
+    "Jeg",
+    "sov",
+    "dårlig",
+    "fordi",
+    "jeg",
+    "var",
+    "nervøs",
+    "er"
+   ],
+   "answer": "Jeg sov dårlig fordi jeg var nervøs.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Jeg] [V:sov] [R:dårlig] | [C:fordi] [S:jeg] [V:var] [R:nervøs]"
+  },
+  {
+   "id": "d22-05",
+   "type": "build",
+   "en": "I'm tired because I didn't sleep well.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "sliten",
+    "fordi",
+    "jeg",
+    "ikke",
+    "sov",
+    "godt",
+    "god"
+   ],
+   "answer": "Jeg er sliten fordi jeg ikke sov godt.",
+   "rule_ids": [
+    "ikke",
+    "adj-vs-adv"
+   ],
+   "map": "[S:Jeg] [V:er] [R:sliten] | [C:fordi] [S:jeg] [N:ikke] [V:sov] [R:godt]"
+  },
+  {
+   "id": "d22-06",
+   "type": "pick",
+   "prompt": "Det gikk veldig ___.",
+   "en": "It went really well.",
+   "options": [
+    "godt",
+    "god",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "gikk is an action verb, not er: how it went takes the -t form, godt.",
+    "gode": "There's no plural noun here, and after gå it's the -t form: godt."
+   }
+  },
+  {
+   "id": "d22-07",
+   "type": "pick",
+   "prompt": "Du ser ___ ut.",
+   "en": "You look happy.",
+   "options": [
+    "glad",
+    "glade",
+    "gladt"
+   ],
+   "answer": "glad",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "glade": "se … ut works like er: match the person. Du is one person: glad.",
+    "gladt": "glad never takes -t. With se … ut, match the person: glad."
+   }
+  },
+  {
+   "id": "d22-08",
+   "type": "pick",
+   "prompt": "Barna ser ___ ut.",
+   "en": "The kids look tired.",
+   "options": [
+    "sliten",
+    "slitne",
+    "slitent"
+   ],
+   "answer": "slitne",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "sliten": "Barna is plural, so add -e: slitne (sliten loses its second e).",
+    "slitent": "-t is for et-words. Barna is plural: slitne."
+   }
+  },
+  {
+   "id": "d22-09",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't feel well.",
+   "options": [
+    "Jeg føler meg ikke bra.",
+    "Jeg ikke føler meg bra."
+   ],
+   "answer": "Jeg føler meg ikke bra.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg ikke føler meg bra.": "Main clause: ikke comes after the verb (and after meg): føler meg ikke."
+   }
+  },
+  {
+   "id": "d22-10",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "… because I didn't sleep well.",
+   "options": [
+    "… fordi jeg ikke sov godt.",
+    "… fordi jeg sov ikke godt."
+   ],
+   "answer": "… fordi jeg ikke sov godt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "… fordi jeg sov ikke godt.": "In a fordi-clause, ikke goes before the verb: fordi jeg ikke sov."
+   }
+  },
+  {
+   "id": "d22-11",
+   "type": "pick",
+   "prompt": "Hun er i godt ___.",
+   "en": "She's in a good mood.",
+   "options": [
+    "humør",
+    "humøret",
+    "humøren"
+   ],
+   "answer": "humør",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "humøret": "After i godt, no 'the' ending: i godt humør.",
+    "humøren": "Humør is an et-word (humøret), and here there's no 'the' ending anyway."
+   }
+  },
+  {
+   "id": "d22-12",
+   "type": "type",
+   "en": "I feel much better now.",
+   "answer": "Jeg føler meg mye bedre nå.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Nå føler jeg meg mye bedre.",
+    "Jeg føler meg mye bedre."
+   ]
+  },
+  {
+   "id": "d22-13",
+   "type": "type",
+   "en": "It went really well!",
+   "answer": "Det gikk veldig bra!",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "alt": [
+    "Det gikk veldig godt!",
+    "Det gikk kjempebra!",
+    "Veldig bra!"
+   ],
+   "cue": "Hvordan gikk det?",
+   "cueEn": "How did it go?"
+  },
+  {
+   "id": "d22-14",
+   "type": "type",
+   "en": "Grandma looks happy.",
+   "answer": "Mormor ser glad ut.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "d22-15",
+   "type": "type",
+   "en": "I'm not tired.",
+   "answer": "Jeg er ikke sliten.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er ikke trøtt."
+   ]
+  },
+  {
+   "id": "d22-16",
+   "type": "type",
+   "en": "Aren't you hungry?",
+   "answer": "Er du ikke sulten?",
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hvordan har du det?",
+  "role": "You are the learner's cousin, picking them up after a long day. Warm, curious and a little teasing; speaks simple, everyday Bokmål. Use today's words and frames.",
+  "opening": "Hei! Du ser sliten ut. Hvordan føler du deg?",
+  "goals": [
+   "Say how you feel, with føler meg + an adjective (frame A)",
+   "Say why, with fordi (frame E)",
+   "Say how something went (frame C)",
+   "Ask your cousin how she feels"
+  ]
+ },
+ "reviewed": false
+}

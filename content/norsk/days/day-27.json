@@ -1,0 +1,700 @@
+{
+ "id": "day-27",
+ "day": 27,
+ "week": 4,
+ "title": "Invitasjoner",
+ "en": "Invitations",
+ "scenario": {
+  "setting": "Your cousin invites you to a party, but you already have plans, so you work something out.",
+  "lines": [
+   {
+    "who": "Kusine",
+    "no": "Vil du komme på fest hos meg på lørdag?",
+    "en": "Do you want to come to a party at my place on Saturday?"
+   },
+   {
+    "who": "Du",
+    "no": "Så hyggelig! Men jeg kan dessverre ikke på lørdag.",
+    "en": "How nice! But unfortunately I can't on Saturday.",
+    "alt": [
+     "Så hyggelig, men jeg kan dessverre ikke på lørdag.",
+     "Så hyggelig! Men dessverre kan jeg ikke på lørdag."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Å nei! Hvorfor ikke?",
+    "en": "Oh no! Why not?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg skal hjelpe mormor, fordi hun ikke kan kjøre.",
+    "en": "I'm helping grandma, because she can't drive.",
+    "alt": [
+     "Jeg skal hjelpe mormor fordi hun ikke kan kjøre.",
+     "Jeg må hjelpe mormor, fordi hun ikke kan kjøre."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Så synd. Kan du komme etterpå, da?",
+    "en": "What a shame. Can you come afterwards, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Kanskje, hvis det ikke blir for sent.",
+    "en": "Maybe, if it doesn't get too late.",
+    "alt": [
+     "Kanskje, hvis det ikke blir altfor sent."
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Festen varer til midnatt, så du rekker det fint.",
+    "en": "The party goes on until midnight, so you'll easily make it."
+   },
+   {
+    "who": "Du",
+    "no": "Supert! Skal jeg ta med noe?",
+    "en": "Great! Shall I bring something?",
+    "alt": [
+     "Flott! Skal jeg ta med noe?",
+     "Supert! Skal jeg ta med noe å drikke?"
+    ]
+   },
+   {
+    "who": "Kusine",
+    "no": "Bare ta med godt humør!",
+    "en": "Just bring a good mood!"
+   },
+   {
+    "who": "Du",
+    "no": "Det skal jeg! Tusen takk for invitasjonen.",
+    "en": "I will! Thanks a lot for the invitation.",
+    "alt": [
+     "Det skal jeg! Takk for invitasjonen.",
+     "Det gjør jeg! Tusen takk for invitasjonen."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Do you want to come …? Vil du komme …",
+   "pattern": "[M:Vil] [S:du] [V:komme] [rest]?",
+   "map": "[M:Vil] [S:du] [V:komme] [R:på fest hos meg]",
+   "example": {
+    "no": "Vil du komme på fest hos meg?",
+    "en": "Do you want to come to a party at my place?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Unfortunately I can't: Jeg kan dessverre ikke",
+   "pattern": "[S] [M:kan] [R:dessverre] [N:ikke] [rest]",
+   "map": "[S:Jeg] [M:kan] [R:dessverre] [N:ikke] [R:på lørdag]",
+   "example": {
+    "no": "Jeg kan dessverre ikke på lørdag.",
+    "en": "Unfortunately I can't on Saturday."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "… because she can't: fordi hun ikke kan",
+   "pattern": "[main clause] | [C:fordi] [S] [N:ikke] [M/V] [rest]",
+   "map": "[S:Jeg] [M:skal] [V:hjelpe] [O:mormor] | [C:fordi] [S:hun] [N:ikke] [M:kan] [V:kjøre]",
+   "example": {
+    "no": "Jeg skal hjelpe mormor fordi hun ikke kan kjøre.",
+    "en": "I'm helping grandma because she can't drive."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "If it doesn't …: hvis det ikke …",
+   "pattern": "[R:Kanskje] | [C:hvis] [S] [N:ikke] [V] [rest]",
+   "map": "[R:Kanskje] | [C:hvis] [S:det] [N:ikke] [V:blir] [R:for sent]",
+   "example": {
+    "no": "Kanskje, hvis det ikke blir for sent.",
+    "en": "Maybe, if it doesn't get too late."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Shall I bring …? Skal jeg ta med …",
+   "pattern": "[M:Skal] [S:jeg] [V:ta med] [O]?",
+   "map": "[M:Skal] [S:jeg] [V:ta med] [O:noe]",
+   "example": {
+    "no": "Skal jeg ta med noe?",
+    "en": "Shall I bring something?"
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "invitere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Hun inviterte meg på fest.",
+    "en": "She invited me to a party."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du komme etterpå?",
+    "en": "Can you come afterwards?"
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vil du komme på middag?",
+    "en": "Would you like to come to dinner?"
+   }
+  },
+  {
+   "inf": "feire",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi skal feire bursdagen hennes.",
+    "en": "We're celebrating her birthday."
+   }
+  },
+  {
+   "inf": "kunne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan dessverre ikke i kveld.",
+    "en": "Unfortunately I can't tonight."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg skal hjelpe mormor.",
+    "en": "I'm going to help grandma."
+   }
+  },
+  {
+   "inf": "kjøre",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hun kan ikke kjøre bil.",
+    "en": "She can't drive a car."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det blir sent i kveld.",
+    "en": "It's going to be a late night."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Skal jeg ta med noe?",
+    "en": "Shall I bring something?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": "Festen var morsom."
+  },
+  {
+   "en": "invitation",
+   "gender": "en",
+   "indef": "invitasjon",
+   "def": "invitasjonen",
+   "plural": "invitasjoner",
+   "plural_def": "invitasjonene",
+   "good": null
+  },
+  {
+   "en": "soda, soft drink",
+   "gender": "en",
+   "indef": "brus",
+   "def": "brusen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "friend",
+   "gender": "en",
+   "indef": "venn",
+   "def": "vennen",
+   "plural": "venner",
+   "plural_def": "vennene",
+   "good": null
+  },
+  {
+   "en": "(female) friend",
+   "gender": "ei",
+   "indef": "venninne",
+   "def": "venninna",
+   "alt_gender": "en",
+   "def_alt": "venninnen",
+   "plural": "venninner",
+   "plural_def": "venninnene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "address",
+   "gender": "en",
+   "indef": "adresse",
+   "def": "adressen",
+   "plural": "adresser",
+   "plural_def": "adressene",
+   "good": null
+  },
+  {
+   "en": "pizza",
+   "gender": "en",
+   "indef": "pizza",
+   "def": "pizzaen",
+   "plural": "pizzaer",
+   "plural_def": "pizzaene",
+   "good": null
+  },
+  {
+   "en": "music",
+   "gender": "en",
+   "indef": "musikk",
+   "def": "musikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Musikken er høy."
+  },
+  {
+   "en": "dance",
+   "gender": "en",
+   "indef": "dans",
+   "def": "dansen",
+   "plural": "danser",
+   "plural_def": "dansene",
+   "good": null
+  },
+  {
+   "en": "apartment",
+   "gender": "en",
+   "indef": "leilighet",
+   "def": "leiligheten",
+   "plural": "leiligheter",
+   "plural_def": "leilighetene",
+   "good": "Leiligheten er stor."
+  },
+  {
+   "en": "garden, yard",
+   "gender": "en",
+   "indef": "hage",
+   "def": "hagen",
+   "plural": "hager",
+   "plural_def": "hagene",
+   "good": null
+  },
+  {
+   "en": "grill, barbecue",
+   "gender": "en",
+   "indef": "grill",
+   "def": "grillen",
+   "plural": "griller",
+   "plural_def": "grillene",
+   "good": null
+  },
+  {
+   "en": "wedding",
+   "gender": "et",
+   "indef": "bryllup",
+   "def": "bryllupet",
+   "plural": "bryllup",
+   "plural_def": "bryllupene",
+   "good": null
+  },
+  {
+   "en": "cinema",
+   "gender": "en",
+   "indef": "kino",
+   "def": "kinoen",
+   "plural": "kinoer",
+   "plural_def": "kinoene",
+   "good": null
+  },
+  {
+   "en": "concert",
+   "gender": "en",
+   "indef": "konsert",
+   "def": "konserten",
+   "plural": "konserter",
+   "plural_def": "konsertene",
+   "good": "Konserten var fin."
+  },
+  {
+   "en": "calendar",
+   "gender": "en",
+   "indef": "kalender",
+   "def": "kalenderen",
+   "plural": "kalendere",
+   "plural_def": "kalenderne",
+   "good": null
+  },
+  {
+   "en": "lunch",
+   "gender": "en",
+   "indef": "lunsj",
+   "def": "lunsjen",
+   "plural": "lunsjer",
+   "plural_def": "lunsjene",
+   "good": null
+  },
+  {
+   "en": "surprise",
+   "gender": "en",
+   "indef": "overraskelse",
+   "def": "overraskelsen",
+   "plural": "overraskelser",
+   "plural_def": "overraskelsene",
+   "good": null
+  },
+  {
+   "en": "time (on the clock)",
+   "gender": "et",
+   "indef": "klokkeslett",
+   "def": "klokkeslettet",
+   "plural": "klokkeslett",
+   "plural_def": "klokkeslettene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d27-01",
+   "type": "build",
+   "en": "Do you want to come to a party?",
+   "tiles": [
+    "Vil",
+    "du",
+    "komme",
+    "på",
+    "fest",
+    "kom",
+    "kommer"
+   ],
+   "answer": "Vil du komme på fest?",
+   "rule_ids": [],
+   "map": "[M:Vil] [S:du] [V:komme] [R:på fest]"
+  },
+  {
+   "id": "d27-02",
+   "type": "build",
+   "en": "Unfortunately I can't on Saturday.",
+   "tiles": [
+    "Jeg",
+    "kan",
+    "dessverre",
+    "ikke",
+    "på lørdag",
+    "ikke kan",
+    "i lørdag"
+   ],
+   "answer": "Jeg kan dessverre ikke på lørdag.",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "alt": [
+    "Dessverre kan jeg ikke på lørdag."
+   ],
+   "map": "[S:Jeg] [M:kan] [R:dessverre] [N:ikke] [R:på lørdag]"
+  },
+  {
+   "id": "d27-03",
+   "type": "build",
+   "en": "… because she can't drive.",
+   "tiles": [
+    "fordi",
+    "hun",
+    "ikke",
+    "kan",
+    "kjøre",
+    "kan ikke",
+    "kjører"
+   ],
+   "answer": "fordi hun ikke kan kjøre",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[C:fordi] [S:hun] [N:ikke] [M:kan] [V:kjøre]"
+  },
+  {
+   "id": "d27-04",
+   "type": "build",
+   "en": "Maybe, if it doesn't get too late.",
+   "tiles": [
+    "Kanskje",
+    "hvis",
+    "det",
+    "ikke",
+    "blir",
+    "for",
+    "sent",
+    "sen",
+    "blir ikke"
+   ],
+   "answer": "Kanskje, hvis det ikke blir for sent.",
+   "rule_ids": [
+    "ikke",
+    "adj-vs-adv"
+   ],
+   "map": "[R:Kanskje] | [C:hvis] [S:det] [N:ikke] [V:blir] [R:for sent]"
+  },
+  {
+   "id": "d27-05",
+   "type": "build",
+   "en": "Shall I bring something?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "ta",
+    "med",
+    "noe",
+    "noen",
+    "tar"
+   ],
+   "answer": "Skal jeg ta med noe?",
+   "rule_ids": [],
+   "map": "[M:Skal] [S:jeg] [V:ta med] [O:noe]"
+  },
+  {
+   "id": "d27-06",
+   "type": "pick",
+   "prompt": "Jeg kommer hvis jeg ___ jobbe.",
+   "en": "I'll come if I don't have to work.",
+   "options": [
+    "ikke må",
+    "må ikke"
+   ],
+   "answer": "ikke må",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "må ikke": "In a hvis-clause, ikke goes before the verb: hvis jeg ikke må. (Jeg må ikke jobbe also means 'I mustn't work'.)"
+   }
+  },
+  {
+   "id": "d27-07",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Unfortunately I can't come.",
+   "options": [
+    "Dessverre kan jeg ikke komme.",
+    "Dessverre jeg kan ikke komme."
+   ],
+   "answer": "Dessverre kan jeg ikke komme.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Dessverre jeg kan ikke komme.": "Dessverre takes slot 1, so the verb comes next: Dessverre kan jeg ikke."
+   }
+  },
+  {
+   "id": "d27-08",
+   "type": "pick",
+   "prompt": "Det var en ___ fest.",
+   "en": "It was a nice party.",
+   "options": [
+    "hyggelig",
+    "hyggelige",
+    "hyggeligt"
+   ],
+   "answer": "hyggelig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "hyggelige": "-e is for plurals or after den/det. En fest → en hyggelig fest.",
+    "hyggeligt": "Adjectives ending in -ig never take -t: hyggelig."
+   }
+  },
+  {
+   "id": "d27-09",
+   "type": "pick",
+   "prompt": "Vi hadde det ___ på festen.",
+   "en": "We had a great time at the party.",
+   "options": [
+    "fint",
+    "fin",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fin": "ha det + adjective is a fixed expression with the -t form: ha det fint.",
+    "fine": "ha det always takes the -t form: Vi hadde det fint."
+   }
+  },
+  {
+   "id": "d27-10",
+   "type": "pick",
+   "prompt": "Hun danser ___.",
+   "en": "She dances well.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "danser is an action verb: how she dances takes -t: godt.",
+    "gode": "No plural here; how she dances → godt."
+   }
+  },
+  {
+   "id": "d27-11",
+   "type": "pick",
+   "prompt": "Takk for ___!",
+   "en": "Thanks for the invitation!",
+   "options": [
+    "invitasjonen",
+    "invitasjon",
+    "invitasjonet"
+   ],
+   "answer": "invitasjonen",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "invitasjon": "After takk for, use the 'the' form: invitasjonen.",
+    "invitasjonet": "Invitasjon is an en-word: invitasjonen."
+   }
+  },
+  {
+   "id": "d27-12",
+   "type": "type",
+   "en": "How nice! But unfortunately I can't.",
+   "answer": "Så hyggelig! Men jeg kan dessverre ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Så hyggelig, men jeg kan dessverre ikke.",
+    "Så hyggelig! Men dessverre kan jeg ikke."
+   ],
+   "cue": "Vil du komme på fest på lørdag?",
+   "cueEn": "Do you want to come to a party on Saturday?"
+  },
+  {
+   "id": "d27-13",
+   "type": "type",
+   "en": "Can you come afterwards?",
+   "answer": "Kan du komme etterpå?",
+   "rule_ids": []
+  },
+  {
+   "id": "d27-14",
+   "type": "type",
+   "en": "Would you like to come to dinner?",
+   "answer": "Vil du komme på middag?",
+   "rule_ids": [],
+   "alt": [
+    "Har du lyst til å komme på middag?"
+   ]
+  },
+  {
+   "id": "d27-15",
+   "type": "type",
+   "en": "I can't, because I'm working.",
+   "answer": "Jeg kan ikke, fordi jeg jobber.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg kan ikke fordi jeg jobber.",
+    "Jeg kan ikke, for jeg jobber."
+   ]
+  },
+  {
+   "id": "d27-16",
+   "type": "type",
+   "en": "I'll come if I don't have to work.",
+   "answer": "Jeg kommer hvis jeg ikke må jobbe.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg kommer hvis jeg ikke trenger å jobbe."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Kommer du?",
+  "role": "You are the learner's cousin inviting them to a party (or a dinner, or a concert). If they say no, ask why and suggest another time; be a little disappointed but friendly. Simple Bokmål. Use today's words and frames.",
+  "opening": "Hei! Vil du komme på fest hos meg på lørdag?",
+  "goals": [
+   "Thank your cousin for the invitation",
+   "Say no politely and give a reason with fordi … ikke",
+   "Suggest another time with a condition (hvis …)",
+   "Ask what you should bring"
+  ]
+ },
+ "reviewed": false
+}

@@ -1,0 +1,702 @@
+{
+ "id": "day-26",
+ "day": 26,
+ "week": 4,
+ "title": "Småprat med fremmede",
+ "en": "Small talk with strangers",
+ "scenario": {
+  "setting": "On a platform in Bergen, a stranger starts chatting with you while you wait for a late train.",
+  "lines": [
+   {
+    "who": "Mann",
+    "no": "Typisk! Toget er forsinket igjen.",
+    "en": "Typical! The train is late again."
+   },
+   {
+    "who": "Du",
+    "no": "Ja, det er irriterende. Er det ofte sånn?",
+    "en": "Yes, it's annoying. Is it often like this?",
+    "alt": [
+     "Ja, det er irriterende. Skjer det ofte?",
+     "Ja, det er irriterende. Er det ofte slik?"
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Ja, dessverre. Du snakker godt norsk! Hvor kommer du fra?",
+    "en": "Yes, unfortunately. You speak good Norwegian! Where are you from?"
+   },
+   {
+    "who": "Du",
+    "no": "Takk! Jeg kommer fra USA, men mormor er norsk.",
+    "en": "Thanks! I'm from the US, but my grandma is Norwegian.",
+    "alt": [
+     "Takk! Jeg er fra USA, men mormor er norsk.",
+     "Takk! Jeg kommer fra USA, men mormoren min er norsk."
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Å, så du bor her i Bergen?",
+    "en": "Oh, so you live here in Bergen?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, jeg bor ikke her. Jeg er bare på besøk.",
+    "en": "No, I don't live here. I'm just visiting.",
+    "alt": [
+     "Nei, jeg bor ikke her, jeg er bare på besøk.",
+     "Nei, jeg bor ikke i Bergen. Jeg er bare på besøk."
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Skjønner. Liker du deg i Norge, da?",
+    "en": "I see. Do you like it in Norway, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, veldig! Men det er litt kaldt.",
+    "en": "Yes, a lot! But it's a bit cold.",
+    "alt": [
+     "Ja, veldig godt! Men det er litt kaldt.",
+     "Ja, veldig! Men det er litt kaldt her."
+    ]
+   },
+   {
+    "who": "Mann",
+    "no": "Kaldt? Dette er jo en varm dag!",
+    "en": "Cold? This is a warm day!"
+   },
+   {
+    "who": "Du",
+    "no": "Ha ha, da må jeg venne meg til det!",
+    "en": "Ha ha, then I'll have to get used to it!",
+    "alt": [
+     "Ha ha, da må jeg bli vant til det!",
+     "Da må jeg venne meg til det!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "You speak well: snakker godt",
+   "pattern": "[S] [V:snakker] [R:godt + language]",
+   "map": "[S:Du] [V:snakker] [R:godt norsk]",
+   "example": {
+    "no": "Du snakker godt norsk.",
+    "en": "You speak good Norwegian."
+   },
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I don't live here: Jeg bor ikke …",
+   "pattern": "[S] [V] [N:ikke] [rest]",
+   "map": "[S:Jeg] [V:bor] [N:ikke] [R:her]",
+   "example": {
+    "no": "Jeg bor ikke her.",
+    "en": "I don't live here."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Where are you from? Hvor kommer du fra?",
+   "pattern": "[X:Hvor / Hva] [V] [S:du] [rest]?",
+   "map": "[X:Hvor] [V:kommer] [S:du] [R:fra]",
+   "example": {
+    "no": "Hvor kommer du fra?",
+    "en": "Where are you from?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "It's cold: Det er kaldt",
+   "pattern": "[S:Det] [V:er] [R:adjective with -t]",
+   "map": "[S:Det] [V:er] [R:litt kaldt]",
+   "example": {
+    "no": "Det er litt kaldt.",
+    "en": "It's a bit cold."
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Then I have to …: Da må jeg …",
+   "pattern": "[X:Da] [M:må] [S] [V] [rest]",
+   "map": "[X:Da] [M:må] [S:jeg] [V:venne] [R:meg til det]",
+   "example": {
+    "no": "Da må jeg venne meg til det.",
+    "en": "Then I'll have to get used to it."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du snakker veldig godt norsk.",
+    "en": "You speak very good Norwegian."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg lærer norsk av mormor.",
+    "en": "I'm learning Norwegian from my grandma."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg bor ikke i Norge.",
+    "en": "I don't live in Norway."
+   }
+  },
+  {
+   "inf": "besøke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg besøker familien min.",
+    "en": "I'm visiting my family."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvor kommer du fra?",
+    "en": "Where are you from?"
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hva jobber du med?",
+    "en": "What do you do for work?"
+   }
+  },
+  {
+   "inf": "reise",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvor skal du reise?",
+    "en": "Where are you travelling to?"
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Liker du deg i Norge?",
+    "en": "Do you like it in Norway?"
+   }
+  },
+  {
+   "inf": "vente",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Da må vi vente litt til.",
+    "en": "Then we'll have to wait a bit longer."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": "Toget er forsinket."
+  },
+  {
+   "en": "station",
+   "gender": "en",
+   "indef": "stasjon",
+   "def": "stasjonen",
+   "plural": "stasjoner",
+   "plural_def": "stasjonene",
+   "good": null
+  },
+  {
+   "en": "platform",
+   "gender": "en",
+   "indef": "perrong",
+   "def": "perrongen",
+   "plural": "perronger",
+   "plural_def": "perrongene",
+   "good": null
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": null
+  },
+  {
+   "en": "delay",
+   "gender": "en",
+   "indef": "forsinkelse",
+   "def": "forsinkelsen",
+   "plural": "forsinkelser",
+   "plural_def": "forsinkelsene",
+   "good": null
+  },
+  {
+   "en": "country",
+   "gender": "et",
+   "indef": "land",
+   "def": "landet",
+   "plural": "land",
+   "plural_def": "landene",
+   "good": null
+  },
+  {
+   "en": "city, town",
+   "gender": "en",
+   "indef": "by",
+   "def": "byen",
+   "plural": "byer",
+   "plural_def": "byene",
+   "good": "Byen er fin."
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Norsk er et fint språk."
+  },
+  {
+   "en": "accent",
+   "gender": "en",
+   "indef": "aksent",
+   "def": "aksenten",
+   "plural": "aksenter",
+   "plural_def": "aksentene",
+   "good": null
+  },
+  {
+   "en": "tourist",
+   "gender": "en",
+   "indef": "turist",
+   "def": "turisten",
+   "plural": "turister",
+   "plural_def": "turistene",
+   "good": null
+  },
+  {
+   "en": "neighbour",
+   "gender": "en",
+   "indef": "nabo",
+   "def": "naboen",
+   "plural": "naboer",
+   "plural_def": "naboene",
+   "good": null
+  },
+  {
+   "en": "visit",
+   "gender": "et",
+   "indef": "besøk",
+   "def": "besøket",
+   "plural": "besøk",
+   "plural_def": "besøkene",
+   "good": null
+  },
+  {
+   "en": "umbrella",
+   "gender": "en",
+   "indef": "paraply",
+   "def": "paraplyen",
+   "plural": "paraplyer",
+   "plural_def": "paraplyene",
+   "good": null
+  },
+  {
+   "en": "temperature",
+   "gender": "en",
+   "indef": "temperatur",
+   "def": "temperaturen",
+   "plural": "temperaturer",
+   "plural_def": "temperaturene",
+   "good": null
+  },
+  {
+   "en": "degree",
+   "gender": "en",
+   "indef": "grad",
+   "def": "graden",
+   "plural": "grader",
+   "plural_def": "gradene",
+   "good": null
+  },
+  {
+   "en": "plane",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": null
+  },
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": null
+  },
+  {
+   "en": "queue, line",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": "Køen er lang."
+  },
+  {
+   "en": "cloud",
+   "gender": "en",
+   "indef": "sky",
+   "def": "skyen",
+   "plural": "skyer",
+   "plural_def": "skyene",
+   "good": null
+  },
+  {
+   "en": "snow",
+   "gender": "en",
+   "indef": "snø",
+   "def": "snøen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d26-01",
+   "type": "build",
+   "en": "You speak good Norwegian.",
+   "tiles": [
+    "Du",
+    "snakker",
+    "godt",
+    "norsk",
+    "god",
+    "snakke"
+   ],
+   "answer": "Du snakker godt norsk.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Du] [V:snakker] [R:godt norsk]"
+  },
+  {
+   "id": "d26-02",
+   "type": "build",
+   "en": "I don't live here.",
+   "tiles": [
+    "Jeg",
+    "bor",
+    "ikke",
+    "her",
+    "ikke bor",
+    "hjem"
+   ],
+   "answer": "Jeg bor ikke her.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:bor] [N:ikke] [R:her]"
+  },
+  {
+   "id": "d26-03",
+   "type": "build",
+   "en": "Where are you from?",
+   "tiles": [
+    "Hvor",
+    "kommer",
+    "du",
+    "fra",
+    "du kommer",
+    "til"
+   ],
+   "answer": "Hvor kommer du fra?",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Hvor] [V:kommer] [S:du] [R:fra]"
+  },
+  {
+   "id": "d26-04",
+   "type": "build",
+   "en": "Then I'll have to get used to it.",
+   "tiles": [
+    "Da",
+    "må",
+    "jeg",
+    "venne",
+    "meg",
+    "til",
+    "det",
+    "jeg må",
+    "vant"
+   ],
+   "answer": "Da må jeg venne meg til det.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [M:må] [S:jeg] [V:venne] [R:meg til det]"
+  },
+  {
+   "id": "d26-05",
+   "type": "build",
+   "en": "It's a shame I don't live here.",
+   "tiles": [
+    "Det",
+    "er",
+    "synd",
+    "at",
+    "jeg",
+    "ikke",
+    "bor",
+    "her",
+    "bor ikke"
+   ],
+   "answer": "Det er synd at jeg ikke bor her.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Det] [V:er] [R:synd] | [C:at] [S:jeg] [N:ikke] [V:bor] [R:her]"
+  },
+  {
+   "id": "d26-06",
+   "type": "pick",
+   "prompt": "Hun synger ___.",
+   "en": "She sings beautifully.",
+   "options": [
+    "vakker",
+    "vakkert",
+    "vakre"
+   ],
+   "answer": "vakkert",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "vakker": "synger is an action verb: how she sings takes the -t form, vakkert.",
+    "vakre": "No plural here; describing how → vakkert."
+   }
+  },
+  {
+   "id": "d26-07",
+   "type": "pick",
+   "prompt": "Det er ___ i dag.",
+   "en": "It's cold today.",
+   "options": [
+    "kald",
+    "kaldt",
+    "kalde"
+   ],
+   "answer": "kaldt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "kald": "After det er, use the -t form: Det er kaldt.",
+    "kalde": "-e is for plurals or after den/det + noun. Here: kaldt."
+   }
+  },
+  {
+   "id": "d26-08",
+   "type": "pick",
+   "prompt": "Byen er ___.",
+   "en": "The city is pretty.",
+   "options": [
+    "fin",
+    "fint",
+    "fine"
+   ],
+   "answer": "fin",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "fint": "With er, match the noun: by is an en-word, so no -t: Byen er fin.",
+    "fine": "One city, not a plural: fin."
+   }
+  },
+  {
+   "id": "d26-09",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't understand.",
+   "options": [
+    "Jeg forstår ikke.",
+    "Jeg ikke forstår."
+   ],
+   "answer": "Jeg forstår ikke.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Jeg ikke forstår.": "Main clause: ikke comes after the verb: Jeg forstår ikke."
+   }
+  },
+  {
+   "id": "d26-10",
+   "type": "pick",
+   "prompt": "Han sier at toget ___.",
+   "en": "He says the train isn't coming.",
+   "options": [
+    "ikke kommer",
+    "kommer ikke"
+   ],
+   "answer": "ikke kommer",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kommer ikke": "After at, ikke goes before the verb: at toget ikke kommer."
+   }
+  },
+  {
+   "id": "d26-11",
+   "type": "pick",
+   "prompt": "Hvor ___ du fra?",
+   "en": "Where are you from?",
+   "options": [
+    "kommer",
+    "kom",
+    "komme"
+   ],
+   "answer": "kommer",
+   "rule_ids": [],
+   "wrong_notes": {
+    "kom": "That's the past tense. Ask in the present: Hvor kommer du fra?",
+    "komme": "After du you need the present tense: kommer."
+   }
+  },
+  {
+   "id": "d26-12",
+   "type": "type",
+   "en": "I'm from the US, but my grandma is Norwegian.",
+   "answer": "Jeg kommer fra USA, men mormor er norsk.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er fra USA, men mormor er norsk.",
+    "Fra USA, men mormor er norsk."
+   ],
+   "cue": "Hvor kommer du fra?",
+   "cueEn": "Where are you from?"
+  },
+  {
+   "id": "d26-13",
+   "type": "type",
+   "en": "No, I don't live here.",
+   "answer": "Nei, jeg bor ikke her.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Nei, jeg bor ikke i Bergen."
+   ],
+   "cue": "Så du bor her i Bergen?",
+   "cueEn": "So you live here in Bergen?"
+  },
+  {
+   "id": "d26-14",
+   "type": "type",
+   "en": "It's a bit cold.",
+   "answer": "Det er litt kaldt.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "d26-15",
+   "type": "type",
+   "en": "What do you do for work?",
+   "answer": "Hva jobber du med?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva jobber du som?"
+   ]
+  },
+  {
+   "id": "d26-16",
+   "type": "type",
+   "en": "Is the train late?",
+   "answer": "Er toget forsinket?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Er toget forsinka?",
+    "Er toget sent?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Småprat på stasjonen",
+  "role": "You are a friendly stranger, a man in his sixties, waiting for a late train in Bergen. Chatty: you ask where they're from, what they do and how they like Norway, guess wrong about something, and joke about the weather. Simple, natural Bokmål. Use today's words and frames.",
+  "opening": "Typisk! Toget er forsinket igjen.",
+  "goals": [
+   "Agree with a small comment about the train or the weather",
+   "Say where you're from and why you're in Norway",
+   "Correct a wrong guess (Jeg bor ikke …)",
+   "Ask the stranger a question back"
+  ]
+ },
+ "reviewed": false
+}

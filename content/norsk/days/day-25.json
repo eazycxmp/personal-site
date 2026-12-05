@@ -1,0 +1,687 @@
+{
+ "id": "day-25",
+ "day": 25,
+ "week": 4,
+ "title": "Unnskyld og takk",
+ "en": "Sorry and thank you",
+ "scenario": {
+  "setting": "You arrive late to your aunt's birthday dinner and have to apologise, then thank her.",
+  "lines": [
+   {
+    "who": "Tante",
+    "no": "Endelig! Vi begynte å bli bekymret.",
+    "en": "Finally! We were starting to get worried."
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld at jeg er så sen! Bussen kom ikke.",
+    "en": "Sorry I'm so late! The bus didn't come.",
+    "alt": [
+     "Beklager at jeg er så sen! Bussen kom ikke.",
+     "Unnskyld at jeg er så sent ute! Bussen kom ikke."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Det går bra. Du burde ha ringt, da.",
+    "en": "It's fine. You should have called, though."
+   },
+   {
+    "who": "Du",
+    "no": "Du har rett. Jeg glemte det helt. Beklager.",
+    "en": "You're right. I completely forgot. Sorry.",
+    "alt": [
+     "Du har rett, jeg glemte det helt. Beklager.",
+     "Du har rett. Jeg glemte det. Beklager."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Ikke tenk på det. Sett deg, maten er fortsatt varm.",
+    "en": "Don't worry about it. Sit down, the food's still warm."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk! Det lukter veldig godt.",
+    "en": "Thank you so much! It smells really good.",
+    "alt": [
+     "Takk! Det lukter veldig godt.",
+     "Tusen takk! Det lukter kjempegodt."
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Og takk for gaven! Den er nydelig.",
+    "en": "And thanks for the present! It's lovely."
+   },
+   {
+    "who": "Du",
+    "no": "Så bra at du liker den! Gratulerer med dagen!",
+    "en": "I'm so glad you like it! Happy birthday!",
+    "alt": [
+     "Så fint at du liker den! Gratulerer med dagen!",
+     "Så bra at du liker den! Gratulerer med bursdagen!"
+    ]
+   },
+   {
+    "who": "Tante",
+    "no": "Takk, vennen. Og takk for at du kom.",
+    "en": "Thanks, dear. And thanks for coming."
+   },
+   {
+    "who": "Du",
+    "no": "Takk for maten! Det smakte nydelig.",
+    "en": "Thanks for the meal! It tasted wonderful.",
+    "alt": [
+     "Takk for maten! Det smakte veldig godt.",
+     "Tusen takk for maten! Det smakte nydelig."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Sorry that …: Unnskyld at …",
+   "pattern": "[V:Unnskyld] | [C:at] [S] [V] [rest]",
+   "map": "[V:Unnskyld] | [C:at] [S:jeg] [V:er] [R:så sen]",
+   "example": {
+    "no": "Unnskyld at jeg er så sen.",
+    "en": "Sorry I'm so late."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Sorry I didn't …: Beklager at jeg ikke …",
+   "pattern": "[V:Beklager] | [C:at] [S] [N:ikke] [V]",
+   "map": "[V:Beklager] | [C:at] [S:jeg] [N:ikke] [V:ringte]",
+   "example": {
+    "no": "Beklager at jeg ikke ringte.",
+    "en": "Sorry I didn't call."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Thanks for …: Takk for …",
+   "pattern": "[R:Takk for + noun] or [R:Takk for] | [C:at] [S] [V]",
+   "map": "[R:Takk for] | [C:at] [S:du] [V:kom]",
+   "example": {
+    "no": "Takk for at du kom.",
+    "en": "Thanks for coming."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "It smells / tastes good: lukter godt",
+   "pattern": "[S] [V:lukter / smaker] [R:godt]",
+   "map": "[S:Det] [V:lukter] [R:veldig godt]",
+   "example": {
+    "no": "Det lukter veldig godt.",
+    "en": "It smells really good."
+   },
+   "rule_ids": [
+    "adj-vs-adv"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "You should have …: Du burde ha …",
+   "pattern": "[S] [M:burde] [V:ha + past participle]",
+   "map": "[S:Du] [M:burde] [V:ha ringt]",
+   "example": {
+    "no": "Du burde ha ringt.",
+    "en": "You should have called."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "beklage",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Beklager at jeg ikke ringte.",
+    "en": "Sorry I didn't call."
+   }
+  },
+  {
+   "inf": "takke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg vil takke deg for maten.",
+    "en": "I want to thank you for the meal."
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg glemte det helt.",
+    "en": "I completely forgot."
+   }
+  },
+  {
+   "inf": "ringe",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Du burde ha ringt.",
+    "en": "You should have called."
+   }
+  },
+  {
+   "inf": "smake",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det smakte nydelig.",
+    "en": "It tasted wonderful."
+   }
+  },
+  {
+   "inf": "lukte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det lukter veldig godt her.",
+    "en": "It smells really good in here."
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Takk for at du kom!",
+    "en": "Thanks for coming!"
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Så bra at du liker gaven!",
+    "en": "I'm so glad you like the present!"
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Ikke tenk på det.",
+    "en": "Don't worry about it."
+   }
+  },
+  {
+   "inf": "burde",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Jeg burde ha sendt en melding.",
+    "en": "I should have sent a message."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "present, gift",
+   "gender": "en",
+   "indef": "gave",
+   "def": "gaven",
+   "plural": "gaver",
+   "plural_def": "gavene",
+   "good": "Gaven er fin."
+  },
+  {
+   "en": "birthday",
+   "gender": "en",
+   "indef": "bursdag",
+   "def": "bursdagen",
+   "plural": "bursdager",
+   "plural_def": "bursdagene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": null
+  },
+  {
+   "en": "card",
+   "gender": "et",
+   "indef": "kort",
+   "def": "kortet",
+   "plural": "kort",
+   "plural_def": "kortene",
+   "good": null
+  },
+  {
+   "en": "flower",
+   "gender": "en",
+   "indef": "blomst",
+   "def": "blomsten",
+   "plural": "blomster",
+   "plural_def": "blomstene",
+   "good": "Blomsten er vakker."
+  },
+  {
+   "en": "cake",
+   "gender": "ei",
+   "indef": "kake",
+   "def": "kaka",
+   "alt_gender": "en",
+   "def_alt": "kaken",
+   "plural": "kaker",
+   "plural_def": "kakene",
+   "good": "Kaka smaker godt."
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "balloon",
+   "gender": "en",
+   "indef": "ballong",
+   "def": "ballongen",
+   "plural": "ballonger",
+   "plural_def": "ballongene",
+   "good": null
+  },
+  {
+   "en": "guest",
+   "gender": "en",
+   "indef": "gjest",
+   "def": "gjesten",
+   "plural": "gjester",
+   "plural_def": "gjestene",
+   "good": null
+  },
+  {
+   "en": "table",
+   "gender": "et",
+   "indef": "bord",
+   "def": "bordet",
+   "plural": "bord",
+   "plural_def": "bordene",
+   "good": null
+  },
+  {
+   "en": "chair",
+   "gender": "en",
+   "indef": "stol",
+   "def": "stolen",
+   "plural": "stoler",
+   "plural_def": "stolene",
+   "good": null
+  },
+  {
+   "en": "glass",
+   "gender": "et",
+   "indef": "glass",
+   "def": "glasset",
+   "plural": "glass",
+   "plural_def": "glassene",
+   "good": null
+  },
+  {
+   "en": "plate",
+   "gender": "en",
+   "indef": "tallerken",
+   "def": "tallerkenen",
+   "plural": "tallerkener",
+   "plural_def": "tallerkenene",
+   "good": null
+  },
+  {
+   "en": "dinner",
+   "gender": "en",
+   "indef": "middag",
+   "def": "middagen",
+   "plural": "middager",
+   "plural_def": "middagene",
+   "good": "Middagen var god."
+  },
+  {
+   "en": "food",
+   "gender": "en",
+   "indef": "mat",
+   "def": "maten",
+   "plural": null,
+   "plural_def": null,
+   "good": "Maten er varm."
+  },
+  {
+   "en": "greeting",
+   "gender": "en",
+   "indef": "hilsen",
+   "def": "hilsenen",
+   "plural": "hilsener",
+   "plural_def": "hilsenene",
+   "good": null
+  },
+  {
+   "en": "host",
+   "gender": "en",
+   "indef": "vert",
+   "def": "verten",
+   "plural": "verter",
+   "plural_def": "vertene",
+   "good": null
+  },
+  {
+   "en": "light, candle",
+   "gender": "et",
+   "indef": "lys",
+   "def": "lyset",
+   "plural": "lys",
+   "plural_def": "lysene",
+   "good": null
+  },
+  {
+   "en": "song",
+   "gender": "en",
+   "indef": "sang",
+   "def": "sangen",
+   "plural": "sanger",
+   "plural_def": "sangene",
+   "good": null
+  },
+  {
+   "en": "wine",
+   "gender": "en",
+   "indef": "vin",
+   "def": "vinen",
+   "plural": "viner",
+   "plural_def": "vinene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d25-01",
+   "type": "build",
+   "en": "Sorry I'm so late.",
+   "tiles": [
+    "Unnskyld",
+    "at",
+    "jeg",
+    "er",
+    "så",
+    "sen",
+    "sent"
+   ],
+   "answer": "Unnskyld at jeg er så sen.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[V:Unnskyld] | [C:at] [S:jeg] [V:er] [R:så sen]"
+  },
+  {
+   "id": "d25-02",
+   "type": "build",
+   "en": "Sorry I didn't call.",
+   "tiles": [
+    "Beklager",
+    "at",
+    "jeg",
+    "ikke",
+    "ringte",
+    "ringte ikke",
+    "ringer"
+   ],
+   "answer": "Beklager at jeg ikke ringte.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[V:Beklager] | [C:at] [S:jeg] [N:ikke] [V:ringte]"
+  },
+  {
+   "id": "d25-03",
+   "type": "build",
+   "en": "Thanks for coming.",
+   "tiles": [
+    "Takk",
+    "for",
+    "at",
+    "du",
+    "kom",
+    "å",
+    "kommer"
+   ],
+   "answer": "Takk for at du kom.",
+   "rule_ids": []
+  },
+  {
+   "id": "d25-04",
+   "type": "build",
+   "en": "It smells really good.",
+   "tiles": [
+    "Det",
+    "lukter",
+    "veldig",
+    "godt",
+    "god",
+    "lukte"
+   ],
+   "answer": "Det lukter veldig godt.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Det] [V:lukter] [R:veldig godt]"
+  },
+  {
+   "id": "d25-05",
+   "type": "build",
+   "en": "You should have called.",
+   "tiles": [
+    "Du",
+    "burde",
+    "ha",
+    "ringt",
+    "ringte",
+    "har"
+   ],
+   "answer": "Du burde ha ringt.",
+   "rule_ids": [],
+   "map": "[S:Du] [M:burde] [V:ha ringt]"
+  },
+  {
+   "id": "d25-06",
+   "type": "pick",
+   "prompt": "Kaka lukter ___.",
+   "en": "The cake smells good.",
+   "options": [
+    "god",
+    "godt",
+    "gode"
+   ],
+   "answer": "godt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "god": "With lukte (and smake), use the -t form: lukter godt.",
+    "gode": "No plural here, and with lukte it's always godt."
+   }
+  },
+  {
+   "id": "d25-07",
+   "type": "pick",
+   "prompt": "Jeg kom for ___.",
+   "en": "I came too late.",
+   "options": [
+    "sen",
+    "sent",
+    "sene"
+   ],
+   "answer": "sent",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "sen": "kom is an action verb: how/when you came takes the -t form, sent.",
+    "sene": "No plural here; with kom use the -t form: sent."
+   }
+  },
+  {
+   "id": "d25-08",
+   "type": "pick",
+   "prompt": "Jeg er litt ___.",
+   "en": "I'm a bit late.",
+   "options": [
+    "sen",
+    "sent"
+   ],
+   "answer": "sen",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "sent": "With er, the word describes you: jeg er sen (no -t). Compare: jeg kom sent."
+   }
+  },
+  {
+   "id": "d25-09",
+   "type": "pick",
+   "prompt": "Beklager at jeg ___.",
+   "en": "Sorry I didn't call.",
+   "options": [
+    "ikke ringte",
+    "ringte ikke"
+   ],
+   "answer": "ikke ringte",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ringte ikke": "After at, ikke goes before the verb: at jeg ikke ringte."
+   }
+  },
+  {
+   "id": "d25-10",
+   "type": "pick",
+   "prompt": "Takk ___ maten!",
+   "en": "Thanks for the meal!",
+   "options": [
+    "for",
+    "til",
+    "av"
+   ],
+   "answer": "for",
+   "rule_ids": [],
+   "wrong_notes": {
+    "til": "It's always takk for: Takk for maten!",
+    "av": "It's always takk for: Takk for maten!"
+   }
+  },
+  {
+   "id": "d25-11",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "The cake is good.",
+   "options": [
+    "Kaka er god.",
+    "Kaka er godt."
+   ],
+   "answer": "Kaka er god.",
+   "rule_ids": [
+    "adj-vs-adv",
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "Kaka er godt.": "With er, match the noun: kake is an ei/en-word, so god (no -t). Compare: Kaka smaker godt."
+   }
+  },
+  {
+   "id": "d25-12",
+   "type": "type",
+   "en": "You're right. I completely forgot.",
+   "answer": "Du har rett. Jeg glemte det helt.",
+   "rule_ids": [],
+   "alt": [
+    "Du har rett, jeg glemte det helt.",
+    "Du har rett. Jeg glemte det."
+   ],
+   "cue": "Du burde ha ringt.",
+   "cueEn": "You should have called."
+  },
+  {
+   "id": "d25-13",
+   "type": "type",
+   "en": "Thanks for the meal!",
+   "answer": "Takk for maten!",
+   "rule_ids": []
+  },
+  {
+   "id": "d25-14",
+   "type": "type",
+   "en": "Thank you so much for the present!",
+   "answer": "Tusen takk for gaven!",
+   "rule_ids": []
+  },
+  {
+   "id": "d25-15",
+   "type": "type",
+   "en": "Happy birthday!",
+   "answer": "Gratulerer med dagen!",
+   "rule_ids": [],
+   "alt": [
+    "Gratulerer med bursdagen!"
+   ]
+  },
+  {
+   "id": "d25-16",
+   "type": "type",
+   "en": "Sorry I didn't come.",
+   "answer": "Beklager at jeg ikke kom.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Unnskyld at jeg ikke kom."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Beklager!",
+  "role": "You are the learner's aunt hosting her birthday dinner; the learner has just arrived late. Warm, but teases them a little about being late; later thanks them for the present. Simple Bokmål. Use today's words and frames.",
+  "opening": "Endelig! Vi begynte å bli bekymret. Hva skjedde?",
+  "goals": [
+   "Apologise and say why you're late (Unnskyld at …)",
+   "Apologise for something you didn't do (Beklager at jeg ikke …)",
+   "Say how the food smells or tastes",
+   "Thank your aunt for the meal and wish her happy birthday"
+  ]
+ },
+ "reviewed": false
+}
