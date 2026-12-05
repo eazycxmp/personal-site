@@ -1,0 +1,278 @@
+{
+ "tips": [
+  {
+   "title": "Du til alle",
+   "en": "Use du with everyone, including the CEO. The formal De sounds old-fashioned and would feel odd in an interview."
+  },
+  {
+   "title": "Fornavn og håndtrykk",
+   "en": "People introduce themselves by first name and expect you to use it. A firm handshake and eye contact at the start and end are normal."
+  },
+  {
+   "title": "Vær presis",
+   "en": "Be on time: arrive a few minutes early, or join a video call a minute or two before. Lateness without a message makes a poor first impression."
+  },
+  {
+   "title": "Konkret, ikke selgende",
+   "en": "Modest, concrete answers usually go down better than a sales pitch: say what you did, how, and what the result was, and let the facts do the bragging. Say 'vi' about team work and 'jeg' about your own part."
+  },
+  {
+   "title": "Flat struktur og samarbeid",
+   "en": "Norwegian workplaces tend to be fairly flat: managers are usually approachable, and employees are often encouraged to share their views and take initiative. Show that you work well with others and can also work on your own."
+  },
+  {
+   "title": "Spør om balansen",
+   "en": "Questions about working hours, flexibility, home office or holidays are generally fine to ask and rarely read as a lack of commitment, though it's wise to show interest in the work itself first. A full-time week is often 37.5 hours, many offices empty out around four, and five weeks' holiday is common (the legal minimum is a little over four)."
+  },
+  {
+   "title": "Flere runder",
+   "en": "Expect more than one round: often a first interview, then a second one, sometimes with a case or practical task (for this role perhaps a CRM, data or automation problem). Some employers also use personality or ability tests."
+  },
+  {
+   "title": "Referanser sjekkes",
+   "en": "References are usually called, often one or two former managers, towards the end of the process. Ask your references first and tell them about the role."
+  }
+ ],
+ "questions": [
+  {
+   "no": "Kan du fortelle litt om deg selv?",
+   "en": "Can you tell us a bit about yourself?"
+  },
+  {
+   "no": "Hvorfor søkte du på denne stillingen?",
+   "en": "Why did you apply for this position?"
+  },
+  {
+   "no": "Hva vet du om oss?",
+   "en": "What do you know about us?"
+  },
+  {
+   "no": "Hva er dine sterke sider?",
+   "en": "What are your strengths?"
+  },
+  {
+   "no": "Hva er dine svake sider?",
+   "en": "What are your weaknesses?"
+  },
+  {
+   "no": "Kan du gi et konkret eksempel på et prosjekt du er stolt av?",
+   "en": "Can you give a concrete example of a project you're proud of?"
+  },
+  {
+   "no": "Fortell om en gang du var uenig med en kollega. Hva gjorde du?",
+   "en": "Tell us about a time you disagreed with a colleague. What did you do?"
+  },
+  {
+   "no": "Hvordan ville kollegaene dine beskrevet deg?",
+   "en": "How would your colleagues describe you?"
+  },
+  {
+   "no": "Hvor ser du deg selv om fem år?",
+   "en": "Where do you see yourself in five years?"
+  },
+  {
+   "no": "Hva er lønnsforventningene dine?",
+   "en": "What are your salary expectations?"
+  },
+  {
+   "no": "Når kan du begynne?",
+   "en": "When can you start?"
+  },
+  {
+   "no": "Har du noen spørsmål til oss?",
+   "en": "Do you have any questions for us?"
+  }
+ ],
+ "phrases": [
+  {
+   "group": "Start",
+   "no": "Takk for at jeg fikk komme.",
+   "en": "Thanks for having me."
+  },
+  {
+   "group": "Start",
+   "no": "Hyggelig å møte dere.",
+   "en": "Nice to meet you (all)."
+  },
+  {
+   "group": "Start",
+   "no": "Jeg heter …, og jeg kommer fra USA.",
+   "en": "My name is …, and I'm from the US."
+  },
+  {
+   "group": "Start",
+   "no": "Jeg gleder meg til samtalen.",
+   "en": "I'm looking forward to the conversation."
+  },
+  {
+   "group": "Experience",
+   "no": "Jeg har jobbet med … i … år.",
+   "en": "I've worked with/in … for … years."
+  },
+  {
+   "group": "Experience",
+   "no": "I fjor var jeg ansvarlig for …",
+   "en": "Last year I was responsible for …"
+  },
+  {
+   "group": "Experience",
+   "no": "Min rolle var å …",
+   "en": "My role was to …"
+  },
+  {
+   "group": "Experience",
+   "no": "Resultatet ble at …",
+   "en": "The result was that …"
+  },
+  {
+   "group": "Experience",
+   "no": "Vi sparte omtrent … timer i uka.",
+   "en": "We saved about … hours a week."
+  },
+  {
+   "group": "Experience",
+   "no": "Jeg samarbeidet tett med salg og markedsføring.",
+   "en": "I worked closely with sales and marketing."
+  },
+  {
+   "group": "Strengths",
+   "no": "Jeg er god til å …",
+   "en": "I'm good at …"
+  },
+  {
+   "group": "Strengths",
+   "no": "Et eksempel på det er …",
+   "en": "An example of that is …"
+  },
+  {
+   "group": "Strengths",
+   "no": "En svakhet hos meg er at jeg …",
+   "en": "One weakness of mine is that I …"
+  },
+  {
+   "group": "Strengths",
+   "no": "Jeg jobber med det ved å …",
+   "en": "I'm working on it by …"
+  },
+  {
+   "group": "Strengths",
+   "no": "Jeg setter pris på tilbakemeldinger.",
+   "en": "I appreciate feedback."
+  },
+  {
+   "group": "Motivation",
+   "no": "Jeg søkte fordi …",
+   "en": "I applied because …"
+  },
+  {
+   "group": "Motivation",
+   "no": "Jeg liker produktet deres.",
+   "en": "I like your product."
+  },
+  {
+   "group": "Motivation",
+   "no": "Jeg har familie i Norge.",
+   "en": "I have family in Norway."
+  },
+  {
+   "group": "Motivation",
+   "no": "Jeg lærer norsk hver dag.",
+   "en": "I study Norwegian every day."
+  },
+  {
+   "group": "Motivation",
+   "no": "I starten trenger jeg kanskje litt engelsk.",
+   "en": "At the start I may need some English."
+  },
+  {
+   "group": "Practical",
+   "no": "Jeg tenker et sted mellom … og … kroner i året.",
+   "en": "I'm thinking somewhere between … and … kroner a year."
+  },
+  {
+   "group": "Practical",
+   "no": "Jeg har en måneds oppsigelsestid.",
+   "en": "I have one month's notice."
+  },
+  {
+   "group": "Practical",
+   "no": "Jeg kan begynne i …",
+   "en": "I can start in …"
+  },
+  {
+   "group": "Practical",
+   "no": "Jeg kan sende referanser i morgen.",
+   "en": "I can send references tomorrow."
+  },
+  {
+   "group": "Practical",
+   "no": "Jeg trenger arbeidstillatelse.",
+   "en": "I need a work permit."
+  },
+  {
+   "group": "Questions",
+   "no": "Hvordan ser en vanlig arbeidsdag ut?",
+   "en": "What does a normal working day look like?"
+  },
+  {
+   "group": "Questions",
+   "no": "Hvordan er opplæringen de første ukene?",
+   "en": "What's the onboarding like in the first weeks?"
+  },
+  {
+   "group": "Questions",
+   "no": "Er det mulig å jobbe hjemmefra noen dager?",
+   "en": "Is it possible to work from home some days?"
+  },
+  {
+   "group": "Questions",
+   "no": "Hva forventer dere etter seks måneder?",
+   "en": "What do you expect after six months?"
+  },
+  {
+   "group": "Questions",
+   "no": "Hva er neste steg i prosessen?",
+   "en": "What's the next step in the process?"
+  },
+  {
+   "group": "Buying time",
+   "no": "Unnskyld, kan du gjenta spørsmålet?",
+   "en": "Sorry, could you repeat the question?"
+  },
+  {
+   "group": "Buying time",
+   "no": "Kan du si det litt saktere?",
+   "en": "Could you say that a bit more slowly?"
+  },
+  {
+   "group": "Buying time",
+   "no": "Hva mener du med …?",
+   "en": "What do you mean by …?"
+  },
+  {
+   "group": "Buying time",
+   "no": "Det er et godt spørsmål. La meg tenke litt.",
+   "en": "That's a good question. Let me think for a moment."
+  },
+  {
+   "group": "Buying time",
+   "no": "Jeg vet ikke hva det heter på norsk, men på engelsk sier vi …",
+   "en": "I don't know what it's called in Norwegian, but in English we say …"
+  },
+  {
+   "group": "Closing",
+   "no": "Tusen takk for en hyggelig samtale.",
+   "en": "Thank you so much for a nice conversation."
+  },
+  {
+   "group": "Closing",
+   "no": "Jeg gleder meg til å høre fra dere.",
+   "en": "I look forward to hearing from you."
+  },
+  {
+   "group": "Closing",
+   "no": "Ha en fin dag videre!",
+   "en": "Have a nice rest of the day!"
+  }
+ ]
+}

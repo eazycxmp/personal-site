@@ -1,0 +1,739 @@
+{
+ "id": "iv-01",
+ "day": 1,
+ "week": 6,
+ "title": "Fortell om deg selv",
+ "en": "Tell me about yourself",
+ "scenario": {
+  "setting": "Your interview in Oslo for a GTM engineer / Revenue Operations job starts: Kari (the hiring manager) and Ola (from the team) ask you to introduce yourself. These are example answers: swap in your own job, numbers and details.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Hei, og velkommen! Jeg heter Kari, og dette er Ola fra teamet.",
+    "en": "Hi, and welcome! I'm Kari, and this is Ola from the team."
+   },
+   {
+    "who": "Du",
+    "no": "Hei, takk for at jeg fikk komme. Jeg gleder meg til denne samtalen.",
+    "en": "Hi, thanks for having me. I'm looking forward to this conversation.",
+    "alt": [
+     "Hei, tusen takk for at jeg fikk komme. Jeg gleder meg til samtalen.",
+     "Hei, takk for invitasjonen. Jeg gleder meg til denne samtalen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Vi snakker norsk i dag, men si fra hvis noe er uklart. Kan du begynne med å fortelle litt om deg selv?",
+    "en": "We'll speak Norwegian today, but say if anything is unclear. Could you start by telling us a bit about yourself?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er amerikaner, og jeg har jobbet med Revenue Operations i omtrent seks år.",
+    "en": "I'm American, and I've worked in revenue operations for about six years.",
+    "alt": [
+     "Jeg er amerikaner og har jobbet med Revenue Operations i omtrent seks år.",
+     "Jeg er fra USA, og jeg har jobbet med Revenue Operations i cirka seks år."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Revenue Operations kan bety mye forskjellig. Hva gjør du egentlig i jobben din?",
+    "en": "Revenue operations can mean a lot of things. What do you actually do in your job?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg automatiserer oppgaver for salg og markedsføring og passer på dataene i CRM-systemet.",
+    "en": "I automate tasks for sales and marketing and look after the data in the CRM system.",
+    "alt": [
+     "Jeg automatiserer oppgaver for salg og markedsføring, og jeg passer på dataene i CRM-systemet.",
+     "Jeg automatiserer arbeidsoppgaver for salg og markedsføring og passer på dataene i CRM-systemet."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Og hvor jobber du nå?",
+    "en": "And where do you work now?"
+   },
+   {
+    "who": "Du",
+    "no": "Nå jobber jeg i et amerikansk teknologiselskap med omtrent fem hundre ansatte.",
+    "en": "Right now I work at an American tech company with about five hundred employees.",
+    "alt": [
+     "Jeg jobber nå i et amerikansk teknologiselskap med omtrent fem hundre ansatte.",
+     "Nå jobber jeg i et amerikansk teknologiselskap med cirka 500 ansatte."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Spennende. Du har norsk familie, står det i søknaden din?",
+    "en": "Interesting. You have Norwegian family, it says in your application?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, tanta mi og søskenbarna mine bor i Norge, så jeg har vært her mange ganger.",
+    "en": "Yes, my aunt and my cousins live in Norway, so I've been here many times.",
+    "alt": [
+     "Ja, tanten min og søskenbarna mine bor i Norge, så jeg har vært her mange ganger.",
+     "Ja, tanta mi og søskenbarna mine bor her, så jeg har vært i Norge mange ganger."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Og hva driver du med på fritida?",
+    "en": "And what do you get up to in your free time?"
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, kan du gjenta spørsmålet? Jeg forsto ikke helt.",
+    "en": "Sorry, could you repeat the question? I didn't quite understand.",
+    "alt": [
+     "Beklager, kan du gjenta spørsmålet? Jeg forsto ikke helt.",
+     "Unnskyld, kan du gjenta spørsmålet? Jeg skjønte ikke helt."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Selvfølgelig. Hva gjør du når du ikke jobber?",
+    "en": "Of course. What do you do when you're not working?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg klatrer mye, og jeg gleder meg veldig til å klatre i Norge.",
+    "en": "I climb a lot, and I'm really looking forward to climbing in Norway.",
+    "alt": [
+     "Jeg klatrer mye og gleder meg veldig til å klatre i Norge.",
+     "Jeg klatrer mye, og jeg gleder meg til å klatre i Norge."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I've worked with … for … years",
+   "pattern": "[S:Jeg] [V:har jobbet] [R:med …] [R:i + number + år]",
+   "map": "[S:Jeg] [V:har jobbet] [R:med Revenue Operations] [R:i seks år]",
+   "example": {
+    "no": "Jeg har jobbet med Revenue Operations i seks år.",
+    "en": "I've worked in revenue operations for six years."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Now I work …: time word first, verb second",
+   "pattern": "[X:Nå] [V] [S:jeg] [R]",
+   "map": "[X:Nå] [V:jobber] [S:jeg] [R:i et amerikansk teknologiselskap]",
+   "example": {
+    "no": "Nå jobber jeg i et amerikansk teknologiselskap.",
+    "en": "Right now I work at an American tech company."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "…, so …: no inversion after så",
+   "pattern": "[S] [V] [R] | [K:så] [S] [V] [R]",
+   "map": "[S:Tanta mi] [V:bor] [R:i Norge] | [K:så] [S:jeg] [V:har vært] [R:her mange ganger]",
+   "example": {
+    "no": "Tanta mi bor i Norge, så jeg har vært her mange ganger.",
+    "en": "My aunt lives in Norway, so I've been here many times."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "I'm looking forward to …",
+   "pattern": "[S:Jeg] [V:gleder] [O:meg] [R:til å + verb]",
+   "map": "[S:Jeg] [V:gleder] [O:meg] [R:til å klatre i Norge]",
+   "example": {
+    "no": "Jeg gleder meg til å klatre i Norge.",
+    "en": "I'm looking forward to climbing in Norway."
+   },
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A",
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har jobbet med salg og markedsføring i seks år.",
+    "en": "I've worked in sales and marketing for six years."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg automatiserer oppgaver for salgsteamet.",
+    "en": "I automate tasks for the sales team."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Tanta mi bor i Bergen.",
+    "en": "My aunt lives in Bergen."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har vært i Norge mange ganger.",
+    "en": "I've been to Norway many times."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg klatrer to ganger i uka.",
+    "en": "I climb twice a week."
+   }
+  },
+  {
+   "inf": "fortelle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Kan du fortelle litt om deg selv?",
+    "en": "Can you tell us a bit about yourself?"
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg kommer fra USA, men familien min bor her.",
+    "en": "I come from the US, but my family lives here."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Nå snakker jeg litt norsk hver dag.",
+    "en": "Now I speak a little Norwegian every day."
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg gleder meg til å flytte til Oslo.",
+    "en": "I'm looking forward to moving to Oslo."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "background",
+   "gender": "en",
+   "indef": "bakgrunn",
+   "def": "bakgrunnen",
+   "plural": "bakgrunner",
+   "plural_def": "bakgrunnene",
+   "good": "Jeg har bakgrunn fra salg."
+  },
+  {
+   "en": "education",
+   "gender": "ei",
+   "indef": "utdanning",
+   "def": "utdanninga",
+   "alt_gender": "en",
+   "def_alt": "utdanningen",
+   "plural": "utdanninger",
+   "plural_def": "utdanningene",
+   "good": null
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": "Jeg har lang erfaring."
+  },
+  {
+   "en": "job",
+   "gender": "en",
+   "indef": "jobb",
+   "def": "jobben",
+   "plural": "jobber",
+   "plural_def": "jobbene",
+   "good": "Jobben er spennende."
+  },
+  {
+   "en": "position",
+   "gender": "ei",
+   "indef": "stilling",
+   "def": "stillinga",
+   "alt_gender": "en",
+   "def_alt": "stillingen",
+   "plural": "stillinger",
+   "plural_def": "stillingene",
+   "good": null
+  },
+  {
+   "en": "company, business",
+   "gender": "en",
+   "indef": "bedrift",
+   "def": "bedriften",
+   "plural": "bedrifter",
+   "plural_def": "bedriftene",
+   "good": null
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": "Familien min bor i Norge."
+  },
+  {
+   "en": "aunt",
+   "gender": "ei",
+   "indef": "tante",
+   "def": "tanta",
+   "alt_gender": "en",
+   "def_alt": "tanten",
+   "plural": "tanter",
+   "plural_def": "tantene",
+   "good": null
+  },
+  {
+   "en": "(male) cousin",
+   "gender": "en",
+   "indef": "fetter",
+   "def": "fetteren",
+   "plural": "fettere",
+   "plural_def": "fetterne",
+   "good": null
+  },
+  {
+   "en": "cousin",
+   "gender": "et",
+   "indef": "søskenbarn",
+   "def": "søskenbarnet",
+   "plural": "søskenbarn",
+   "plural_def": "søskenbarna",
+   "good": null
+  },
+  {
+   "en": "hobby",
+   "gender": "en",
+   "indef": "hobby",
+   "def": "hobbyen",
+   "plural": "hobbyer",
+   "plural_def": "hobbyene",
+   "good": "Klatring er hobbyen min."
+  },
+  {
+   "en": "free time",
+   "gender": "ei",
+   "indef": "fritid",
+   "def": "fritida",
+   "alt_gender": "en",
+   "def_alt": "fritiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": "Fjellet er høyt."
+  },
+  {
+   "en": "city, town",
+   "gender": "en",
+   "indef": "by",
+   "def": "byen",
+   "plural": "byer",
+   "plural_def": "byene",
+   "good": null
+  },
+  {
+   "en": "country",
+   "gender": "et",
+   "indef": "land",
+   "def": "landet",
+   "plural": "land",
+   "plural_def": "landene",
+   "good": "Norge er et vakkert land."
+  },
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": null
+  },
+  {
+   "en": "engineer",
+   "gender": "en",
+   "indef": "ingeniør",
+   "def": "ingeniøren",
+   "plural": "ingeniører",
+   "plural_def": "ingeniørene",
+   "good": null
+  },
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": "Intervjuet er i morgen."
+  },
+  {
+   "en": "application",
+   "gender": "en",
+   "indef": "søknad",
+   "def": "søknaden",
+   "plural": "søknader",
+   "plural_def": "søknadene",
+   "good": null
+  },
+  {
+   "en": "colleague",
+   "gender": "en",
+   "indef": "kollega",
+   "def": "kollegaen",
+   "plural": "kolleger",
+   "plural_def": "kollegene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv01-01",
+   "type": "build",
+   "en": "I have worked in revenue operations for six years.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "jobbet",
+    "med",
+    "Revenue Operations",
+    "i",
+    "seks",
+    "år",
+    "jobber",
+    "på"
+   ],
+   "answer": "Jeg har jobbet med Revenue Operations i seks år.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:har jobbet] [R:med Revenue Operations] [R:i seks år]"
+  },
+  {
+   "id": "iv01-02",
+   "type": "build",
+   "en": "Now I work at an American company.",
+   "tiles": [
+    "Nå",
+    "jobber",
+    "jeg",
+    "i",
+    "et",
+    "amerikansk",
+    "selskap",
+    "amerikanske"
+   ],
+   "answer": "Nå jobber jeg i et amerikansk selskap.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg jobber nå i et amerikansk selskap."
+   ],
+   "map": "[X:Nå] [V:jobber] [S:jeg] [R:i et amerikansk selskap]"
+  },
+  {
+   "id": "iv01-03",
+   "type": "build",
+   "en": "My aunt lives in Oslo, so I'm often there.",
+   "tiles": [
+    "Tanta mi",
+    "bor",
+    "i Oslo",
+    "så",
+    "jeg",
+    "er",
+    "der",
+    "ofte",
+    "fordi"
+   ],
+   "answer": "Tanta mi bor i Oslo, så jeg er der ofte.",
+   "rule_ids": [],
+   "map": "[S:Tanta mi] [V:bor] [R:i Oslo] | [K:så] [S:jeg] [V:er] [R:der ofte]"
+  },
+  {
+   "id": "iv01-04",
+   "type": "build",
+   "en": "I'm looking forward to climbing in Norway.",
+   "tiles": [
+    "Jeg",
+    "gleder",
+    "meg",
+    "til",
+    "å",
+    "klatre",
+    "i",
+    "Norge",
+    "deg",
+    "på"
+   ],
+   "answer": "Jeg gleder meg til å klatre i Norge.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "iv01-05",
+   "type": "build",
+   "en": "What do you do when you're not working?",
+   "tiles": [
+    "Hva",
+    "gjør",
+    "du",
+    "når",
+    "du",
+    "ikke",
+    "jobber",
+    "jobber ikke"
+   ],
+   "answer": "Hva gjør du når du ikke jobber?",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "map": "[X:Hva] [V:gjør] [S:du] | [C:når] [S:du] [N:ikke] [V:jobber]"
+  },
+  {
+   "id": "iv01-06",
+   "type": "pick",
+   "prompt": "Jeg ___ med salg siden 2019.",
+   "en": "I've worked in sales since 2019.",
+   "options": [
+    "har jobbet",
+    "jobbet",
+    "jobbe"
+   ],
+   "answer": "har jobbet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jobbet": "With siden (since), use the perfect: har jobbet. The plain past is for finished time (i fjor, i 2019).",
+    "jobbe": "That's the infinitive. You need a tense here: Jeg har jobbet med salg siden 2019."
+   }
+  },
+  {
+   "id": "iv01-07",
+   "type": "pick",
+   "prompt": "I fjor ___ i Boston.",
+   "en": "Last year I lived in Boston.",
+   "options": [
+    "bodde jeg",
+    "jeg bodde",
+    "har jeg bodd"
+   ],
+   "answer": "bodde jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg bodde": "I fjor fills slot 1, so the verb comes second: I fjor bodde jeg.",
+    "har jeg bodd": "I fjor is finished time, so use the past (bodde), not the perfect."
+   }
+  },
+  {
+   "id": "iv01-08",
+   "type": "pick",
+   "prompt": "et ___ selskap",
+   "en": "an American company",
+   "options": [
+    "amerikansk",
+    "amerikanske",
+    "amerikanskt"
+   ],
+   "answer": "amerikansk",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "amerikanske": "-e is for the plural or after den/det: et amerikansk selskap, det amerikanske selskapet.",
+    "amerikanskt": "Adjectives ending in -sk don't take -t: et amerikansk selskap, et norsk navn."
+   }
+  },
+  {
+   "id": "iv01-09",
+   "type": "pick",
+   "prompt": "Jeg gleder ___ til å begynne.",
+   "en": "I'm looking forward to starting.",
+   "options": [
+    "meg",
+    "jeg",
+    "deg"
+   ],
+   "answer": "meg",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "jeg": "Glede seg needs the object form after the verb: jeg gleder meg.",
+    "deg": "deg means 'you'. It has to match the subject: jeg gleder meg."
+   }
+  },
+  {
+   "id": "iv01-10",
+   "type": "pick",
+   "prompt": "Hva gjør du når du ___?",
+   "en": "What do you do when you're not working?",
+   "options": [
+    "ikke jobber",
+    "jobber ikke"
+   ],
+   "answer": "ikke jobber",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jobber ikke": "In a når-clause, ikke goes before the verb: når du ikke jobber."
+   }
+  },
+  {
+   "id": "iv01-11",
+   "type": "pick",
+   "prompt": "Jeg jobber ___ automatisering.",
+   "en": "I work with automation.",
+   "options": [
+    "med",
+    "i",
+    "på"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "jobbe i is where you're employed (i et selskap). For what you work on: jobbe med automatisering.",
+    "på": "jobbe på is for a place (på kontoret). For what you work on: jobbe med automatisering."
+   }
+  },
+  {
+   "id": "iv01-12",
+   "type": "pick",
+   "prompt": "Jeg jobber ___ et amerikansk selskap.",
+   "en": "I work at an American company.",
+   "options": [
+    "i",
+    "med"
+   ],
+   "answer": "i",
+   "rule_ids": [
+    "prep-place"
+   ],
+   "wrong_notes": {
+    "med": "jobbe med is what you work on or with. Where you're employed: jobbe i et selskap."
+   }
+  },
+  {
+   "id": "iv01-13",
+   "type": "type",
+   "en": "I'm American, and I live in Boston.",
+   "answer": "Jeg er amerikaner, og jeg bor i Boston.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er amerikaner og bor i Boston.",
+    "Jeg er fra USA, og jeg bor i Boston."
+   ]
+  },
+  {
+   "id": "iv01-14",
+   "type": "type",
+   "en": "Now I work with automation.",
+   "answer": "Nå jobber jeg med automatisering.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg jobber med automatisering nå.",
+    "Jeg jobber nå med automatisering."
+   ]
+  },
+  {
+   "id": "iv01-15",
+   "type": "type",
+   "en": "Sorry, could you repeat the question?",
+   "answer": "Unnskyld, kan du gjenta spørsmålet?",
+   "rule_ids": [],
+   "alt": [
+    "Beklager, kan du gjenta spørsmålet?",
+    "Unnskyld, kan du si det en gang til?"
+   ]
+  },
+  {
+   "id": "iv01-16",
+   "type": "type",
+   "en": "I climb a lot, and I'm looking forward to climbing here.",
+   "answer": "Jeg klatrer mye, og jeg gleder meg til å klatre her.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Jeg klatrer mye og gleder meg til å klatre her."
+   ],
+   "cue": "Hva gjør du på fritida?",
+   "cueEn": "What do you do in your free time?"
+  }
+ ],
+ "talk": {
+  "title": "Fortell om deg selv",
+  "role": "You are Kari, the hiring manager at a Norwegian software company in Oslo, opening a job interview for a GTM engineer / Revenue Operations role. Friendly and professional; you speak clear, simple Bokmål and ask one question at a time. Ask the candidate to introduce themselves, then follow up on their background, what they do in their current job, how long they've done it, their family in Norway and their free time. If they struggle, rephrase more simply. Use today's words and frames.",
+  "opening": "Hei, og velkommen! Kan du begynne med å fortelle litt om deg selv?",
+  "goals": [
+   "Introduce yourself in 3–4 sentences: who you are, what you do, for how long (frame A)",
+   "Explain your current job in one or two simple sentences, starting with Nå (frame B)",
+   "Mention your family in Norway and link it with så (frame C)",
+   "Say what you do in your free time and what you look forward to (frame D)",
+   "Ask the interviewer to repeat or explain a question once"
+  ]
+ },
+ "reviewed": false
+}

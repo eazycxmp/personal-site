@@ -1,0 +1,725 @@
+{
+ "id": "iv-06",
+ "day": 6,
+ "week": 6,
+ "title": "Hele intervjuet",
+ "en": "The whole interview",
+ "scenario": {
+  "setting": "A compressed run-through of the whole interview with Kari and Ola, from hello to goodbye. These are example answers: swap in your own reasons, numbers and details.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Hei, velkommen! Fant du fram hit uten problemer?",
+    "en": "Hi, welcome! Did you find your way here all right?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, takk. Jeg tok T-banen, og det gikk helt fint.",
+    "en": "Yes, thanks. I took the metro, and it went just fine.",
+    "alt": [
+     "Ja, takk. Jeg tok T-banen, og det gikk fint.",
+     "Ja, det gikk helt fint, takk. Jeg tok T-banen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Så bra. Fortell kort om deg selv.",
+    "en": "Good. Tell us briefly about yourself."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er amerikaner med norsk familie, og jeg har jobbet med Revenue Operations i seks år.",
+    "en": "I'm an American with Norwegian family, and I've worked in revenue operations for six years.",
+    "alt": [
+     "Jeg er amerikaner med familie i Norge, og jeg har jobbet med Revenue Operations i seks år.",
+     "Jeg er amerikaner med norsk familie og har jobbet med Revenue Operations i seks år."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hva er det viktigste resultatet du har oppnådd?",
+    "en": "What's the most important result you've achieved?"
+   },
+   {
+    "who": "Du",
+    "no": "I fjor automatiserte jeg salgsrapportene, og nå sparer teamet omtrent en dag i uka.",
+    "en": "Last year I automated the sales reports, and now the team saves about a day a week.",
+    "alt": [
+     "Jeg automatiserte salgsrapportene i fjor, og nå sparer teamet omtrent en dag i uka.",
+     "I fjor automatiserte jeg salgsrapportene, og nå sparer teamet cirka en dag i uka."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Og hva synes du er vanskelig i jobben?",
+    "en": "And what do you find difficult in your job?"
+   },
+   {
+    "who": "Du",
+    "no": "Det er vanskelig å si nei, men jeg har lært å prioritere bedre.",
+    "en": "It's hard to say no, but I've learned to prioritise better.",
+    "alt": [
+     "Det er vanskelig for meg å si nei, men jeg har lært å prioritere bedre.",
+     "Jeg synes det er vanskelig å si nei, men jeg har lært å prioritere bedre."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hvorfor vil du jobbe hos oss og ikke i USA?",
+    "en": "Why do you want to work for us and not in the US?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vil bo nærmere familien min, og jeg liker måten dere jobber på.",
+    "en": "I want to live closer to my family, and I like the way you work.",
+    "alt": [
+     "Jeg vil bo nærmere familien, og jeg liker måten dere jobber på.",
+     "Jeg vil bo nærmere familien min, og jeg liker hvordan dere jobber."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Når kan du eventuelt begynne?",
+    "en": "When could you start, if it comes to that?"
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, hva betyr «eventuelt»?",
+    "en": "Sorry, what does 'eventuelt' mean?",
+    "alt": [
+     "Beklager, hva betyr eventuelt?",
+     "Unnskyld, hva mener du med eventuelt?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Det betyr «hvis vi gir deg jobben». Og det var siste spørsmål fra oss.",
+    "en": "It means 'if we give you the job'. And that was our last question."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kan begynne i mars. Tusen takk for en hyggelig samtale!",
+    "en": "I can start in March. Thank you so much for a nice conversation!",
+    "alt": [
+     "Jeg kan starte i mars. Tusen takk for en hyggelig samtale!",
+     "Jeg kan begynne i mars. Takk for en fin samtale!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Time first, verb second",
+   "pattern": "[X:time word] [V] [S] [O]",
+   "map": "[X:I fjor] [V:automatiserte] [S:jeg] [O:salgsrapportene]",
+   "example": {
+    "no": "I fjor automatiserte jeg salgsrapportene.",
+    "en": "Last year I automated the sales reports."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I've worked with … for … years (perfect)",
+   "pattern": "[S:Jeg] [V:har jobbet] [R:med …] [R:i … år]",
+   "map": "[S:Jeg] [V:har jobbet] [R:med Revenue Operations] [R:i seks år]",
+   "example": {
+    "no": "Jeg har jobbet med Revenue Operations i seks år.",
+    "en": "I've worked in revenue operations for six years."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "It's hard to …, but I've learned to …",
+   "pattern": "[S:Det] [V:er] [R:vanskelig å + verb] | [K:men] [S:jeg] [V:har lært] [R:å + verb]",
+   "map": "[S:Det] [V:er] [R:vanskelig å si nei] | [K:men] [S:jeg] [V:har lært] [R:å prioritere bedre]",
+   "example": {
+    "no": "Det er vanskelig å si nei, men jeg har lært å prioritere bedre.",
+    "en": "It's hard to say no, but I've learned to prioritise better."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "even though I don't always …: ikke before the verb",
+   "pattern": "[S] [V] [O] | [C:selv om] [S:jeg] [N:ikke alltid] [V] [R]",
+   "map": "[S:Jeg] [V:liker] [O:jobben] | [C:selv om] [S:jeg] [N:ikke alltid] [V:rekker] [R:alt]",
+   "example": {
+    "no": "Jeg liker jobben, selv om jeg ikke alltid rekker alt.",
+    "en": "I like the job, even though I don't always get everything done."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "jobbe",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har jobbet med Revenue Operations i seks år.",
+    "en": "I've worked in revenue operations for six years."
+   }
+  },
+  {
+   "inf": "automatisere",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I fjor automatiserte jeg salgsrapportene.",
+    "en": "Last year I automated the sales reports."
+   }
+  },
+  {
+   "inf": "spare",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Nå sparer teamet omtrent en dag i uka.",
+    "en": "Now the team saves about a day a week."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg har lært å prioritere bedre.",
+    "en": "I've learned to prioritise better."
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Det er vanskelig å si nei.",
+    "en": "It's hard to say no."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg liker måten dere jobber på.",
+    "en": "I like the way you work."
+   }
+  },
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan begynne i mars.",
+    "en": "I can start in March."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I dag tok jeg T-banen hit.",
+    "en": "Today I took the metro here."
+   }
+  },
+  {
+   "inf": "rekke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg rekker ikke alltid alt.",
+    "en": "I don't always get everything done."
+   }
+  },
+  {
+   "inf": "samarbeide",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Vi samarbeider tett med salgsteamet.",
+    "en": "We work closely with the sales team."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "interview",
+   "gender": "et",
+   "indef": "intervju",
+   "def": "intervjuet",
+   "plural": "intervjuer",
+   "plural_def": "intervjuene",
+   "good": "Intervjuet gikk bra."
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": "Det er et godt spørsmål."
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "position",
+   "gender": "ei",
+   "indef": "stilling",
+   "def": "stillinga",
+   "alt_gender": "en",
+   "def_alt": "stillingen",
+   "plural": "stillinger",
+   "plural_def": "stillingene",
+   "good": null
+  },
+  {
+   "en": "experience",
+   "gender": "ei",
+   "indef": "erfaring",
+   "def": "erfaringa",
+   "alt_gender": "en",
+   "def_alt": "erfaringen",
+   "plural": "erfaringer",
+   "plural_def": "erfaringene",
+   "good": null
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": null
+  },
+  {
+   "en": "strength",
+   "gender": "en",
+   "indef": "styrke",
+   "def": "styrken",
+   "plural": "styrker",
+   "plural_def": "styrkene",
+   "good": null
+  },
+  {
+   "en": "weakness",
+   "gender": "en",
+   "indef": "svakhet",
+   "def": "svakheten",
+   "plural": "svakheter",
+   "plural_def": "svakhetene",
+   "good": null
+  },
+  {
+   "en": "priority",
+   "gender": "en",
+   "indef": "prioritet",
+   "def": "prioriteten",
+   "plural": "prioriteter",
+   "plural_def": "prioritetene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": null
+  },
+  {
+   "en": "metro, underground",
+   "gender": "en",
+   "indef": "T-bane",
+   "def": "T-banen",
+   "plural": "T-baner",
+   "plural_def": "T-banene",
+   "good": null
+  },
+  {
+   "en": "candidate",
+   "gender": "en",
+   "indef": "kandidat",
+   "def": "kandidaten",
+   "plural": "kandidater",
+   "plural_def": "kandidatene",
+   "good": null
+  },
+  {
+   "en": "role",
+   "gender": "en",
+   "indef": "rolle",
+   "def": "rollen",
+   "plural": "roller",
+   "plural_def": "rollene",
+   "good": null
+  },
+  {
+   "en": "example",
+   "gender": "et",
+   "indef": "eksempel",
+   "def": "eksempelet",
+   "plural": "eksempler",
+   "plural_def": "eksemplene",
+   "good": "Kan du gi et eksempel?"
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": null
+  },
+  {
+   "en": "feedback",
+   "gender": "ei",
+   "indef": "tilbakemelding",
+   "def": "tilbakemeldinga",
+   "alt_gender": "en",
+   "def_alt": "tilbakemeldingen",
+   "plural": "tilbakemeldinger",
+   "plural_def": "tilbakemeldingene",
+   "good": null
+  },
+  {
+   "en": "salary expectation",
+   "gender": "ei",
+   "indef": "lønnsforventning",
+   "def": "lønnsforventninga",
+   "alt_gender": "en",
+   "def_alt": "lønnsforventningen",
+   "plural": "lønnsforventninger",
+   "plural_def": "lønnsforventningene",
+   "good": null
+  },
+  {
+   "en": "reference",
+   "gender": "en",
+   "indef": "referanse",
+   "def": "referansen",
+   "plural": "referanser",
+   "plural_def": "referansene",
+   "good": null
+  },
+  {
+   "en": "department",
+   "gender": "ei",
+   "indef": "avdeling",
+   "def": "avdelinga",
+   "alt_gender": "en",
+   "def_alt": "avdelingen",
+   "plural": "avdelinger",
+   "plural_def": "avdelingene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv06-01",
+   "type": "build",
+   "en": "Last year I automated the sales reports.",
+   "tiles": [
+    "I fjor",
+    "automatiserte",
+    "jeg",
+    "salgsrapportene",
+    "jeg automatiserte",
+    "har"
+   ],
+   "answer": "I fjor automatiserte jeg salgsrapportene.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg automatiserte salgsrapportene i fjor."
+   ],
+   "map": "[X:I fjor] [V:automatiserte] [S:jeg] [O:salgsrapportene]"
+  },
+  {
+   "id": "iv06-02",
+   "type": "build",
+   "en": "It's hard to say no.",
+   "tiles": [
+    "Det",
+    "er",
+    "vanskelig",
+    "å",
+    "si",
+    "nei",
+    "vanskelige",
+    "sier"
+   ],
+   "answer": "Det er vanskelig å si nei.",
+   "rule_ids": []
+  },
+  {
+   "id": "iv06-03",
+   "type": "build",
+   "en": "I like the job, even though I don't always get everything done.",
+   "tiles": [
+    "Jeg",
+    "liker",
+    "jobben",
+    "selv om",
+    "jeg",
+    "ikke",
+    "alltid",
+    "rekker",
+    "alt",
+    "rekker ikke"
+   ],
+   "answer": "Jeg liker jobben, selv om jeg ikke alltid rekker alt.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:liker] [O:jobben] | [C:selv om] [S:jeg] [N:ikke alltid] [V:rekker] [R:alt]"
+  },
+  {
+   "id": "iv06-04",
+   "type": "build",
+   "en": "Is it possible to work from home on Fridays?",
+   "tiles": [
+    "Er",
+    "det",
+    "mulig",
+    "å",
+    "jobbe",
+    "hjemmefra",
+    "på fredager",
+    "det er",
+    "på fredag"
+   ],
+   "answer": "Er det mulig å jobbe hjemmefra på fredager?",
+   "rule_ids": []
+  },
+  {
+   "id": "iv06-05",
+   "type": "build",
+   "en": "I have worked with automation for six years.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "jobbet",
+    "med",
+    "automatisering",
+    "i",
+    "seks",
+    "år",
+    "jobber",
+    "på"
+   ],
+   "answer": "Jeg har jobbet med automatisering i seks år.",
+   "rule_ids": []
+  },
+  {
+   "id": "iv06-06",
+   "type": "pick",
+   "prompt": "Nå ___ en dag i uka.",
+   "en": "Now the team saves a day a week.",
+   "options": [
+    "sparer teamet",
+    "teamet sparer"
+   ],
+   "answer": "sparer teamet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "teamet sparer": "Nå fills slot 1, so the verb comes second: Nå sparer teamet …"
+   }
+  },
+  {
+   "id": "iv06-07",
+   "type": "pick",
+   "prompt": "Jeg ___ med CRM-systemer siden 2019.",
+   "en": "I've worked with CRM systems since 2019.",
+   "options": [
+    "har jobbet",
+    "jobbet",
+    "jobber"
+   ],
+   "answer": "har jobbet",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jobbet": "With siden (since), use the perfect: har jobbet.",
+    "jobber": "With siden, Norwegian uses the perfect, just like English: Jeg har jobbet … siden 2019."
+   }
+  },
+  {
+   "id": "iv06-08",
+   "type": "pick",
+   "prompt": "Det var ___ prosjekt.",
+   "en": "It was a difficult project.",
+   "options": [
+    "et vanskelig",
+    "en vanskelig",
+    "et vanskeligt"
+   ],
+   "answer": "et vanskelig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "en vanskelig": "Prosjekt is an et-word: et vanskelig prosjekt.",
+    "et vanskeligt": "Adjectives ending in -ig never take -t: et vanskelig prosjekt."
+   }
+  },
+  {
+   "id": "iv06-09",
+   "type": "pick",
+   "prompt": "Jeg søkte fordi jeg ___ å jobbe alene.",
+   "en": "I applied because I don't like working alone.",
+   "options": [
+    "ikke liker",
+    "liker ikke"
+   ],
+   "answer": "ikke liker",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "liker ikke": "After fordi, ikke goes before the verb: fordi jeg ikke liker …"
+   }
+  },
+  {
+   "id": "iv06-10",
+   "type": "pick",
+   "prompt": "Jeg har lært ___ prioritere.",
+   "en": "I've learned to prioritise.",
+   "options": [
+    "å",
+    "og",
+    "at"
+   ],
+   "answer": "å",
+   "rule_ids": [],
+   "wrong_notes": {
+    "og": "og sounds like å but means 'and'. Before an infinitive: å prioritere.",
+    "at": "at means 'that' and starts a clause. Before an infinitive: å prioritere."
+   }
+  },
+  {
+   "id": "iv06-11",
+   "type": "pick",
+   "prompt": "Vi samarbeider tett ___ salgsteamet.",
+   "en": "We work closely with the sales team.",
+   "options": [
+    "med",
+    "til",
+    "på"
+   ],
+   "answer": "med",
+   "rule_ids": [],
+   "wrong_notes": {
+    "til": "samarbeide takes med: samarbeide med salgsteamet.",
+    "på": "samarbeide takes med for the people you work with: samarbeide med salgsteamet. (The thing you work on together takes om: samarbeide om et prosjekt.)"
+   }
+  },
+  {
+   "id": "iv06-12",
+   "type": "type",
+   "en": "I'm American, and I've worked with automation for six years.",
+   "answer": "Jeg er amerikaner, og jeg har jobbet med automatisering i seks år.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er amerikaner og har jobbet med automatisering i seks år.",
+    "Jeg er fra USA, og jeg har jobbet med automatisering i seks år."
+   ],
+   "cue": "Fortell kort om deg selv.",
+   "cueEn": "Tell us briefly about yourself."
+  },
+  {
+   "id": "iv06-13",
+   "type": "type",
+   "en": "Sometimes I say yes to too much.",
+   "answer": "Noen ganger sier jeg ja til for mye.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Av og til sier jeg ja til for mye.",
+    "Jeg sier noen ganger ja til for mye."
+   ],
+   "cue": "Hva er en svakhet hos deg?",
+   "cueEn": "What's one of your weaknesses?"
+  },
+  {
+   "id": "iv06-14",
+   "type": "type",
+   "en": "Yes, what is a good result after six months?",
+   "answer": "Ja, hva er et godt resultat etter seks måneder?",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": [
+    "Ja, hva er et bra resultat etter seks måneder?",
+    "Hva er et godt resultat etter seks måneder?"
+   ],
+   "cue": "Har du noen spørsmål til oss?",
+   "cueEn": "Do you have any questions for us?"
+  },
+  {
+   "id": "iv06-15",
+   "type": "type",
+   "en": "I can start in March, after one month's notice.",
+   "answer": "Jeg kan begynne i mars, etter en måneds oppsigelsestid.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg kan starte i mars, etter en måneds oppsigelsestid."
+   ],
+   "cue": "Når kan du begynne?",
+   "cueEn": "When can you start?"
+  }
+ ],
+ "talk": {
+  "title": "Prøveintervju",
+  "role": "You are Kari, a hiring manager at a software company in Oslo, running a realistic 15–20 minute job interview in Norwegian for a GTM engineer / Revenue Operations role. Ask one question at a time and follow up on each answer ('Kan du gi et konkret eksempel?', 'Hva var din rolle?', 'Hva ville du gjort annerledes?'). Cover: introduction, a concrete project with a result, a strength, a weakness, a conflict or teamwork, why this company and why Norway, the candidate's Norwegian, salary expectations and start date, and finally 'Har du noen spørsmål til oss?'. Be friendly but probing, and if the candidate struggles, simplify your Norwegian and rephrase. When the candidate has answered about 8 questions, or asks to finish, end the interview and give short feedback in simple Norwegian: two strengths, two things to improve, and one better way to phrase one of the answers they actually gave.",
+  "opening": "Hei, og velkommen til intervju! Jeg heter Kari, og jeg er leder for Revenue Operations her. Fant du fram hit uten problemer?",
+  "goals": [
+   "Present yourself in 3–4 sentences",
+   "Give a concrete example with a result",
+   "Name a weakness and what you do about it",
+   "Explain why you want to work in Norway",
+   "Ask the interviewer a question"
+  ]
+ },
+ "reviewed": false
+}

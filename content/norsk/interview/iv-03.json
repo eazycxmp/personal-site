@@ -1,0 +1,732 @@
+{
+ "id": "iv-03",
+ "day": 3,
+ "week": 6,
+ "title": "Styrker og svakheter",
+ "en": "Strengths and weaknesses",
+ "scenario": {
+  "setting": "Kari asks about your strengths and a weakness, and Ola asks how you handled a disagreement with a colleague. These are example answers: swap in your own job, numbers and details.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Hva vil du si er din største styrke?",
+    "en": "What would you say is your greatest strength?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er god til å forstå et problem og finne en enkel løsning.",
+    "en": "I'm good at understanding a problem and finding a simple solution.",
+    "alt": [
+     "Jeg er flink til å forstå et problem og finne en enkel løsning.",
+     "Jeg er god til å forstå problemer og finne enkle løsninger."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Kan du gi et konkret eksempel?",
+    "en": "Can you give a concrete example?"
+   },
+   {
+    "who": "Du",
+    "no": "Selgerne klaget på at rapportene var trege, så jeg laget et enklere dashbord.",
+    "en": "The salespeople complained that the reports were slow, so I made a simpler dashboard.",
+    "alt": [
+     "Selgerne klaget over at rapportene var trege, så jeg laget et enklere dashbord.",
+     "Selgerne klaget på at rapportene var trege, så jeg lagde et enklere dashbord."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Og hva er en svakhet hos deg?",
+    "en": "And what's one of your weaknesses?"
+   },
+   {
+    "who": "Du",
+    "no": "Noen ganger bruker jeg for lang tid på detaljer.",
+    "en": "Sometimes I spend too long on details.",
+    "alt": [
+     "Av og til bruker jeg for lang tid på detaljer.",
+     "Noen ganger bruker jeg for mye tid på detaljer."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hva gjør du med det?",
+    "en": "What do you do about it?"
+   },
+   {
+    "who": "Du",
+    "no": "Nå setter jeg en tidsfrist for meg selv og ber om tilbakemelding tidlig.",
+    "en": "Now I set a deadline for myself and ask for feedback early.",
+    "alt": [
+     "Nå setter jeg meg en frist og ber om tilbakemelding tidlig.",
+     "Jeg setter nå en tidsfrist for meg selv og ber om tilbakemelding tidlig."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Fortell om en gang du var uenig med en kollega.",
+    "en": "Tell us about a time you disagreed with a colleague."
+   },
+   {
+    "who": "Du",
+    "no": "En selger ville ikke bruke det nye systemet, fordi han ikke stolte på dataene.",
+    "en": "A salesperson didn't want to use the new system because he didn't trust the data.",
+    "alt": [
+     "En selger ville ikke bruke det nye systemet, siden han ikke stolte på dataene.",
+     "En av selgerne ville ikke bruke det nye systemet, fordi han ikke stolte på dataene."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hvordan løste dere det?",
+    "en": "How did you resolve it?"
+   },
+   {
+    "who": "Du",
+    "no": "Vi satte oss ned sammen, og jeg viste ham hvor dataene kom fra.",
+    "en": "We sat down together, and I showed him where the data came from.",
+    "alt": [
+     "Vi satte oss ned sammen, og jeg viste ham hvor dataene kommer fra.",
+     "Vi satte oss sammen, og jeg viste ham hvor dataene kom fra."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Og etterpå? Brukte han systemet?",
+    "en": "And afterwards? Did he use the system?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, etter to uker brukte han det hver dag, og han ga oss gode tips.",
+    "en": "Yes, after two weeks he used it every day, and he gave us good tips.",
+    "alt": [
+     "Ja, etter to uker brukte han det hver dag, og han gav oss gode tips.",
+     "Ja, etter to uker brukte han systemet hver dag, og han ga oss gode tips."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I'm good at …-ing",
+   "pattern": "[S:Jeg] [V:er] [R:god til å + verb]",
+   "map": "[S:Jeg] [V:er] [R:god til å finne enkle løsninger]",
+   "example": {
+    "no": "Jeg er god til å finne enkle løsninger.",
+    "en": "I'm good at finding simple solutions."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "Sometimes I …: fronted adverb, verb second",
+   "pattern": "[X:Noen ganger] [V] [S:jeg] [R]",
+   "map": "[X:Noen ganger] [V:bruker] [S:jeg] [R:for lang tid på detaljer]",
+   "example": {
+    "no": "Noen ganger bruker jeg for lang tid på detaljer.",
+    "en": "Sometimes I spend too long on details."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "… because he didn't …: ikke before the verb after fordi",
+   "pattern": "[S] [V] [N:ikke] [R] | [C:fordi] [S] [N:ikke] [V] [R]",
+   "map": "[S:Han] [V:ville] [N:ikke] [R:bruke systemet] | [C:fordi] [S:han] [N:ikke] [V:stolte] [R:på dataene]",
+   "example": {
+    "no": "Han ville ikke bruke systemet, fordi han ikke stolte på dataene.",
+    "en": "He didn't want to use the system because he didn't trust the data."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I showed him the new system",
+   "pattern": "[S] [V] [O:ham/henne] [O:det + adj-e + noun-et]",
+   "map": "[S:Jeg] [V:viste] [O:ham] [O:det nye systemet]",
+   "example": {
+    "no": "Jeg viste ham det nye systemet.",
+    "en": "I showed him the new system."
+   },
+   "rule_ids": [
+    "double-def",
+    "pron-subj-obj"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "forstå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg er god til å forstå hva kunden trenger.",
+    "en": "I'm good at understanding what the customer needs."
+   }
+  },
+  {
+   "inf": "finne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi fant en enkel løsning.",
+    "en": "We found a simple solution."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Noen ganger bruker jeg for lang tid på detaljer.",
+    "en": "Sometimes I spend too long on details."
+   }
+  },
+  {
+   "inf": "sette",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Nå setter jeg en tidsfrist for meg selv.",
+    "en": "Now I set myself a deadline."
+   }
+  },
+  {
+   "inf": "be",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg ber om tilbakemelding tidlig.",
+    "en": "I ask for feedback early."
+   }
+  },
+  {
+   "inf": "vise",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg viste ham det nye systemet.",
+    "en": "I showed him the new system."
+   }
+  },
+  {
+   "inf": "løse",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Hvordan løste dere konflikten?",
+    "en": "How did you resolve the conflict?"
+   }
+  },
+  {
+   "inf": "samarbeide",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg er god til å samarbeide med selgerne.",
+    "en": "I'm good at working with the salespeople."
+   }
+  },
+  {
+   "inf": "klage",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Selgerne klaget på rapportene.",
+    "en": "The salespeople complained about the reports."
+   }
+  },
+  {
+   "inf": "hjelpe",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg hjalp henne med det nye dashbordet.",
+    "en": "I helped her with the new dashboard."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "strength",
+   "gender": "en",
+   "indef": "styrke",
+   "def": "styrken",
+   "plural": "styrker",
+   "plural_def": "styrkene",
+   "good": null
+  },
+  {
+   "en": "weakness",
+   "gender": "en",
+   "indef": "svakhet",
+   "def": "svakheten",
+   "plural": "svakheter",
+   "plural_def": "svakhetene",
+   "good": null
+  },
+  {
+   "en": "feedback",
+   "gender": "ei",
+   "indef": "tilbakemelding",
+   "def": "tilbakemeldinga",
+   "alt_gender": "en",
+   "def_alt": "tilbakemeldingen",
+   "plural": "tilbakemeldinger",
+   "plural_def": "tilbakemeldingene",
+   "good": "Tilbakemeldingen var nyttig."
+  },
+  {
+   "en": "conflict",
+   "gender": "en",
+   "indef": "konflikt",
+   "def": "konflikten",
+   "plural": "konflikter",
+   "plural_def": "konfliktene",
+   "good": null
+  },
+  {
+   "en": "quality, trait",
+   "gender": "en",
+   "indef": "egenskap",
+   "def": "egenskapen",
+   "plural": "egenskaper",
+   "plural_def": "egenskapene",
+   "good": null
+  },
+  {
+   "en": "detail",
+   "gender": "en",
+   "indef": "detalj",
+   "def": "detaljen",
+   "plural": "detaljer",
+   "plural_def": "detaljene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "tidsfrist",
+   "def": "tidsfristen",
+   "plural": "tidsfrister",
+   "plural_def": "tidsfristene",
+   "good": null
+  },
+  {
+   "en": "communication",
+   "gender": "en",
+   "indef": "kommunikasjon",
+   "def": "kommunikasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kommunikasjonen er god."
+  },
+  {
+   "en": "trust",
+   "gender": "en",
+   "indef": "tillit",
+   "def": "tilliten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "disagreement",
+   "gender": "en",
+   "indef": "uenighet",
+   "def": "uenigheten",
+   "plural": "uenigheter",
+   "plural_def": "uenighetene",
+   "good": null
+  },
+  {
+   "en": "discussion",
+   "gender": "en",
+   "indef": "diskusjon",
+   "def": "diskusjonen",
+   "plural": "diskusjoner",
+   "plural_def": "diskusjonene",
+   "good": null
+  },
+  {
+   "en": "opinion",
+   "gender": "ei",
+   "indef": "mening",
+   "def": "meninga",
+   "alt_gender": "en",
+   "def_alt": "meningen",
+   "plural": "meninger",
+   "plural_def": "meningene",
+   "good": null
+  },
+  {
+   "en": "tip",
+   "gender": "et",
+   "indef": "tips",
+   "def": "tipset",
+   "plural": "tips",
+   "plural_def": "tipsene",
+   "good": "Takk for tipset!"
+  },
+  {
+   "en": "criticism",
+   "gender": "en",
+   "indef": "kritikk",
+   "def": "kritikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "praise",
+   "gender": "en",
+   "indef": "ros",
+   "def": "rosen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "stress",
+   "gender": "et",
+   "indef": "stress",
+   "def": "stresset",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "responsibility",
+   "gender": "et",
+   "indef": "ansvar",
+   "def": "ansvaret",
+   "plural": null,
+   "plural_def": null,
+   "good": "Ansvaret er stort."
+  },
+  {
+   "en": "personality",
+   "gender": "en",
+   "indef": "personlighet",
+   "def": "personligheten",
+   "plural": "personligheter",
+   "plural_def": "personlighetene",
+   "good": null
+  },
+  {
+   "en": "manager, leader",
+   "gender": "en",
+   "indef": "leder",
+   "def": "lederen",
+   "plural": "ledere",
+   "plural_def": "lederne",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var kort."
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv03-01",
+   "type": "build",
+   "en": "I'm good at finding simple solutions.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "god",
+    "til",
+    "å",
+    "finne",
+    "enkle",
+    "løsninger",
+    "enkel",
+    "for"
+   ],
+   "answer": "Jeg er god til å finne enkle løsninger.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "iv03-02",
+   "type": "build",
+   "en": "Sometimes I spend too long on details.",
+   "tiles": [
+    "Noen ganger",
+    "bruker",
+    "jeg",
+    "for lang tid",
+    "på",
+    "detaljer",
+    "jeg bruker"
+   ],
+   "answer": "Noen ganger bruker jeg for lang tid på detaljer.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg bruker for lang tid på detaljer noen ganger."
+   ],
+   "map": "[X:Noen ganger] [V:bruker] [S:jeg] [R:for lang tid på detaljer]"
+  },
+  {
+   "id": "iv03-03",
+   "type": "build",
+   "en": "He was sceptical because he didn't trust the data.",
+   "tiles": [
+    "Han",
+    "var",
+    "skeptisk",
+    "fordi",
+    "han",
+    "ikke",
+    "stolte",
+    "på",
+    "dataene",
+    "stolte ikke"
+   ],
+   "answer": "Han var skeptisk fordi han ikke stolte på dataene.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Han] [V:var] [R:skeptisk] | [C:fordi] [S:han] [N:ikke] [V:stolte] [R:på dataene]"
+  },
+  {
+   "id": "iv03-04",
+   "type": "build",
+   "en": "I showed him the new system.",
+   "tiles": [
+    "Jeg",
+    "viste",
+    "ham",
+    "det",
+    "nye",
+    "systemet",
+    "nytt",
+    "den"
+   ],
+   "answer": "Jeg viste ham det nye systemet.",
+   "rule_ids": [
+    "double-def",
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "iv03-05",
+   "type": "build",
+   "en": "I ask for feedback early.",
+   "tiles": [
+    "Jeg",
+    "ber",
+    "om",
+    "tilbakemelding",
+    "tidlig",
+    "på",
+    "ba"
+   ],
+   "answer": "Jeg ber om tilbakemelding tidlig.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ber tidlig om tilbakemelding."
+   ]
+  },
+  {
+   "id": "iv03-06",
+   "type": "pick",
+   "prompt": "Jeg er god ___ å samarbeide.",
+   "en": "I'm good at working with others.",
+   "options": [
+    "til",
+    "for",
+    "med"
+   ],
+   "answer": "til",
+   "rule_ids": [],
+   "wrong_notes": {
+    "for": "god for means 'good for' (Det er godt for teamet). 'Good at doing something' is god til å.",
+    "med": "god med is 'good with' (god med tall). Before å + verb, use til: god til å samarbeide."
+   }
+  },
+  {
+   "id": "iv03-07",
+   "type": "pick",
+   "prompt": "Noen ganger ___ for lang tid.",
+   "en": "Sometimes I spend too long.",
+   "options": [
+    "bruker jeg",
+    "jeg bruker"
+   ],
+   "answer": "bruker jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg bruker": "Noen ganger fills slot 1, so the verb comes second: Noen ganger bruker jeg …"
+   }
+  },
+  {
+   "id": "iv03-08",
+   "type": "pick",
+   "prompt": "Han ville ikke, fordi han ___ på dataene.",
+   "en": "He didn't want to, because he didn't trust the data.",
+   "options": [
+    "ikke stolte",
+    "stolte ikke"
+   ],
+   "answer": "ikke stolte",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "stolte ikke": "After fordi, ikke goes before the verb: fordi han ikke stolte. (You'll hear the other order in fast speech, but write it this way.)"
+   }
+  },
+  {
+   "id": "iv03-09",
+   "type": "pick",
+   "prompt": "det ___ systemet",
+   "en": "the new system",
+   "options": [
+    "nye",
+    "nytt",
+    "ny"
+   ],
+   "answer": "nye",
+   "rule_ids": [
+    "double-def"
+   ],
+   "wrong_notes": {
+    "nytt": "After det, the adjective always takes -e: det nye systemet.",
+    "ny": "After det, the adjective always takes -e: det nye systemet."
+   }
+  },
+  {
+   "id": "iv03-10",
+   "type": "pick",
+   "prompt": "Jeg vil gjerne ha ___ tilbakemelding.",
+   "en": "I'd like honest feedback.",
+   "options": [
+    "ærlig",
+    "ærlige",
+    "ærligt"
+   ],
+   "answer": "ærlig",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "ærlige": "No den/det and not plural, so no -e: ærlig tilbakemelding.",
+    "ærligt": "Adjectives ending in -ig never take -t, and tilbakemelding isn't an et-word anyway."
+   }
+  },
+  {
+   "id": "iv03-11",
+   "type": "pick",
+   "prompt": "Jeg hjalp ___ med systemet.",
+   "en": "I helped her with the system.",
+   "options": [
+    "henne",
+    "hun",
+    "hennes"
+   ],
+   "answer": "henne",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "hun": "She receives the help, so use the object form: Jeg hjalp henne.",
+    "hennes": "hennes means 'her' as in 'her system' (belonging to her)."
+   }
+  },
+  {
+   "id": "iv03-12",
+   "type": "type",
+   "en": "I'm good at understanding what the customer needs.",
+   "answer": "Jeg er god til å forstå hva kunden trenger.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg er flink til å forstå hva kunden trenger.",
+    "Jeg er god til å forstå hva kundene trenger."
+   ],
+   "cue": "Hva er din største styrke?",
+   "cueEn": "What's your greatest strength?"
+  },
+  {
+   "id": "iv03-13",
+   "type": "type",
+   "en": "Sometimes I'm too thorough.",
+   "answer": "Noen ganger er jeg for nøye.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Av og til er jeg for nøye.",
+    "Noen ganger er jeg litt for nøye."
+   ],
+   "cue": "Hva er en svakhet hos deg?",
+   "cueEn": "What's one of your weaknesses?"
+  },
+  {
+   "id": "iv03-14",
+   "type": "type",
+   "en": "I think it's important that everyone understands the data.",
+   "answer": "Jeg synes det er viktig at alle forstår dataene.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg synes at det er viktig at alle forstår dataene.",
+    "Jeg mener det er viktig at alle forstår dataene."
+   ]
+  },
+  {
+   "id": "iv03-15",
+   "type": "type",
+   "en": "We sat down together and talked.",
+   "answer": "Vi satte oss ned sammen og snakket.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Vi satte oss ned og snakket sammen.",
+    "Vi satte oss ned sammen og snakka."
+   ],
+   "cue": "Hvordan løste dere det?",
+   "cueEn": "How did you resolve it?"
+  }
+ ],
+ "talk": {
+  "title": "Styrker og svakheter",
+  "role": "You are Kari, the hiring manager, asking about the candidate's strengths, a weakness, teamwork and a conflict with a colleague. Ask one question at a time and always follow up ('Kan du gi et konkret eksempel?', 'Hva gjorde du?', 'Hva lærte du av det?'). Gently push back if an answer is too general or sounds like a sales pitch. Speak clear, simple Bokmål. Use today's words and frames.",
+  "opening": "Hva vil du si er din største styrke?",
+  "goals": [
+   "Name a strength with god til å … and back it up with a concrete example (frame A)",
+   "Name an honest weakness, starting with Noen ganger …, and say what you do about it (frame B)",
+   "Tell about a disagreement in the past tense and how it was solved",
+   "Give a reason with fordi and put ikke before the verb (frame C)",
+   "Say how you ask for and use feedback"
+  ]
+ },
+ "reviewed": false
+}

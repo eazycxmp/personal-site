@@ -1,0 +1,724 @@
+{
+ "id": "iv-04",
+ "day": 4,
+ "week": 6,
+ "title": "Hvorfor oss? Hvorfor Norge?",
+ "en": "Why us? Why Norway?",
+ "scenario": {
+  "setting": "Kari and Ola ask why you want this job, why you want to move to Norway, and how you'll manage in Norwegian. These are example answers: swap in your own reasons, numbers and details.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Hvorfor søkte du på akkurat denne stillingen?",
+    "en": "Why did you apply for this particular position?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg liker produktet deres, og jeg vil gjerne være med og bygge opp teamet.",
+    "en": "I like your product, and I'd love to help build up the team.",
+    "alt": [
+     "Jeg liker produktet deres og vil gjerne være med og bygge opp teamet.",
+     "Jeg liker produktet deres, og jeg vil gjerne være med på å bygge opp teamet."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hva vet du om oss?",
+    "en": "What do you know about us?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg vet at dere vokser raskt og har mange kunder i Norden.",
+    "en": "I know that you're growing fast and have many customers in the Nordics.",
+    "alt": [
+     "Jeg vet at dere vokser fort og har mange kunder i Norden.",
+     "Jeg vet at dere vokser raskt, og at dere har mange kunder i Norden."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Det stemmer. Men hvorfor vil du flytte til Norge?",
+    "en": "That's right. But why do you want to move to Norway?"
+   },
+   {
+    "who": "Du",
+    "no": "Familien min bor her, og jeg har lenge hatt lyst til å bo i Norge.",
+    "en": "My family lives here, and I've wanted to live in Norway for a long time.",
+    "alt": [
+     "Familien min bor her, og jeg har hatt lyst til å bo i Norge lenge.",
+     "Jeg har familie her, og jeg har lenge hatt lyst til å bo i Norge."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hvordan er norsken din? Kan du jobbe på norsk?",
+    "en": "How's your Norwegian? Can you work in Norwegian?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg lærer norsk hver dag, men i starten trenger jeg nok litt engelsk.",
+    "en": "I study Norwegian every day, but at the start I'll probably need some English.",
+    "alt": [
+     "Jeg lærer norsk hver dag, men i begynnelsen trenger jeg nok litt engelsk.",
+     "Jeg lærer norsk hver dag, men jeg trenger nok litt engelsk i starten."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Det går fint, mange i teamet snakker engelsk på jobb. Hva tenker du om norsk arbeidskultur?",
+    "en": "That's fine, lots of people on the team speak English at work. What do you think of Norwegian work culture?"
+   },
+   {
+    "who": "Du",
+    "no": "Unnskyld, hva mener du med arbeidskultur?",
+    "en": "Sorry, what do you mean by work culture?",
+    "alt": [
+     "Beklager, hva mener du med arbeidskultur?",
+     "Unnskyld, hva betyr arbeidskultur?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "For eksempel hvordan vi samarbeider, og hvordan ledere og ansatte snakker sammen.",
+    "en": "For example how we work together, and how managers and employees talk to each other."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg liker at strukturen er flat, og at alle kan si sin mening.",
+    "en": "I like that the structure is flat and that everyone can say what they think.",
+    "alt": [
+     "Jeg liker at strukturen er flat og at alle kan si meningen sin.",
+     "Jeg liker at det er en flat struktur, og at alle kan si sin mening."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Og balansen mellom jobb og fritid?",
+    "en": "And the balance between work and free time?"
+   },
+   {
+    "who": "Du",
+    "no": "Den er viktig for meg, fordi jeg vil ha tid til familie og klatring.",
+    "en": "It's important to me, because I want time for family and climbing.",
+    "alt": [
+     "Det er viktig for meg, fordi jeg vil ha tid til familie og klatring.",
+     "Den er viktig for meg, fordi jeg vil ha tid til familien og til klatring."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I know that you …",
+   "pattern": "[S:Jeg] [V:vet] | [C:at] [S:dere] [V] [R]",
+   "map": "[S:Jeg] [V:vet] | [C:at] [S:dere] [V:vokser] [R:raskt]",
+   "example": {
+    "no": "Jeg vet at dere vokser raskt.",
+    "en": "I know that you're growing fast."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "I've wanted to … for a long time",
+   "pattern": "[S:Jeg] [V:har] [R:lenge] [V:hatt] [R:lyst til å + verb]",
+   "map": "[S:Jeg] [V:har] [R:lenge] [V:hatt] [R:lyst til å bo i Norge]",
+   "example": {
+    "no": "Jeg har lenge hatt lyst til å bo i Norge.",
+    "en": "I've wanted to live in Norway for a long time."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "At the start I'll …: time first, verb second",
+   "pattern": "[X:I starten] [V] [S:jeg] [R]",
+   "map": "[X:I starten] [V:trenger] [S:jeg] [R:nok litt engelsk]",
+   "example": {
+    "no": "I starten trenger jeg nok litt engelsk.",
+    "en": "At the start I'll probably need some English."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "I like that people don't …: ikke before the verb after at",
+   "pattern": "[S:Jeg] [V:liker] | [C:at] [S] [N:ikke] [V] [R]",
+   "map": "[S:Jeg] [V:liker] | [C:at] [S:folk] [N:ikke] [V:jobber] [R:sent]",
+   "example": {
+    "no": "Jeg liker at folk ikke jobber sent.",
+    "en": "I like that people don't work late."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "søke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg søkte på stillingen i forrige uke.",
+    "en": "I applied for the position last week."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg vet at dere vokser raskt.",
+    "en": "I know that you're growing fast."
+   }
+  },
+  {
+   "inf": "flytte",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har lenge hatt lyst til å flytte til Oslo.",
+    "en": "I've wanted to move to Oslo for a long time."
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Familien min bor i Bergen.",
+    "en": "My family lives in Bergen."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har lenge hatt lyst til å bo i Norge.",
+    "en": "I've wanted to live in Norway for a long time."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg lærer norsk hver dag.",
+    "en": "I study Norwegian every day."
+   }
+  },
+  {
+   "inf": "trenge",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "I starten trenger jeg nok litt engelsk.",
+    "en": "At the start I'll probably need some English."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "På jobben snakker vi mest norsk.",
+    "en": "At work we mostly speak Norwegian."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg liker at alle kan si sin mening.",
+    "en": "I like that everyone can say what they think."
+   }
+  },
+  {
+   "inf": "mene",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva mener du med arbeidskultur?",
+    "en": "What do you mean by work culture?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "motivation",
+   "gender": "en",
+   "indef": "motivasjon",
+   "def": "motivasjonen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Motivasjonen min er stor."
+  },
+  {
+   "en": "product",
+   "gender": "et",
+   "indef": "produkt",
+   "def": "produktet",
+   "plural": "produkter",
+   "plural_def": "produktene",
+   "good": "Produktet er godt."
+  },
+  {
+   "en": "culture",
+   "gender": "en",
+   "indef": "kultur",
+   "def": "kulturen",
+   "plural": "kulturer",
+   "plural_def": "kulturene",
+   "good": null
+  },
+  {
+   "en": "structure",
+   "gender": "en",
+   "indef": "struktur",
+   "def": "strukturen",
+   "plural": "strukturer",
+   "plural_def": "strukturene",
+   "good": "Strukturen er flat."
+  },
+  {
+   "en": "balance",
+   "gender": "en",
+   "indef": "balanse",
+   "def": "balansen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "level",
+   "gender": "et",
+   "indef": "nivå",
+   "def": "nivået",
+   "plural": "nivåer",
+   "plural_def": "nivåene",
+   "good": null
+  },
+  {
+   "en": "course",
+   "gender": "et",
+   "indef": "kurs",
+   "def": "kurset",
+   "plural": "kurs",
+   "plural_def": "kursene",
+   "good": "Kurset er hver tirsdag."
+  },
+  {
+   "en": "grammar",
+   "gender": "en",
+   "indef": "grammatikk",
+   "def": "grammatikken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "pronunciation",
+   "gender": "en",
+   "indef": "uttale",
+   "def": "uttalen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "dialect",
+   "gender": "en",
+   "indef": "dialekt",
+   "def": "dialekten",
+   "plural": "dialekter",
+   "plural_def": "dialektene",
+   "good": null
+  },
+  {
+   "en": "industry, sector",
+   "gender": "en",
+   "indef": "bransje",
+   "def": "bransjen",
+   "plural": "bransjer",
+   "plural_def": "bransjene",
+   "good": null
+  },
+  {
+   "en": "growth",
+   "gender": "en",
+   "indef": "vekst",
+   "def": "veksten",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "market",
+   "gender": "et",
+   "indef": "marked",
+   "def": "markedet",
+   "plural": "markeder",
+   "plural_def": "markedene",
+   "good": null
+  },
+  {
+   "en": "hierarchy",
+   "gender": "et",
+   "indef": "hierarki",
+   "def": "hierarkiet",
+   "plural": "hierarkier",
+   "plural_def": "hierarkiene",
+   "good": null
+  },
+  {
+   "en": "working hours",
+   "gender": "ei",
+   "indef": "arbeidstid",
+   "def": "arbeidstida",
+   "alt_gender": "en",
+   "def_alt": "arbeidstiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "opportunity, possibility",
+   "gender": "en",
+   "indef": "mulighet",
+   "def": "muligheten",
+   "plural": "muligheter",
+   "plural_def": "mulighetene",
+   "good": null
+  },
+  {
+   "en": "challenge",
+   "gender": "ei",
+   "indef": "utfordring",
+   "def": "utfordringa",
+   "alt_gender": "en",
+   "def_alt": "utfordringen",
+   "plural": "utfordringer",
+   "plural_def": "utfordringene",
+   "good": "Språket er en utfordring."
+  },
+  {
+   "en": "future",
+   "gender": "ei",
+   "indef": "framtid",
+   "def": "framtida",
+   "alt_gender": "en",
+   "def_alt": "framtiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "value",
+   "gender": "en",
+   "indef": "verdi",
+   "def": "verdien",
+   "plural": "verdier",
+   "plural_def": "verdiene",
+   "good": null
+  },
+  {
+   "en": "employee",
+   "gender": "en",
+   "indef": "medarbeider",
+   "def": "medarbeideren",
+   "plural": "medarbeidere",
+   "plural_def": "medarbeiderne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv04-01",
+   "type": "build",
+   "en": "I know that you're growing fast.",
+   "tiles": [
+    "Jeg",
+    "vet",
+    "at",
+    "dere",
+    "vokser",
+    "raskt",
+    "rask",
+    "vet jeg"
+   ],
+   "answer": "Jeg vet at dere vokser raskt.",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "map": "[S:Jeg] [V:vet] | [C:at] [S:dere] [V:vokser] [R:raskt]"
+  },
+  {
+   "id": "iv04-02",
+   "type": "build",
+   "en": "At the start I'll probably need some English.",
+   "tiles": [
+    "I starten",
+    "trenger",
+    "jeg",
+    "nok",
+    "litt",
+    "engelsk",
+    "jeg trenger"
+   ],
+   "answer": "I starten trenger jeg nok litt engelsk.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg trenger nok litt engelsk i starten."
+   ],
+   "map": "[X:I starten] [V:trenger] [S:jeg] [R:nok litt engelsk]"
+  },
+  {
+   "id": "iv04-03",
+   "type": "build",
+   "en": "I study Norwegian every day.",
+   "tiles": [
+    "Jeg",
+    "lærer",
+    "norsk",
+    "hver",
+    "dag",
+    "alle",
+    "lære"
+   ],
+   "answer": "Jeg lærer norsk hver dag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hver dag lærer jeg norsk."
+   ]
+  },
+  {
+   "id": "iv04-04",
+   "type": "build",
+   "en": "I like that people don't work late.",
+   "tiles": [
+    "Jeg",
+    "liker",
+    "at",
+    "folk",
+    "ikke",
+    "jobber",
+    "sent",
+    "jobber ikke"
+   ],
+   "answer": "Jeg liker at folk ikke jobber sent.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Jeg] [V:liker] | [C:at] [S:folk] [N:ikke] [V:jobber] [R:sent]"
+  },
+  {
+   "id": "iv04-05",
+   "type": "build",
+   "en": "I've wanted to live in Norway for a long time.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "lenge",
+    "hatt",
+    "lyst",
+    "til",
+    "å",
+    "bo",
+    "i Norge",
+    "bodd"
+   ],
+   "answer": "Jeg har lenge hatt lyst til å bo i Norge.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg har hatt lyst til å bo i Norge lenge."
+   ]
+  },
+  {
+   "id": "iv04-06",
+   "type": "pick",
+   "prompt": "I starten ___ litt engelsk.",
+   "en": "At the start I'll need some English.",
+   "options": [
+    "trenger jeg",
+    "jeg trenger"
+   ],
+   "answer": "trenger jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg trenger": "I starten fills slot 1, so the verb comes second: I starten trenger jeg …"
+   }
+  },
+  {
+   "id": "iv04-07",
+   "type": "pick",
+   "prompt": "Det er fint at man ___ i helgene.",
+   "en": "It's nice that people don't work at weekends.",
+   "options": [
+    "ikke jobber",
+    "jobber ikke"
+   ],
+   "answer": "ikke jobber",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jobber ikke": "After at, ikke goes before the verb: at man ikke jobber."
+   }
+  },
+  {
+   "id": "iv04-08",
+   "type": "pick",
+   "prompt": "Jeg snakker ___ norsk, men jeg lærer.",
+   "en": "I speak a little Norwegian, but I'm learning.",
+   "options": [
+    "litt",
+    "lite",
+    "liten"
+   ],
+   "answer": "litt",
+   "rule_ids": [],
+   "wrong_notes": {
+    "lite": "lite means 'not much': Jeg snakker lite norsk = I hardly speak any Norwegian. 'A little' is litt.",
+    "liten": "liten is the adjective 'small' (en liten by). 'A little' (an amount) is litt."
+   }
+  },
+  {
+   "id": "iv04-09",
+   "type": "pick",
+   "prompt": "Norge er et ___ land.",
+   "en": "Norway is a beautiful country.",
+   "options": [
+    "vakkert",
+    "vakker",
+    "vakre"
+   ],
+   "answer": "vakkert",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "vakker": "Land is an et-word, so -t: et vakkert land.",
+    "vakre": "-e is for the plural or after den/det: det vakre landet."
+   }
+  },
+  {
+   "id": "iv04-10",
+   "type": "pick",
+   "prompt": "Dere vokser ___.",
+   "en": "You're growing fast.",
+   "options": [
+    "raskt",
+    "rask",
+    "raske"
+   ],
+   "answer": "raskt",
+   "rule_ids": [
+    "adj-vs-adv"
+   ],
+   "wrong_notes": {
+    "rask": "This describes how you grow (an adverb), so add -t: vokser raskt.",
+    "raske": "-e is for plural or definite adjectives. Describing how something happens: raskt."
+   }
+  },
+  {
+   "id": "iv04-11",
+   "type": "pick",
+   "prompt": "Jeg jobber helst ___ norsk.",
+   "en": "I prefer to work in Norwegian.",
+   "options": [
+    "på",
+    "i",
+    "med"
+   ],
+   "answer": "på",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "Languages take på: på norsk, på engelsk.",
+    "med": "jobbe med norsk means working on the language itself. 'In Norwegian' is på norsk."
+   }
+  },
+  {
+   "id": "iv04-12",
+   "type": "type",
+   "en": "My family lives in Norway, and I like the nature.",
+   "answer": "Familien min bor i Norge, og jeg liker naturen.",
+   "rule_ids": [],
+   "alt": [
+    "Familien min bor her, og jeg liker naturen.",
+    "Jeg har familie i Norge, og jeg liker naturen."
+   ],
+   "cue": "Hvorfor vil du flytte til Norge?",
+   "cueEn": "Why do you want to move to Norway?"
+  },
+  {
+   "id": "iv04-13",
+   "type": "type",
+   "en": "I study Norwegian every day, but at first I need some English.",
+   "answer": "Jeg lærer norsk hver dag, men i starten trenger jeg litt engelsk.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg lærer norsk hver dag, men jeg trenger litt engelsk i starten.",
+    "Jeg lærer norsk hver dag, men i begynnelsen trenger jeg litt engelsk."
+   ],
+   "cue": "Kan du jobbe på norsk?",
+   "cueEn": "Can you work in Norwegian?"
+  },
+  {
+   "id": "iv04-14",
+   "type": "type",
+   "en": "Lots of people on the team speak English.",
+   "answer": "Mange i teamet snakker engelsk.",
+   "rule_ids": [],
+   "alt": [
+    "Mange på teamet snakker engelsk."
+   ]
+  },
+  {
+   "id": "iv04-15",
+   "type": "type",
+   "en": "I like that the structure is flat.",
+   "answer": "Jeg liker at strukturen er flat.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg liker den flate strukturen."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hvorfor oss? Hvorfor Norge?",
+  "role": "You are Kari, the hiring manager, asking about motivation: why this company, what they know about it, why they want to move to Norway, their Norwegian level and working in Norwegian vs English, and what they think of Norwegian work culture. Be curious and a little probing ('Hvorfor akkurat oss?', 'Hva gjør du hvis språket blir vanskelig?'). Speak clear, simple Bokmål and rephrase if the candidate is stuck. Use today's words and frames.",
+  "opening": "Hvorfor søkte du på akkurat denne stillingen?",
+  "goals": [
+   "Explain why you applied, with a reason (fordi …)",
+   "Say one or two things you know about the company: Jeg vet at dere … (frame A)",
+   "Explain why you want to move to Norway (frame B)",
+   "Describe your Norwegian honestly, starting with a time word: I starten … (frame C)",
+   "Say what you like about Norwegian work culture (frame D)"
+  ]
+ },
+ "reviewed": false
+}

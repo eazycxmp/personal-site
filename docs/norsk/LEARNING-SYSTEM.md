@@ -22,6 +22,16 @@ A visitor sees the **simple view** unless they chose otherwise (saved in `norsk:
 - **Your turn** (`components/norsk/dialogue.ts`): the scene again, but now you are "Du". It shows the situation ("You're buying a warm jacket…; you answer N times"), the other person's line (read aloud), and asks "What do you say?", once for each of your lines in the scene, with the conversation building up above. How you answer grows with the course: **week 1 pick** (three of the scene's own lines to choose from; the English is hidden behind "Show a hint"), **week 2 build** (drag your line together from its words, with the English as the cue), **week 3 on write** (type it from the English cue; æ, ø and å typed as ae, o/oe and a/aa count as right, one small slip per five words is "close", and a missing or extra *ikke* is never close).
 - **Check-up** (`components/norsk/checkup.ts`, `checkup-view.tsx`): 18 multiple-choice questions, 3 from each of six areas: Word order (v2, ikke), Verbs (generated gap sentences: the right form for now / yesterday / have done), I/me he/him (pron-subj-obj), "A" and "the" (noun-forms, double-def), Describing words (adj-agree, adj-vs-adv), Place words (prep-place). Areas with two rules get questions from both; no area twice in a row. Results: the score, a bar per area (weakest first), and for each area under 2 of 3, "What you're struggling with": what the area is, which verbs were missed, the open lessons that practise it most (by the number of drills tagged with its rules, or for verbs the lessons that use the missed verbs) plus the next locked one, and "Practise 8 more now" (fresh questions from that area). Missed rules are flagged for Rules review the same way tutor corrections are. Results are kept (`norsk:checkup`, last 20) and the next check-up shows "last time". Also reachable from the full view's 🩺 button.
 
+### Job interview (`components/norsk/interview.ts`, `components/norsk/interview-view.tsx`)
+
+A 💼 tile on the simple Home opens a corner for a job interview in Norwegian, outside the 16-week course. It has:
+
+- **Six short lessons** (`content/norsk/interview/iv-01.json` … `iv-06.json`, the same format as a day): tell me about yourself; experience and results; strengths and weaknesses; why us, why Norway; salary, start date and your own questions; the whole interview. Finishing one is saved in its own store (`norsk:interview`) and never moves the course on. Your turn offers a Choose / Build / Write switch, starting at the level the course has reached.
+- **A mock interview**: the last lesson's talk. The tutor plays a hiring manager in Oslo, asks one question at a time with follow-ups, corrects as you go and gives feedback at the end. The server looks the lesson up by its ID (`INTERVIEW_BY_ID`), like a day.
+- **A guide** (`content/norsk/interview/guide.json`): how interviews usually work in Norway (hedged, not rules), the questions you'll hear and phrases by part of the interview, every line tappable to hear it.
+
+The example answers (job, project, salary range, notice period) are placeholders to swap for your own story. The content was proofread by a separate reviewer pass but not by a native speaker.
+
 ### The full view
 
 | Tab | What it does | Main files |
@@ -176,7 +186,7 @@ All progress is stored in the browser (`localStorage`: `norsk:v1`, `norsk:rules`
 
 ## 7. Inventory (generated from the content)
 
-Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73 with a sentence map); 117 verbs in 9 groups; 8 grammar rules with 202 drills; 13 tutor scenarios.
+Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73 with a sentence map); 179 verbs in 12 groups; 8 grammar rules with 202 drills; 14 tutor scenarios.
 
 **Stage 1 · Grammar**
 
@@ -218,14 +228,17 @@ Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73
 
 **Verb groups**
 
-- Gruppe 1: -et: snakke, jobbe, vaske, klatre, handle, huske, vente, åpne, savne, lage, bade, hente, regne, våkne
-- Gruppe 1: -et (flere): dusje, slutte, gifte, flytte, ligne, sikre, koste, feire, pynte, kutte, passe, tegne, krangle, rydde
-- Gruppe 2: -te: spise, lese, kjøpe, kjøre, høre, lære, ringe, tenke, bruke, reise, begynne, glemme, spille, kjenne, sende, like
-- Gruppe 2: -te (flere): smake, hilse, vise, blåse, skinne, møte, anbefale, studere, kose, tenne, trene, hvile, betale, trenge, besøke, leke, skrelle, koke, steke, male, føle
-- Gruppe 3: -de: prøve, øve, bygge, eie, leie, greie, pleie
-- Gruppe 4: -dde: bo, tro, nå, sy, snø, kle
+- Gruppe 1: -et: snakke, jobbe, vaske, klatre, handle, huske, vente, åpne, savne, lage, bade, hente, regne, våkne, miste, beklage, takke, lukte, endre, heie, lytte, sjekke, lande, klage, tulle
+- Gruppe 1: -et (flere): dusje, slutte, gifte, flytte, ligne, sikre, koste, feire, pynte, kutte, passe, tegne, krangle, rydde, håpe
+- Gruppe 1: -et (på jobb): fikse, teste, avslutte, sammenligne, drøfte, hevde, begrunne, påvirke, rette, lede, samarbeide
+- Gruppe 2: -te: spise, lese, kjøpe, kjøre, høre, lære, ringe, tenke, bruke, reise, begynne, glemme, spille, kjenne, sende, like, spare, lure, løse, innrømme, uttale, søke
+- Gruppe 2: -te (flere): smake, hilse, vise, blåse, skinne, møte, anbefale, studere, kose, tenne, trene, hvile, betale, trenge, besøke, leke, skrelle, koke, steke, male, føle, diskutere
+- Gruppe 2: -te (enda flere): mene, invitere, stemme, øke, tape, avlyse, bestemme, bestille, forklare, skjønne, svare, automatisere, oppdatere, presentere, oppsummere, levere, argumentere, konkludere, redusere
+- Gruppe 3: -de: prøve, øve, bygge, eie, leie, greie, pleie, kreve
+- Gruppe 4: -dde: bo, tro, nå, sy, snø, kle, skje
 - Sterke verb: de 12 viktigste: være, ha, gjøre, si, gå, komme, se, få, ta, gi, bli, vite
-- Sterke verb: flere: drikke, skrive, sove, finne, sitte, ligge, stå, dra, spørre, selge, fortelle, legge, treffe, hjelpe, synes, henge, hete, falle, holde, synge, sette, be
+- Sterke verb: flere: drikke, skrive, sove, finne, sitte, ligge, stå, dra, spørre, selge, fortelle, legge, treffe, hjelpe, synes, henge, hete, falle, holde, synge, sette, be, vinne, forstå
+- Sterke verb: sammensatte: planlegge, rekke, foreslå, følge, synke, velge, gjenta, fortsette, bestå
 - Modalverb: kunne, ville, skulle, måtte, burde
 
 **Grammar rules (Tier 1, in unlock order)**
@@ -251,6 +264,7 @@ Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73
 - 💼 Forklar jobben din (Explain your job)
 - 🧠 Diskusjon ved bordet (Dinner-table debate)
 - 🤝 Salgsmøte (Sales meeting)
+- 💼 Jobbintervju (Job interview)
 - 🌌 Besøk i Tromsø (Visiting family in Tromsø), needs unit nordnorsk
 - 🎓 Muntlig prøve (Bergen test: oral exam)
 - ✍️ Skriftlig oppgave (Bergen test: essay practice)
@@ -278,25 +292,126 @@ Totals: 19 units, 94 lessons, 885 phrase cards (81 dialogue cards with a cue, 73
 - Day 19 (week 3): Planer og kalender (Plans and the calendar): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
 - Day 20 (week 3): I telefonen (On the phone): 20 nouns, 8 verbs, 15 drills, not yet reviewed by a native speaker
 - Day 21 (week 3): Repetisjon (Review: a busy family week): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 22 (week 4): Hvordan føler du deg? (How are you feeling?): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 23 (week 4): Enig eller uenig (Agree or disagree): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 24 (week 4): Fortell en historie (Tell a story): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 25 (week 4): Unnskyld og takk (Sorry and thank you): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 26 (week 4): Småprat med fremmede (Small talk with strangers): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 27 (week 4): Invitasjoner (Invitations): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 28 (week 4): Repetisjon (Review: a family evening): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 29 (week 5): Nyhetene i dag (Today's news): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 30 (week 5): Klima og natur (Climate and nature): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 31 (week 5): Norge og USA (Norway and the USA): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 32 (week 5): Skole og utdanning (School and education): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 33 (week 5): Helse (Health): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 34 (week 5): Hva synes du? (What do you think?): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 35 (week 5): Repetisjon (Review: news, society and opinions): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 36 (week 6): Ski og vinter (Skiing and winter): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 37 (week 6): Fotball og sport (Football and sport): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 38 (week 6): Musikk og konserter (Music and concerts): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 39 (week 6): Bøker og podkaster (Books and podcasts): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 40 (week 6): Friluftsliv (The outdoor life): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 41 (week 6): En helg med venner (A weekend with friends): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 42 (week 6): Repetisjon (Review: a week of free time): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 43 (week 7): På togstasjonen (At the train station): 20 nouns, 9 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 44 (week 7): På flyplassen (At the airport): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 45 (week 7): På hotellet (At the hotel): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 46 (week 7): Veibeskrivelse (Asking for directions): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 47 (week 7): Ferieplaner (Holiday plans): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 48 (week 7): Noe gikk galt (Something went wrong): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 49 (week 7): Repetisjon (Review: a trip that goes wrong): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 50 (week 8): jo, da, vel, altså (Little words: jo, da, vel, altså): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 51 (week 8): liksom, sånn, ass (Fillers: liksom, sånn, ass): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 52 (week 8): Muntlig norsk: jæ, 'kke (Spoken Norwegian: how it really sounds): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 53 (week 8): Dialekter: Oslo, Bergen, Trøndelag (Dialects: Oslo, Bergen, Trøndelag): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 54 (week 8): Tekstmeldinger (Text messages): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 55 (week 8): Humor og ironi (Humour and irony): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 56 (week 8): Repetisjon (Review: sounding Norwegian): 20 nouns, 10 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 57 (week 9): Hva jobber du med? (What do you do for work?): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 58 (week 9): GTM og salg (Go-to-market and sales): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 59 (week 9): Automatisering og drift (Automation and operations): 20 nouns, 10 verbs, 14 drills, not yet reviewed by a native speaker
+- Day 60 (week 9): Kolleger og team (Colleagues and team): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 61 (week 9): En vanlig arbeidsdag (A normal workday): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 62 (week 9): Lunsj og dugnad på jobb (Lunch and dugnad at work): 20 nouns, 10 verbs, 14 drills, not yet reviewed by a native speaker
+- Day 63 (week 9): Repetisjon (Review: my job): 20 nouns, 10 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 64 (week 10): Starte et møte (Opening a meeting): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 65 (week 10): Si din mening høflig (Giving your opinion politely): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 66 (week 10): Være uenig på en god måte (Disagreeing constructively): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 67 (week 10): Spørre og avklare (Asking and clarifying): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 68 (week 10): Oppsummere og neste steg (Summing up and next steps): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 69 (week 10): Et vanskelig møte (A difficult meeting): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 70 (week 10): Repetisjon (Review: a whole meeting): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 71 (week 11): E-post: hei og hilsen (Emails: greetings and sign-offs): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 72 (week 11): Be om noe (Asking for something): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 73 (week 11): Svare på en kunde (Answering a customer): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 74 (week 11): Slack og Teams (Slack and Teams): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 75 (week 11): Rapport og status (Reports and status updates): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 76 (week 11): Takk og oppfølging (Thanks and follow-up): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 77 (week 11): Repetisjon (Review: writing at work): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 78 (week 12): Struktur: innledning, hoveddel, avslutning (Structure: introduction, main part, conclusion): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 79 (week 12): Tall og grafer (Numbers and graphs): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 80 (week 12): Fortelle om et prosjekt (Telling about a project): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 81 (week 12): Svare på spørsmål (Answering questions): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 82 (week 12): Småprat på jobbfest (Small talk at a work party): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 83 (week 12): Intervju (A job interview): 20 nouns, 10 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 84 (week 12): Repetisjon (Review: presenting): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 85 (week 13): Hva er testen? (What is the test?): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 86 (week 13): Innledning og tese (Introduction and thesis): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 87 (week 13): Argumenter: derimot, dessuten (Arguments: however, moreover): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 88 (week 13): På den ene siden, på den andre siden (On the one hand, on the other hand): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 89 (week 13): Konklusjon (Conclusion): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 90 (week 13): Første prøvetekst (tidtatt) (First practice text (timed)): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 91 (week 13): Repetisjon (Review): 20 nouns, 10 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 92 (week 14): Tema: arbeid og fritid (Topic: work and leisure): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 93 (week 14): Tema: teknologi (Topic: technology): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 94 (week 14): Tema: miljø (Topic: the environment): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 95 (week 14): Tema: integrering (Topic: integration): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 96 (week 14): Tema: utdanning (Topic: education): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 97 (week 14): Prøvetekst 2 (tidtatt) (Practice text 2 (timed)): 20 nouns, 9 verbs, 15 drills, not yet reviewed by a native speaker
+- Day 98 (week 14): Repetisjon (Review): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 99 (week 15): Lytte: nyheter (Listening: the news): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 100 (week 15): Uttale: tonelag og trykk (Pronunciation: word tones and stress): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 101 (week 15): Presentasjon: 3–5 minutter (Presentation: 3–5 minutes): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 102 (week 15): Oppfølgingsspørsmål (Follow-up questions): 20 nouns, 9 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 103 (week 15): Samtale om et tema (A conversation on a topic): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 104 (week 15): Muntlig prøve (tidtatt) (Timed oral mock test): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 105 (week 15): Repetisjon (Review: the oral test week): 20 nouns, 10 verbs, 16 drills, not yet reviewed by a native speaker
+- Day 106 (week 16): Mock: lytting (Mock test: listening): 20 nouns, 10 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 107 (week 16): Mock: lesing (Mock test: reading): 20 nouns, 10 verbs, 17 drills, not yet reviewed by a native speaker
+- Day 108 (week 16): Mock: skriving (Mock test: writing): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 109 (week 16): Mock: muntlig (Mock test: speaking): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 110 (week 16): De svakeste reglene dine (Your weakest rules): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 111 (week 16): Siste gjennomgang (Final review): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
+- Day 112 (week 16): Hva nå? (What now?): 20 nouns, 10 verbs, 18 drills, not yet reviewed by a native speaker
 
 **16-week plan**
 
 - Week 1 (ready): Familiebesøk (A family visit): Middag hos mormor · Hos familien · Været · Dagen min · Hva ser du på? · Folk i livet mitt · Repetisjon
 - Week 2 (ready): En sommer i Norge (A summer in Norway): På hytta · Klatring · I butikken · Videosamtale · Jul og 17. mai · Husker du da …? · Repetisjon
 - Week 3 (ready): Hverdagen hjemme (Everyday life at home): Matlaging · Husarbeid og dugnad · Barna i familien · Hos legen · Planer og kalender · I telefonen · Repetisjon
-- Week 4 (outline): Følelser og meninger (Feelings and opinions): Hvordan føler du deg? · Enig eller uenig · Fortell en historie · Unnskyld og takk · Småprat med fremmede · Invitasjoner · Repetisjon
-- Week 5 (outline): Nyheter og samfunn (News and society): Nyhetene i dag · Klima og natur · Norge og USA · Skole og utdanning · Helse · Hva synes du? · Repetisjon
-- Week 6 (outline): Fritid (Free time): Ski og vinter · Fotball og sport · Musikk og konserter · Bøker og podkaster · Friluftsliv · En helg med venner · Repetisjon
-- Week 7 (outline): Reise (Travel): På togstasjonen · På flyplassen · På hotellet · Veibeskrivelse · Ferieplaner · Noe gikk galt · Repetisjon
-- Week 8 (outline): Å høres norsk ut (Sounding Norwegian): jo, da, vel, altså · liksom, sånn, ass · Muntlig norsk: jæ, 'kke · Dialekter: Oslo, Bergen, Trøndelag · Tekstmeldinger · Humor og ironi · Repetisjon
-- Week 9 (outline): Jobben min (My job): Hva jobber du med? · GTM og salg · Automatisering og drift · Kolleger og team · En vanlig arbeidsdag · Lunsj og dugnad på jobb · Repetisjon
-- Week 10 (outline): Møter (Meetings): Starte et møte · Si din mening høflig · Være uenig på en god måte · Spørre og avklare · Oppsummere og neste steg · Et vanskelig møte · Repetisjon
-- Week 11 (outline): Skrive på jobb (Writing at work): E-post: hei og hilsen · Be om noe · Svare på en kunde · Slack og Teams · Rapport og status · Takk og oppfølging · Repetisjon
-- Week 12 (outline): Presentere (Presenting): Struktur: innledning, hoveddel, avslutning · Tall og grafer · Fortelle om et prosjekt · Svare på spørsmål · Småprat på jobbfest · Intervju · Repetisjon
-- Week 13 (outline): Bergenstesten: skriftlig (Bergen test: writing): Hva er testen? · Innledning og tese · Argumenter: derimot, dessuten · På den ene siden, på den andre siden · Konklusjon · Første prøvetekst (tidtatt) · Repetisjon
-- Week 14 (outline): Argumenterende tekst (Argumentative essays): Tema: arbeid og fritid · Tema: teknologi · Tema: miljø · Tema: integrering · Tema: utdanning · Prøvetekst 2 (tidtatt) · Repetisjon
-- Week 15 (outline): Bergenstesten: muntlig (Bergen test: oral): Lytte: nyheter · Uttale: tonelag og trykk · Presentasjon: 3–5 minutter · Oppfølgingsspørsmål · Samtale om et tema · Muntlig prøve (tidtatt) · Repetisjon
-- Week 16 (outline): Prøvetester (Mock tests): Mock: lytting · Mock: lesing · Mock: skriving · Mock: muntlig · De svakeste reglene dine · Siste gjennomgang · Hva nå?
+- Week 4 (ready): Følelser og meninger (Feelings and opinions): Hvordan føler du deg? · Enig eller uenig · Fortell en historie · Unnskyld og takk · Småprat med fremmede · Invitasjoner · Repetisjon
+- Week 5 (ready): Nyheter og samfunn (News and society): Nyhetene i dag · Klima og natur · Norge og USA · Skole og utdanning · Helse · Hva synes du? · Repetisjon
+- Week 6 (ready): Fritid (Free time): Ski og vinter · Fotball og sport · Musikk og konserter · Bøker og podkaster · Friluftsliv · En helg med venner · Repetisjon
+- Week 7 (ready): Reise (Travel): På togstasjonen · På flyplassen · På hotellet · Veibeskrivelse · Ferieplaner · Noe gikk galt · Repetisjon
+- Week 8 (ready): Å høres norsk ut (Sounding Norwegian): jo, da, vel, altså · liksom, sånn, ass · Muntlig norsk: jæ, 'kke · Dialekter: Oslo, Bergen, Trøndelag · Tekstmeldinger · Humor og ironi · Repetisjon
+- Week 9 (ready): Jobben min (My job): Hva jobber du med? · GTM og salg · Automatisering og drift · Kolleger og team · En vanlig arbeidsdag · Lunsj og dugnad på jobb · Repetisjon
+- Week 10 (ready): Møter (Meetings): Starte et møte · Si din mening høflig · Være uenig på en god måte · Spørre og avklare · Oppsummere og neste steg · Et vanskelig møte · Repetisjon
+- Week 11 (ready): Skrive på jobb (Writing at work): E-post: hei og hilsen · Be om noe · Svare på en kunde · Slack og Teams · Rapport og status · Takk og oppfølging · Repetisjon
+- Week 12 (ready): Presentere (Presenting): Struktur: innledning, hoveddel, avslutning · Tall og grafer · Fortelle om et prosjekt · Svare på spørsmål · Småprat på jobbfest · Intervju · Repetisjon
+- Week 13 (ready): Bergenstesten: skriftlig (Bergen test: writing): Hva er testen? · Innledning og tese · Argumenter: derimot, dessuten · På den ene siden, på den andre siden · Konklusjon · Første prøvetekst (tidtatt) · Repetisjon
+- Week 14 (ready): Argumenterende tekst (Argumentative essays): Tema: arbeid og fritid · Tema: teknologi · Tema: miljø · Tema: integrering · Tema: utdanning · Prøvetekst 2 (tidtatt) · Repetisjon
+- Week 15 (ready): Bergenstesten: muntlig (Bergen test: oral): Lytte: nyheter · Uttale: tonelag og trykk · Presentasjon: 3–5 minutter · Oppfølgingsspørsmål · Samtale om et tema · Muntlig prøve (tidtatt) · Repetisjon
+- Week 16 (ready): Prøvetester (Mock tests): Mock: lytting · Mock: lesing · Mock: skriving · Mock: muntlig · De svakeste reglene dine · Siste gjennomgang · Hva nå?
+
+**Job interview**
+
+- iv-01: Fortell om deg selv (Tell me about yourself): 20 nouns, 9 verbs, 16 drills
+- iv-02: Erfaring og resultater (Experience and results): 20 nouns, 9 verbs, 15 drills
+- iv-03: Styrker og svakheter (Strengths and weaknesses): 20 nouns, 10 verbs, 15 drills
+- iv-04: Hvorfor oss? Hvorfor Norge? (Why us? Why Norway?): 20 nouns, 10 verbs, 15 drills
+- iv-05: Lønn, oppstart og dine spørsmål (Salary, start date and your questions): 20 nouns, 9 verbs, 15 drills
+- iv-06: Hele intervjuet (The whole interview): 20 nouns, 10 verbs, 15 drills
+- Guide: 8 tips, 12 questions, 38 phrases
 
 ## 8. What a reviewer could look at
 

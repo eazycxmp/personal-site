@@ -1,0 +1,714 @@
+{
+ "id": "iv-05",
+ "day": 5,
+ "week": 6,
+ "title": "Lønn, oppstart og dine spørsmål",
+ "en": "Salary, start date and your questions",
+ "scenario": {
+  "setting": "At the end of the interview Kari asks the practical questions and then gives you time to ask your own. These are example answers: swap in your own reasons, numbers and details. The salary range is only an example: check current pay for your role and level before you name a figure.",
+  "lines": [
+   {
+    "who": "Kari",
+    "no": "Da har vi noen praktiske spørsmål. Hva er lønnsforventningene dine?",
+    "en": "Then we have a few practical questions. What are your salary expectations?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg ser for meg mellom 750 000 og 850 000 kroner i året, avhengig av ansvaret.",
+    "en": "I'm thinking of between 750,000 and 850,000 kroner a year, depending on the responsibility.",
+    "alt": [
+     "Jeg tenker et sted mellom 750 000 og 850 000 kroner i året, avhengig av ansvaret.",
+     "Jeg forventer mellom 750 000 og 850 000 kroner i året, avhengig av ansvaret."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Takk, det noterer jeg. Når kan du begynne, og hvor lang oppsigelsestid har du?",
+    "en": "Thanks, I'll note that. When can you start, and how long is your notice period?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg har en måneds oppsigelsestid, så jeg kan begynne i mars.",
+    "en": "I have one month's notice, so I can start in March.",
+    "alt": [
+     "Oppsigelsestiden min er en måned, så jeg kan begynne i mars.",
+     "Jeg har en måneds oppsigelsestid, så jeg kan starte i mars."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Bra. Kan vi kontakte referansene dine?",
+    "en": "Good. May we contact your references?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, selvfølgelig. Jeg kan sende navn og telefonnummer i morgen.",
+    "en": "Yes, of course. I can send names and phone numbers tomorrow.",
+    "alt": [
+     "Ja, gjerne. Jeg kan sende navn og telefonnummer i morgen.",
+     "Ja, selvfølgelig. Jeg sender navn og telefonnummer i morgen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Flott. Har du noen spørsmål til oss?",
+    "en": "Great. Do you have any questions for us?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, hvordan ser de første ukene ut for en ny ansatt?",
+    "en": "Yes, what do the first weeks look like for a new employee?",
+    "alt": [
+     "Ja, hvordan ser de første ukene ut for nyansatte?",
+     "Ja, hvordan er de første ukene for en ny ansatt?"
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Du får en fadder i teamet, og den første måneden handler mest om opplæring.",
+    "en": "You get a buddy on the team, and the first month is mostly about training."
+   },
+   {
+    "who": "Du",
+    "no": "Så fint. Er det mulig å jobbe hjemmefra noen dager i uka?",
+    "en": "That's great. Is it possible to work from home a few days a week?",
+    "alt": [
+     "Så bra. Er det mulig å jobbe hjemmefra noen dager i uka?",
+     "Så fint. Kan man jobbe hjemmefra noen dager i uka?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Ja, de fleste jobber hjemmefra en eller to dager i uka. Noe mer?",
+    "en": "Yes, most people work from home one or two days a week. Anything else?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, hva forventer dere at jeg skal ha fått til etter seks måneder?",
+    "en": "Yes, what do you expect me to have achieved after six months?",
+    "alt": [
+     "Ja, hva forventer dere at jeg har fått til etter seks måneder?",
+     "Ja, hva forventer dere at jeg skal ha oppnådd etter seks måneder?"
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Godt spørsmål! Da håper vi at salgsteamet har bedre data og mindre manuelt arbeid. Vi tar kontakt i løpet av neste uke.",
+    "en": "Good question! By then we hope the sales team has better data and less manual work. We'll be in touch during next week."
+   },
+   {
+    "who": "Du",
+    "no": "Tusen takk for en hyggelig samtale. Jeg gleder meg til å høre fra dere.",
+    "en": "Thank you so much for a nice conversation. I look forward to hearing from you.",
+    "alt": [
+     "Takk for en hyggelig samtale. Jeg gleder meg til å høre fra dere.",
+     "Tusen takk for en fin samtale. Jeg ser fram til å høre fra dere."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "I'm thinking somewhere between … and …",
+   "pattern": "[S:Jeg] [V:tenker] [R:et sted mellom … og … kroner]",
+   "map": "[S:Jeg] [V:tenker] [R:et sted mellom 750 000 og 850 000 kroner]",
+   "example": {
+    "no": "Jeg tenker et sted mellom 750 000 og 850 000 kroner.",
+    "en": "I'm thinking somewhere between 750,000 and 850,000 kroner."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "…, so I can start in …",
+   "pattern": "[S] [V] [O] | [K:så] [S:jeg] [M:kan] [V:begynne] [R:i + month]",
+   "map": "[S:Jeg] [V:har] [O:en måneds oppsigelsestid] | [K:så] [S:jeg] [M:kan] [V:begynne] [R:i mars]",
+   "example": {
+    "no": "Jeg har en måneds oppsigelsestid, så jeg kan begynne i mars.",
+    "en": "I have one month's notice, so I can start in March."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "Is it possible to …?",
+   "pattern": "[V:Er] [S:det] [R:mulig å + verb]",
+   "map": "[V:Er] [S:det] [R:mulig å jobbe hjemmefra]",
+   "example": {
+    "no": "Er det mulig å jobbe hjemmefra?",
+    "en": "Is it possible to work from home?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "What does … look like? Question word first, verb second",
+   "pattern": "[X:Hvordan] [V:ser] [S] [R:ut]",
+   "map": "[X:Hvordan] [V:ser] [S:de første ukene] [R:ut]",
+   "example": {
+    "no": "Hvordan ser de første ukene ut?",
+    "en": "What do the first weeks look like?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "begynne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan begynne i mars.",
+    "en": "I can start in March."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg tenker et sted mellom 750 000 og 850 000 kroner.",
+    "en": "I'm thinking somewhere between 750,000 and 850,000 kroner."
+   }
+  },
+  {
+   "inf": "kunne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg kan sende referansene i morgen.",
+    "en": "I can send the references tomorrow."
+   }
+  },
+  {
+   "inf": "sende",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg sender navn og telefonnummer i morgen.",
+    "en": "I'll send names and phone numbers tomorrow."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Er det mulig å jobbe hjemmefra?",
+    "en": "Is it possible to work from home?"
+   }
+  },
+  {
+   "inf": "se",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hvordan ser de første ukene ut?",
+    "en": "What do the first weeks look like?"
+   }
+  },
+  {
+   "inf": "få",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du får en fadder i teamet.",
+    "en": "You get a buddy on the team."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg gleder meg til å høre fra dere.",
+    "en": "I look forward to hearing from you."
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg har en måneds oppsigelsestid.",
+    "en": "I have one month's notice."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "salary, pay",
+   "gender": "ei",
+   "indef": "lønn",
+   "def": "lønna",
+   "alt_gender": "en",
+   "def_alt": "lønnen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Lønna er god."
+  },
+  {
+   "en": "salary expectation",
+   "gender": "ei",
+   "indef": "lønnsforventning",
+   "def": "lønnsforventninga",
+   "alt_gender": "en",
+   "def_alt": "lønnsforventningen",
+   "plural": "lønnsforventninger",
+   "plural_def": "lønnsforventningene",
+   "good": null
+  },
+  {
+   "en": "notice period",
+   "gender": "ei",
+   "indef": "oppsigelsestid",
+   "def": "oppsigelsestida",
+   "alt_gender": "en",
+   "def_alt": "oppsigelsestiden",
+   "plural": null,
+   "plural_def": null,
+   "good": "Oppsigelsestida er tre måneder."
+  },
+  {
+   "en": "reference",
+   "gender": "en",
+   "indef": "referanse",
+   "def": "referansen",
+   "plural": "referanser",
+   "plural_def": "referansene",
+   "good": null
+  },
+  {
+   "en": "work permit",
+   "gender": "en",
+   "indef": "arbeidstillatelse",
+   "def": "arbeidstillatelsen",
+   "plural": "arbeidstillatelser",
+   "plural_def": "arbeidstillatelsene",
+   "good": null
+  },
+  {
+   "en": "contract",
+   "gender": "en",
+   "indef": "kontrakt",
+   "def": "kontrakten",
+   "plural": "kontrakter",
+   "plural_def": "kontraktene",
+   "good": null
+  },
+  {
+   "en": "holiday, vacation",
+   "gender": "en",
+   "indef": "ferie",
+   "def": "ferien",
+   "plural": "ferier",
+   "plural_def": "feriene",
+   "good": null
+  },
+  {
+   "en": "pension",
+   "gender": "en",
+   "indef": "pensjon",
+   "def": "pensjonen",
+   "plural": "pensjoner",
+   "plural_def": "pensjonene",
+   "good": null
+  },
+  {
+   "en": "insurance",
+   "gender": "ei",
+   "indef": "forsikring",
+   "def": "forsikringa",
+   "alt_gender": "en",
+   "def_alt": "forsikringen",
+   "plural": "forsikringer",
+   "plural_def": "forsikringene",
+   "good": null
+  },
+  {
+   "en": "home office",
+   "gender": "et",
+   "indef": "hjemmekontor",
+   "def": "hjemmekontoret",
+   "plural": "hjemmekontorer",
+   "plural_def": "hjemmekontorene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": "Kontoret er lyst."
+  },
+  {
+   "en": "start (of a job, project)",
+   "gender": "en",
+   "indef": "oppstart",
+   "def": "oppstarten",
+   "plural": "oppstarter",
+   "plural_def": "oppstartene",
+   "good": null
+  },
+  {
+   "en": "probation period",
+   "gender": "ei",
+   "indef": "prøvetid",
+   "def": "prøvetida",
+   "alt_gender": "en",
+   "def_alt": "prøvetiden",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "training, onboarding",
+   "gender": "ei",
+   "indef": "opplæring",
+   "def": "opplæringa",
+   "alt_gender": "en",
+   "def_alt": "opplæringen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "buddy, mentor",
+   "gender": "en",
+   "indef": "fadder",
+   "def": "fadderen",
+   "plural": "faddere",
+   "plural_def": "fadderne",
+   "good": null
+  },
+  {
+   "en": "month",
+   "gender": "en",
+   "indef": "måned",
+   "def": "måneden",
+   "plural": "måneder",
+   "plural_def": "månedene",
+   "good": null
+  },
+  {
+   "en": "krone (currency)",
+   "gender": "ei",
+   "indef": "krone",
+   "def": "krona",
+   "alt_gender": "en",
+   "def_alt": "kronen",
+   "plural": "kroner",
+   "plural_def": "kronene",
+   "good": null
+  },
+  {
+   "en": "agreement, appointment",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": "Samtalen var hyggelig."
+  },
+  {
+   "en": "employer",
+   "gender": "en",
+   "indef": "arbeidsgiver",
+   "def": "arbeidsgiveren",
+   "plural": "arbeidsgivere",
+   "plural_def": "arbeidsgiverne",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv05-01",
+   "type": "build",
+   "en": "I'm thinking somewhere between 700,000 and 800,000 kroner.",
+   "tiles": [
+    "Jeg",
+    "tenker",
+    "et sted",
+    "mellom",
+    "700 000",
+    "og",
+    "800 000",
+    "kroner",
+    "en sted",
+    "fra"
+   ],
+   "answer": "Jeg tenker et sted mellom 700 000 og 800 000 kroner.",
+   "rule_ids": []
+  },
+  {
+   "id": "iv05-02",
+   "type": "build",
+   "en": "I have one month's notice, so I can start in March.",
+   "tiles": [
+    "Jeg",
+    "har",
+    "en måneds",
+    "oppsigelsestid",
+    "så",
+    "jeg",
+    "kan",
+    "begynne",
+    "i mars",
+    "begynner",
+    "på"
+   ],
+   "answer": "Jeg har en måneds oppsigelsestid, så jeg kan begynne i mars.",
+   "rule_ids": [],
+   "map": "[S:Jeg] [V:har] [O:en måneds oppsigelsestid] | [K:så] [S:jeg] [M:kan] [V:begynne] [R:i mars]"
+  },
+  {
+   "id": "iv05-03",
+   "type": "build",
+   "en": "Is it possible to work from home?",
+   "tiles": [
+    "Er",
+    "det",
+    "mulig",
+    "å",
+    "jobbe",
+    "hjemmefra",
+    "jobber",
+    "mulige"
+   ],
+   "answer": "Er det mulig å jobbe hjemmefra?",
+   "rule_ids": []
+  },
+  {
+   "id": "iv05-04",
+   "type": "build",
+   "en": "What do the first weeks look like?",
+   "tiles": [
+    "Hvordan",
+    "ser",
+    "de",
+    "første",
+    "ukene",
+    "ut",
+    "uker",
+    "de ser"
+   ],
+   "answer": "Hvordan ser de første ukene ut?",
+   "rule_ids": [
+    "v2",
+    "double-def"
+   ],
+   "map": "[X:Hvordan] [V:ser] [S:de første ukene] [R:ut]"
+  },
+  {
+   "id": "iv05-05",
+   "type": "build",
+   "en": "Thank you for a nice conversation.",
+   "tiles": [
+    "Takk",
+    "for",
+    "en",
+    "hyggelig",
+    "samtale",
+    "hyggelige",
+    "et"
+   ],
+   "answer": "Takk for en hyggelig samtale.",
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "iv05-06",
+   "type": "pick",
+   "prompt": "I mars ___ begynne.",
+   "en": "In March I can start.",
+   "options": [
+    "kan jeg",
+    "jeg kan"
+   ],
+   "answer": "kan jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg kan": "I mars fills slot 1, so the verb comes second: I mars kan jeg begynne."
+   }
+  },
+  {
+   "id": "iv05-07",
+   "type": "pick",
+   "prompt": "Jeg kan begynne ___ mars.",
+   "en": "I can start in March.",
+   "options": [
+    "i",
+    "på",
+    "om"
+   ],
+   "answer": "i",
+   "rule_ids": [],
+   "wrong_notes": {
+    "på": "Months take i: i mars, i august.",
+    "om": "om + a time span means 'in … from now' (om en måned). With a month's name, use i: i mars."
+   }
+  },
+  {
+   "id": "iv05-08",
+   "type": "pick",
+   "prompt": "Jeg kan begynne ___ en måned.",
+   "en": "I can start in a month.",
+   "options": [
+    "om",
+    "i",
+    "på"
+   ],
+   "answer": "om",
+   "rule_ids": [],
+   "wrong_notes": {
+    "i": "i + a time span means 'for' (Jeg var der i en måned). 'In a month from now' is om en måned.",
+    "på": "på en måned means 'within a month' (how long something takes). For when you start: om en måned."
+   }
+  },
+  {
+   "id": "iv05-09",
+   "type": "pick",
+   "prompt": "Er det et problem hvis jeg ___ før april?",
+   "en": "Is it a problem if I can't start before April?",
+   "options": [
+    "ikke kan begynne",
+    "kan ikke begynne"
+   ],
+   "answer": "ikke kan begynne",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "kan ikke begynne": "After hvis, ikke goes before the verb: hvis jeg ikke kan begynne."
+   }
+  },
+  {
+   "id": "iv05-10",
+   "type": "pick",
+   "prompt": "Dere har et ___ kontor.",
+   "en": "You have a nice office.",
+   "options": [
+    "fint",
+    "fin",
+    "fine"
+   ],
+   "answer": "fint",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "fin": "Kontor is an et-word, so -t: et fint kontor.",
+    "fine": "-e is for the plural or after den/det: det fine kontoret."
+   }
+  },
+  {
+   "id": "iv05-11",
+   "type": "pick",
+   "prompt": "Hvordan ser den ___ måneden ut?",
+   "en": "What does the first month look like?",
+   "options": [
+    "første",
+    "først"
+   ],
+   "answer": "første",
+   "rule_ids": [],
+   "wrong_notes": {
+    "først": "først is the adverb 'first' (Først skal vi …). Before a noun it's første: den første måneden."
+   }
+  },
+  {
+   "id": "iv05-12",
+   "type": "type",
+   "en": "Yes, of course. I can send them tomorrow.",
+   "answer": "Ja, selvfølgelig. Jeg kan sende dem i morgen.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ],
+   "alt": [
+    "Ja, gjerne. Jeg kan sende dem i morgen.",
+    "Ja, selvsagt. Jeg kan sende dem i morgen."
+   ],
+   "cue": "Kan vi kontakte referansene dine?",
+   "cueEn": "May we contact your references?"
+  },
+  {
+   "id": "iv05-13",
+   "type": "type",
+   "en": "Yes, what does a normal day on the team look like?",
+   "answer": "Ja, hvordan ser en vanlig dag i teamet ut?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Ja, hvordan ser en vanlig dag ut i teamet?",
+    "Ja, hvordan er en vanlig dag i teamet?"
+   ],
+   "cue": "Har du noen spørsmål til oss?",
+   "cueEn": "Do you have any questions for us?"
+  },
+  {
+   "id": "iv05-14",
+   "type": "type",
+   "en": "What do you expect after six months?",
+   "answer": "Hva forventer dere etter seks måneder?",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Hva forventer dere av meg etter seks måneder?"
+   ]
+  },
+  {
+   "id": "iv05-15",
+   "type": "type",
+   "en": "Thank you so much. I look forward to hearing from you.",
+   "answer": "Tusen takk. Jeg gleder meg til å høre fra dere.",
+   "rule_ids": [],
+   "alt": [
+    "Takk skal du ha. Jeg gleder meg til å høre fra dere.",
+    "Tusen takk. Jeg ser fram til å høre fra dere."
+   ],
+   "cue": "Vi tar kontakt neste uke.",
+   "cueEn": "We'll be in touch next week."
+  }
+ ],
+ "talk": {
+  "title": "Lønn, oppstart og dine spørsmål",
+  "role": "You are Kari, the hiring manager, at the end of the interview. Ask the practical questions one at a time: salary expectations, notice period and when they can start, references, and (only if it comes up naturally) whether they need a work permit. Then ask 'Har du noen spørsmål til oss?' and answer the candidate's questions about the team, onboarding, working from home and what success looks like after six months, briefly and realistically. Finish warmly. Speak clear, simple Bokmål. Use today's words and frames.",
+  "opening": "Da har vi noen praktiske spørsmål. Hva er lønnsforventningene dine?",
+  "goals": [
+   "Give a salary range politely: Jeg tenker et sted mellom … og … (frame A)",
+   "Say your notice period and when you can start (frame B)",
+   "Agree to references and offer to send them",
+   "Ask at least two questions of your own: team, onboarding, home office or six months (frames C and D)",
+   "Close politely: Takk for en hyggelig samtale"
+  ]
+ },
+ "reviewed": false
+}

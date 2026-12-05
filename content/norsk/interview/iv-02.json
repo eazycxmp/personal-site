@@ -1,0 +1,714 @@
+{
+ "id": "iv-02",
+ "day": 2,
+ "week": 6,
+ "title": "Erfaring og resultater",
+ "en": "Experience and results",
+ "scenario": {
+  "setting": "Ola, a GTM engineer on the team, and Kari dig into one of your projects: what you did, your role and the result. These are example answers: swap in your own job, numbers and details.",
+  "lines": [
+   {
+    "who": "Ola",
+    "no": "Kan du fortelle om et prosjekt du er stolt av?",
+    "en": "Can you tell us about a project you're proud of?"
+   },
+   {
+    "who": "Du",
+    "no": "I fjor bygde jeg en integrasjon mellom CRM-systemet og markedsføringsverktøyet vårt.",
+    "en": "Last year I built an integration between the CRM system and our marketing tool.",
+    "alt": [
+     "Jeg bygde en integrasjon mellom CRM-systemet og markedsføringsverktøyet vårt i fjor.",
+     "I fjor bygget jeg en integrasjon mellom CRM-systemet og markedsføringsverktøyet vårt."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Hvorfor var det nødvendig?",
+    "en": "Why was it necessary?"
+   },
+   {
+    "who": "Du",
+    "no": "Før det kopierte selgerne kontakter manuelt, og det tok mange timer hver uke.",
+    "en": "Before that, the salespeople copied contacts by hand, and it took many hours every week.",
+    "alt": [
+     "Før det kopierte selgerne kontakter for hånd, og det tok mange timer hver uke.",
+     "Selgerne kopierte kontakter manuelt før det, og det tok mange timer hver uke."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hva var din rolle i prosjektet?",
+    "en": "What was your role in the project?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg var ansvarlig for hele løsningen, fra planlegging til testing og opplæring.",
+    "en": "I was responsible for the whole solution, from planning to testing and training.",
+    "alt": [
+     "Jeg hadde ansvaret for hele løsningen, fra planlegging til testing og opplæring.",
+     "Jeg var ansvarlig for hele løsningen, fra planleggingen til testingen og opplæringen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Og hva ble resultatet?",
+    "en": "And what was the result?"
+   },
+   {
+    "who": "Du",
+    "no": "Resultatet ble at vi sparte omtrent tjue timer med manuelt arbeid i uka.",
+    "en": "The result was that we saved about twenty hours of manual work a week.",
+    "alt": [
+     "Resultatet var at vi sparte omtrent tjue timer med manuelt arbeid i uka.",
+     "Resultatet ble at vi sparte cirka tjue timer med manuelt arbeid hver uke."
+    ]
+   },
+   {
+    "who": "Ola",
+    "no": "Kan du gi et konkret eksempel på hvordan det hjalp selgerne?",
+    "en": "Can you give a concrete example of how it helped the salespeople?"
+   },
+   {
+    "who": "Du",
+    "no": "Nå får selgerne nye kontakter med en gang, så de kan ringe kunden samme dag.",
+    "en": "Now the salespeople get new contacts right away, so they can call the customer the same day.",
+    "alt": [
+     "Selgerne får nå nye kontakter med en gang, så de kan ringe kunden samme dag.",
+     "Nå får selgerne nye kontakter med en gang, så de kan ringe kunden den samme dagen."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Gikk alt etter planen?",
+    "en": "Did everything go according to plan?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei, ikke helt. Dataene var rotete, så vi måtte rydde i dem først.",
+    "en": "No, not quite. The data was messy, so we had to clean it up first.",
+    "alt": [
+     "Nei, ikke helt. Dataene var rotete, så vi måtte rydde opp i dem først.",
+     "Ikke helt. Dataene var rotete, så vi måtte rydde i dem først."
+    ]
+   },
+   {
+    "who": "Kari",
+    "no": "Hva ville du gjort annerledes i dag?",
+    "en": "What would you have done differently today?"
+   },
+   {
+    "who": "Du",
+    "no": "I dag ville jeg ha involvert selgerne tidligere i prosessen.",
+    "en": "Today I would have involved the salespeople earlier in the process.",
+    "alt": [
+     "I dag ville jeg involvert selgerne tidligere i prosessen.",
+     "I dag ville jeg ha trukket inn selgerne tidligere i prosessen."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Last year I built …: time first, verb second",
+   "pattern": "[X:I fjor] [V:past] [S:jeg] [O]",
+   "map": "[X:I fjor] [V:bygde] [S:jeg] [O:en integrasjon]",
+   "example": {
+    "no": "I fjor bygde jeg en integrasjon.",
+    "en": "Last year I built an integration."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "I was responsible for …",
+   "pattern": "[S:Jeg] [V:var] [R:ansvarlig for + noun]",
+   "map": "[S:Jeg] [V:var] [R:ansvarlig for hele løsningen]",
+   "example": {
+    "no": "Jeg var ansvarlig for hele løsningen.",
+    "en": "I was responsible for the whole solution."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "The result was that …",
+   "pattern": "[S:Resultatet] [V:ble] | [C:at] [S] [V] [R]",
+   "map": "[S:Resultatet] [V:ble] | [C:at] [S:vi] [V:sparte] [R:tjue timer i uka]",
+   "example": {
+    "no": "Resultatet ble at vi sparte tjue timer i uka.",
+    "en": "The result was that we saved twenty hours a week."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "I have built … (no finished time) vs I built … i fjor",
+   "pattern": "[S:Jeg] [V:har + perfect] [O]",
+   "map": "[S:Jeg] [V:har bygget] [O:mange integrasjoner]",
+   "example": {
+    "no": "Jeg har bygget mange integrasjoner.",
+    "en": "I've built many integrations."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "bygge",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "I fjor bygde jeg en ny integrasjon.",
+    "en": "Last year I built a new integration."
+   }
+  },
+  {
+   "inf": "spare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi sparte omtrent tjue timer i uka.",
+    "en": "We saved about twenty hours a week."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg var ansvarlig for prosjektet.",
+    "en": "I was responsible for the project."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Resultatet ble veldig bra.",
+    "en": "The result turned out very well."
+   }
+  },
+  {
+   "inf": "teste",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Vi testet løsningen med tre selgere først.",
+    "en": "We tested the solution with three salespeople first."
+   }
+  },
+  {
+   "inf": "løse",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi løste problemet på to uker.",
+    "en": "We solved the problem in two weeks."
+   }
+  },
+  {
+   "inf": "lede",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg ledet et lite prosjekt med fire personer.",
+    "en": "I led a small project with four people."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg har brukt mange forskjellige verktøy.",
+    "en": "I've used many different tools."
+   }
+  },
+  {
+   "inf": "måtte",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Vi måtte rydde i dataene først.",
+    "en": "We had to clean up the data first."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "project",
+   "gender": "et",
+   "indef": "prosjekt",
+   "def": "prosjektet",
+   "plural": "prosjekter",
+   "plural_def": "prosjektene",
+   "good": "Prosjektet tok tre måneder."
+  },
+  {
+   "en": "result",
+   "gender": "et",
+   "indef": "resultat",
+   "def": "resultatet",
+   "plural": "resultater",
+   "plural_def": "resultatene",
+   "good": "Resultatet ble bra."
+  },
+  {
+   "en": "integration",
+   "gender": "en",
+   "indef": "integrasjon",
+   "def": "integrasjonen",
+   "plural": "integrasjoner",
+   "plural_def": "integrasjonene",
+   "good": null
+  },
+  {
+   "en": "tool",
+   "gender": "et",
+   "indef": "verktøy",
+   "def": "verktøyet",
+   "plural": "verktøy",
+   "plural_def": "verktøyene",
+   "good": null
+  },
+  {
+   "en": "system",
+   "gender": "et",
+   "indef": "system",
+   "def": "systemet",
+   "plural": "systemer",
+   "plural_def": "systemene",
+   "good": "Systemet er nytt."
+  },
+  {
+   "en": "dashboard",
+   "gender": "et",
+   "indef": "dashbord",
+   "def": "dashbordet",
+   "plural": "dashbord",
+   "plural_def": "dashbordene",
+   "good": null
+  },
+  {
+   "en": "report",
+   "gender": "en",
+   "indef": "rapport",
+   "def": "rapporten",
+   "plural": "rapporter",
+   "plural_def": "rapportene",
+   "good": null
+  },
+  {
+   "en": "database",
+   "gender": "en",
+   "indef": "database",
+   "def": "databasen",
+   "plural": "databaser",
+   "plural_def": "databasene",
+   "good": null
+  },
+  {
+   "en": "process",
+   "gender": "en",
+   "indef": "prosess",
+   "def": "prosessen",
+   "plural": "prosesser",
+   "plural_def": "prosessene",
+   "good": null
+  },
+  {
+   "en": "solution",
+   "gender": "ei",
+   "indef": "løsning",
+   "def": "løsninga",
+   "alt_gender": "en",
+   "def_alt": "løsningen",
+   "plural": "løsninger",
+   "plural_def": "løsningene",
+   "good": "Løsningen er enkel."
+  },
+  {
+   "en": "salesperson",
+   "gender": "en",
+   "indef": "selger",
+   "def": "selgeren",
+   "plural": "selgere",
+   "plural_def": "selgerne",
+   "good": null
+  },
+  {
+   "en": "customer",
+   "gender": "en",
+   "indef": "kunde",
+   "def": "kunden",
+   "plural": "kunder",
+   "plural_def": "kundene",
+   "good": null
+  },
+  {
+   "en": "contact",
+   "gender": "en",
+   "indef": "kontakt",
+   "def": "kontakten",
+   "plural": "kontakter",
+   "plural_def": "kontaktene",
+   "good": null
+  },
+  {
+   "en": "goal",
+   "gender": "et",
+   "indef": "mål",
+   "def": "målet",
+   "plural": "mål",
+   "plural_def": "målene",
+   "good": null
+  },
+  {
+   "en": "deadline",
+   "gender": "en",
+   "indef": "frist",
+   "def": "fristen",
+   "plural": "frister",
+   "plural_def": "fristene",
+   "good": null
+  },
+  {
+   "en": "hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "week",
+   "gender": "ei",
+   "indef": "uke",
+   "def": "uka",
+   "alt_gender": "en",
+   "def_alt": "uken",
+   "plural": "uker",
+   "plural_def": "ukene",
+   "good": null
+  },
+  {
+   "en": "mistake, error",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "change",
+   "gender": "ei",
+   "indef": "endring",
+   "def": "endringa",
+   "alt_gender": "en",
+   "def_alt": "endringen",
+   "plural": "endringer",
+   "plural_def": "endringene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "iv02-01",
+   "type": "build",
+   "en": "Last year I built an integration.",
+   "tiles": [
+    "I fjor",
+    "bygde",
+    "jeg",
+    "en",
+    "integrasjon",
+    "jeg bygde",
+    "et"
+   ],
+   "answer": "I fjor bygde jeg en integrasjon.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg bygde en integrasjon i fjor."
+   ],
+   "map": "[X:I fjor] [V:bygde] [S:jeg] [O:en integrasjon]"
+  },
+  {
+   "id": "iv02-02",
+   "type": "build",
+   "en": "I was responsible for the whole solution.",
+   "tiles": [
+    "Jeg",
+    "var",
+    "ansvarlig",
+    "for",
+    "hele",
+    "løsningen",
+    "løsning",
+    "på"
+   ],
+   "answer": "Jeg var ansvarlig for hele løsningen.",
+   "rule_ids": []
+  },
+  {
+   "id": "iv02-03",
+   "type": "build",
+   "en": "The result was that we saved twenty hours a week.",
+   "tiles": [
+    "Resultatet",
+    "ble",
+    "at",
+    "vi",
+    "sparte",
+    "tjue",
+    "timer",
+    "i uka",
+    "spart",
+    "har"
+   ],
+   "answer": "Resultatet ble at vi sparte tjue timer i uka.",
+   "rule_ids": [],
+   "map": "[S:Resultatet] [V:ble] | [C:at] [S:vi] [V:sparte] [R:tjue timer i uka]"
+  },
+  {
+   "id": "iv02-04",
+   "type": "build",
+   "en": "Before that, the salespeople did it by hand.",
+   "tiles": [
+    "Før det",
+    "gjorde",
+    "selgerne",
+    "det",
+    "for hånd",
+    "selgerne gjorde"
+   ],
+   "answer": "Før det gjorde selgerne det for hånd.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "iv02-05",
+   "type": "build",
+   "en": "We didn't have time to test everything.",
+   "tiles": [
+    "Vi",
+    "hadde",
+    "ikke",
+    "tid",
+    "til",
+    "å",
+    "teste",
+    "alt",
+    "ikke hadde"
+   ],
+   "answer": "Vi hadde ikke tid til å teste alt.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "iv02-06",
+   "type": "pick",
+   "prompt": "I fjor ___ jeg en ny integrasjon.",
+   "en": "Last year I built a new integration.",
+   "options": [
+    "bygde",
+    "har bygget",
+    "bygger"
+   ],
+   "answer": "bygde",
+   "rule_ids": [],
+   "wrong_notes": {
+    "har bygget": "I fjor is finished time, so use the plain past: I fjor bygde jeg …",
+    "bygger": "That's the present. I fjor is in the past: bygde."
+   }
+  },
+  {
+   "id": "iv02-07",
+   "type": "pick",
+   "prompt": "Jeg ___ CRM-systemer siden 2018.",
+   "en": "I've used CRM systems since 2018.",
+   "options": [
+    "har brukt",
+    "brukte",
+    "bruker"
+   ],
+   "answer": "har brukt",
+   "rule_ids": [],
+   "wrong_notes": {
+    "brukte": "With siden (since), use the perfect: har brukt.",
+    "bruker": "Norwegian, like English, uses the perfect with siden: Jeg har brukt … siden 2018."
+   }
+  },
+  {
+   "id": "iv02-08",
+   "type": "pick",
+   "prompt": "Problemet var at selgerne ___ på dataene.",
+   "en": "The problem was that the salespeople didn't trust the data.",
+   "options": [
+    "ikke stolte",
+    "stolte ikke"
+   ],
+   "answer": "ikke stolte",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "stolte ikke": "After at, ikke goes before the verb: at selgerne ikke stolte på dataene."
+   }
+  },
+  {
+   "id": "iv02-09",
+   "type": "pick",
+   "prompt": "Jeg ledet ___ prosjekt.",
+   "en": "I led a big project.",
+   "options": [
+    "et stort",
+    "en stor",
+    "et store"
+   ],
+   "answer": "et stort",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "en stor": "Prosjekt is an et-word: et stort prosjekt.",
+    "et store": "Without den/det in front, et-words take -t: et stort prosjekt."
+   }
+  },
+  {
+   "id": "iv02-10",
+   "type": "pick",
+   "prompt": "Resultatene var ___.",
+   "en": "The results were good.",
+   "options": [
+    "gode",
+    "godt",
+    "god"
+   ],
+   "answer": "gode",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "godt": "Resultatene is plural, so the adjective takes -e: gode.",
+    "god": "Plural nouns take -e: Resultatene var gode."
+   }
+  },
+  {
+   "id": "iv02-11",
+   "type": "pick",
+   "prompt": "Etter prosjektet ___ mindre manuelt arbeid.",
+   "en": "After the project, the sales team had less manual work.",
+   "options": [
+    "hadde salgsteamet",
+    "salgsteamet hadde"
+   ],
+   "answer": "hadde salgsteamet",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "salgsteamet hadde": "Etter prosjektet fills slot 1, so the verb comes next: Etter prosjektet hadde salgsteamet …"
+   }
+  },
+  {
+   "id": "iv02-12",
+   "type": "pick",
+   "prompt": "Vi sparte mye ___ arbeid.",
+   "en": "We saved a lot of manual work.",
+   "options": [
+    "manuelt",
+    "manuell",
+    "manuelle"
+   ],
+   "answer": "manuelt",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "manuell": "Arbeid is an et-word, so -t: manuelt arbeid.",
+    "manuelle": "-e is for the plural or after den/det: det manuelle arbeidet."
+   }
+  },
+  {
+   "id": "iv02-13",
+   "type": "type",
+   "en": "I was responsible for the integration.",
+   "answer": "Jeg var ansvarlig for integrasjonen.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg hadde ansvaret for integrasjonen."
+   ],
+   "cue": "Hva var din rolle?",
+   "cueEn": "What was your role?"
+  },
+  {
+   "id": "iv02-14",
+   "type": "type",
+   "en": "Last year I worked in a small team.",
+   "answer": "I fjor jobbet jeg i et lite team.",
+   "rule_ids": [
+    "v2",
+    "adj-agree"
+   ],
+   "alt": [
+    "Jeg jobbet i et lite team i fjor.",
+    "I fjor jobba jeg i et lite team."
+   ]
+  },
+  {
+   "id": "iv02-15",
+   "type": "type",
+   "en": "I would have tested the solution earlier.",
+   "answer": "Jeg ville ha testet løsningen tidligere.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ville testet løsningen tidligere.",
+    "Jeg ville ha testa løsningen tidligere."
+   ],
+   "cue": "Hva ville du gjort annerledes?",
+   "cueEn": "What would you have done differently?"
+  }
+ ],
+ "talk": {
+  "title": "Erfaring og resultater",
+  "role": "You are Ola, a GTM engineer on the team, interviewing the candidate about their experience. Ask for one concrete project, then probe one question at a time: what exactly they did, what their role was, which tools they used, the result in numbers, what went wrong and what they would do differently. If an answer is vague, ask 'Kan du gi et konkret eksempel?'. Speak clear, simple Bokmål. Use today's words and frames.",
+  "opening": "Kan du fortelle om et prosjekt du er stolt av?",
+  "goals": [
+   "Describe a project in the past tense, starting with a time word: I fjor bygde jeg … (frame A)",
+   "Say what your role was: Jeg var ansvarlig for … (frame B)",
+   "Give a result with a number: Resultatet ble at … (frame C)",
+   "Say what went wrong and how you solved it",
+   "Say what you would do differently today"
+  ]
+ },
+ "reviewed": false
+}
