@@ -660,8 +660,7 @@
    "answer": "Nei, jeg kjøper lunsj i kantina.",
    "rule_ids": [],
    "alt": [
-    "Nei, jeg kjøper lunsj i kantinen.",
-    "Nei, jeg kjøper lunsj i kantina i dag."
+    "Nei, jeg kjøper lunsj i kantinen."
    ],
    "cue": "Har du ikke med matpakke?",
    "cueEn": "Haven't you brought a packed lunch?"

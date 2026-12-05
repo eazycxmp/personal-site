@@ -573,7 +573,7 @@
     "adj-agree"
    ],
    "wrong_notes": {
-    "automatiskt": "Adjectives ending in -isk never add -t: et automatisk system, systemet er automatisk.",
+    "automatiskt": "Longer adjectives ending in -isk (automatisk, praktisk) don't add -t: et automatisk system, systemet er automatisk.",
     "automatiske": "-e is for plurals or after den/det. One system: automatisk."
    }
   },

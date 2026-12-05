@@ -572,7 +572,7 @@
    "en": "The students are at school all day.",
    "options": [
     "på",
-    "i",
+    "hos",
     "til"
    ],
    "answer": "på",
@@ -580,7 +580,7 @@
     "prep-place"
    ],
    "wrong_notes": {
-    "i": "Skole is a på-place: på skolen.",
+    "hos": "hos is for being at someone's place (hos mormor, hos legen). A school is a place: på skolen.",
     "til": "They're there, not going there. And skole is a på-place: på skolen."
    }
   },
