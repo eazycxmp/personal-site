@@ -710,20 +710,36 @@ function SongPlayer({
           hands: (() => {
             const shown = r.mode === "watch" ? [...r.chart.notes, ...r.chart.backing] : r.chart.notes;
             const out: HandPose[] = [];
+            const fingersOf = (xs: SE.ChartNote[]) => xs.map((n) => r.fing.get(n.id)?.finger ?? 0).filter(Boolean);
+            const step = r.mode === "learn" ? r.stepper?.current() : null;
             for (const hand of ["L", "R"] as const) {
               const ns = shown.filter((n) => n.hand === hand);
               if (!ns.length) continue;
-              // the note sounding now, or the next one coming: the hand gets into place ahead of time
-              const cur = ns.find((n) => n.beat + n.beats > r.beat + 0.02) ?? ns[ns.length - 1];
-              const f = r.fing.get(cur.id);
+              // "Upcoming": not played yet. In Learn mode that's everything from the waiting step on that isn't hit.
+              const upcoming = (n: SE.ChartNote) =>
+                r.mode === "learn" ? (step ? n.beat >= step.beat - 1e-9 && !r.stepper!.hit.has(n.id) : false) : n.beat > r.beat + 0.02;
+              const nextIdx = ns.findIndex(upcoming);
+              const next = nextIdx >= 0 ? ns[nextIdx] : null;
+              const prev = [...ns].reverse().find((n) => !upcoming(n) && n.beat <= r.beat + 0.02) ?? null;
+              const ref = prev ?? next ?? ns[0];
+              const f = r.fing.get(ref.id);
               if (!f) continue;
-              const playing = r.mode === "learn" ? pend.filter((n) => n.hand === hand) : ns.filter((n) => r.beat >= n.beat - 0.08 && r.beat < n.beat + n.beats - 0.05);
-              const nextUp = ns.filter((n) => Math.abs(n.beat - cur.beat) < 1e-9);
+              const nextGroup = next ? ns.filter((n) => Math.abs(n.beat - next.beat) < 1e-9) : [];
+              // The next time this hand has to change position (maybe several notes away): shown early as an outline.
+              const curKeys = (r.fing.get((prev ?? next ?? ns[0]).id)?.at ?? []).join();
+              const change = nextIdx >= 0 ? ns.slice(nextIdx).find((n) => (r.fing.get(n.id)?.at ?? []).join() !== curKeys && n.beat - r.beat <= 12) : undefined;
+              const playing = r.mode === "learn" ? [] : ns.filter((n) => r.beat >= n.beat - 0.05 && r.beat < n.beat + n.beats - 0.05);
               out.push({
                 hand,
                 at: f.at,
-                active: playing.map((n) => r.fing.get(n.id)?.finger ?? 0).filter(Boolean),
-                next: playing.length ? [] : nextUp.map((n) => r.fing.get(n.id)?.finger ?? 0).filter(Boolean),
+                nextAt: next ? r.fing.get(next.id)?.at ?? null : null,
+                tNext: next ? Math.max(0, (next.beat - r.beat) * r.spb) : Infinity,
+                gap: next ? Math.max(0.05, (next.beat - (prev?.beat ?? next.beat - 2)) * r.spb) : Infinity,
+                active: fingersOf(playing),
+                nextFingers: fingersOf(nextGroup),
+                changeAt: change ? r.fing.get(change.id)?.at ?? null : null,
+                tChange: change ? Math.max(0, (change.beat - r.beat) * r.spb) : Infinity,
+                changeFingers: change ? fingersOf(ns.filter((n) => Math.abs(n.beat - change.beat) < 1e-9)) : [],
               });
             }
             return out;
@@ -1069,7 +1085,13 @@ function SongPlayer({
         )}
         <div className="relative">
           <Keyboard lo={lo} hi={hi} hints={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsR ?? [] : [])} alt={new Set(memory === "full" || memory === "names" || mode === "watch" ? hud?.hintsL ?? [] : [])} flash={flash} onTap={onTap} />
-          {showHands && (memory === "full" || memory === "names" || mode === "watch") && hud && <HandsOverlay lo={lo} hi={hi} poses={hud.hands} />}
+          {showHands && (memory === "full" || memory === "names" || mode === "watch") && hud && (
+            <>
+              {/* room for the palms: the hands rest here, fingers reaching up onto the keys */}
+              <div style={{ height: PALM_PAD }} className="bg-[#120818]" />
+              <HandsOverlay lo={lo} hi={hi} poses={hud.hands} />
+            </>
+          )}
         </div>
       </div>
 
@@ -1137,80 +1159,216 @@ function SongPlayer({
 
 /* ================= see-through hands ================= */
 
-export type HandPose = { hand: "R" | "L"; at: number[]; active: number[]; next: number[] };
+/**
+ * Where a hand is and where it's going. `at` is the key under each finger now (finger 1 first),
+ * `nextAt` the keys for the next note, `tNext` the seconds until it.
+ */
+export type HandPose = {
+  hand: "R" | "L";
+  at: number[];
+  nextAt: number[] | null;
+  tNext: number;
+  gap: number;
+  active: number[];
+  nextFingers: number[];
+  /** The next position change, which may be a few notes away, and the seconds until it. */
+  changeAt: number[] | null;
+  tChange: number;
+  changeFingers: number[];
+};
+
+type Tip = { x: number; y: number };
+/** Height (px) of the strip under the keyboard where the palms rest. */
+const PALM_PAD = 64;
+const sameKeys = (a: number[] | null, b: number[] | null) => !!a && !!b && a.every((m, i) => m === b[i]);
 
 /**
- * Translucent hands over the keyboard: each finger sits over its key (fingertips on the keys,
- * palm toward you), glides when the hand changes position, and lights up when it plays. The
- * numbers are the piano finger numbers, 1 = thumb to 5 = pinky.
+ * The hand moves ahead of the music, like a teacher's: as soon as the next note needs a new
+ * position, the hand glides there and arrives just before it's due (never later than the gap
+ * allows). Further ahead, a dashed outline shows where it's going next.
+ */
+export function handPlan(p: HandPose): { target: number[]; moving: boolean; ghost: boolean; ms: number } {
+  // Move as soon as the next note needs a new position and there's no note left to play here,
+  // starting early enough (up to 0.9 s ahead) to land 0.1 s before the note is due.
+  const change = !!p.nextAt && !sameKeys(p.at, p.nextAt);
+  const lead = Math.min(0.9, Math.max(0.15, p.gap * 0.9));
+  const moving = change && p.tNext <= lead;
+  return {
+    target: moving ? p.nextAt! : p.at,
+    moving,
+    ghost: !moving && !!p.changeAt && !sameKeys(p.at, p.changeAt) && p.tChange <= 3,
+    ms: moving ? Math.max(80, Math.min(700, (p.tNext - 0.1) * 1000)) : 220,
+  };
+}
+
+/** Fingertip positions over the keys, in px. Tips reach further up onto black keys; the thumb sits lower. */
+function tipsFor(at: number[], geom: Map<number, { x: number; w: number; black: boolean }>, W: number, H: number): Tip[] | null {
+  const out: Tip[] = [];
+  for (let k = 0; k < 5; k++) {
+    const g = geom.get(at[k]);
+    if (!g) return null;
+    const y = g.black ? (k === 0 ? 0.42 : 0.3) : k === 0 ? 0.66 : k === 2 ? 0.5 : k === 4 ? 0.6 : 0.54;
+    out.push({ x: (g.x + g.w / 2) * W, y: y * H });
+  }
+  return out;
+}
+
+const FINGER_W = [1.12, 0.98, 1.0, 0.94, 0.82]; // thumb … pinky, relative widths
+
+/** A hand seen from above, fingertips on the keys, palm toward you. */
+function HandShape({ tips, hand, fw, H, span, ghost, active, soon }: { tips: Tip[]; hand: "R" | "L"; fw: number; H: number; span: number; ghost: boolean; active: number[]; soon: number[] }) {
+  const col = hand === "R" ? "251,113,133" : "56,189,248";
+  // Knuckles sit along the front edge of the keys, about a key apart, so the fingers lie nearly
+  // parallel along the keys (pulled a little toward each fingertip when the hand stretches).
+  const four = [1, 2, 3, 4].map((k) => tips[k].x);
+  const center = four.reduce((a, x) => a + x, 0) / 4;
+  const dir = hand === "R" ? 1 : -1; // finger 2 → 5 runs left to right on the right hand
+  const gap = Math.max(fw * 1.05, span * 0.95);
+  const palmTop = H * 0.97;
+  const bases = [1, 2, 3, 4].map((k, j) => {
+    const even = center + dir * (j - 1.5) * gap;
+    return { x: even + (tips[k].x - even) * 0.35, y: palmTop - (k === 2 ? 4 : k === 4 ? -3 : 0) };
+  });
+  const xs = bases.map((b) => b.x);
+  const palmL = Math.min(...xs) - fw * 0.8;
+  const palmR = Math.max(...xs) + fw * 0.8;
+  // The thumb comes off the side of the palm, low down, and reaches up and in.
+  const thumbBase = { x: hand === "R" ? palmL + fw * 0.15 : palmR - fw * 0.15, y: palmTop + PALM_PAD * 0.55 };
+  const allBases = [thumbBase, ...bases];
+  const skin = ghost ? "none" : `url(#skin-${hand})`;
+  const stroke = ghost ? "rgba(255,255,255,0.75)" : `rgba(${col},0.9)`;
+  return (
+    <g opacity={ghost ? 0.6 : 0.82} data-hand-shape={hand} data-ghost={ghost ? "1" : "0"}>
+      <path
+        d={`M ${palmL} ${palmTop + fw * 0.2} Q ${palmL} ${palmTop - fw * 0.6} ${palmL + fw} ${palmTop - fw * 0.6} L ${palmR - fw} ${palmTop - fw * 0.6} Q ${palmR} ${palmTop - fw * 0.6} ${palmR} ${palmTop + fw * 0.2} L ${palmR - fw * 0.2} ${palmTop + PALM_PAD + 20} L ${palmL + fw * 0.2} ${palmTop + PALM_PAD + 20} Z`}
+        fill={skin}
+        stroke={stroke}
+        strokeWidth={1.5}
+        strokeDasharray={ghost ? "5 4" : undefined}
+      />
+      {tips.map((tip, k) => {
+        const base = allBases[k];
+        const w = fw * FINGER_W[k];
+        const len = Math.hypot(tip.x - base.x, tip.y - base.y) + w * 0.45;
+        const ang = (Math.atan2(tip.y - base.y, tip.x - base.x) * 180) / Math.PI + 90;
+        const finger = k + 1;
+        const on = active.includes(finger);
+        const next = soon.includes(finger);
+        return (
+          <g key={k} transform={`translate(${base.x} ${base.y}) rotate(${ang})`} data-finger={finger} data-on={on ? "1" : "0"} data-tipx={tip.x.toFixed(1)}>
+            <rect
+              x={-w / 2}
+              y={-len}
+              width={w}
+              height={len + w * 0.6}
+              rx={w / 2}
+              fill={on ? `rgba(${col},0.85)` : next && !ghost ? `rgba(${col},0.5)` : skin}
+              stroke={on || next ? "#fff" : stroke}
+              strokeWidth={on || next ? 2 : 1.4}
+              strokeDasharray={ghost ? "5 4" : undefined}
+              style={on ? { filter: `drop-shadow(0 0 8px rgba(${col},1))` } : undefined}
+            />
+            {!ghost && (
+              <>
+                {/* knuckle creases and the nail */}
+                <line x1={-w * 0.32} x2={w * 0.32} y1={-len * 0.38} y2={-len * 0.38} stroke="rgba(120,70,50,0.35)" strokeWidth={1} />
+                <line x1={-w * 0.3} x2={w * 0.3} y1={-len * 0.66} y2={-len * 0.66} stroke="rgba(120,70,50,0.35)" strokeWidth={1} />
+                <rect x={-w * 0.3} y={-len + w * 0.12} width={w * 0.6} height={w * 0.62} rx={w * 0.26} fill="rgba(255,255,255,0.45)" />
+              </>
+            )}
+            <g transform={`translate(0 ${-len + w * 0.5}) rotate(${-ang})`}>
+              <circle r={8.5} fill={on ? "#fff" : ghost ? "rgba(26,11,36,0.55)" : "rgba(26,11,36,0.8)"} stroke={next ? "#fff" : "none"} strokeWidth={1.5} />
+              <text y={3.8} textAnchor="middle" fontSize={11} fontWeight={900} fill={on ? "#1a0b24" : "#fff"}>
+                {finger}
+              </text>
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/**
+ * Translucent hands over the keyboard. Each hand sits where it plays now and glides to its next
+ * position ahead of time; a dashed outline shows the next position before the move starts.
  */
 function HandsOverlay({ lo, hi, poses }: { lo: number; hi: number; poses: HandPose[] }) {
   const geom = useMemo(() => keyGeometry(lo, hi), [lo, hi]);
-  const whiteW = 1 / [...geom.values()].filter((k) => !k.black).length;
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ W: 0, H: 0 });
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize({ W: el.clientWidth, H: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const { W, H: Htotal } = size;
+  const H = Math.max(1, Htotal - PALM_PAD); // the keyboard's own height; the palm strip sits below it
+  const whitePx = W / Math.max(1, [...geom.values()].filter((k) => !k.black).length);
+  const fw = Math.max(9, Math.min(26, whitePx * 0.62));
+
+  // Glide: each hand tweens from where it's drawn to its target over the planned time.
+  const shown = useRef<Record<string, Tip[]>>({});
+  const tween = useRef<Record<string, { from: Tip[]; to: Tip[]; t0: number; ms: number }>>({});
+  const [, setFrame] = useState(0);
+  const plans = poses.map((p) => ({ p, plan: handPlan(p) }));
+  const key = plans.map(({ p, plan }) => `${p.hand}:${plan.target.join(",")}:${Math.round(plan.ms / 50)}`).join("|") + `|${W}x${Htotal}`;
+  useEffect(() => {
+    if (!W || !H) return;
+    let raf = 0;
+    const now = performance.now();
+    for (const { p, plan } of plans) {
+      const to = tipsFor(plan.target, geom, W, H);
+      if (!to) continue; // a key off this keyboard
+      const cur = shown.current[p.hand];
+      const tw = tween.current[p.hand];
+      if (!cur) shown.current[p.hand] = to;
+      else if (!tw || tw.to.some((t, i) => Math.abs(t.x - to[i].x) > 0.5 || Math.abs(t.y - to[i].y) > 0.5)) tween.current[p.hand] = { from: cur.map((t) => ({ ...t })), to, t0: now, ms: plan.ms };
+    }
+    const tick = () => {
+      const t = performance.now();
+      let busy = false;
+      for (const [h, tw] of Object.entries(tween.current)) {
+        const k = Math.min(1, (t - tw.t0) / tw.ms);
+        const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; // ease in-out
+        shown.current[h] = tw.from.map((f, i) => ({ x: f.x + (tw.to[i].x - f.x) * e, y: f.y + (tw.to[i].y - f.y) * e }));
+        if (k < 1) busy = true;
+      }
+      setFrame((f) => f + 1);
+      if (busy) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" data-testid="hands-overlay" aria-hidden>
-      {poses.map((p) => {
-        const col = p.hand === "R" ? "251,113,133" : "56,189,248";
-        const xs = p.at.map((m) => {
-          const k = geom.get(m);
-          return k ? k.x + k.w / 2 : null;
-        });
-        const known = xs.filter((x): x is number => x != null);
-        if (!known.length) return null;
-        const left = Math.min(...known);
-        const right = Math.max(...known);
-        const fw = Math.max(whiteW * 0.58, 0.012);
-        return (
-          <div key={p.hand} data-hand={p.hand} data-fingers={p.at.join(",")}>
-            {/* palm, just below the fingers */}
-            <div
-              className="absolute rounded-[40%] transition-all duration-200 ease-out"
-              style={{
-                left: `${(left - fw * 0.9) * 100}%`,
-                width: `${(right - left + fw * 1.8) * 100}%`,
-                top: "84%",
-                height: "40%",
-                background: `rgba(${col},0.22)`,
-                border: `1.5px solid rgba(255,255,255,0.45)`,
-              }}
-            />
-            {p.at.map((m, k) => {
-              const x = xs[k];
-              if (x == null) return null;
-              const finger = k + 1;
-              const black = geom.get(m)?.black;
-              const on = p.active.includes(finger);
-              const soon = p.next.includes(finger);
-              const thumb = finger === 1;
-              const top = black ? (thumb ? 44 : 30) : thumb ? 66 : 52 + (finger === 5 ? 8 : finger === 3 ? -4 : 0);
-              return (
-                <div
-                  key={k}
-                  data-finger={finger}
-                  data-on={on ? "1" : "0"}
-                  className="absolute rounded-t-full rounded-b-[30%] transition-all duration-200 ease-out flex justify-center"
-                  style={{
-                    left: `${(x - fw / 2) * 100}%`,
-                    width: `${fw * 100}%`,
-                    top: `${top}%`,
-                    bottom: "-6%",
-                    background: on ? `rgba(${col},0.72)` : soon ? `rgba(${col},0.42)` : `rgba(${col},0.24)`,
-                    border: `1.5px solid rgba(255,255,255,${on ? 0.95 : 0.5})`,
-                    boxShadow: on ? `0 0 16px rgba(${col},0.9)` : "none",
-                  }}
-                >
-                  <span
-                    className="mt-1 rounded-full text-[10px] md:text-xs font-black leading-none flex items-center justify-center"
-                    style={{ width: 18, height: 18, background: on ? "#fff" : "rgba(26,11,36,0.75)", color: on ? "#1a0b24" : "#fff" }}
-                  >
-                    {finger}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        );
-      })}
+    <div ref={box} className="pointer-events-none absolute inset-0 overflow-hidden" data-testid="hands-overlay" aria-hidden>
+      {W > 0 && (
+        <svg width={W} height={Htotal} className="absolute inset-0">
+          <defs>
+            {(["R", "L"] as const).map((h) => (
+              <linearGradient key={h} id={`skin-${h}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="rgba(255,228,206,0.62)" />
+                <stop offset="0.55" stopColor="rgba(238,190,160,0.5)" />
+                <stop offset="1" stopColor={h === "R" ? "rgba(251,113,133,0.35)" : "rgba(56,189,248,0.35)"} />
+              </linearGradient>
+            ))}
+          </defs>
+          {plans.map(({ p, plan }) => {
+            const ghostTips = plan.ghost && p.changeAt ? tipsFor(p.changeAt, geom, W, H) : null;
+            const tips = shown.current[p.hand];
+            return (
+              <g key={p.hand} data-hand={p.hand} data-fingers={plan.target.join(",")} data-moving={plan.moving ? "1" : "0"}>
+                {ghostTips && <HandShape tips={ghostTips} hand={p.hand} fw={fw} H={H} span={whitePx} ghost active={[]} soon={p.changeFingers} />}
+                {tips && <HandShape tips={tips} hand={p.hand} fw={fw} H={H} span={whitePx} ghost={false} active={p.active} soon={plan.moving || !p.active.length ? p.nextFingers : []} />}
+              </g>
+            );
+          })}
+        </svg>
+      )}
     </div>
   );
 }

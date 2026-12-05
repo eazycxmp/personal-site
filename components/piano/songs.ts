@@ -489,6 +489,57 @@ export const SONGS: Song[] = [
     tip: "The most dramatic opening ever written. A quick flick (A G A), a pause, then a rush down to D. Play it big: hold every long note and let it ring.",
   },
 
+  {
+    id: "cucaracha",
+    title: "La Cucaracha",
+    by: "Traditional Mexican folk song",
+    fast: true,
+    level: 1,
+    key: "F major",
+    bpm: 168,
+    beatsPerBar: 3,
+    melody:
+      "R:1.5 C4:0.5 C4:0.5 C4:0.5 F4:1.5 A4:1.5 R:1.5 C4:0.5 C4:0.5 C4:0.5 F4:1.5 A4:1.5 " +
+      "R:1 F4:0.5 F4:0.5 E4:0.5 E4:0.5 D4:0.5 D4:0.5 C4:2 " +
+      "R:1.5 C4:0.5 C4:0.5 C4:0.5 E4:1.5 G4:1.5 R:1.5 C4:0.5 C4:0.5 C4:0.5 E4:1.5 G4:1.5 " +
+      "C5:0.5 D5:0.5 C5:0.5 Bb4:0.5 A4:0.5 G4:0.5 F4:3",
+    chords: "-:3 F:3 F:3 F:3 F:3 C7:3 C7:3 C7:3 C7:3 C7:3 C7:3 F:3",
+    tip: "The easiest fast song here: three quick C's, then a jump. Only two chords, F and C7. Count it \"1 2 3\", fast.",
+  },
+  {
+    id: "entertainer",
+    title: "The Entertainer (main theme)",
+    by: "Scott Joplin, 1902",
+    fast: true,
+    level: 3,
+    key: "C major",
+    bpm: 96,
+    beatsPerBar: 4,
+    melody:
+      "R:3 D4:0.5 D#4:0.5 E4:0.5 C5 E4:0.5 C5 E4:0.5 C5:0.5 C5:2 C5:0.5 D5:0.5 D#5:0.5 E5:0.5 " +
+      "C5:0.5 D5:0.5 E5 B4:0.5 D5 C5:0.5 C5:3 D4:0.5 D#4:0.5 E4:0.5 C5 E4:0.5 C5 E4:0.5 C5:0.5 C5:4",
+    chords: "-:4 C:4 C:4 C:2 G7:2 C:4 C:4 C:4",
+    tip: "Ragtime: the right hand plays off the beat while you count steady underneath. Swing the little E-to-high-C jumps; the left hand just holds C.",
+  },
+  {
+    id: "bumblebee",
+    title: "Flight of the Bumblebee (opening run)",
+    by: "Nikolai Rimsky-Korsakov, 1900",
+    fast: true,
+    level: 3,
+    key: "A minor (chromatic)",
+    bpm: 84,
+    beatsPerBar: 2,
+    melody: (() => {
+      const a = "E5 D#5 D5 C#5 D5 C#5 C5 B4";
+      const b = "C5 C#5 D5 C#5 C5 B4 A#4 A4";
+      const q = (x: string) => x.split(" ").map((n) => `${n}:0.25`).join(" ");
+      return `${q(a)} ${q(b)} ${q(a)} ${q(b)} A4:2`;
+    })(),
+    chords: "E7:2 Am:2 E7:2 Am:2 Am:2",
+    tip: "The boss level: every white and black key in a row (chromatic). The left hand just rocks E7 to Am underneath. Learn it at 50%, then crank it.",
+  },
+
   /* ---------- chord jams: famous progressions, original melodies made of chord tones ---------- */
   {
     id: "jam-four-chords",
