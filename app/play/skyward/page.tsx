@@ -49,7 +49,8 @@ export default function SkywardPage() {
             <a href="https://github.com/Antonio-R1/engine-sound-generator" className="underline hover:text-[var(--color-ink)]">
               Antonio-R1&apos;s engine sound generator
             </a>{" "}
-            (MIT). Control-surface travel limits and airframe data for the F-16 and P-51 from the JSBSim flight models.
+            (MIT). Ocean waves follow Jerry Tessendorf&apos;s FFT method from &ldquo;Simulating Ocean Water&rdquo;.
+            Control-surface travel limits and airframe data for the F-16 and P-51 from the JSBSim flight models.
           </p>
         </div>
       </main>
