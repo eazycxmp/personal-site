@@ -126,25 +126,30 @@ export function validateDay(d: Day, ctx: DayContext): string[] {
   return e;
 }
 
-/** Can the answer be made from some of the tiles, each used at most once, in some order? */
-export function canBuildFrom(tiles: string[], answer: string): boolean {
+/** The tiles that make the answer, in order (each used at most once), or null if it can't be made. */
+export function buildOrder(tiles: string[], answer: string): number[] | null {
   const target = words(answer).split(" ");
   const pool = tiles.map((t) => words(t).split(" "));
-  const used = new Array(pool.length).fill(false);
+  const order: number[] = [];
   const go = (pos: number): boolean => {
     if (pos === target.length) return true;
     for (let i = 0; i < pool.length; i++) {
-      if (used[i]) continue;
+      if (order.includes(i)) continue;
       const t = pool[i];
       if (t.every((w, k) => target[pos + k] === w)) {
-        used[i] = true;
+        order.push(i);
         if (go(pos + t.length)) return true;
-        used[i] = false;
+        order.pop();
       }
     }
     return false;
   };
-  return go(0);
+  return go(0) ? order : null;
+}
+
+/** Can the answer be made from some of the tiles, each used at most once, in some order? */
+export function canBuildFrom(tiles: string[], answer: string): boolean {
+  return buildOrder(tiles, answer) !== null;
 }
 
 /* ---------- cards for review ---------- */

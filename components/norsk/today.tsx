@@ -17,6 +17,7 @@ import { DAYS, DAY_BY_ID, loadDayProgress, saveDayProgress } from "./day-data";
 import { RULE_BY_ID, noteTutorMiss } from "./rule-data";
 import { VERB_GROUPS, type Verb } from "./verbs";
 import { TalkGame } from "./talk-game";
+import { WordSlots } from "./word-slots";
 import type { Card } from "./content";
 import planJson from "@/content/norsk/plan.json";
 import * as PL from "./plan";
@@ -680,6 +681,12 @@ export function BuildRound({
     return a;
   }, [d, i]);
 
+  /** How many slots the answer takes (at least as many as words placed). */
+  const slots = useMemo(() => {
+    if (!d || d.type !== "build") return 0;
+    return Math.max(D.buildOrder(d.tiles, d.answer)?.length ?? d.tiles.length, placed.length);
+  }, [d, placed.length]);
+
   const grade = useCallback(
     (right: boolean, given: string, nordic = false) => {
       if (!d || fb) return;
@@ -737,7 +744,7 @@ export function BuildRound({
       <div className="flex items-center gap-3 mb-3">
         <div className="flex-1 h-1.5 rounded-full bg-[var(--color-line)] overflow-hidden">
           <div
-            className="h-full bg-[var(--color-good)]"
+            className={`h-full ${simple ? "bg-[#2456c9]" : "bg-[var(--color-good)]"}`}
             style={{ width: `${(i / queue.length) * 100}%` }}
           />
         </div>
@@ -749,7 +756,11 @@ export function BuildRound({
         </span>
       </div>
       <div
-        className="rounded-2xl border border-[var(--color-line-strong)] bg-white p-5 md:p-8 text-center min-h-[20rem] flex flex-col"
+        className={
+          simple
+            ? "rounded-[28px] bg-white/70 backdrop-blur-xl border border-white shadow-[0_18px_50px_-24px_rgba(30,60,120,0.30)] p-5 md:p-8 text-center min-h-[20rem] flex flex-col"
+            : "rounded-2xl border border-[var(--color-line-strong)] bg-white p-5 md:p-8 text-center min-h-[20rem] flex flex-col"
+        }
         data-testid="day-drill"
         data-drill={d.id}
         data-type={d.type}
@@ -808,11 +819,13 @@ export function BuildRound({
                   disabled={!!fb}
                   onClick={() => grade(o === d.answer, o)}
                   lang="nb"
-                  className={`rounded-xl border-2 px-4 py-3 text-lg md:text-2xl ${fb && o === d.answer ? "border-[var(--color-good)] bg-[#e6f6ee]" : fb && fb.given === o ? "border-[var(--color-bad)] bg-[#fde2dc]" : "border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]"}`}
+                  className={`${simple ? "rounded-2xl shadow-sm" : "rounded-xl"} border-2 px-4 py-3 text-lg md:text-2xl ${fb && o === d.answer ? "border-[var(--color-good)] bg-[#e6f6ee]" : fb && fb.given === o ? "border-[var(--color-bad)] bg-[#fde2dc]" : "border-[var(--color-line-strong)] bg-white hover:border-[var(--color-ink)]"}`}
                 >
-                  <span className="font-mono text-xs text-[var(--color-muted)] mr-2">
-                    {k + 1}
-                  </span>
+                  {!simple && (
+                    <span className="font-mono text-xs text-[var(--color-muted)] mr-2">
+                      {k + 1}
+                    </span>
+                  )}
                   {o}
                 </button>
               ))}
@@ -821,7 +834,12 @@ export function BuildRound({
         ) : (
           <p className="text-2xl md:text-4xl font-semibold">{d.en}</p>
         )}
-        {d.type === "build" && (
+        {d.type === "build" && simple && (
+          <>
+            <WordSlots tiles={d.tiles} order={tiles.map((x) => x.k)} placed={placed} setPlaced={setPlaced} slots={slots} disabled={!!fb} />
+          </>
+        )}
+        {d.type === "build" && !simple && (
           <>
             <div
               className="mt-5 min-h-[3.5rem] rounded-xl border-2 border-dashed border-[var(--color-line-strong)] p-2 flex flex-wrap gap-2 justify-center"
@@ -876,7 +894,7 @@ export function BuildRound({
               type="button"
               data-testid="day-check"
               onClick={check}
-              className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white font-semibold"
+              className={simple ? "px-8 py-4 rounded-full bg-[#0f1f3d] text-white text-lg font-medium" : "px-6 py-3 rounded-full bg-[var(--color-ink)] text-white font-semibold"}
             >
               Check
             </button>
@@ -929,7 +947,7 @@ export function BuildRound({
               type="button"
               data-testid="day-continue"
               onClick={next}
-              className="px-7 py-3 rounded-full bg-[var(--color-ink)] text-white font-semibold"
+              className={simple ? "px-8 py-4 rounded-full bg-[#0f1f3d] text-white text-lg font-medium" : "px-7 py-3 rounded-full bg-[var(--color-ink)] text-white font-semibold"}
             >
               Continue
             </button>

@@ -11,7 +11,7 @@ import { Today } from "./norsk/today";
 import { TalkHub } from "./norsk/talk-game";
 import { DAYS } from "./norsk/day-data";
 import { dayCards, type Day } from "./norsk/days";
-import { SimpleHome, SimpleLesson } from "./norsk/simple";
+import { SimpleHome, SimpleLesson, SOFT_BG } from "./norsk/simple";
 import { Checkup } from "./norsk/checkup-view";
 
 const STORE_KEY = "norsk:v1";
@@ -1252,6 +1252,8 @@ export function NorskTutor() {
   const [ui, setUiState] = useState<Ui>("simple");
   /** False until the saved view is read, so a "full" learner doesn't see the simple home flash first. */
   const [uiReady, setUiReady] = useState(false);
+  /** The soft look: the simple view, or a lesson / check-up opened from it. */
+  const soft = uiReady && ui === "simple";
   const [simpleLesson, setSimpleLesson] = useState<{ day: Day; startAt: "listen" | "talk"; key: number } | null>(null);
   const [checkup, setCheckup] = useState<number | null>(null);
   useEffect(() => {
@@ -1416,22 +1418,27 @@ export function NorskTutor() {
   return (
     <div ref={top} className="scroll-mt-24">
       <div
-        className="relative overflow-hidden rounded-[32px] px-3 py-4 sm:px-5 md:p-8 text-white"
-        style={{ background: AURORA }}
+        className={`relative overflow-hidden rounded-[32px] px-3 py-4 sm:px-5 md:p-8 ${soft ? "text-[var(--color-ink)]" : "text-white"}`}
+        style={{ background: soft ? SOFT_BG : AURORA }}
         data-testid="app"
+        data-look={soft ? "soft" : "aurora"}
       >
-        <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#a78bfa] opacity-30 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-[#22d3ee] opacity-25 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-72 rounded-full bg-[#34d399] opacity-20 blur-3xl" />
+        {!soft && (
+          <>
+            <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[#a78bfa] opacity-30 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-[#22d3ee] opacity-25 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-72 rounded-full bg-[#34d399] opacity-20 blur-3xl" />
+          </>
+        )}
 
         <div className="relative">
           {/* ---------- top bar ---------- */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); setSimpleLesson(null); setCheckup(null); }} className="flex items-center gap-3 text-left">
-              <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🇳🇴</span>
+              <span className={`w-11 h-11 rounded-2xl backdrop-blur flex items-center justify-center text-2xl ${soft ? "bg-[#0f1f3d] shadow-lg" : "bg-white/15 shadow-inner"}`}>🇳🇴</span>
               <span>
                 <span className="block text-lg font-semibold leading-tight">Norsk</span>
-                <span className="block text-xs text-white/70">Din personlige lærer</span>
+                <span className={`block text-xs ${soft ? "text-[var(--color-ink-soft)]" : "text-white/70"}`}>Din personlige lærer</span>
               </span>
             </button>
             {ui === "full" && view.kind === "home" && !checkup && !simpleLesson && (
@@ -1463,7 +1470,7 @@ export function NorskTutor() {
           </div>
 
           {speech.hasVoice === false && view.kind !== "results" && ui === "simple" && (
-            <div className="mb-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-4 py-3 text-white/90" data-testid="no-voice">
+            <div className="mb-5 rounded-2xl bg-white/60 border border-white backdrop-blur px-4 py-3 text-[var(--color-ink-soft)]" data-testid="no-voice">
               🔇 This device has no Norwegian voice, so you won&apos;t hear the words. You can still read along.
             </div>
           )}
@@ -1503,7 +1510,7 @@ export function NorskTutor() {
           )}
 
           {view.kind === "home" && uiReady && (ui === "simple" || simpleLesson || checkup) && (
-            <Panel>
+            <div className={ui === "simple" ? "" : "rounded-[28px] p-3 sm:p-5 md:p-6"} style={ui === "simple" ? undefined : { background: SOFT_BG }}>
               {checkup && !simpleLesson ? (
                 <Checkup
                   key={checkup}
@@ -1542,7 +1549,7 @@ export function NorskTutor() {
                   onFull={() => setUi("full")}
                 />
               )}
-            </Panel>
+            </div>
           )}
 
           {view.kind === "home" && uiReady && ui === "full" && !simpleLesson && !checkup && (
