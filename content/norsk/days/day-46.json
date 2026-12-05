@@ -54,17 +54,17 @@
    },
    {
     "who": "Mann",
-    "no": "Så går du over brua og forbi den gamle kirka. Kalfarveien er den bratte bakken bak stasjonen.",
-    "en": "Then you cross the bridge and walk past the old church. Kalfarveien is the steep hill behind the station."
+    "no": "Så går du over brua og forbi den gamle kirka. Kalfarveien er den bratte bakken bak parken.",
+    "en": "Then you cross the bridge and walk past the old church. Kalfarveien is the steep hill behind the park."
    },
    {
     "who": "Du",
-    "no": "Unnskyld, sa du foran eller bak stasjonen? Jeg hørte det ikke.",
-    "en": "Sorry, did you say in front of or behind the station? I didn't catch it.",
+    "no": "Unnskyld, sa du foran eller bak parken? Jeg hørte det ikke.",
+    "en": "Sorry, did you say in front of or behind the park? I didn't catch it.",
     "alt": [
-     "Unnskyld, var det foran eller bak stasjonen? Jeg hørte det ikke.",
-     "Beklager, sa du foran eller bak stasjonen? Jeg hørte det ikke.",
-     "Unnskyld, sa du foran eller bak stasjonen? Jeg hørte ikke."
+     "Unnskyld, var det foran eller bak parken? Jeg hørte det ikke.",
+     "Beklager, sa du foran eller bak parken? Jeg hørte det ikke.",
+     "Unnskyld, sa du foran eller bak parken? Jeg hørte ikke."
     ]
    },
    {

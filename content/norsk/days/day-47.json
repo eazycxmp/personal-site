@@ -74,10 +74,10 @@
    },
    {
     "who": "Du",
-    "no": "Men i august har vi mye på jobben. Da kan jeg ikke ta fri.",
-    "en": "But in August we have a lot going on at work. I can't take time off then.",
+    "no": "Men i august har vi mye å gjøre på jobben. Da kan jeg ikke ta fri.",
+    "en": "But in August we have a lot to do at work. I can't take time off then.",
     "alt": [
-     "Men i august har vi mye å gjøre på jobben. Da kan jeg ikke ta fri.",
+     "Men i august har vi mye på jobben. Da kan jeg ikke ta fri.",
      "Men i august har vi mye på jobb. Da kan jeg ikke ta fri.",
      "Men i august har vi mye på jobben, så da kan jeg ikke ta fri."
     ]
@@ -94,7 +94,7 @@
     "alt": [
      "Det høres perfekt ut. Da sparer vi penger, selv om det kan være kaldt i juni.",
      "Det høres perfekt ut! Da sparer vi penger, selv om det kan bli kaldt i juni.",
-     "Det høres perfekt ut! Da sparer vi penger, selv om juni kan være kald."
+     "Det høres perfekt ut! Da sparer vi penger selv om det kan være kaldt i juni."
     ]
    },
    {
