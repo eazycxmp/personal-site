@@ -385,9 +385,11 @@
   },
   {
    "en": "welfare",
-   "gender": "en",
+   "gender": "ei",
    "indef": "velferd",
-   "def": "velferden",
+   "def": "velferda",
+   "alt_gender": "en",
+   "def_alt": "velferden",
    "plural": null,
    "plural_def": null,
    "good": null

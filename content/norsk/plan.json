@@ -63,7 +63,7 @@
   { "week": 7, "status": "ready", "title": "Reise", "en": "Travel", "rules": ["double-def"], "newRules": ["prepositions-place"],
     "days": ["På togstasjonen", "På flyplassen", "På hotellet", "Veibeskrivelse", "Ferieplaner", "Noe gikk galt", "Repetisjon"] },
   { "week": 8, "status": "ready", "title": "Å høres norsk ut", "en": "Sounding Norwegian", "rules": ["v2"], "newRules": ["modal-particles"],
-    "days": ["jo, da, vel, altså", "liksom, sånn, ass", "Muntlig norsk: jæ, ikke'", "Dialekter: Oslo, Bergen, Trøndelag", "Tekstmeldinger", "Humor og ironi", "Repetisjon"] },
+    "days": ["jo, da, vel, altså", "liksom, sånn, ass", "Muntlig norsk: jæ, 'kke", "Dialekter: Oslo, Bergen, Trøndelag", "Tekstmeldinger", "Humor og ironi", "Repetisjon"] },
   { "week": 9, "status": "outline", "title": "Jobben min", "en": "My job", "rules": ["v2", "pron-subj-obj"], "newRules": ["vil-skal-blir"],
     "days": ["Hva jobber du med?", "GTM og salg", "Automatisering og drift", "Kolleger og team", "En vanlig arbeidsdag", "Lunsj og dugnad på jobb", "Repetisjon"] },
   { "week": 10, "status": "outline", "title": "Møter", "en": "Meetings", "rules": ["ikke"], "newRules": ["polite-opinions"],

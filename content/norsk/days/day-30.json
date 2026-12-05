@@ -376,9 +376,11 @@
   },
   {
    "en": "oil",
-   "gender": "en",
+   "gender": "ei",
    "indef": "olje",
-   "def": "oljen",
+   "def": "olja",
+   "alt_gender": "en",
+   "def_alt": "oljen",
    "plural": null,
    "plural_def": null,
    "good": null

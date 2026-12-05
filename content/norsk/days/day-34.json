@@ -79,7 +79,7 @@
    },
    {
     "who": "Kollega",
-    "no": "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss til sjefen?",
+    "no": "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss for sjefen?",
     "en": "That's a good point. Maybe we can suggest a compromise to the boss?"
    },
    {
@@ -706,7 +706,7 @@
    "answer": "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss?",
    "rule_ids": [],
    "alt": [
-    "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss til sjefen?"
+    "Det er et godt poeng. Kanskje vi kan foreslå et kompromiss for sjefen?"
    ]
   },
   {

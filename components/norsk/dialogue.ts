@@ -98,7 +98,8 @@ export function writeVerdict(given: string, t: Turn): WriteVerdict {
   const neg = (w: string[]) => w.some((x) => x === "ikke" || x === "ikkje" || x === "aldri");
   return [t.you.no, ...(t.you.alt ?? [])].some((line) => {
     const b = norm(line).split(" ");
-    return neg(a) === neg(b) && wordDistance(a, b) <= Math.max(1, Math.floor(b.length / 5));
+    // About one slip per five words; a line under three words has to be exact (else any one word is "close").
+    return b.length >= 3 && neg(a) === neg(b) && wordDistance(a, b) <= Math.max(1, Math.floor(b.length / 5));
   })
     ? "close"
     : "wrong";
