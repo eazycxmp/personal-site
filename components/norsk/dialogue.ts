@@ -91,12 +91,15 @@ export type WriteVerdict = "right" | "nordic" | "close" | "wrong";
  */
 export function writeVerdict(given: string, t: Turn): WriteVerdict {
   if (!norm(given)) return "wrong";
-  const v = typedVerdict(given, { answer: t.you.no });
+  const v = typedVerdict(given, { answer: t.you.no, alt: t.you.alt });
   if (v !== "wrong") return v;
   const a = norm(given).split(" ");
-  const b = norm(t.you.no).split(" ");
   // A dropped or added "ikke" flips the meaning: never "close".
   const neg = (w: string[]) => w.some((x) => x === "ikke" || x === "ikkje" || x === "aldri");
-  if (neg(a) !== neg(b)) return "wrong";
-  return wordDistance(a, b) <= Math.max(1, Math.floor(b.length / 5)) ? "close" : "wrong";
+  return [t.you.no, ...(t.you.alt ?? [])].some((line) => {
+    const b = norm(line).split(" ");
+    return neg(a) === neg(b) && wordDistance(a, b) <= Math.max(1, Math.floor(b.length / 5));
+  })
+    ? "close"
+    : "wrong";
 }

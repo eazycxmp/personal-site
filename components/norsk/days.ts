@@ -6,7 +6,8 @@ import { normalize, foldNordic, parseMap, type Rng } from "./engine";
 import type { Card } from "./content";
 
 export type Gender = "en" | "ei" | "et";
-export type Line = { who: string; no: string; en: string };
+/** A line of a scene. `alt`: other ways to say a "Du" line that count as right when you write it. */
+export type Line = { who: string; no: string; en: string; alt?: string[] };
 export type Frame = { id: string; name: string; pattern: string; map: string; example: { no: string; en: string }; rule_ids: string[] };
 export type DayVerb = { inf: string; frames: string[]; example: { no: string; en: string } };
 export type Noun = {
@@ -71,12 +72,21 @@ export function typedVerdict(given: string, d: { answer: string; alt?: string[] 
 
 export type DayContext = { ruleIds: Set<string>; verbInfs: Set<string> };
 
+/**
+ * How long a day's scene may be. Scenes grow with the course so the later weeks are real,
+ * longer back-and-forth conversations: 6–8 lines in weeks 1–3, up to 18 by the Bergen test.
+ */
+export function sceneLines(week: number): [number, number] {
+  return week <= 3 ? [6, 8] : week === 4 ? [8, 10] : week <= 8 ? [10, 14] : week <= 12 ? [12, 16] : [12, 18];
+}
+
 /** Every problem with a day's content; empty when it's consistent. */
 export function validateDay(d: Day, ctx: DayContext): string[] {
   const e: string[] = [];
   const at = (s: string) => e.push(`${d.id}: ${s}`);
   if (!/^day-\d{2}$/.test(d.id) || d.id !== `day-${String(d.day).padStart(2, "0")}`) at("id must be day-NN and match `day`");
-  if (d.scenario.lines.length < 6 || d.scenario.lines.length > 8) at(`scenario has ${d.scenario.lines.length} lines (6–8)`);
+  const [lo, hi] = sceneLines(d.week);
+  if (d.scenario.lines.length < lo || d.scenario.lines.length > hi) at(`scenario has ${d.scenario.lines.length} lines (${lo}–${hi} in week ${d.week})`);
   if (d.frames.length < 3 || d.frames.length > 5) at(`${d.frames.length} frames (3–5)`);
   if (d.verbs.length < 8 || d.verbs.length > 10) at(`${d.verbs.length} verbs (8–10)`);
   if (d.nouns.length !== 20) at(`${d.nouns.length} nouns (20)`);
