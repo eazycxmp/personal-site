@@ -39,8 +39,11 @@ const Stars = ({ n, size = "text-2xl" }: { n: number; size?: string }) => (
   </span>
 );
 
-/** One game in a day's scene. */
-export function TalkGame({ day, speech, stage, onGo, onExit }: { day: D.Day; speech: ChatSpeech; stage: number; onGo?: (tab: string) => void; onExit?: () => void }) {
+/** A mission without the course's jargon, e.g. "Ask for something to be passed (frame C)" → "Ask for something to be passed". */
+export const plainMission = (m: string) => m.replace(/\s*\((?:frames?|rule)\b[^)]*\)/gi, "").trim();
+
+/** One game in a day's scene. `simple` hides the scoring rules and grammar links. */
+export function TalkGame({ day, speech, stage, onGo, onExit, simple = false }: { day: D.Day; speech: ChatSpeech; stage: number; onGo?: (tab: string) => void; onExit?: () => void; simple?: boolean }) {
   const [run, setRun] = useState(0);
   const [s, setS] = useState<G.GameState>(G.newGame);
   const [saved, setSaved] = useState(false);
@@ -90,12 +93,12 @@ export function TalkGame({ day, speech, stage, onGo, onExit }: { day: D.Day; spe
             return (
               <li key={m} data-mission={i + 1} data-met={String(done)} className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm ${done ? "bg-white text-[#1b1466]" : "bg-white/12 text-white"}`}>
                 <span aria-hidden>{done ? "✅" : "🎯"}</span>
-                <span className={done ? "line-through decoration-2" : ""}>{m}</span>
+                <span className={done ? "line-through decoration-2" : ""}>{simple ? plainMission(m) : m}</span>
               </li>
             );
           })}
         </ul>
-        <p className="mt-2 text-[11px] text-white/75">10 points a clean sentence, more for clean ones in a row · 50 per mission · 100 for finishing them all.</p>
+        {!simple && <p className="mt-2 text-[11px] text-white/75">10 points a clean sentence, more for clean ones in a row · 50 per mission · 100 for finishing them all.</p>}
       </div>
 
       {s.done && (
@@ -105,7 +108,7 @@ export function TalkGame({ day, speech, stage, onGo, onExit }: { day: D.Day; spe
           <p className="text-[var(--color-ink-soft)] mt-1">
             {s.met.length}/{missions.length} missions · {s.clean}/{s.turns} clean sentences · best combo {s.bestCombo}
           </p>
-          {G.byRule(s).length > 0 && (
+          {!simple && G.byRule(s).length > 0 && (
             <div className="mt-4 text-left max-w-md mx-auto">
               <p className="font-semibold mb-1">What to practise</p>
               <ul className="space-y-1 text-sm" data-testid="game-rules">
@@ -122,7 +125,7 @@ export function TalkGame({ day, speech, stage, onGo, onExit }: { day: D.Day; spe
             <button type="button" data-testid="game-again" onClick={again} className="px-6 py-3 rounded-full bg-[var(--color-ink)] text-white font-semibold">
               Play again
             </button>
-            {G.byRule(s).some((r) => r.rule !== "other") && onGo && (
+            {!simple && G.byRule(s).some((r) => r.rule !== "other") && onGo && (
               <button type="button" onClick={() => onGo("rules")} className="px-6 py-3 rounded-full border border-[var(--color-line-strong)] bg-white font-semibold">
                 Practise these rules →
               </button>

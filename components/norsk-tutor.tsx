@@ -10,10 +10,15 @@ import { noteTutorMiss } from "./norsk/rule-data";
 import { Today } from "./norsk/today";
 import { TalkHub } from "./norsk/talk-game";
 import { DAYS } from "./norsk/day-data";
-import { dayCards } from "./norsk/days";
+import { dayCards, type Day } from "./norsk/days";
+import { SimpleHome, SimpleLesson } from "./norsk/simple";
+import { Checkup } from "./norsk/checkup-view";
 
 const STORE_KEY = "norsk:v1";
 const PREF_SPEAK = "norsk:speak";
+/** "simple" (the default: one lesson button) or "full" (every tab). `?ui=full` in the URL overrides it. */
+const PREF_UI = "norsk:ui";
+type Ui = "simple" | "full";
 
 /* ---------------- speech ---------------- */
 
@@ -1244,6 +1249,32 @@ export function NorskTutor() {
   const [now, setNow] = useState(() => Date.now());
   const top = useRef<HTMLDivElement>(null);
   const [speakPref, setSpeakPref] = useState(true);
+  const [ui, setUiState] = useState<Ui>("simple");
+  /** False until the saved view is read, so a "full" learner doesn't see the simple home flash first. */
+  const [uiReady, setUiReady] = useState(false);
+  const [simpleLesson, setSimpleLesson] = useState<{ day: Day; startAt: "listen" | "talk"; key: number } | null>(null);
+  const [checkup, setCheckup] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("ui");
+      const v = q === "full" || q === "simple" ? q : localStorage.getItem(PREF_UI);
+      if (v === "full") setUiState("full");
+    } catch {
+      /* ignore */
+    }
+    setUiReady(true);
+  }, []);
+  const setUi = (v: Ui) => {
+    setUiState(v);
+    setSimpleLesson(null);
+    setCheckup(null);
+    setView({ kind: "home" });
+    try {
+      localStorage.setItem(PREF_UI, v);
+    } catch {
+      /* ignore */
+    }
+  };
   useEffect(() => {
     try {
       if (localStorage.getItem(PREF_SPEAK) === "0") setSpeakPref(false);
@@ -1343,6 +1374,19 @@ export function NorskTutor() {
     [update],
   );
 
+  /** A finished day's phrase cards join review tomorrow; cards already in review keep their schedule. */
+  const addDayCards = useCallback(
+    (cs: Card[]) => {
+      const t = Date.now();
+      update((cur) => {
+        const cards = { ...cur.cards };
+        for (const c of cs) if (!cards[c.no]) cards[c.no] = E.grade(undefined, true, t);
+        return { ...cur, cards };
+      });
+    },
+    [update],
+  );
+
   /** Highest course stage with a finished lesson, so the tutor can pitch its language. */
   const stageReached = Math.max(
     1,
@@ -1383,14 +1427,24 @@ export function NorskTutor() {
         <div className="relative">
           {/* ---------- top bar ---------- */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); }} className="flex items-center gap-3 text-left">
+            <button type="button" onClick={() => { setView({ kind: "home" }); setOpenUnit(null); setTab("today"); setSimpleLesson(null); setCheckup(null); }} className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🇳🇴</span>
               <span>
                 <span className="block text-lg font-semibold leading-tight">Norsk</span>
                 <span className="block text-xs text-white/70">Din personlige lærer</span>
               </span>
             </button>
-            <div className="flex flex-wrap gap-2" data-testid="stats" data-loaded={loaded ? "1" : "0"}>
+            {ui === "full" && view.kind === "home" && !checkup && !simpleLesson && (
+              <button type="button" data-testid="full-checkup" onClick={() => setCheckup(Date.now())} className="order-last sm:order-none rounded-full bg-white/15 border border-white/25 px-4 py-1.5 text-sm font-semibold">
+                🩺 Check-up
+              </button>
+            )}
+            {ui === "full" && (
+              <button type="button" data-testid="ui-simple" onClick={() => setUi("simple")} className="order-last sm:order-none rounded-full bg-white text-[#1b1466] px-4 py-1.5 text-sm font-semibold">
+                ← Simple view
+              </button>
+            )}
+            <div className={`flex-wrap gap-2 ${ui === "full" ? "flex" : "hidden"}`} data-testid="stats" data-loaded={loaded ? "1" : "0"} data-ui={ui}>
               {[
                 { icon: "🔥", v: p.streak.count, label: p.streak.count === 1 ? "day" : "days" },
                 { icon: "📚", v: learned.length, label: "learned" },
@@ -1408,7 +1462,12 @@ export function NorskTutor() {
             </div>
           </div>
 
-          {speech.hasVoice === false && view.kind !== "results" && (
+          {speech.hasVoice === false && view.kind !== "results" && ui === "simple" && (
+            <div className="mb-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-4 py-3 text-white/90" data-testid="no-voice">
+              🔇 This device has no Norwegian voice, so you won&apos;t hear the words. You can still read along.
+            </div>
+          )}
+          {speech.hasVoice === false && view.kind !== "results" && ui === "full" && (
             <div className="mb-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur px-4 py-3 text-sm leading-relaxed text-white/90" data-testid="no-voice">
               <strong>🔇 No Norwegian voice on this device, so audio and listening exercises are off.</strong> Listening steps turn into reading
               steps for now. On a Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → add Norwegian (Nora). On
@@ -1443,7 +1502,50 @@ export function NorskTutor() {
             </Panel>
           )}
 
-          {view.kind === "home" && (
+          {view.kind === "home" && uiReady && (ui === "simple" || simpleLesson || checkup) && (
+            <Panel>
+              {checkup && !simpleLesson ? (
+                <Checkup
+                  key={checkup}
+                  voice={speech}
+                  onLesson={(day) => {
+                    setCheckup(null);
+                    setSimpleLesson({ day, startAt: "listen", key: Date.now() });
+                  }}
+                  onExit={() => {
+                    setCheckup(null);
+                    setNow(Date.now());
+                    scrollTop();
+                  }}
+                />
+              ) : simpleLesson ? (
+                <SimpleLesson
+                  key={simpleLesson.key}
+                  day={simpleLesson.day}
+                  startAt={simpleLesson.startAt}
+                  voice={speech}
+                  stage={stageReached}
+                  onFinish={addDayCards}
+                  onExit={() => {
+                    setSimpleLesson(null);
+                    setNow(Date.now());
+                    scrollTop();
+                  }}
+                />
+              ) : (
+                <SimpleHome
+                  due={due.length}
+                  onLesson={(day) => setSimpleLesson({ day, startAt: "listen", key: Date.now() })}
+                  onTalk={(day) => setSimpleLesson({ day, startAt: "talk", key: Date.now() })}
+                  onReview={() => startReview(reviewBatch(due), "Practise old words")}
+                  onCheckup={() => setCheckup(Date.now())}
+                  onFull={() => setUi("full")}
+                />
+              )}
+            </Panel>
+          )}
+
+          {view.kind === "home" && uiReady && ui === "full" && !simpleLesson && !checkup && (
             <>
               {/* ---------- tabs ---------- */}
               <div className="grid grid-cols-4 md:grid-cols-7 gap-1 md:gap-1.5 p-1.5 rounded-2xl bg-black/20 backdrop-blur mb-6" role="tablist">
@@ -1786,15 +1888,7 @@ export function NorskTutor() {
                     voice={speech}
                     stage={stageReached}
                     renderMap={(m) => <SentenceMap map={m} />}
-                    onCards={(cs) => {
-                      const t = Date.now();
-                      // New cards start in review tomorrow; cards already in review keep their schedule.
-                      update((cur) => {
-                        const cards = { ...cur.cards };
-                        for (const c of cs) if (!cards[c.no]) cards[c.no] = E.grade(undefined, true, t);
-                        return { ...cur, cards };
-                      });
-                    }}
+                    onCards={addDayCards}
                   />
                 </Panel>
               )}

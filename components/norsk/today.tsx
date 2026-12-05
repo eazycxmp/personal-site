@@ -121,7 +121,7 @@ function HourCard({ week, onGo, log, onToggle }: { week: number; onGo: (tab: str
   );
 }
 
-type Voice = {
+export type Voice = {
   hasVoice: boolean | null;
   speak: (text: string) => void;
   canListen: boolean;
@@ -634,22 +634,28 @@ export function Today({
 }
 
 type Item = { d: D.DayDrill; retry: boolean };
+/** Questions in the simple lesson's practice round. */
+export const SIMPLE_DRILLS = 8;
 
-function BuildRound({
+export function BuildRound({
   day,
   voice,
   onDone,
+  simple = false,
 }: {
   day: D.Day;
   voice: Voice;
   onDone: () => void;
+  /** The easy version: tap-only (no typing), at most 8 questions, no grammar labels. */
+  simple?: boolean;
 }) {
   const queue0 = useMemo(
     () =>
-      D.dayDrills(day, mulberry32((Math.random() * 2 ** 32) >>> 0)).map(
-        (d) => ({ d, retry: false }),
-      ),
-    [day],
+      D.dayDrills(day, mulberry32((Math.random() * 2 ** 32) >>> 0))
+        .filter((d) => !simple || d.type !== "type")
+        .slice(0, simple ? SIMPLE_DRILLS : undefined)
+        .map((d) => ({ d, retry: false })),
+    [day, simple],
   );
   const [queue, setQueue] = useState<Item[]>(queue0);
   const [i, setI] = useState(0);
@@ -752,12 +758,16 @@ function BuildRound({
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-muted)]">
             {item.retry ? "Again · " : ""}
             {d.type === "pick"
-              ? "Pick"
+              ? simple
+                ? "Tap the right word"
+                : "Pick"
               : d.type === "build"
-                ? "Build the sentence"
+                ? simple
+                  ? "Tap the words in order"
+                  : "Build the sentence"
                 : "Write it"}
           </span>
-          <RuleChips ids={d.rule_ids} />
+          {!simple && <RuleChips ids={d.rule_ids} />}
         </div>
         {d.type === "type" && d.cue && (
           <p
@@ -896,7 +906,8 @@ function BuildRound({
             {!fb.right && d.type === "pick" && d.wrong_notes[fb.given] && (
               <p className="text-sm mt-1">💡 {d.wrong_notes[fb.given]}</p>
             )}
-            {!fb.right &&
+            {!simple &&
+              !fb.right &&
               d.rule_ids.some((r) => RULE_BY_ID.has(r)) &&
               !item.retry && (
                 <p
@@ -925,9 +936,11 @@ function BuildRound({
           </div>
         )}
       </div>
-      <p className="text-xs text-[var(--color-muted)] mt-2 text-center">
-        {firstRight} right the first time so far
-      </p>
+      {!simple && (
+        <p className="text-xs text-[var(--color-muted)] mt-2 text-center">
+          {firstRight} right the first time so far
+        </p>
+      )}
     </section>
   );
 }

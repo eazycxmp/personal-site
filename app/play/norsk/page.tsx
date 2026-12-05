@@ -20,8 +20,8 @@ export default function NorskPage() {
           </Link>
           <h1 className="serif-display text-[40px] md:text-[52px] leading-[1.05] mt-4 mb-2">Norsk</h1>
           <p className="text-[14px] text-[var(--color-muted)] max-w-2xl leading-relaxed">
-            Your private Norwegian tutor: grammar first, then conversation, then the Bergen test.
-            Lessons, spaced review, speaking practice and an AI conversation partner.
+            Learn Norwegian one short lesson a day: listen, learn a few words, practise, then chat
+            with your tutor.
           </p>
         </div>
         <div className="px-2 md:px-4 2xl:px-6">
