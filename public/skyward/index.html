@@ -50,6 +50,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(52px,9vw,116px);
 .card dd{margin:2px 0 0;font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--paper)}
 .launch{grid-column:2;grid-row:3;align-self:end;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button:disabled{opacity:.4;cursor:default}
 .seg button{all:unset;cursor:pointer;text-align:center;padding:9px 6px;font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:rgba(255,181,71,.16);color:var(--amber)}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
@@ -238,6 +240,12 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(52px,9vw,116px);
       <button type="button" data-ctl="pro" aria-pressed="false">Pro</button>
     </div>
     <p class="ctlnote" id="ctlNote"></p>
+    <span class="cap">Time of day</span>
+    <div class="seg three" id="timeSeg" role="group" aria-label="Time of day">
+      <button type="button" data-time="morning" aria-pressed="false">Morning</button>
+      <button type="button" data-time="afternoon" aria-pressed="true">Afternoon</button>
+      <button type="button" data-time="golden" aria-pressed="false">Golden hour</button>
+    </div>
     <button class="go" id="fly" type="button">Fly</button>
     <button class="go alt" id="glideBtn" type="button">Glide · no airplane</button>
     <button class="go alt" id="resume" type="button" hidden>Resume flight</button>
@@ -283,6 +291,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
+import { CSM } from 'three/addons/csm/CSM.js';
 /* The light shafts, the colour-shifting haze, the swaying meadow and trees with their sparkle, the bird flocks
    and the free "Glide" camera are adapted from Abyssal Garden by Maksymilian Dendura
    (https://github.com/Noniv/abyssal-garden), released under the MIT License:
@@ -418,8 +427,52 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.88;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(65, 1, 0.3, 160000);
-const SUN_DIR = new V3(0.42, 0.5, 0.66).normalize();
-const HORIZON = new THREE.Color(0x86aad6);
+/* Sky and daylight: Eric Bruneton's precomputed atmospheric scattering (BSD-3-Clause), via jeantimex's three.js port
+   (MIT). The full model reads 16 MB of lookup tables; Skyward's sun takes only three positions, so the model was run
+   offline for each one and baked into a small table: sky radiance by azimuth from the sun, elevation and altitude
+   (64 x 64 x 12 half floats, 384 KB; notices in sky/LICENSE.txt), with sun and sky irradiance by altitude. The same numbers light the scene, so
+   sky, haze, sunlight, ambient light and cloud colour stay in step: a low sun is orange and dim, its sky pale. */
+const TIMES = { morning: { label: 'Morning', rot: 1.75 }, afternoon: { label: 'Afternoon', rot: 0 }, golden: { label: 'Golden hour', rot: -0.9 } };
+let timeOfDay = TIMES[store.get('skyward-time')] ? store.get('skyward-time') : 'afternoon';
+const SKY = await (async () => {
+  try {
+    const [meta, bin] = await Promise.all([fetch('sky/sky.json').then(r => r.json()), fetch(`sky/${timeOfDay}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })]);
+    const data = new Uint16Array(bin);
+    if (data.length !== meta.NA * meta.NE * meta.NH * 4) throw new Error('sky table size');
+    const tex = new THREE.Data3DTexture(data, meta.NA, meta.NE, meta.NH);
+    tex.format = THREE.RGBAFormat; tex.type = THREE.HalfFloatType; tex.minFilter = tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = tex.wrapT = tex.wrapR = THREE.ClampToEdgeWrapping; tex.unpackAlignment = 1; tex.needsUpdate = true;
+    return { meta, data, tex, P: meta.presets[timeOfDay], ref: meta.presets.afternoon };
+  } catch (e) { console.warn('Skyward: sky tables unavailable, using the fallback sky', e); return null; }
+})();
+if (!SKY) timeOfDay = 'afternoon';
+const SUN_DIR = (() => {
+  const az = Math.atan2(0.42, 0.66) + TIMES[timeOfDay].rot, el = (SKY ? SKY.P.el : 32.56) * Math.PI / 180;
+  return new V3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
+})();
+const lum3 = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+function irrAt(pre, h) {   // sun (normal incidence) and sky (level surface) irradiance at altitude h, linear in h
+  const L = pre.irr; let k = 0; while (k < L.length - 2 && L[k + 1].h < h) k++;
+  const t = clamp((h - L[k].h) / (L[k + 1].h - L[k].h), 0, 1), mix = (a, b) => a.map((v, i) => v + (b[i] - v) * t);
+  return { sun: mix(L[k].sun, L[k + 1].sun), sky: mix(L[k].sky, L[k + 1].sky) };
+}
+const half2f = (() => { const f = new Float32Array(1), u = new Uint32Array(f.buffer); return h => { const s = (h & 0x8000) << 16, e = (h >> 10) & 31, m = h & 1023;
+  if (e === 0) return (s ? -1 : 1) * m * 2 ** -24; u[0] = s | ((e + 112) << 23) | (m << 13); return f[0]; }; })();
+function skyAt(az, el, h) {   // nearest-texel lookup of the baked sky (CPU side, for a few constants)
+  const M = SKY.meta, a = Math.round(Math.sqrt(Math.abs(az) / Math.PI) * M.NA - 0.5), v = Math.sign(el) * Math.sqrt(Math.abs(el) / (Math.PI / 2));
+  const e = clamp(Math.round((v * 0.5 + 0.5) * M.NE - 0.5), 0, M.NE - 1), k = clamp(Math.round((M.NH - 1) * Math.sqrt(clamp(h / M.HMAX, 0, 1))), 0, M.NH - 1);
+  const i = ((k * M.NE + e) * M.NA + clamp(a, 0, M.NA - 1)) * 4;
+  return [half2f(SKY.data[i]), half2f(SKY.data[i + 1]), half2f(SKY.data[i + 2])];
+}
+// daylight at the valley floor, and its ratio to the afternoon the scene was tuned in
+const DAY = (() => {
+  if (!SKY) return { sun: [3.4, 3.0, 2.6], sunTint: [1, 1, 1], skyTint: [1, 1, 1], exposure: 1 };
+  const E = irrAt(SKY.P, 400), R = irrAt(SKY.ref, 400), sinE = SUN_DIR.y, sinR = Math.sin(32.56 * Math.PI / 180);
+  const G = lum3(E.sun) * sinE + lum3(E.sky), GR = lum3(R.sun) * sinR + lum3(R.sky);
+  return { sun: E.sun, sunTint: E.sun.map((v, i) => v / R.sun[i]), skyTint: E.sky.map((v, i) => v / R.sky[i]), exposure: Math.pow(GR / G, 0.42) };
+})();
+renderer.toneMappingExposure *= DAY.exposure;
+const HORIZON = SKY ? new THREE.Color().setRGB(...skyAt(Math.PI / 2, 0.03, 400).map(v => v * 0.95), THREE.LinearSRGBColorSpace) : new THREE.Color(0x86aad6);
 scene.fog = new THREE.FogExp2(HORIZON, 0.00009);
 /* Aerial perspective for every built-in material: haze thickens with distance and is densest near the ground
    (exponential height falloff), and it warms toward the sun. Replaces three's fog chunks before anything compiles. */
@@ -437,9 +490,23 @@ float cloudCover(vec3 p, sampler2D ct, vec2 off) {
   vec2 q = p.xz + sd.xz * ((${CLOUD_H.toFixed(1)} - p.y) / sd.y) - off;
   return smoothstep(0.12, 0.7, texture2D(ct, q / ${CLOUD_SPAN.toFixed(1)} + 0.5).r) * smoothstep(${(CLOUD_H + 300).toFixed(1)}, ${(CLOUD_H - 150).toFixed(1)}, p.y);
 }`;
-const atmosUniforms = sh => { sh.uniforms.uCloudTex = U.cloudTex; sh.uniforms.uCloudOff = U.cloudOff; };
+/* Shadow cascades are shared by every lit material: the cascade ranges live in one set of uniforms. */
+const CSM_N = 3, CSM_FAR = 2600;
+const CSMU = { CSM_cascades: { value: Array.from({ length: CSM_N }, () => new THREE.Vector2()) }, cameraNear: { value: 0.3 }, shadowFar: { value: CSM_FAR } };
+const SKY_GLSL = SKY ? `
+uniform highp sampler3D uSky;
+vec3 skyL(vec3 d, float alt) {
+  float hz = length(d.xz);
+  float ca = hz > 1e-5 ? dot(d.xz / hz, normalize(vec2(${SUN_DIR.x.toFixed(5)}, ${SUN_DIR.z.toFixed(5)}))) : 1.0;
+  float az = acos(clamp(ca, -1.0, 1.0)), el = asin(clamp(d.y, -1.0, 1.0));
+  float v = sign(el) * sqrt(abs(el) / 1.5707963);
+  float k = ${(SKY.meta.NH - 1).toFixed(1)} * sqrt(clamp(alt / ${SKY.meta.HMAX.toFixed(1)}, 0.0, 1.0));
+  return texture(uSky, vec3(sqrt(az / 3.1415927), v * 0.5 + 0.5, (k + 0.5) / ${SKY.meta.NH.toFixed(1)})).rgb;
+}` : '';
+const SKYU = { value: SKY ? SKY.tex : null };
+const atmosUniforms = sh => { sh.uniforms.uSky = SKYU; sh.uniforms.uCloudTex = U.cloudTex; sh.uniforms.uCloudOff = U.cloudOff; Object.assign(sh.uniforms, CSMU); };
 THREE.Material.prototype.onBeforeCompile = atmosUniforms;
-const ATMOS_GLSL = `
+const ATMOS_GLSL = `${SKY_GLSL}
 vec3 atmosphere(vec3 col, vec3 vp, vec3 fCol, float fDen) {
   float dist = length(vp);
   vec3 rd = transpose(mat3(viewMatrix)) * (vp / max(dist, 1e-3));
@@ -448,8 +515,10 @@ vec3 atmosphere(vec3 col, vec3 vp, vec3 fCol, float fDen) {
   float integ = abs(k) < 1e-6 ? dist : (1.0 - exp(-dist * k)) / k;
   // per-channel extinction (blue goes first), so distance shifts from clear near colour to blue haze
   vec3 amt = 1.0 - exp(-fDen * vec3(0.74, 0.97, 1.32) * exp(-max(cameraPosition.y, 0.0) * b) * integ);
-  float s = max(dot(rd, vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)})), 0.0);
-  vec3 haze = fCol * (0.92 + 0.3 * clamp(rd.y * 4.0, -0.3, 1.0)) + vec3(1.0, 0.8, 0.55) * (pow(s, 5.0) * 0.45 + pow(s, 40.0) * 0.5);
+${SKY ? `  // haze takes the colour of the sky behind the object (from below the horizon, the horizon's): distant hills melt into it
+  vec3 hd = normalize(vec3(rd.x, max(rd.y, 0.02), rd.z));
+  vec3 haze = skyL(hd, max(cameraPosition.y, 0.0)) * (fCol.g / ${HORIZON.g.toFixed(5)});   // a caller's brighter fog colour (clouds) scales it` : `  float s = max(dot(rd, vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)})), 0.0);
+  vec3 haze = fCol * (0.92 + 0.3 * clamp(rd.y * 4.0, -0.3, 1.0)) + vec3(1.0, 0.8, 0.55) * (pow(s, 5.0) * 0.45 + pow(s, 40.0) * 0.5);`}
   return mix(col, haze, amt);
 }`;
 THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogView;\n#endif';
@@ -477,17 +546,81 @@ THREE.ShaderChunk.lights_fragment_end += `
   reflectedLight.directDiffuse *= cs; reflectedLight.directSpecular *= cs; }
 #endif`;
 const hemi = new THREE.HemisphereLight(0xcfe2ff, 0x4a5636, 0.55);
+// the ambient sky follows the baked sky irradiance; the ground bounces what both sun and sky give it
+hemi.color.multiply(new THREE.Color().setRGB(...DAY.skyTint, THREE.LinearSRGBColorSpace));
+hemi.groundColor.multiply(new THREE.Color().setRGB(...DAY.sunTint.map((v, i) => (v * 3 + DAY.skyTint[i]) / 4), THREE.LinearSRGBColorSpace));
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1dc, 3.4);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.bias = -0.0004;
-sun.shadow.normalBias = 0.3;
-sun.shadow.camera.near = 10; sun.shadow.camera.far = 4000;
-scene.add(sun, sun.target);
+/* Sunlight with cascaded shadow maps: three's CSM addon (which grew out of StrandedKitty/three-csm, MIT).
+   Three cascades follow the camera: the nearest just holds the aircraft and its chase camera at the old
+   single map's sharpness, the next covers the airfield, the last reaches 2.6 km so forests and hangars cast
+   shadows across the valley. Each cascade is a directional light; the addon's shader picks one per pixel and
+   blends across the seams. Every lit material opts in through the shared chunk defines below. */
+const csmSplits = [0.02, 0.12, 1];
+const csm = new CSM({ camera, parent: scene, cascades: CSM_N, maxFar: CSM_FAR, mode: 'custom',
+  customSplitsCallback: (n, near, far, out) => out.push(...csmSplits),
+  shadowMapSize: 2048, lightDirection: SUN_DIR.clone().negate(), lightIntensity: 3.4,
+  lightNear: 1, lightFar: 14000, lightMargin: 3000 });
+csm.fade = true;
+// the far cascade covers kilometres, so it can be redrawn every other frame: an undrawn cascade keeps the light matrix
+// it was drawn with, so its shadows stay put; only its coverage lags the camera by a frame
+let csmFrame = 0; csm.lights[CSM_N - 1].shadow.autoUpdate = false;
+for (const l of csm.lights) { if (SKY) { l.color.setRGB(...DAY.sun, THREE.LinearSRGBColorSpace); l.intensity = 1; } else l.color.set(0xfff1dc); }
+THREE.ShaderChunk.lights_pars_begin = `#define USE_CSM 1\n#define CSM_CASCADES ${CSM_N}\n#define CSM_FADE\n` + THREE.ShaderChunk.lights_pars_begin;
+function updateShadows() {
+  const sp = P.spec, c0 = mode === 'glide' || !sp ? 70 : clamp(sp.cam.d * 1.6 + (sp.length || 15), 40, 300);
+  csmSplits[0] = c0 / CSM_FAR; csmSplits[1] = Math.min(0.6, c0 * 7 / CSM_FAR);
+  camera.updateMatrixWorld();
+  csm.updateFrustums(); csm.update();
+  csm.lights[CSM_N - 1].shadow.needsUpdate = (csmFrame++ & 1) === 0;
+  csm.getExtendedBreaks(CSMU.CSM_cascades.value);
+  CSMU.cameraNear.value = camera.near; CSMU.shadowFar.value = Math.min(camera.far, CSM_FAR);
+  for (const l of csm.lights) {   // biases scale with each cascade's texel size and depth range
+    const sc = l.shadow.camera, tex = (sc.right - sc.left) / l.shadow.mapSize.x;
+    l.shadow.normalBias = tex * 2.5; l.shadow.bias = -1.5 * tex / (sc.far - sc.near);
+  }
+}
 
-// physically based sky (Preetham) — also baked into an environment map so paint, glass and water reflect it
+// the sky dome — also baked into an environment map so paint, glass and water reflect it
+const CIRRUS_GLSL = `float ch(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float cn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f); return mix(mix(ch(i), ch(i + vec2(1, 0)), u.x), mix(ch(i + vec2(0, 1)), ch(i + vec2(1, 1)), u.x), u.y); }
+      float cf(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * cn(p); p = p * 2.1 + 3.7; a *= 0.5; } return s; }`;
 function makeSky(scale) {
+  if (!SKY) return makePreethamSky(scale);
+  const sunE = irrAt(SKY.P, 0).sun, R = 0.004675;   // the sun's angular radius in the model
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uSky: SKYU },
+    vertexShader: `varying vec3 vWorldPosition;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWorldPosition = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; gl_Position.z = gl_Position.w; }`,
+    fragmentShader: `varying vec3 vWorldPosition;
+      ${SKY_GLSL}
+      ${CIRRUS_GLSL}
+      void main() {
+        vec3 cd = normalize(vWorldPosition - cameraPosition);
+        float alt = max(cameraPosition.y, 0.0);
+        // below the horizon the sky table sees only the dark ground; show hazy horizon light fading down instead
+        vec3 col = cd.y > 0.004 ? skyL(cd, alt) : skyL(normalize(vec3(cd.x, 0.004, cd.z)), alt) * mix(1.0, 0.55, smoothstep(0.0, 0.3, -cd.y));
+        vec3 sd = vec3(${SUN_DIR.x.toFixed(5)}, ${SUN_DIR.y.toFixed(5)}, ${SUN_DIR.z.toFixed(5)});
+        float ca = dot(cd, sd);
+        if (cd.y > 0.0) {   // high cirrus, lit by the sun and the sky
+          vec2 cp = cd.xz / (cd.y + 0.08) * 1.3;
+          float c = cf(vec2(cp.x * 0.6, cp.y * 2.4) + vec2(4.0, 1.0));
+          c = smoothstep(0.52, 0.85, c) * smoothstep(0.0, 0.18, cd.y) * 0.45;
+          col = mix(col, col * 1.3 + vec3(${sunE.map(v => (v * 0.07).toFixed(4)).join(', ')}) * (0.6 + 0.9 * pow(max(ca, 0.0), 3.0)), c);
+        }
+        // the sun's disc (its full radiance would overflow the half-float frame; bloom and the lens pass carry the rest)
+        float r = acos(clamp(ca, -1.0, 1.0)) / ${(R * 1.4).toFixed(6)};
+        col += vec3(${sunE.map(v => v.toFixed(4)).join(', ')}) * 60.0 * smoothstep(1.0, 0.8, r) * (1.0 - 0.4 * r * r);
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    side: THREE.BackSide, depthWrite: false,
+  });
+  const s = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), m); s.scale.setScalar(scale);
+  return s;
+}
+// fallback: the analytic Preetham sky, if the baked tables did not load
+function makePreethamSky(scale) {
   const s = new Sky(); s.scale.setScalar(scale);
   const u = s.material.uniforms;
   u.turbidity.value = 2.2; u.rayleigh.value = 2.4; u.mieCoefficient.value = 0.003; u.mieDirectionalG.value = 0.82;
@@ -544,7 +677,7 @@ class RaysPass extends Pass {
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     this.u = {
       tDepth: { value: null }, projInv: { value: new THREE.Matrix4() }, camWorld: { value: new THREE.Matrix4() }, uFar: { value: 1 }, uNear: { value: 1 }, uLog: { value: 1 },
-      camPos: { value: new V3() }, steps: { value: 20 }, dens: { value: 0.00009 }, sunCol: { value: new V3(3.3, 3.0, 2.6) }, hazeCol: { value: new V3() },
+      camPos: { value: new V3() }, steps: { value: 20 }, dens: { value: 0.00009 }, sunCol: { value: SKY ? new V3(...DAY.sun) : new V3(3.3, 3.0, 2.6) }, hazeCol: { value: new V3() },
       gainF: { value: 0.9 }, gainS: { value: 1.5 }, uShadowH: U.shadowTex, uCloudTex: U.cloudTex, uCloudOff: U.cloudOff,
       tRays: { value: null }, tDiffuse: { value: null }, texel: { value: new THREE.Vector2() }, dbg: { value: 0 },
     };
@@ -637,7 +770,7 @@ const lens = new ShaderPass({
       c += (c - bl) * 0.45;
       if (sunVis > 0.001) {
         vec2 v = (uv - sunPos) * vec2(aspect, 1.0); float dd = length(v), ang = atan(v.y, v.x);
-        vec3 g = vec3(1.0, 0.9, 0.74) * (exp(-dd * 2.5) * 0.22 + exp(-dd * 16.0) * 0.55 + pow(abs(cos(ang * 4.0 + 0.3)), 60.0) * exp(-dd * 5.0) * 0.45);
+        vec3 g = vec3(1.0, 0.9, 0.74) * ${'vec3(' + DAY.sunTint.map(v => v.toFixed(4)).join(', ') + ')'} * (exp(-dd * 2.5) * 0.22 + exp(-dd * 16.0) * 0.55 + pow(abs(cos(ang * 4.0 + 0.3)), 60.0) * exp(-dd * 5.0) * 0.45);
         for (int i = 1; i < 6; i++) {
           float k = float(i) * 0.33;
           vec2 gp = sunPos + (vec2(0.5) - sunPos) * (1.0 + k);
@@ -705,7 +838,7 @@ const SUN_HZ = Math.hypot(SUN_DIR.x, SUN_DIR.z), SUN_TAN = SUN_DIR.y / SUN_HZ, S
 const AO_DIRS = [0, 1, 2, 3, 4, 5].map(k => [Math.cos(k * Math.PI / 3 + 0.3), Math.sin(k * Math.PI / 3 + 0.3)]);
 function bakeLight(x, z, h) {
   let sh = 1, d = 35;
-  for (let i = 0; i < 36 && d < 9000; i++) {
+  for (let i = 0; i < 48 && d < (SUN_TAN < 0.3 ? 30000 : 9000); i++) {
     const ry = h + 3 + d * SUN_TAN, gh = groundAt(x + SDX * d, z + SDZ * d);
     sh = Math.min(sh, clamp((ry - gh) / (d * 0.05 + 6), 0, 1));
     if (sh <= 0) break; d *= 1.16;
@@ -720,7 +853,7 @@ U.heightTex.value = (() => { const t = new THREE.DataTexture(heights, NV, NV, TH
 const SHN = 320, SHC = WORLD / SHN;
 function shadowHeightAt(x, z) {
   let sh = groundAt(x, z);
-  for (let d = 20; d < 12000; d *= 1.15) sh = Math.max(sh, groundAt(x + SDX * d, z + SDZ * d) - d * SUN_TAN);
+  for (let d = 20; d < (SUN_TAN < 0.3 ? 30000 : 12000); d *= 1.15) sh = Math.max(sh, groundAt(x + SDX * d, z + SDZ * d) - d * SUN_TAN);
   return sh;
 }
 const shadowH = new Float32Array(SHN * SHN);
@@ -1078,8 +1211,8 @@ const nonIndexed = g => g.index ? g.toNonIndexed() : g;
         #include <logdepthbuf_fragment>
         float a = texture2D(map, vUv).a;
         float l = clamp(smoothstep(0.0, 0.9, vShade) * 0.55 + (vSide * 0.5 + 0.5) * 0.6, 0.0, 1.0);
-        vec3 lit = mix(vec3(0.36, 0.41, 0.5), vec3(1.85, 1.8, 1.7), l);
-        lit += vec3(1.0, 0.82, 0.55) * pow(max(dot(vDir, sunDir), 0.0), 8.0) * 0.9 * (1.0 - a);   // silver lining at thin edges toward the sun
+        vec3 lit = mix(vec3(0.36, 0.41, 0.5) * ${'vec3(' + DAY.skyTint.map(v => v.toFixed(4)).join(', ') + ')'}, vec3(1.85, 1.8, 1.7) * ${'vec3(' + DAY.sunTint.map(v => v.toFixed(4)).join(', ') + ')'}, l);
+        lit += vec3(1.0, 0.82, 0.55) * ${'vec3(' + DAY.sunTint.map(v => v.toFixed(4)).join(', ') + ')'} * pow(max(dot(vDir, sunDir), 0.0), 8.0) * 0.9 * (1.0 - a);   // silver lining at thin edges toward the sun
         gl_FragColor = vec4(atmosphere(lit, vMV, fogColor * 1.25, fogDensity * 0.6), a * vNear * vFade * 0.95);
       }`,
   });
@@ -1779,6 +1912,427 @@ function updateCockpit() {
 }
 
 /* ================================================================ sound */
+/* Piston engines: a physically informed engine synth, run in an AudioWorklet. Each cylinder is a set of digital
+   waveguides (intake, cylinder, exhaust, extractor) whose valves open and close through the four-stroke cycle;
+   ignition pulses travel down a straight pipe, muffler and outlet. From Antonio-R1/engine-sound-generator, with two
+   marked changes so the cylinders fire evenly (MIT, after Baldan, Lachambre, Delle Monache and Boussard, "Physically informed car engine sound synthesis").
+   Loaded from a Blob so the page stays a single file. */
+const ENGINE_WORKLET = `
+/*
+ * Copyright (c) 2021-2022 Antonio-R1
+ * License: https://github.com/Antonio-R1/engine-sound-generator/blob/main/LICENSE | MIT
+ */
+
+const SPEED_OF_SOUND = 343; // speed of sound in m/s
+
+const SAMPLING_RATE = 44100;
+const SAMPLING_RATE_INVERSE = 1.0/SAMPLING_RATE;
+
+/*
+ * a lowpass filter based on https://en.wikipedia.org/wiki/Low-pass_filter#Simple_infinite_impulse_response_filter
+ */
+class LowpassFilter {
+   constructor (frequency, lastValue = 0.0) {
+      this.frequency = frequency;
+      this.alpha = 2.0*Math.PI*SAMPLING_RATE_INVERSE*frequency/(2.0*Math.PI*SAMPLING_RATE_INVERSE*frequency+1.0);
+      this.lastValue = lastValue;
+   }
+
+   getFilteredValue (value) {
+//      let filteredValue = alpha*value+(1-alpha)*this.lastValue;
+      let filteredValue = this.lastValue+this.alpha*(value-this.lastValue);
+      this.lastValue = filteredValue;
+      return filteredValue;
+   }
+}
+
+class Cylinder {
+
+   constructor ({index,
+
+                intakeWaveguideLength,
+                exhaustWaveguideLength,
+                extractorWaveguideLength,
+
+                intakeOpenReflectionFactor,
+                intakeClosedReflectionFactor,
+
+                exhaustOpenReflectionFactor,
+                exhaustClosedReflectionFactor,
+
+                ignitionTime}) {
+      this.index = index;
+
+      this.cylinderWaveguide = new Waveguide(10, 0.75, 0.75);
+
+      this.intakeWaveguide = new Waveguide(intakeWaveguideLength, 0.01, intakeOpenReflectionFactor);
+      this.exhaustWaveguide = new Waveguide(exhaustWaveguideLength, exhaustClosedReflectionFactor, 0.01);
+      this.extractorWaveguide = new Waveguide(extractorWaveguideLength, 0.01, 0.01);
+
+      this.intakeOpenReflectionFactor = intakeOpenReflectionFactor;
+      this.intakeClosedReflectionFactor = intakeClosedReflectionFactor;
+
+      this.exhaustOpenReflectionFactor = exhaustOpenReflectionFactor;
+      this.exhaustClosedReflectionFactor = exhaustClosedReflectionFactor;
+
+      this.ignitionTime = ignitionTime;
+
+      this.intakeValve = null;
+      this.exhaustValve = null;
+      this.pistonMotion = null;
+      this.fuelIgnition = null;
+
+   }
+
+   updateWaveguidesReflectionValues () {
+      this.intakeWaveguide.reflectionFactorRight = this.intakeOpenReflectionFactor*this.intakeValve+
+                                                   this.intakeClosedReflectionFactor*(1.0-this.intakeValve);
+      this.cylinderWaveguide.reflectionFactorLeft = this.intakeOpenReflectionFactor*this.intakeValve+
+                                                    this.intakeClosedReflectionFactor*(1.0-this.intakeValve);
+
+      this.exhaustWaveguide.reflectionFactorLeft = this.exhaustOpenReflectionFactor*this.exhaustValve+
+                                                   this.exhaustClosedReflectionFactor*(1.0-this.exhaustValve);
+      this.cylinderWaveguide.reflectionFactorRight = this.exhaustOpenReflectionFactor*this.exhaustValve+
+                                                     this.exhaustClosedReflectionFactor*(1.0-this.exhaustValve);
+   }
+
+   update (intakeNoise, straightPipeOutputLeft, x) {
+
+      this.exhaustValve = this._exhaustValve(x);
+      this.intakeValve = this._intakeValve (x);
+      this.pistonMotion = this._pistonMotion (x);
+      this.fuelIgnition = this._fuelIgnition(x, this.ignitionTime);
+
+      this.updateWaveguidesReflectionValues ();
+
+      intakeNoise = intakeNoise*this.intakeValve;
+      let currentCylinderAmplitude = this.pistonMotion*1.5+this.fuelIgnition*5.0;
+
+      this.currentCylinderAmplitude = currentCylinderAmplitude;
+      this.exhaustOutputLeft = this.exhaustWaveguide.outputLeft;
+      this.exhaustOutputRight = this.exhaustWaveguide.outputRight;
+      let extractorOutputLeft = this.extractorWaveguide.outputLeft;
+      let extractorOutputRight = this.extractorWaveguide.outputRight;
+      let cylinderOutputLeft = this.cylinderWaveguide.outputLeft;
+      let cylinderOutputRight = this.cylinderWaveguide.outputRight;
+      let intakeOutputLeft = this.intakeWaveguide.outputLeft;
+      let intakeOutputRight = this.intakeWaveguide.outputRight;
+
+      this.extractorWaveguide.add (this.exhaustWaveguide.outputRight, straightPipeOutputLeft);
+      this.exhaustWaveguide.add (cylinderOutputRight*(1.0-0*this.exhaustWaveguide.reflectionFactorLeft), extractorOutputLeft);
+      this.cylinderWaveguide.add (currentCylinderAmplitude+intakeOutputRight*(1.0-this.intakeWaveguide.reflectionFactorRight), extractorOutputLeft*(1.0-this.exhaustWaveguide.reflectionFactorLeft));
+      this.intakeWaveguide.add (intakeNoise, cylinderOutputLeft*(1.0-this.intakeWaveguide.reflectionFactorRight));
+   }
+
+    _exhaustValve (x) {
+       if (0.75 < x && x < 1.0) {
+          return -Math.sin(4.0*Math.PI*x);
+       }
+       return 0;
+    }
+
+    _intakeValve (x) {
+       if (0 < x && x < 0.25) {
+          return Math.sin(4.0*Math.PI*x);
+       }
+       return 0;
+    }
+
+    _pistonMotion (x) {
+       return Math.cos(4.0*Math.PI*x);
+    }
+
+    _fuelIgnition (x, t) {
+
+       if (0.0 < x && x < 0.5*t) {
+          return Math.sin(2.0*Math.PI*(x/t));
+       }
+
+       return 0;
+    }
+
+}
+
+class Muffler {
+   constructor ({elementLengths, action}) {
+      this.elements = [];
+      this.elementsCount = elementLengths.length;
+      this.elementsCountInverse = 1.0/this.elementsCount;
+      for (let i=0; i<elementLengths.length; i++) {
+         this.elements[i] = new Waveguide (elementLengths[i], 0.0, action);
+      }
+      this.outputLeft = 0.0;
+      this.outputRight = 0.0;
+   }
+
+   update (mufflerInput, outletValue) {
+      mufflerInput = this.elementsCountInverse*mufflerInput;
+      outletValue = this.elementsCountInverse*outletValue;
+      this.outputLeft = 0.0;
+      this.outputRight = 0.0;
+      for (let i=0; i<this.elementsCount; i++) {
+         this.outputLeft += this.elements[i].outputLeft;
+         this.outputRight += this.elements[i].outputRight;
+         this.elements[i].add(mufflerInput, outletValue);
+      }
+   }
+}
+
+class DelayLine {
+
+   constructor(length) {
+      if (length < 1) {
+         throw new Error("The length of the delay line needs to be a positive value.");
+      }
+      this.data = new Float32Array(length);
+      this.index = 0;
+   }
+
+   setValues (values, factor) {
+      if (this.data.length != values.length) {
+         throw Error("The \\"values\\" array needs to have the same length as the delay line.");
+      }
+      for (var i=0; i<values.length; i++) {
+         this.data[i] = factor*values[i];
+      }
+   }
+
+   updateLeft (value) {
+      this.data[this.index] = value;
+      this.index++;
+      if (this.index>=this.data.length) {
+         this.index = 0;
+      }
+   }
+
+   updateRight (value) {
+      this.data[this.index] = value;
+      this.index--;
+      if (this.index<0) {
+         this.index = this.data.length-1;
+      }
+   }
+
+   getAtPosition (index) {
+      index = this.index+index;
+      while (index < 0) {
+         index += this.data.length;
+      }
+
+      while (index >= this.data.length) {
+         index -= this.data.length;
+      }
+
+      return this.data[index];
+   }
+
+}
+
+class Waveguide {
+
+   constructor (length, reflectionFactorLeft, reflectionFactorRight) {
+      this.upper = new DelayLine(length);
+      this.lower = new DelayLine(length);
+      this.reflectionFactorLeft = reflectionFactorLeft;
+      this.reflectionFactorRight = reflectionFactorRight;
+      this.maxIndex = length-1;
+      this.outputLeft = 0.0;
+      this.outputRight = 0.0;
+   }
+
+   add (valueLeft, valueRight) {
+
+      let reflectedValueLeft = this.lower.getAtPosition(0*this.maxIndex)*this.reflectionFactorLeft;
+      this.outputLeft = this.lower.getAtPosition(0*this.maxIndex)*(1.0-this.reflectionFactorLeft);
+
+      let reflectedValueRight = this.upper.getAtPosition(0*this.maxIndex)*this.reflectionFactorRight;
+      this.outputRight = this.upper.getAtPosition(0*this.maxIndex)*(1.0-this.reflectionFactorRight);
+
+      this.upper.updateRight(valueLeft+reflectedValueLeft);
+      this.lower.updateLeft(valueRight+reflectedValueRight);
+   }
+
+}
+
+class EngineSoundGenerator extends AudioWorkletProcessor {
+
+   constructor (options) {
+      super ();
+
+      // processorOptions contains the values passed to updateParameters.
+      // The lengths of the waveguides are specified in samples.
+      let processorOptions = options.processorOptions;
+
+      this.secondsPerSample = 1.0/sampleRate;
+      this.rpm = 0.0;
+      this.currentRevolution = 0.0;
+      this.intakeNoiseLowPassFilter = new LowpassFilter (11000.0);
+      this.crankshaftLowPassFilter = new LowpassFilter (75.0);
+      this.engineLowPassFilter = new LowpassFilter (125.0);
+
+      this.sound = null;
+      this.intakeSound = null;
+      this.outletSound = null;
+      this.updateParameters ({cylinderCount: processorOptions.cylinders,
+
+                              intakeWaveguideLength: processorOptions.intakeWaveguideLength,
+                              exhaustWaveguideLength: processorOptions.exhaustWaveguideLength,
+                              extractorWaveguideLength: processorOptions.extractorWaveguideLength,
+
+                              intakeOpenReflectionFactor: processorOptions.intakeOpenReflectionFactor,
+                              intakeClosedReflectionFactor: processorOptions.intakeClosedReflectionFactor,
+
+                              exhaustOpenReflectionFactor: processorOptions.exhaustOpenReflectionFactor,
+                              exhaustClosedReflectionFactor: processorOptions.exhaustClosedReflectionFactor,
+                              ignitionTime: processorOptions.ignitionTime,
+
+                              straightPipeWaveguideLength: processorOptions.straightPipeWaveguideLength,
+                              straightPipeReflectionFactor: processorOptions.straightPipeReflectionFactor,
+
+                              mufflerElementsLength: processorOptions.mufflerElementsLength,
+                              action: processorOptions.action,
+
+                              outletWaveguideLength: processorOptions.outletWaveguideLength,
+                              outletReflectionFactor: processorOptions.outletReflectionFactor});
+
+
+      this.port.onmessage = (event) => {
+         this.updateParameters (event.data)
+      };
+   }
+
+   updateParameters ({cylinderCount,
+
+                      intakeWaveguideLength, exhaustWaveguideLength,
+                      extractorWaveguideLength,
+
+                      intakeOpenReflectionFactor, intakeClosedReflectionFactor,
+
+                      exhaustOpenReflectionFactor, exhaustClosedReflectionFactor, ignitionTime,
+
+                      straightPipeWaveguideLength, straightPipeReflectionFactor,
+
+                      mufflerElementsLength, action,
+
+                      outletWaveguideLength, outletReflectionFactor}) {
+
+      this.cylinders = [];
+      this.cylindersCountInverse = 1.0/cylinderCount;
+      for (let i=0; i<cylinderCount; i++) {
+         this.cylinders.push(new Cylinder({index: i,
+                                           intakeWaveguideLength: intakeWaveguideLength,
+                                           exhaustWaveguideLength: exhaustWaveguideLength,
+                                           extractorWaveguideLength: extractorWaveguideLength,
+
+                                           intakeOpenReflectionFactor: intakeOpenReflectionFactor,
+                                           intakeClosedReflectionFactor: intakeClosedReflectionFactor,
+
+                                           exhaustOpenReflectionFactor: exhaustOpenReflectionFactor,
+                                           exhaustClosedReflectionFactor: exhaustClosedReflectionFactor,
+                                           ignitionTime: ignitionTime}));
+      }
+      this.straightPipe = new Waveguide (straightPipeWaveguideLength, straightPipeReflectionFactor,
+                                                                      straightPipeReflectionFactor);
+      this.muffler = new Muffler ({elementLengths: mufflerElementsLength, action: action});
+      this.outlet = new Waveguide (outletWaveguideLength, outletReflectionFactor, outletReflectionFactor);
+
+   }
+
+   static get parameterDescriptors () {
+      return [{
+         name: 'throttle',
+         defaultValue: 0.0,
+         minValue: 0.0,
+         maxValue: 1.0,
+         automationRate: 'a-rate'
+       }, {
+         name: 'rpm',
+         defaultValue: 0.0,
+         minValue: 0.0,
+         automationRate: 'a-rate'
+       }];
+    }
+
+    _updateSample(index) {
+       this.sound[index] = 0.0;
+
+       let intakeNoise = this.intakeNoiseLowPassFilter.getFilteredValue(2.0*Math.random()-1.0);
+       if (this.rpm < 25.0) {
+          intakeNoise = 0;
+       }
+
+       // Skyward: the jitter is centred on zero, and below it is shared by every cylinder; as written (mean 0.125,
+       // scaled by the cylinder index) it spread a twelve-cylinder firing order unevenly
+       let crankshaftValue = this.crankshaftLowPassFilter.getFilteredValue(0.25*Math.random()) - 0.125;
+       for (let i=0; i<this.cylinders.length; i++) {
+          let x = this.currentRevolution+i*this.cylindersCountInverse+crankshaftValue;   // Skyward: one shared wobble, not one growing with i
+          this.cylinders[i].update(intakeNoise, this.straightPipe.outputLeft, x%1);
+          this.sound[index] += this.cylinders[i].cylinderWaveguide.outputLeft;
+       }
+       this.currentRevolution += this.secondsPerSample*this.rpm/120.0;
+
+       if (this.currentRevolution > 1.0) {
+          this.currentRevolution -= 1.0;
+       }
+
+       this.intakeSound[index] = 0;
+       for (let i=0; i<this.cylinders.length; i++) {
+          this.intakeSound[index] += this.cylinders[i].intakeWaveguide.outputLeft;
+       }
+
+       let straightPipeInput = 0.0;
+
+       for (let i=0; i<this.cylinders.length; i++) {
+          straightPipeInput += this.cylinders[i].extractorWaveguide.outputRight;
+       }
+
+       this.straightPipe.add (straightPipeInput, this.muffler.outputLeft);
+       this.outlet.add (this.muffler.outputRight, 0.0);
+       this.outletSound[index] = this.outlet.outputRight;
+
+       this.muffler.update(this.straightPipe.outputRight, this.outlet.outputLeft);
+    }
+
+   process (inputList, outputList, parameters) {
+      this.chunkSize = outputList[0][0].length;
+      let channelIntake = outputList[0][0];
+      let channelEngineBlockVibrations = outputList[1][0];
+      let channelOutlet = outputList[2][0];
+      this.sound = channelEngineBlockVibrations;
+      this.intakeSound = channelIntake;
+      this.outletSound = channelOutlet;
+      for (let i=0; i<this.chunkSize; i++) {
+         this.throttle = parameters["throttle"].length > 1 ? parameters["throttle"][i] : parameters["throttle"][0];
+         this.rpm = parameters["rpm"].length > 1 ? parameters["rpm"][i] : parameters["rpm"][0];
+
+         this._updateSample(i);
+
+      }
+
+      for (let i=0; i<this.chunkSize; i++) {
+         channelEngineBlockVibrations[i] = this.engineLowPassFilter.getFilteredValue(this.sound[i]);
+      }
+      return true;
+   }
+
+}
+
+registerProcessor("engine-sound-processor", EngineSoundGenerator)`;
+/* Waveguide lengths in samples. The Merlin's short ejector stacks barely muffle it; the Extra's Lycoming
+   flat six runs through a long collector and silencer. */
+const ENGINES = {
+  p51: { cylinders: 12, idle: 1200, max: 3000, gear: 0.477, blades: 4, opts: { intakeWaveguideLength: 80, exhaustWaveguideLength: 40, extractorWaveguideLength: 30,
+    intakeOpenReflectionFactor: 0.01, intakeClosedReflectionFactor: 0.95, exhaustOpenReflectionFactor: 0.01, exhaustClosedReflectionFactor: 0.95,
+    ignitionTime: 0.02, straightPipeWaveguideLength: 40, straightPipeReflectionFactor: 0.01, mufflerElementsLength: [6, 8, 10, 12], action: 0.02,
+    outletWaveguideLength: 4, outletReflectionFactor: 0.01 } },
+  stunt: { cylinders: 6, idle: 1000, max: 2700, gear: 1, blades: 3, opts: { intakeWaveguideLength: 100, exhaustWaveguideLength: 90, extractorWaveguideLength: 80,
+    intakeOpenReflectionFactor: 0.01, intakeClosedReflectionFactor: 0.95, exhaustOpenReflectionFactor: 0.01, exhaustClosedReflectionFactor: 0.95,
+    ignitionTime: 0.016, straightPipeWaveguideLength: 120, straightPipeReflectionFactor: 0.01, mufflerElementsLength: [10, 15, 20, 25], action: 0.1,
+    outletWaveguideLength: 5, outletReflectionFactor: 0.01 } },
+};
+// measured offline: the P-51 at full power gives RMS 0.89 / 1.27 / 1.57 on intake / block / outlet; these bring the
+// sum to about the old propeller synth's level (about 0.1)
+const ENG_LEVEL = { intake: 0.026, outlet: 0.026, block: 0.022 };
 const Sound = {
   ctx: null, on: true,
   init() {
@@ -1797,12 +2351,32 @@ const Sound = {
     this.prop = c.createOscillator(); this.prop.type = 'sawtooth'; this.prop2 = c.createOscillator(); this.prop2.type = 'square';
     this.propF = c.createBiquadFilter(); this.propF.type = 'lowpass'; this.propF.frequency.value = 700; this.propG = gain();
     this.prop.connect(this.propF); this.prop2.connect(this.propF); this.propF.connect(this.propG).connect(this.master); this.prop.start(); this.prop2.start();
+    // the piston engine itself (the oscillators above stay on as the propeller's blade-pass thrum)
+    this.engG = gain(); this.engF = c.createBiquadFilter(); this.engF.type = 'lowpass'; this.engF.frequency.value = 3200;
+    this.engIn = gain(); this.engOut = gain(); this.engBlock = gain(); this.engBlock.gain.value = 1;
+    for (const g of [this.engIn, this.engBlock, this.engOut]) g.connect(this.engF);
+    this.engF.connect(this.engG).connect(this.master);
+    if (c.audioWorklet && window.AudioWorkletNode) {
+      const url = URL.createObjectURL(new Blob([ENGINE_WORKLET], { type: 'application/javascript' }));
+      c.audioWorklet.addModule(url).then(() => { this.engReady = true; this.engFor(P.spec?.id); }).catch(() => {});
+    }
     this.windF = c.createBiquadFilter(); this.windF.type = 'lowpass'; this.windG = gain();
     noise().connect(this.windF).connect(this.windG).connect(this.master);
     this.horn = c.createOscillator(); this.horn.type = 'square'; this.horn.frequency.value = 760; this.hornG = gain();
     this.horn.connect(this.hornG).connect(this.master); this.horn.start();
   },
-  set(p, v) { p.setTargetAtTime(v, this.ctx.currentTime, 0.06); },
+  set(p, v, tau = 0.06) { p.setTargetAtTime(v, this.ctx.currentTime, tau); },
+  engFor(id) {   // (re)configure the engine worklet for this aircraft; jets stop it
+    const E = ENGINES[id];
+    if (this.engId === id && (this.eng || !E)) return;
+    this.engId = id;
+    if (this.eng) { this.eng.disconnect(); this.eng.port.close?.(); this.eng = null; }
+    if (!E || !this.engReady) { this.engId = this.engReady ? id : null; return; }
+    this.eng = new AudioWorkletNode(this.ctx, 'engine-sound-processor', { numberOfInputs: 0, numberOfOutputs: 3, outputChannelCount: [1, 1, 1],
+      processorOptions: { cylinders: E.cylinders, ...E.opts } });
+    this.eng.connect(this.engIn, 0); this.eng.connect(this.engBlock, 1); this.eng.connect(this.engOut, 2);
+    this.eng.parameters.get('rpm').value = E.idle;
+  },
   update() {
     if (!this.ctx) return;
     const A = P.spec, live = mode === 'fly' && !paused && !P.crashed, thr = P.throttle, b = P.boost && A.boostName ? 1 : 0;
@@ -1811,9 +2385,20 @@ const Sound = {
     this.set(this.jetF.frequency, (big ? 220 : 320) + 900 * thr + 700 * b);
     this.set(this.whine.frequency, big ? 380 + 1300 * thr : 900 + 2600 * thr);
     this.set(this.whineG.gain, jet ? (big ? 0.012 : 0.006) + 0.008 * thr : 0);
-    const f = A.id === 'p51' ? 52 + 105 * thr + 18 * b : 68 + 125 * thr + 12 * b;
-    this.set(this.prop.frequency, f); this.set(this.prop2.frequency, f * 0.5);
-    this.set(this.propG.gain, prop ? 0.03 + 0.06 * thr : 0);
+    const E = ENGINES[A.id];
+    if (this.engReady) this.engFor(A.id);
+    const rpm = E ? E.idle + (E.max - E.idle) * thr : 0;
+    // propeller blade-pass frequency: engine rpm through the reduction gear, times the blade count
+    const f = E ? rpm * E.gear / 60 * E.blades : 60;
+    this.set(this.prop.frequency, f, 0.4); this.set(this.prop2.frequency, f * 0.5, 0.4);
+    if (this.eng) {
+      this.set(this.eng.parameters.get('rpm'), rpm, 0.45);   // the crank spins up and down with inertia
+      this.set(this.engIn.gain, (0.5 + 0.9 * thr) * ENG_LEVEL.intake);
+      this.set(this.engOut.gain, (0.4 + 0.8 * thr + 0.5 * b) * ENG_LEVEL.outlet);
+      this.set(this.engBlock.gain, ENG_LEVEL.block);
+    }
+    this.set(this.engG.gain, prop && this.eng ? 1 : 0);
+    this.set(this.propG.gain, prop ? (this.eng ? 0.35 : 1) * (0.03 + 0.06 * thr) : 0);
     const w = live ? clamp(P.V / 260, 0, 1) : 0;
     this.set(this.windG.gain, w * w * 0.2); this.set(this.windF.frequency, 250 + P.V * 7);
     this.set(this.hornG.gain, live && (P.stall || P.pullUp) && (P.t * 3 % 1 < 0.5) ? 0.015 : 0);
@@ -1874,7 +2459,6 @@ function loadPlane(id) {
   P.cockpit.group.position.copy(P.model.eye); P.model.group.add(P.cockpit.group);
   Object.assign(A, { wheels: P.model.wheels, body: P.model.body, eye: P.model.eye, length: P.model.length });
   scene.add(P.model.group);
-  const sc = sun.shadow.camera; sc.left = sc.bottom = -A.shadow * 2.2; sc.right = sc.top = A.shadow * 2.2; sc.updateProjectionMatrix();
   buildCourse(A);
 }
 const _e = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -2371,7 +2955,9 @@ function resize() {
   if (meadow) setMeadowCount(Q.meadow ?? 0);
   if (terrainLOD.mesh) terrainLOD.mesh.geometry = Q.lowTerrain ? terrainLOD.low : terrainLOD.high;
   if (cloudGeo) cloudGeo.instanceCount = Math.round(cloudGeo.userData.total * Q.clouds);
-  if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.set(Q.shadow, Q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  csm.shadowMapSize = Q.shadow;
+  for (const l of csm.lights) if (l.shadow.mapSize.x !== Q.shadow) { l.shadow.mapSize.set(Q.shadow, Q.shadow); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } }
+  for (const t of treeTiles) t.castShadow = qLevel >= 2;
   renderer.setSize(W, H, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix();
   hud.width = W * dpr; hud.height = H * dpr;
   smokeFx.mat.uniforms.scale.value = fireFx.mat.uniforms.scale.value = LIGHT_MAT.uniforms.uScale.value = H * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
@@ -2736,6 +3322,12 @@ function selectPlane(id) {
   for (const c of document.querySelectorAll('.card')) c.setAttribute('aria-pressed', String(c.dataset.id === id));
   loadPlane(id); placeOnRunway(); syncModel();
 }
+// the sun, its shadows and the terrain's baked light are built for one time of day, so a change reloads the page
+for (const b of document.querySelectorAll('#timeSeg button')) {
+  b.setAttribute('aria-pressed', String(b.dataset.time === timeOfDay));
+  if (!SKY && b.dataset.time !== 'afternoon') b.disabled = true;
+  b.addEventListener('click', () => { if (b.dataset.time === timeOfDay) return; store.set('skyward-time', b.dataset.time); location.reload(); });
+}
 for (const b of document.querySelectorAll('#spawnSeg button')) b.addEventListener('click', () => {
   spawnMode = b.dataset.spawn;
   for (const o of document.querySelectorAll('#spawnSeg button')) o.setAttribute('aria-pressed', String(o === b));
@@ -2820,8 +3412,6 @@ function frameBody(now) {
   if (mode === 'glide' && !paused) glideStep(dt);
   if (!paused) { effects(dt); updateCamera(dt); }
   sky.position.copy(camera.position);
-  const shC = mode === 'glide' ? camera.position : P.pos;
-  sun.position.copy(shC).addScaledVector(SUN_DIR, 1500); sun.target.position.copy(shC); sun.target.updateMatrixWorld();
   waterTime.value = now / 1000;
   U.time.value = (now / 1000) % 3600;
   const wd = (now / 1000) * WIND_SPEED; U.cloudOff.value.set((WIND.x * wd) % CLOUD_SPAN, (WIND.y * wd) % CLOUD_SPAN);   // each axis wraps on the tile's own period
@@ -2833,6 +3423,7 @@ function frameBody(now) {
   const nearWant = camMode === 'cockpit' && mode === 'fly' ? 0.05 : 0.3;
   if (camera.near !== nearWant) { camera.near = nearWant; camera.updateProjectionMatrix(); }
   for (const t of treeTiles) t.visible = Math.hypot(t.userData.centre.x - camera.position.x, t.userData.centre.z - camera.position.z) < 9500 + 34000 / 12;
+  updateShadows();
   if (QUALITY[qLevel].post) { updateLens(now); composer.render(); } else renderer.render(scene, camera);
   drawHUD(); if (now - lastHudText > 66) { lastHudText = now; hudText(); } Sound.update();
 }
@@ -2849,6 +3440,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 
 // test hook for automated checks
 window.__fb = t => frameBody(t);
+window.__snd = Sound;
 window.__frameCost = (n = 20) => { const gl = renderer.getContext(), px = new Uint8Array(4); let t0 = performance.now(), now = t0; for (let i = 0; i < n; i++) { now += 16.7; frameBody(now); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return +((performance.now() - t0) / n).toFixed(1); };
 window.__gfx = { composer, bloom, renderer, uDetail, camera, setQ: q => { qLevel = q; resize(); }, get q() { return qLevel; } };
 window.__bench = (n = 15, opts = {}) => {
@@ -2863,7 +3455,7 @@ window.__bench = (n = 15, opts = {}) => {
   bloom.enabled = sb; renderer.shadowMap.enabled = ss;
   return +((performance.now() - t) / n).toFixed(1);
 };
-window.__dbg = { shadowHeightAt, shadowH, SHN, SHC, U, bakeLight, groundAt, rays: () => rays };
+window.__dbg = { trees: () => treeTiles, csm,  shadowHeightAt, shadowH, SHN, SHC, U, bakeLight, groundAt, rays: () => rays };
 window.__glide = { G, start: () => startGlide(), to: i => glideTo(i), step: dt => glideStep(dt), keys };
 window.__sim = { P, inp, touch, SPECS, physics, spawn: (id, where) => { selected = id; spawnMode = where; loadPlane(id); startFlight(); }, groundAt, course: () => course, keys, setCam: m => setCamMode(m), hold: b => { paused = b; }, easyAssist: () => easyAssist(), ez, setCtl: c => setCtl(c), resetCourse: () => resetCourse(), get mode() { return mode; } };
 </script>

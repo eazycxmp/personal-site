@@ -26,15 +26,30 @@ export default function SkywardPage() {
             levels itself when you let go. C switches to a working cockpit. Click the game first so it
             gets your keyboard; on a phone, use the on-screen stick. Or pick Glide to leave the plane behind and
             drift through the valley as a free camera: light shafts under the clouds, wind in the meadows, birds
-            overhead.
+            overhead. Fly in the morning, the afternoon or at golden hour.
           </p>
           <p className="text-[12px] text-[var(--color-muted)] max-w-2xl leading-relaxed mt-3">
             Light shafts, haze, meadow, birds and the Glide camera adapted from{" "}
             <a href="https://github.com/Noniv/abyssal-garden" className="underline hover:text-[var(--color-ink)]">
               Abyssal Garden
             </a>{" "}
-            by Maksymilian Dendura (MIT). Control-surface travel limits and airframe data for the F-16 and P-51 from the
-            JSBSim flight models.
+            by Maksymilian Dendura (MIT). Sky and daylight baked from Eric Bruneton&apos;s{" "}
+            <a href="https://github.com/ebruneton/precomputed_atmospheric_scattering" className="underline hover:text-[var(--color-ink)]">
+              precomputed atmospheric scattering
+            </a>{" "}
+            (BSD), via{" "}
+            <a href="https://github.com/jeantimex/precomputed_atmospheric_scattering" className="underline hover:text-[var(--color-ink)]">
+              jeantimex&apos;s three.js port
+            </a>{" "}
+            (MIT). Cascaded shadows from three.js&apos;s CSM addon, after{" "}
+            <a href="https://github.com/StrandedKitty/three-csm" className="underline hover:text-[var(--color-ink)]">
+              three-csm
+            </a>{" "}
+            (MIT). Piston engine sound from{" "}
+            <a href="https://github.com/Antonio-R1/engine-sound-generator" className="underline hover:text-[var(--color-ink)]">
+              Antonio-R1&apos;s engine sound generator
+            </a>{" "}
+            (MIT). Control-surface travel limits and airframe data for the F-16 and P-51 from the JSBSim flight models.
           </p>
         </div>
       </main>
