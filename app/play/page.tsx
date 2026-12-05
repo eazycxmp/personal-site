@@ -25,7 +25,7 @@ const GAMES = [
     slug: "skyward",
     title: "Skyward",
     tag: "3D · Flight Sim",
-    body: "Fly an F-16, a P-51 Mustang, an Airbus A380 or an Extra stunt plane over a mountain valley. Easy controls that level the plane for you, working cockpits, a sonic boom past Mach 1, and a twelve-ring course to race for a lap time.",
+    body: "Fly an F-16, a P-51 Mustang, an Airbus A380 or an Extra stunt plane over a mountain valley. Easy controls that level the plane for you, working cockpits, a sonic boom past Mach 1, a twelve-ring course to race for a lap time, three times of day, and a Glide mode to drift through the valley without a plane.",
     released: "Oct 2026",
   },
   {
