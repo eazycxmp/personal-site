@@ -24,7 +24,17 @@ export default function SkywardPage() {
             an Extra stunt plane, take off from the runway or start in the air, and race the twelve-ring
             course for a lap time. Easy controls: arrow keys steer, W and S set speed, and the plane
             levels itself when you let go. C switches to a working cockpit. Click the game first so it
-            gets your keyboard; on a phone, use the on-screen stick.
+            gets your keyboard; on a phone, use the on-screen stick. Or pick Glide to leave the plane behind and
+            drift through the valley as a free camera: light shafts under the clouds, wind in the meadows, birds
+            overhead.
+          </p>
+          <p className="text-[12px] text-[var(--color-muted)] max-w-2xl leading-relaxed mt-3">
+            Light shafts, haze, meadow, birds and the Glide camera adapted from{" "}
+            <a href="https://github.com/Noniv/abyssal-garden" className="underline hover:text-[var(--color-ink)]">
+              Abyssal Garden
+            </a>{" "}
+            by Maksymilian Dendura (MIT). Control-surface travel limits and airframe data for the F-16 and P-51 from the
+            JSBSim flight models.
           </p>
         </div>
       </main>

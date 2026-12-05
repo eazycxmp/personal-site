@@ -108,6 +108,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(52px,9vw,116px);
 .helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .helpgrid table{margin-top:0}
 #help .cap{display:block;margin-bottom:6px}
+#hudui.glide .hbox,#hudui.glide #sys,#hudui.glide #course,#hudui.glide #warn{display:none}
+#help.glide .helpgrid[data-ctl],#help:not(.glide) .helpgrid.gl{display:none!important}
 #menuBtn{all:unset;position:absolute;left:max(16px,2vw);top:calc(max(14px,env(safe-area-inset-top)) + 48px);pointer-events:auto;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--paper);background:var(--panel);border:1px solid var(--line);padding:5px 9px;border-radius:2px}
 #menuBtn:focus-visible{outline:2px solid var(--amber)}
 
@@ -151,6 +153,18 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(52px,9vw,116px);
   <button id="menuBtn" type="button">HANGAR</button>
   <div id="help" hidden>
     <span class="cap">Controls · press H to hide</span>
+    <div class="helpgrid gl">
+      <table><tbody>
+        <tr><td>Mouse</td><td>Look around</td></tr>
+        <tr><td>W A S D</td><td>Glide</td></tr>
+        <tr><td>E / Q</td><td>Up / down</td></tr>
+      </tbody></table>
+      <table><tbody>
+        <tr><td>Shift</td><td>Faster</td></tr>
+        <tr><td>1 – 6</td><td>Jump to a viewpoint</td></tr>
+        <tr><td>Esc · M</td><td>Hangar · mute</td></tr>
+      </tbody></table>
+    </div>
     <div class="helpgrid" data-ctl="easy">
       <table><tbody>
         <tr><td>↑ / ↓</td><td>Climb / dive</td></tr>
@@ -225,6 +239,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(52px,9vw,116px);
     </div>
     <p class="ctlnote" id="ctlNote"></p>
     <button class="go" id="fly" type="button">Fly</button>
+    <button class="go alt" id="glideBtn" type="button">Glide · no airplane</button>
     <button class="go alt" id="resume" type="button" hidden>Resume flight</button>
     <details class="keys">
       <summary>All keys</summary>
@@ -267,6 +282,20 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
+/* The light shafts, the colour-shifting haze, the swaying meadow and trees with their sparkle, the bird flocks
+   and the free "Glide" camera are adapted from Abyssal Garden by Maksymilian Dendura
+   (https://github.com/Noniv/abyssal-garden), released under the MIT License:
+   Copyright (c) 2026 Maksymilian Dendura. Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal in the Software without restriction,
+   including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+   conditions: The above copyright notice and this permission notice shall be included in all copies or substantial
+   portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+   AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+   OTHER DEALINGS IN THE SOFTWARE. */
 
 const V3 = THREE.Vector3, Q = THREE.Quaternion;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -283,7 +312,7 @@ const SPECS = {
   f16: {
     id: 'f16', name: 'F-16 Falcon', code: 'F-16C', era: 'Jet fighter · 1978',
     blurb: 'Fly-by-wire, a 9 g limiter and an afterburner that pushes past Mach 1.',
-    type: 'jet', mass: 12000, S: 27.9, CLa: 3.6, CL0: 0.03, alphaStall: 0.43, CD0: 0.024, k: 0.11, CY: 0.5,
+    type: 'jet', mass: 10500, S: 27.9, CLa: 3.6, CL0: 0.10, alphaStall: 0.43, CD0: 0.022, k: 0.15, CY: 0.5,
     thrust: 76000, boost: 127000, wave: [0.92, 1.08, 0.035],
     pitchRate: 1.6, rollRate: 4.2, yawRate: 0.35, stab: 3.0, yawStab: 1.6, vRef: 90, resp: 6,
     gLimit: 9, aoaLimit: 0.44, maxSink: 4.5, retract: true, flapsCL: 0.2, speedbrake: true, steer: 0.5, brake: 6,
@@ -293,8 +322,8 @@ const SPECS = {
   p51: {
     id: 'p51', name: 'P-51 Mustang', code: 'P-51D', era: 'WWII fighter · 1944',
     blurb: 'Merlin V-12 up front, a tailwheel behind. War emergency power on the boost key.',
-    type: 'prop', mass: 4200, S: 21.65, CLa: 4.8, CL0: 0.15, alphaStall: 0.27, CD0: 0.0165, k: 0.055, CY: 0.6,
-    power: 1.1e6, eta: 0.8, staticThrust: 20000, boostMul: 1.2, wave: [0.70, 0.86, 0.12],
+    type: 'prop', mass: 3900, S: 21.83, CLa: 5.8, CL0: 0.15, alphaStall: 0.19, CD0: 0.0175, k: 0.055, CY: 0.6,
+    power: 1.27e6, eta: 0.8, staticThrust: 20000, boostMul: 1.15, wave: [0.70, 0.86, 0.12],
     pitchRate: 1.2, rollRate: 1.9, yawRate: 0.45, stab: 2.6, yawStab: 1.8, vRef: 55, resp: 4.5,
     maxSink: 4, retract: true, flapsCL: 0.45, steer: 0.5, brake: 4,
     ground: { pmin: -0.01, pmax: 0.19, rest: 0.19 }, cruise: 125, course: { R: 4200, alt: 420, ring: 45 },
@@ -374,11 +403,11 @@ const uDetail = { value: 1 };
 const QUALITY = [
   { pr: 0.6, post: false, detail: 0, clouds: 0.5, shadow: 1024, lowTerrain: true },
   { pr: 0.8, post: false, detail: 0, clouds: 0.7, shadow: 1024 },
-  { pr: 1.0, post: false, detail: 1, clouds: 1, shadow: 2048 },
-  { pr: 1.0, post: true, detail: 1, clouds: 1, shadow: 2048 },
-  { pr: 1.25, post: true, detail: 1, clouds: 1, shadow: 2048 },
-  { pr: 1.5, post: true, detail: 1, clouds: 1, shadow: 2048 },
-  { pr: 2.0, post: true, detail: 1, clouds: 1, shadow: 2048 },
+  { pr: 1.0, post: false, detail: 1, clouds: 1, shadow: 2048, meadow: 14000 },
+  { pr: 1.0, post: true, detail: 1, clouds: 1, shadow: 2048, rays: 14, meadow: 24000 },
+  { pr: 1.25, post: true, detail: 1, clouds: 1, shadow: 2048, rays: 18, meadow: 36000 },
+  { pr: 1.5, post: true, detail: 1, clouds: 1, shadow: 2048, rays: 22, meadow: 52000 },
+  { pr: 2.0, post: true, detail: 1, clouds: 1, shadow: 2048, rays: 24, meadow: 60000 },
 ];
 let qLevel = (() => { const v = parseInt(store.get('skyward-q'), 10); return Number.isFinite(v) ? clamp(v, 0, QUALITY.length - 1) : 2; })();
 renderer.setPixelRatio(Math.min(devicePixelRatio, QUALITY[qLevel].pr));
@@ -394,6 +423,22 @@ const HORIZON = new THREE.Color(0x86aad6);
 scene.fog = new THREE.FogExp2(HORIZON, 0.00009);
 /* Aerial perspective for every built-in material: haze thickens with distance and is densest near the ground
    (exponential height falloff), and it warms toward the sun. Replaces three's fog chunks before anything compiles. */
+/* Shared, live uniforms. Clouds drift with the wind; their shadows (a coverage map looked up along the sun ray)
+   darken every lit surface beneath them and cut the light shafts. */
+const WIND = new THREE.Vector2(0.94, 0.34).normalize(), WIND_SPEED = 7, CLOUD_H = 1950, CLOUD_SPAN = 48000;
+const U = {
+  time: { value: 0 }, cloudTex: { value: null }, cloudOff: { value: new THREE.Vector2() },
+  heightTex: { value: null }, shadowTex: { value: null }, planePos: { value: new V3(0, -1e5, 0) }, blast: { value: 0 },
+};
+const SUNV = `vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)})`;
+const CLOUD_GLSL = `
+float cloudCover(vec3 p, sampler2D ct, vec2 off) {
+  vec3 sd = ${SUNV};
+  vec2 q = p.xz + sd.xz * ((${CLOUD_H.toFixed(1)} - p.y) / sd.y) - off;
+  return smoothstep(0.12, 0.7, texture2D(ct, q / ${CLOUD_SPAN.toFixed(1)} + 0.5).r) * smoothstep(${(CLOUD_H + 300).toFixed(1)}, ${(CLOUD_H - 150).toFixed(1)}, p.y);
+}`;
+const atmosUniforms = sh => { sh.uniforms.uCloudTex = U.cloudTex; sh.uniforms.uCloudOff = U.cloudOff; };
+THREE.Material.prototype.onBeforeCompile = atmosUniforms;
 const ATMOS_GLSL = `
 vec3 atmosphere(vec3 col, vec3 vp, vec3 fCol, float fDen) {
   float dist = length(vp);
@@ -401,7 +446,8 @@ vec3 atmosphere(vec3 col, vec3 vp, vec3 fCol, float fDen) {
   const float b = 1.0 / 1400.0;
   float k = rd.y * b;
   float integ = abs(k) < 1e-6 ? dist : (1.0 - exp(-dist * k)) / k;
-  float amt = 1.0 - exp(-fDen * exp(-max(cameraPosition.y, 0.0) * b) * integ);
+  // per-channel extinction (blue goes first), so distance shifts from clear near colour to blue haze
+  vec3 amt = 1.0 - exp(-fDen * vec3(0.74, 0.97, 1.32) * exp(-max(cameraPosition.y, 0.0) * b) * integ);
   float s = max(dot(rd, vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)})), 0.0);
   vec3 haze = fCol * (0.92 + 0.3 * clamp(rd.y * 4.0, -0.3, 1.0)) + vec3(1.0, 0.8, 0.55) * (pow(s, 5.0) * 0.45 + pow(s, 40.0) * 0.5);
   return mix(col, haze, amt);
@@ -409,7 +455,8 @@ vec3 atmosphere(vec3 col, vec3 vp, vec3 fCol, float fDen) {
 THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogView;\n#endif';
 THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\nvFogView = mvPosition.xyz;\n#endif';
 THREE.ShaderChunk.fog_pars_fragment = `#ifdef USE_FOG
-uniform vec3 fogColor; varying vec3 vFogView;
+uniform vec3 fogColor; varying vec3 vFogView; uniform sampler2D uCloudTex; uniform vec2 uCloudOff;
+${CLOUD_GLSL}
 #ifdef FOG_EXP2
 uniform float fogDensity;
 #else
@@ -423,6 +470,11 @@ gl_FragColor.rgb = atmosphere(gl_FragColor.rgb, vFogView, fogColor, fogDensity);
 #else
 gl_FragColor.rgb = atmosphere(gl_FragColor.rgb, vFogView, fogColor, 0.00009);
 #endif
+#endif`;
+THREE.ShaderChunk.lights_fragment_end += `
+#ifdef USE_FOG
+{ float cs = 1.0 - 0.72 * cloudCover(cameraPosition + transpose(mat3(viewMatrix)) * vFogView, uCloudTex, uCloudOff);
+  reflectedLight.directDiffuse *= cs; reflectedLight.directSpecular *= cs; }
 #endif`;
 const hemi = new THREE.HemisphereLight(0xcfe2ff, 0x4a5636, 0.55);
 scene.add(hemi);
@@ -469,8 +521,104 @@ scene.add(sky);
   pm.dispose();
 }
 
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 }));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2, depthTexture: new THREE.DepthTexture(1, 1) }));
 composer.addPass(new RenderPass(scene, camera));
+/* Volumetric light shafts (after Abyssal Garden): at half resolution, march each view ray through the height haze up
+   to the depth buffer; every sample asks whether the sun reaches it past the mountains (shadow-height map) and the
+   clouds (coverage map). Sunlit haze scatters forward toward the sun; shadowed haze loses its share of sunlight.
+   Then a depth-aware 3x3 blur hides the dither and a depth-aware upsample adds it to the frame before bloom. */
+const RAY_COMMON = `
+uniform sampler2D tDepth; uniform mat4 projInv; uniform float uFar, uNear, uLog;
+float rayLen(vec2 uv, out vec3 vd) {
+  vec4 v4 = projInv * vec4(uv * 2.0 - 1.0, 1.0, 1.0); vec3 v = v4.xyz / v4.w; vd = v / -v.z;
+  float d = texture2D(tDepth, uv).r;
+  float w = uLog > 0.5 ? pow(uFar + 1.0, d) - 1.0 : (uNear * uFar) / (uFar - (uFar - uNear) * d);
+  return min(w * length(vd), 16000.0);
+}`;
+class RaysPass extends Pass {
+  constructor() {
+    super();
+    this.needsSwap = true;
+    const rt = () => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    this.rtA = rt(); this.rtB = rt();
+    const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    this.u = {
+      tDepth: { value: null }, projInv: { value: new THREE.Matrix4() }, camWorld: { value: new THREE.Matrix4() }, uFar: { value: 1 }, uNear: { value: 1 }, uLog: { value: 1 },
+      camPos: { value: new V3() }, steps: { value: 20 }, dens: { value: 0.00009 }, sunCol: { value: new V3(3.3, 3.0, 2.6) }, hazeCol: { value: new V3() },
+      gainF: { value: 0.9 }, gainS: { value: 1.5 }, uShadowH: U.shadowTex, uCloudTex: U.cloudTex, uCloudOff: U.cloudOff,
+      tRays: { value: null }, tDiffuse: { value: null }, texel: { value: new THREE.Vector2() }, dbg: { value: 0 },
+    };
+    this.march = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `${RAY_COMMON} ${CLOUD_GLSL}
+        uniform mat4 camWorld; uniform vec3 camPos, sunCol, hazeCol; uniform float steps, dens, gainF, gainS;
+        uniform sampler2D uShadowH, uCloudTex; uniform vec2 uCloudOff; varying vec2 vUv;
+        float shH(vec2 xz) {
+          vec2 g = (xz + ${HALF.toFixed(1)}) / ${SHC.toFixed(4)} - 0.5; ivec2 i = ivec2(floor(g)); vec2 f = g - floor(g); ivec2 m = ivec2(${SHN - 1});
+          float a = texelFetch(uShadowH, clamp(i, ivec2(0), m), 0).r, b = texelFetch(uShadowH, clamp(i + ivec2(1, 0), ivec2(0), m), 0).r;
+          float c = texelFetch(uShadowH, clamp(i + ivec2(0, 1), ivec2(0), m), 0).r, d = texelFetch(uShadowH, clamp(i + ivec2(1, 1), ivec2(0), m), 0).r;
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+        void main() {
+          vec3 vd; float L = rayLen(vUv, vd);
+          vec3 rd = normalize(mat3(camWorld) * vd);
+          float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+          float lit = 0.0, shd = 0.0, od = 0.0, tp = 0.0;
+          for (int n = 0; n < 32; n++) {
+            if (float(n) >= steps) break;
+            float u = (float(n) + j) / steps, t = L * u * u, dt = t - tp; tp = t;
+            vec3 p = camPos + rd * t;
+            float s = dens * exp(-max(p.y, 0.0) / 1400.0);
+            od += s * dt; float T = exp(-od);
+            float vis = smoothstep(-30.0, 30.0, p.y - shH(p.xz)) * (1.0 - 0.9 * cloudCover(p, uCloudTex, uCloudOff));
+            lit += s * T * vis * dt; shd += s * T * (1.0 - vis) * dt;
+          }
+          float mu = dot(rd, ${SUNV}), g = 0.76;
+          float hg = (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * mu, 1.5)) + 0.03;
+          gl_FragColor = vec4(sunCol * (hg * gainF) * lit - hazeCol * (shd * gainS), L);
+        }` }));
+    // depth-aware 3x3 blur, half resolution: weights fall off with relative distance difference
+    this.blur = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `uniform sampler2D tRays; uniform vec2 texel; varying vec2 vUv;
+        void main() {
+          vec4 c = texture2D(tRays, vUv); vec3 acc = vec3(0.0); float ws = 0.0;
+          for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+            vec4 r = texture2D(tRays, vUv + vec2(float(x), float(y)) * texel);
+            float w = 1.0 / (0.03 + abs(r.a - c.a) / max(c.a, 1.0)); acc += r.rgb * w; ws += w;
+          }
+          gl_FragColor = vec4(acc / ws, c.a);
+        }` }));
+    // depth-aware upsample onto the full-resolution frame
+    this.comp = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: this.u, vertexShader: vs, depthTest: false, depthWrite: false,
+      fragmentShader: `${RAY_COMMON} uniform sampler2D tRays, tDiffuse; uniform vec2 texel; uniform float dbg; varying vec2 vUv;
+        void main() {
+          vec4 c = texture2D(tDiffuse, vUv);
+          vec3 vd; float zf = rayLen(vUv, vd);
+          vec2 h = vUv / texel - 0.5, b = floor(h), f = h - b;
+          vec3 acc = vec3(0.0); float ws = 0.0;
+          for (int k = 0; k < 4; k++) {
+            vec2 o = vec2(float(k - (k / 2) * 2), float(k / 2));
+            vec4 r = texture2D(tRays, (b + o + 0.5) * texel);
+            float bw = mix(1.0 - f.x, f.x, o.x) * mix(1.0 - f.y, f.y, o.y);
+            float w = (bw + 0.02) / (0.02 + abs(r.a - zf) / max(zf, 1.0)); acc += r.rgb * w; ws += w;
+          }
+          if (dbg > 0.0) { gl_FragColor = vec4(0.5 + acc / ws * dbg, 1.0); return; }   // test view: the shafts alone, grey = none
+          gl_FragColor = vec4(max(c.rgb + acc / ws, c.rgb * 0.3), c.a);
+        }` }));
+  }
+  setSize(w, h) { const hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1); this.rtA.setSize(hw, hh); this.rtB.setSize(hw, hh); this.u.texel.value.set(1 / hw, 1 / hh); }
+  render(r, writeBuffer, readBuffer) {
+    const u = this.u;
+    u.tDepth.value = readBuffer.depthTexture;
+    u.projInv.value.copy(camera.projectionMatrixInverse); u.camWorld.value.copy(camera.matrixWorld); u.camPos.value.copy(camera.position);
+    u.uFar.value = camera.far; u.uNear.value = camera.near; u.uLog.value = LOGDEPTH ? 1 : 0;
+    u.hazeCol.value.set(HORIZON.r, HORIZON.g, HORIZON.b);
+    r.setRenderTarget(this.rtA); this.march.render(r);
+    u.tRays.value = this.rtA.texture; r.setRenderTarget(this.rtB); this.blur.render(r);
+    u.tRays.value = this.rtB.texture; u.tDiffuse.value = readBuffer.texture;
+    r.setRenderTarget(this.renderToScreen ? null : writeBuffer); this.comp.render(r);
+  }
+}
+let rays = null;   // built once the terrain's shadow-height map exists, then inserted right after the scene render
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.35, 0.5, 2.2);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
@@ -500,7 +648,14 @@ const lens = new ShaderPass({
         c += g * sunVis;
       }
       c *= 1.0 - r2 * 0.5;
-      c += (rnd(uv * res + fract(time) * 91.7) - 0.5) * 0.022;
+      // grade (after Abyssal Garden): a gentle S-curve on luminance, a little highlight desaturation, a warm lift
+      float l0 = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      float l1 = mix(l0, l0 * l0 * (3.0 - 2.0 * l0), 0.3);
+      c *= l1 / max(l0, 1e-4);
+      c = mix(c, vec3(l1), smoothstep(0.6, 1.0, l1) * 0.1);
+      c = mix(vec3(l1), c, 0.96) + vec3(0.006, 0.002, 0.0);
+      float ig = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+      c += (rnd(uv * res + fract(time) * 91.7) - 0.5) * 0.016 + (ig - 0.5) / 255.0;
       gl_FragColor = vec4(c, 1.0);
     }`,
 });
@@ -559,6 +714,39 @@ function bakeLight(x, z, h) {
   for (const [cx, cz] of AO_DIRS) { let mx = 0; for (const r of [70, 220, 600, 1500]) mx = Math.max(mx, (groundAt(x + cx * r, z + cz * r) - h) / r); ao += 1 - Math.min(1, Math.atan(Math.max(mx, 0)) / 0.8); }
   return [sh, ao / AO_DIRS.length];
 }
+/* The terrain as a float texture (exact triangle heights in the meadow shader), and a sun "shadow height" map:
+   at each spot, the height below which the sun is hidden by terrain. The light-shaft march reads it. */
+U.heightTex.value = (() => { const t = new THREE.DataTexture(heights, NV, NV, THREE.RedFormat, THREE.FloatType); t.needsUpdate = true; return t; })();
+const SHN = 320, SHC = WORLD / SHN;
+function shadowHeightAt(x, z) {
+  let sh = groundAt(x, z);
+  for (let d = 20; d < 12000; d *= 1.15) sh = Math.max(sh, groundAt(x + SDX * d, z + SDZ * d) - d * SUN_TAN);
+  return sh;
+}
+const shadowH = new Float32Array(SHN * SHN);
+for (let j = 0; j < SHN; j++) for (let i = 0; i < SHN; i++) shadowH[j * SHN + i] = shadowHeightAt(-HALF + (i + 0.5) * SHC, -HALF + (j + 0.5) * SHC);
+U.shadowTex.value = (() => { const t = new THREE.DataTexture(shadowH, SHN, SHN, THREE.RedFormat, THREE.FloatType); t.needsUpdate = true; return t; })();
+rays = new RaysPass(); composer.insertPass(rays, 1);
+const HEIGHT_GLSL = `
+uniform sampler2D uHeight;
+float groundH(vec2 xz) {
+  vec2 g = (xz + ${HALF.toFixed(1)}) / ${CELL.toFixed(4)};
+  if (g.x < 0.0 || g.y < 0.0 || g.x >= ${SEG.toFixed(1)} || g.y >= ${SEG.toFixed(1)}) return -300.0;
+  ivec2 i = ivec2(floor(g)); vec2 f = g - vec2(i);
+  float h00 = texelFetch(uHeight, i, 0).r, h10 = texelFetch(uHeight, i + ivec2(1, 0), 0).r;
+  float h01 = texelFetch(uHeight, i + ivec2(0, 1), 0).r, h11 = texelFetch(uHeight, i + ivec2(1, 1), 0).r;
+  return f.x + f.y <= 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
+}`;
+/* wind sway, after Abyssal Garden's kelp: grows with height above the root, two slow and one quick component,
+   plus gusts that roll across the valley along the wind */
+const SWAY_GLSL = `
+vec2 sway(vec2 p, float h, float t, float amp) {
+  float ph = dot(p, vec2(.031, .017));
+  float gust = 0.6 + 0.4 * sin(dot(p, vec2(${WIND.x.toFixed(4)}, ${WIND.y.toFixed(4)})) * 0.045 - t * 1.7);
+  float a = amp * pow(max(h, 0.), 1.25) * gust;
+  return a * (vec2(sin(t * .5 + ph + h * .09), cos(t * .37 + ph * 1.3 + h * .07)) + .35 * vec2(sin(t * 1.3 + ph * 3. + h * .3), cos(t * 1.1 + ph * 2. + h * .23))
+    + vec2(${WIND.x.toFixed(4)}, ${WIND.y.toFixed(4)}) * (0.5 + 0.8 * gust));
+}`;
 const waterTime = { value: 0 };
 const terrainLOD = { high: null, low: null, mesh: null };
 
@@ -611,7 +799,7 @@ const terrainLOD = { high: null, low: null, mesh: null };
   // grass and canopy texture, farm field patchwork in the lowlands, and rock on steep slopes
   const tmat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, envMapIntensity: 0.55 });
   tmat.onBeforeCompile = sh => {
-    sh.uniforms.uDetail = uDetail;
+    atmosUniforms(sh); sh.uniforms.uDetail = uDetail;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN; attribute vec2 bake; varying vec2 vBake;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal); vBake = bake;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN; varying vec2 vBake; uniform float uDetail;\n' + GLSL_NOISE)
@@ -695,7 +883,7 @@ const terrainLOD = { high: null, low: null, mesh: null };
   const wn = new THREE.CanvasTexture(cv); wn.wrapS = wn.wrapT = THREE.RepeatWrapping;
   const wmat = new THREE.MeshStandardMaterial({ color: 0x0d2f42, roughness: 0.07, metalness: 0, normalMap: wn, normalScale: new THREE.Vector2(0.45, 0.45), envMapIntensity: 1.1 });
   wmat.onBeforeCompile = sh => {
-    sh.uniforms.uTime = waterTime;
+    atmosUniforms(sh); sh.uniforms.uTime = waterTime;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform float uTime;')
@@ -772,6 +960,20 @@ const nonIndexed = g => g.index ? g.toNonIndexed() : g;
     coloured(nonIndexed(new THREE.IcosahedronGeometry(0.32, 1).scale(1, 0.85, 1).translate(0, 0.62, 0)), 0xffffff),
     coloured(nonIndexed(new THREE.IcosahedronGeometry(0.22, 0).translate(0.14, 0.78, 0.06)), 0xffffff)]);
   const tm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, envMapIntensity: 0.4 });
+  // trees bend in the wind from the root up; gusts roll across the forest
+  tm.onBeforeCompile = sh => {
+    atmosUniforms(sh); sh.uniforms.uTime = U.time;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime;' + SWAY_GLSL)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+      {
+        vec3 base = instanceMatrix[3].xyz; float sx = length(instanceMatrix[0].xyz), sy = length(instanceMatrix[1].xyz);
+        float h = max(transformed.y - 0.12, 0.0) * sy;
+        vec2 sw = sway(base.xz, h, uTime * 2.0, 0.0042);
+        transformed += transpose(mat3(instanceMatrix)) * vec3(sw.x, 0.0, sw.y) / (sx * sx);
+      }
+      #endif`);
+  };
   // trees are stored in 6x6 tiles so tiles off-screen or far away are skipped entirely
   const TILES = 6, TS = 34000 / TILES, tiles = [];
   for (let k = 0; k < TILES * TILES; k++) tiles.push({ pm: [], pc: [], lm: [], lc: [] });
@@ -815,7 +1017,7 @@ const nonIndexed = g => g.index ? g.toNonIndexed() : g;
   const base = new THREE.PlaneGeometry(1, 1), cg = new THREE.InstancedBufferGeometry();
   cg.index = base.index; cg.setAttribute('position', base.attributes.position); cg.setAttribute('uv', base.attributes.uv);
   const offs = [], scl = [], shade = [], rot = [], ctr = [];
-  for (let i = 0; i < 85; i++) {
+  for (let i = 0; i < 135; i++) {
     const cx = (r() * 2 - 1) * 24000, cz = (r() * 2 - 1) * 24000, cy = 1650 + r() * 900, w = 500 + r() * 900, ht = w * (0.35 + r() * 0.25);
     const n = 28 + (w / 32 | 0);
     for (let j = 0; j < n; j++) {
@@ -830,26 +1032,46 @@ const nonIndexed = g => g.index ? g.toNonIndexed() : g;
   cg.setAttribute('rot', new THREE.InstancedBufferAttribute(new Float32Array(rot), 1));
   cg.setAttribute('ctr', new THREE.InstancedBufferAttribute(new Float32Array(ctr), 3));
   cg.instanceCount = scl.length; cg.userData.total = scl.length; cloudGeo = cg;
+  // coverage map for cloud shadows: each puff splatted where it sits, wrapping across the 48 km tile
+  {
+    const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N;
+    const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < scl.length; i++) {
+      const px = (offs[i * 3] / CLOUD_SPAN + 0.5) * N, pz = (offs[i * 3 + 2] / CLOUD_SPAN + 0.5) * N, rad = scl[i] * 0.85 / CLOUD_SPAN * N;
+      for (const ox of [-N, 0, N]) for (const oz of [-N, 0, N]) {
+        const x = px + ox, z = pz + oz; if (x < -rad || z < -rad || x > N + rad || z > N + rad) continue;
+        const gr = g.createRadialGradient(x, z, 0, x, z, rad); gr.addColorStop(0, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, z, rad, 0, 7); g.fill();
+      }
+    }
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
+    U.cloudTex.value = t; cloudGeo.userData.coverCanvas = cv;
+  }
   const cmat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { map: { value: puff }, sunDir: { value: SUN_DIR }, fogColor: { value: HORIZON }, fogDensity: { value: 0.00009 } },
-    vertexShader: `attribute vec3 offset; attribute float scl; attribute float shade; attribute float rot; attribute vec3 ctr;
-      varying vec2 vUv; varying float vShade; varying float vDist; varying float vNear; varying vec3 vDir; varying vec3 vMV; varying float vSide;
+    uniforms: { map: { value: puff }, sunDir: { value: SUN_DIR }, fogColor: { value: HORIZON }, fogDensity: { value: 0.00009 }, uCloudOff: U.cloudOff },
+    vertexShader: `attribute vec3 offset; attribute float scl; attribute float shade; attribute float rot; attribute vec3 ctr; uniform vec2 uCloudOff;
+      varying vec2 vUv; varying float vShade; varying float vDist; varying float vNear; varying vec3 vDir; varying vec3 vMV; varying float vSide; varying float vFade;
       #include <common>
       #include <logdepthbuf_pars_vertex>
       void main(){
         vUv = uv; vShade = shade;
-        vec4 mv = viewMatrix * vec4(offset, 1.0);
+        // drift with the wind; each cloud wraps as a whole to stay within 24 km of the camera, fading out before it does
+        vec2 rel = mod(ctr.xz + uCloudOff - cameraPosition.xz + 24000.0, 48000.0) - 24000.0;
+        vec2 shift = cameraPosition.xz + rel - ctr.xz;
+        vec3 wofs = offset + vec3(shift.x, 0.0, shift.y);
+        vFade = smoothstep(23500.0, 19000.0, length(rel));
+        vec4 mv = viewMatrix * vec4(wofs, 1.0);
         float c = cos(rot), s = sin(rot);
         mv.xy += mat2(c, s, -s, c) * position.xy * scl;
         vDist = length(mv.xyz); vNear = smoothstep(scl * 0.15, scl * 0.9, vDist);
-        vDir = normalize(offset - cameraPosition); vMV = mv.xyz;
+        vDir = normalize(wofs - cameraPosition); vMV = mv.xyz;
         vSide = dot(normalize(offset - ctr + vec3(0.0, 1e-3, 0.0)), vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)}));
         gl_Position = projectionMatrix * mv;
         #include <logdepthbuf_vertex>
       }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 sunDir; uniform vec3 fogColor; uniform float fogDensity;
-      varying vec2 vUv; varying float vShade; varying float vDist; varying float vNear; varying vec3 vDir; varying vec3 vMV; varying float vSide;
+      varying vec2 vUv; varying float vShade; varying float vDist; varying float vNear; varying vec3 vDir; varying vec3 vMV; varying float vSide; varying float vFade;
       #include <logdepthbuf_pars_fragment>
       ${ATMOS_GLSL}
       void main(){
@@ -858,11 +1080,157 @@ const nonIndexed = g => g.index ? g.toNonIndexed() : g;
         float l = clamp(smoothstep(0.0, 0.9, vShade) * 0.55 + (vSide * 0.5 + 0.5) * 0.6, 0.0, 1.0);
         vec3 lit = mix(vec3(0.36, 0.41, 0.5), vec3(1.85, 1.8, 1.7), l);
         lit += vec3(1.0, 0.82, 0.55) * pow(max(dot(vDir, sunDir), 0.0), 8.0) * 0.9 * (1.0 - a);   // silver lining at thin edges toward the sun
-        gl_FragColor = vec4(atmosphere(lit, vMV, fogColor * 1.25, fogDensity * 0.6), a * vNear * 0.95);
+        gl_FragColor = vec4(atmosphere(lit, vMV, fogColor * 1.25, fogDensity * 0.6), a * vNear * vFade * 0.95);
       }`,
   });
   const clouds = new THREE.Mesh(cg, cmat); clouds.frustumCulled = false; clouds.renderOrder = 2;
   scene.add(clouds);
+}
+
+/* ================================================================ meadow (after Abyssal Garden's kelp forest)
+   Tufts of grass and wildflowers on a grid that wraps around the camera, so the field is endless but always the same
+   field: each tuft keeps its world spot until it leaves the patch on one side and re-enters on the other, fading in.
+   Blades arc like the kelp leaves, sway with gusts that roll along the wind, flatten in the propwash, glow when the
+   sun is behind them, and a few carry a slowly twinkling dew glint. */
+let meadow = null;
+function setMeadowCount(n) {
+  meadow.geometry.instanceCount = Math.min(n, meadow.geometry.userData.max);
+  meadow.material.userData.patch.value = Math.sqrt(Math.max(n, 1) / 1.5);   // ~1.5 tufts per square metre, whatever the count
+  meadow.userData.on = n > 0;
+}
+{
+  const r = rng(77), B = 6, SEGS = 2, pos = [], bl = [], idx = [];
+  for (let b = 0; b < B; b++) {
+    const a = b / B + r() * 0.12, off = r(), hs = 0.55 + r() * 0.45, k = 0.4 + r() * 1.1, base = pos.length / 3;
+    for (let i = 0; i <= SEGS; i++) for (const u of [-1, 1]) { pos.push(u, i / SEGS, b); bl.push(a, off, hs, k); }
+    for (let i = 0; i < SEGS; i++) { const q = base + i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+  g.setAttribute('bl', new THREE.Float32BufferAttribute(bl, 4));
+  g.setIndex(idx);
+  const MAX = 60000, seed = new Float32Array(MAX * 4);
+  for (let i = 0; i < MAX * 4; i++) seed[i] = r();
+  g.setAttribute('seed', new THREE.InstancedBufferAttribute(seed, 4));
+  g.instanceCount = MAX; g.userData.max = MAX;
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.78, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.5 });
+  const patch = { value: 360 }; m.userData.patch = patch;
+  m.onBeforeCompile = sh => {
+    atmosUniforms(sh);
+    Object.assign(sh.uniforms, { uTime: U.time, uHeight: U.heightTex, uPatch: patch, uPlane: U.planePos, uBlast: U.blast });
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+      attribute vec4 bl; attribute vec4 seed; uniform float uTime, uPatch, uBlast; uniform vec3 uPlane;
+      varying vec3 vMCol; varying float vMSpark, vMBack;
+      ${GLSL_NOISE} ${HEIGHT_GLSL} ${SWAY_GLSL}`)
+      .replace('#include <beginnormal_vertex>', `
+      float S = uPatch;
+      vec2 base = cameraPosition.xz - 0.5 * S + S * fract(seed.xy - cameraPosition.xz / S);
+      float gh = groundH(base);
+      float sl = (abs(groundH(base + vec2(2.0, 0.0)) - gh) + abs(groundH(base + vec2(0.0, 2.0)) - gh)) * 0.5;
+      float dist = length(base - cameraPosition.xz);
+      float airfield = step(-150.0, base.x) * step(base.x, 390.0) * step(abs(base.y), ${(RW.len / 2 + 520).toFixed(1)});
+      float keep = step(6.0, gh) * step(gh, 1150.0) * (1.0 - smoothstep(0.55, 0.9, sl)) * (1.0 - airfield)
+        * smoothstep(0.5 * S, 0.38 * S, dist) * smoothstep(0.32, 0.5, vn(base / 70.0) * 0.65 + vn(base / 11.0) * 0.35 + 0.08);
+      float flower = step(0.92, seed.w);
+      float tuftH = mix(0.16, 0.5, fract(seed.z * 7.31)) * (1.0 + flower * 0.4) * keep;
+      float ang = (bl.x + seed.z) * 6.2831853;
+      vec3 Dd = vec3(cos(ang), 0.0, sin(ang)), side = vec3(-Dd.z, 0.0, Dd.x);
+      float Hb = tuftH * bl.z, v = position.y, k = bl.w, kv = k * v;
+      vec3 c = vec3(base.x, gh - 0.04, base.y) + Dd * (bl.y * 0.14) + vec3(0.0, sin(kv) / k * Hb, 0.0) + Dd * ((1.0 - cos(kv)) / k * Hb);
+      vec2 sw = sway(base, v * Hb, uTime * 2.6, 0.2);
+      vec2 away = base - uPlane.xz; float pd = length(away);
+      sw += away / max(pd, 1.0) * uBlast * smoothstep(55.0, 6.0, pd) * v * Hb * 1.1;
+      float sl2 = length(sw); c.xz += sw; c.y -= min(sl2 * sl2 * 0.6, v * Hb * 0.6);
+      float w = 0.028 * (1.0 - 0.82 * v) * (0.7 + 0.6 * fract(seed.z * 3.1)) * (1.0 + flower * 1.6 * step(0.7, v));
+      vec3 Tn = normalize(vec3(Dd.x * sin(kv), cos(kv), Dd.z * sin(kv)));
+      vec3 objectNormal = normalize(mix(normalize(cross(side, Tn)), vec3(0.0, 1.0, 0.0), 0.75));
+      vec3 mPos = c + side * (position.x * w);
+      // colour: dark root to sunlit tip, some dry gold tufts, and wildflower heads
+      float hv = fract(seed.z * 13.7);
+      // matched to the ground's grass albedo (linear ~0.16, 0.27, 0.05) so tufts read as the same field, lifted at the tips
+      vec3 root = mix(vec3(0.07, 0.12, 0.022), vec3(0.10, 0.15, 0.03), hv);
+      vec3 tip = mix(vec3(0.22, 0.34, 0.07), vec3(0.42, 0.36, 0.11), step(0.75, fract(seed.w * 5.3)));
+      vMCol = mix(root, tip, smoothstep(0.0, 1.0, v));
+      float fh = fract(seed.w * 37.1);
+      vec3 petal = fh < 0.35 ? vec3(0.80, 0.55, 0.06) : fh < 0.6 ? vec3(0.75, 0.74, 0.68) : fh < 0.8 ? vec3(0.32, 0.14, 0.62) : vec3(0.85, 0.22, 0.42);
+      vMCol = mix(vMCol, petal, flower * step(0.7, v));
+      float hb = fract(sin((seed.z + bl.x) * 127.1) * 43758.5453);
+      float tw = pow(0.5 + 0.5 * sin(uTime * (0.5 + hb * 1.4) + hb * 90.0), 5.0);
+      vMSpark = step(0.86, hb) * smoothstep(0.55, 0.9, v) * (0.15 + tw) * 1.6 * smoothstep(70.0, 25.0, dist);
+      vMBack = pow(max(dot(normalize(mPos - cameraPosition), ${SUNV}), 0.0), 3.0) * v;`)
+      .replace('#include <begin_vertex>', 'vec3 transformed = mPos;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMCol; varying float vMSpark, vMBack;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb = vMCol;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float mcs = 1.0 - 0.8 * cloudCover(cameraPosition + transpose(mat3(viewMatrix)) * vFogView, uCloudTex, uCloudOff);
+        totalEmissiveRadiance += (vec3(1.0, 0.94, 0.78) * vMSpark + vMCol * vec3(1.6, 1.8, 0.9) * vMBack * 2.2) * mcs; }`);
+  };
+  meadow = new THREE.Mesh(g, m); meadow.frustumCulled = false; meadow.receiveShadow = true; meadow.userData.on = true;
+  scene.add(meadow);
+}
+
+/* ================================================================ birds (after Abyssal Garden's fish schools and mantas)
+   Starling flocks wheel around a centre on a looping orbit, each bird holding its own offset in the flock and beating
+   its wings; hawks circle in thermals, banked, mostly gliding. One draw call, all motion in the vertex shader. */
+{
+  const r = rng(91);
+  const v = [], wz = [];
+  const tri = (a, b, c, w) => { v.push(...a, ...b, ...c); wz.push(...w); };
+  tri([0.22, 0, 0], [-0.24, 0, -0.05], [-0.24, 0, 0.05], [0, 0, 0]);
+  for (const sd of [-1, 1]) {
+    const rf = [0.07, 0, 0.02 * sd], rb = [-0.07, 0, 0.02 * sd], eb = [-0.09, 0, 0.26 * sd], ef = [0.05, 0, 0.26 * sd], tp = [-0.14, 0, 0.5 * sd];
+    tri(rf, rb, eb, [0.04, 0.04, 0.52]); tri(rf, eb, ef, [0.04, 0.52, 0.52]); tri(ef, eb, tp, [0.52, 0.52, 1]);
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(v.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+  g.setAttribute('wz', new THREE.Float32BufferAttribute(wz, 1));
+  const A = [], Bv = [];
+  const maxGround = (x, z, R) => { let m = groundAt(x, z); for (let k = 0; k < 24; k++) m = Math.max(m, groundAt(x + Math.cos(k / 24 * 6.283) * R, z + Math.sin(k / 24 * 6.283) * R)); return Math.max(m, 0); };
+  const spots = [[700, -900], [-900, 1800], [2600, -3000], [-3200, -2600], [1800, 4200], [-5200, 600], [4800, 1500]];
+  for (const [x, z] of spots) {
+    const R = 110 + r() * 150, y = maxGround(x, z, R + 60) + 60 + r() * 120, rate = (r() < 0.5 ? -1 : 1) * (11 + r() * 5) / R, ph = r();
+    for (let i = 0; i < 34; i++) { A.push(x, y, z, R); Bv.push(r() * 100, rate * (0.97 + r() * 0.06), 0.62 + r() * 0.2, ph); }
+  }
+  for (let i = 0; i < 9; i++) {
+    const a = r() * 6.283, d = 2000 + r() * 6000, x = Math.cos(a) * d, z = Math.sin(a) * d, R = 70 + r() * 70;
+    const y = maxGround(x, z, R + 40) + 110 + r() * 160;
+    A.push(x, y, z, R); Bv.push(r() * 100, (r() < 0.5 ? -1 : 1) * (9 + r() * 3) / R, 1.9 + r() * 0.5, r());
+  }
+  g.setAttribute('a', new THREE.InstancedBufferAttribute(new Float32Array(A), 4));
+  g.setAttribute('b', new THREE.InstancedBufferAttribute(new Float32Array(Bv), 4));
+  g.instanceCount = A.length / 4;
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide });
+  m.onBeforeCompile = sh => {
+    atmosUniforms(sh); sh.uniforms.uTime = U.time;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+      attribute vec4 a; attribute vec4 b; attribute float wz; uniform float uTime; varying vec3 vBCol;
+      float hs(float x) { return fract(sin(x * 127.1) * 43758.5453); }`)
+      .replace('#include <beginnormal_vertex>', `
+      float s = b.x, R = a.w, t = uTime, hawk = step(1.5, b.z);
+      vec3 h = vec3(hs(s), hs(s + 0.37), hs(s + 0.71));
+      float ta = t * b.y + b.w * 6.2831853 + (h.x - 0.5) * mix(70.0 / R, 6.2831853, hawk);
+      float ph = b.w * 17.0, bob = mix(9.0, 3.0, hawk);
+      vec3 P = a.xyz + vec3(R * cos(ta), bob * sin(3.0 * ta + ph), R * 0.75 * sin(ta));
+      vec3 T = normalize(vec3(-R * sin(ta), 3.0 * bob * cos(3.0 * ta + ph), R * 0.75 * cos(ta))) * sign(b.y);
+      vec3 Sd = normalize(cross(vec3(0.0, 1.0, 0.0), T)); vec3 Up = cross(T, Sd);
+      float bank = 0.45 * hawk * sign(b.y); vec3 Up2 = Up * cos(bank) + Sd * sin(bank); Sd = Sd * cos(bank) - Up * sin(bank); Up = Up2;
+      vec3 off = (Sd * ((h.y - 0.5) * 30.0 + sin(t * 0.6 + s * 40.0) * 3.0) + Up * ((h.z - 0.5) * 10.0 + cos(t * 0.5 + s * 31.0) * 2.0)) * (1.0 - hawk);
+      float dc = length(P + off - cameraPosition), sz = b.z * max(1.0, dc / 350.0);
+      float flapOn = mix(1.0, smoothstep(0.7, 1.0, sin(t * 0.23 + s * 9.0)), hawk);
+      float fr = mix(13.0, 4.5, hawk);
+      vec3 l = position * sz;
+      l.y += (sin(t * fr + s * 50.0 - wz * 0.9) * 0.55 * flapOn + 0.06 * (1.0 - flapOn)) * wz * sz;
+      vec3 mPos = P + off + T * l.x + Up * l.y + Sd * l.z;
+      vec3 objectNormal = Up;
+      vBCol = mix(vec3(0.025, 0.025, 0.03), vec3(0.11, 0.075, 0.045), hawk);`)
+      .replace('#include <begin_vertex>', 'vec3 transformed = mPos;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBCol;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb = vBCol;');
+  };
+  const birds = new THREE.Mesh(g, m); birds.frustumCulled = false;
+  scene.add(birds);
 }
 
 /* ================================================================ particles (smoke, fire, vapour) */
@@ -926,20 +1294,136 @@ const smokeFx = new Particles(1400, false), fireFx = new Particles(500, true);
 
 /* ================================================================ aircraft models */
 const mat = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: o.r ?? 0.38, metalness: o.m ?? 0.1, clearcoat: o.op !== undefined ? 0 : (o.cc ?? 0.6), clearcoatRoughness: 0.18, flatShading: false, transparent: o.op !== undefined, opacity: o.op ?? 1, side: o.side ?? THREE.FrontSide });
+/* Afterburner plume: an open cone drawn additively, brightest where you look straight through it (edges fade), hot
+   white-blue at the nozzle cooling to orange, with standing shock diamonds along its length and a fast flicker. */
+function flameMaterial(inner) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uTime: U.time, amt: { value: 0 }, len: { value: inner ? 2.4 : 5 } },
+    vertexShader: `uniform float len; varying float vT, vAng; varying vec3 vN, vV;
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
+      void main() {
+        vT = position.z / len + 0.5; vAng = atan(position.y, position.x);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalMatrix * normal; vV = -mv.xyz;
+        gl_Position = projectionMatrix * mv;
+        #include <logdepthbuf_vertex>
+      }`,
+    fragmentShader: `uniform float uTime, amt; varying float vT, vAng; varying vec3 vN, vV;
+      #include <logdepthbuf_pars_fragment>
+      void main() {
+        #include <logdepthbuf_fragment>
+        float t = vT;
+        float along = smoothstep(0.0, 0.05, t) * pow(1.0 - t, ${inner ? '1.2' : '1.7'});
+        float shock = 0.6 + 0.65 * pow(0.5 + 0.5 * cos(6.2832 * ${inner ? '6.0' : '4.2'} * t - 1.0), 6.0);
+        float face = pow(abs(dot(normalize(vN), normalize(vV))), 1.5);
+        float flick = 0.82 + 0.18 * sin(uTime * 53.0 + t * 19.0 + vAng * 3.0) * sin(uTime * 31.0 - vAng * 5.0 + t * 7.0);
+        vec3 hot = ${inner ? 'vec3(0.8, 0.9, 1.7)' : 'vec3(1.7, 1.2, 0.75)'}, cool = vec3(1.4, 0.36, 0.07);
+        gl_FragColor = vec4(mix(hot, cool, smoothstep(0.08, 0.8, t)) * along * shock * face * flick * amt * 2.2, 1.0);
+      }`,
+  });
+}
+/* Position lights: red on the left wingtip and green on the right, each seen only from its own side and ahead; white
+   tail light seen from behind; white wingtip strobes (a double flash on the airliner) and red rotating beacons. */
+const LIGHT_MAT = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uTime: U.time, uScale: { value: 500 } },
+  vertexShader: `attribute vec3 color; attribute vec4 dirKind; uniform float uTime, uScale; varying vec3 vC;
+    #include <common>
+    #include <logdepthbuf_pars_vertex>
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0); float d = max(-mv.z, 0.1);
+      float k = dirKind.w, a = 1.0;
+      if (dot(dirKind.xyz, dirKind.xyz) > 0.0) {
+        vec3 wp = (modelMatrix * vec4(position, 1.0)).xyz;
+        a = smoothstep(-0.3, 0.05, dot(normalize(mat3(modelMatrix) * dirKind.xyz), normalize(cameraPosition - wp)));
+      }
+      if (k > 0.5 && k < 1.5) { float f = fract(uTime * 0.9); a *= step(f, 0.045); }
+      else if (k > 1.5 && k < 2.5) { float f = fract(uTime * 0.9); a *= step(f, 0.04) + step(abs(f - 0.13), 0.02); }
+      else if (k > 2.5) { a *= pow(max(sin(uTime * 5.6), 0.0), 6.0); }
+      vC = color * a;
+      mv.xyz *= max(d - 0.3, 0.05) / d;
+      gl_PointSize = clamp(uScale * (k > 0.5 ? 0.5 : 0.32) / d, 2.0, k > 0.5 ? 26.0 : 14.0);
+      if (a < 0.01) gl_PointSize = 0.0;
+      gl_Position = projectionMatrix * mv;
+      #include <logdepthbuf_vertex>
+    }`,
+  fragmentShader: `varying vec3 vC;
+    #include <logdepthbuf_pars_fragment>
+    void main() {
+      #include <logdepthbuf_fragment>
+      float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;
+      float core = smoothstep(0.35, 0.0, r);
+      gl_FragColor = vec4(vC * (exp(-r * r * 5.0) * 1.1 + core * 1.8) + core * max(vC.r, max(vC.g, vC.b)) * 0.6, 1.0);
+    }`,
+});
+function navLights(M) {
+  const pos = [], col = [], dk = [];
+  const add = (p, c, d, k) => { pos.push(p.x, p.y, p.z); col.push(...c); dk.push(d[0], d[1], d[2], k); };
+  const R = M.tips.find(t => t.x > 0), L = M.tips.find(t => t.x < 0);
+  add(R, [0.2, 3.2, 0.9], [0.85, 0, -0.55], 0); add(L, [3.4, 0.25, 0.15], [-0.85, 0, -0.55], 0);
+  add(M.tail, [2.2, 2.1, 1.9], [0, 0, 1], 0);
+  if (M.strobes !== false) { const k = M.doubleStrobe ? 2 : 1; add(R, [4, 4, 4.2], [0, 0, 0], k); add(L, [4, 4, 4.2], [0, 0, 0], k); if (M.strobeTail) add(M.tail, [4, 4, 4.2], [0, 0, 0], k); }
+  for (const b of M.beacons ?? []) add(b, [3.6, 0.3, 0.15], [0, 0, 0], 3);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('dirKind', new THREE.Float32BufferAttribute(dk, 4));
+  const pts = new THREE.Points(g, LIGHT_MAT); pts.frustumCulled = false; pts.renderOrder = 3;
+  return pts;
+}
 function part(geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; }
 function lathe(profile, seg = 32) { seg = Math.max(seg, 32); const g = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg); g.rotateX(-Math.PI / 2); return g; }
 /* Tapered, swept wing panel. side +1 builds outward along +X, -1 along -X. */
+/* Wings, tails and fins have a real airfoil section (NACA 4-digit thickness, closed trailing edge) instead of a slab:
+   rounded leading edge, thickest at 30% chord, tapering to a sharp trailing edge. */
+const nacaRaw = c => 5 * (0.2969 * Math.sqrt(c) - 0.126 * c - 0.3516 * c * c + 0.2843 * c ** 3 - 0.1036 * c ** 4);
+const NACA_MAX = nacaRaw(0.2966);
+const naca = c => Math.max(nacaRaw(clamp(c, 0, 1)) / NACA_MAX, 0.03);
 function wing(span, root, tip, sweep, thick, dihedral, side) {
-  const g = new THREE.BoxGeometry(span, thick, root);
+  const g = new THREE.BoxGeometry(span, thick, root, 1, 1, 16);
   g.translate(side * span / 2, 0, 0);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
-    const t = Math.abs(p.getX(i)) / span;
+    const t = Math.abs(p.getX(i)) / span, c = p.getZ(i) / root + 0.5;
     p.setZ(i, p.getZ(i) * lerp(1, tip / root, t) + sweep * t);
-    p.setY(i, p.getY(i) * lerp(1, 0.55, t) + dihedral * t);
+    p.setY(i, Math.sign(p.getY(i)) * thick / 2 * naca(c) * lerp(1, 0.55, t) + dihedral * t);
   }
   g.computeVertexNormals();
   return g;
+}
+/* A control surface cut from a wing() at span fractions t0..t1, the aft `frac` of the chord, hung on its hinge line.
+   Returned as a group at the hinge whose child mesh turns about the hinge (local X). `vertical` builds it on a fin. */
+function ctrlSurface(args, at, side, t0, t1, frac, m, vertical = false) {
+  const [span, root, tip, sweep, thick, dihedral] = args;
+  const pt = (t, c, s) => { const ch = root * lerp(1, tip / root, t); return new V3(side * span * t, s * (thick / 2 * naca(c) * lerp(1, 0.55, t) * 1.12 + 0.004) + dihedral * t, (c - 0.5) * ch + sweep * t); };
+  const ch = 1 - frac;
+  const v = { At: pt(t0, ch, 1), Ab: pt(t0, ch, -1), Bt: pt(t1, ch, 1), Bb: pt(t1, ch, -1), Et: pt(t0, 1, 1), Eb: pt(t0, 1, -1), Ft: pt(t1, 1, 1), Fb: pt(t1, 1, -1) };
+  const pos = [], _a = new V3(), _b = new V3();
+  const tri = (a, b, c, out) => { _a.subVectors(b, a); _b.subVectors(c, a); if (_a.cross(_b).dot(out) < 0) [b, c] = [c, b]; pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z); };
+  const quad = (a, b, c, d, out) => { tri(a, b, c, out); tri(a, c, d, out); };
+  const U_ = new V3(0, 1, 0), D_ = new V3(0, -1, 0), F_ = new V3(0, 0, -1), A_ = new V3(0, 0, 1), I_ = new V3(-side, 0, 0), O_ = new V3(side, 0, 0);
+  quad(v.At, v.Bt, v.Ft, v.Et, U_); quad(v.Ab, v.Bb, v.Fb, v.Eb, D_); quad(v.At, v.Bt, v.Bb, v.Ab, F_);
+  quad(v.Et, v.Ft, v.Fb, v.Eb, A_); quad(v.At, v.Ab, v.Eb, v.Et, I_); quad(v.Bt, v.Bb, v.Fb, v.Ft, O_);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const R = new THREE.Matrix4(); if (vertical) R.makeRotationZ(Math.PI / 2);
+  geo.applyMatrix4(R);
+  const A = v.At.clone().add(v.Ab).multiplyScalar(0.5).applyMatrix4(R), B = v.Bt.clone().add(v.Bb).multiplyScalar(0.5).applyMatrix4(R);
+  const X = B.clone().sub(A).normalize(), up = new V3(0, 1, 0).applyMatrix4(R);
+  const Y = up.sub(X.clone().multiplyScalar(up.dot(X))).normalize(), Z = new V3().crossVectors(X, Y);
+  const basis = new THREE.Matrix4().makeBasis(X, Y, Z);
+  geo.translate(-A.x, -A.y, -A.z); geo.applyMatrix4(basis.clone().invert()); geo.computeVertexNormals();
+  const grp = new THREE.Group(); grp.position.copy(A).add(at); grp.quaternion.setFromRotationMatrix(basis);
+  const mesh = part(geo, m); grp.add(mesh);
+  // the hinge turns +rotation.x = trailing edge toward the surface's local -Y (down on a right wing, right on a fin)
+  grp.userData = { mesh, sgn: vertical ? 1 : side };
+  return grp;
+}
+const tire = (r, m, x, y, z) => { const o = part(wheel(r), m, x, y, z); o.userData.tire = r; return o; };
+/* Surfaces each have a travel limit (deg) and actuator rate (deg/s); limits are the real airplanes' (F-16 and P-51D
+   from their JSBSim flight models). The command is rate-limited, then lags a little, so surfaces move like hydraulics. */
+function addSurfaces(model, list) {
+  model.surfaces = list.map(([grp, kind, max, rate]) => { model.group.add(grp); return { grp, kind, max: max * Math.PI / 180, rate: rate * Math.PI / 180, cmd: 0, cur: 0, out: 0 }; });
 }
 const fin = (h, root, tip, sweep, thick) => wing(h, root, tip, sweep, thick, 0, 1).rotateZ(Math.PI / 2);
 const wheel = r => new THREE.CylinderGeometry(r, r, r * 0.7, 12).rotateZ(Math.PI / 2);
@@ -961,23 +1445,29 @@ function buildF16() {
   g.add(part(new THREE.BoxGeometry(2.9, 0.32, 8.4), body, 0, -0.05, 1.4));
   g.add(part(new THREE.BoxGeometry(1.25, 0.85, 3.4), body, 0, -1.0, -1.4));
   g.add(part(new THREE.BoxGeometry(1.08, 0.66, 0.1), black, 0, -1.0, -3.12));
+  const surf = [], WG = [4.1, 4.7, 1.1, 2.1, 0.2, 0], HS = [2.3, 2.4, 0.9, 1.2, 0.12, -0.15], FN = [3.3, 3.6, 1.2, 2.4, 0.16, 0];
+  const panel = mat(0x8a929b, { m: 0.15 });
   for (const s of [1, -1]) {
+    surf.push([ctrlSurface(WG, new V3(s * 1.0, -0.05, 1.6), s, 0.08, 0.6, 0.24, panel), s > 0 ? 'ailR' : 'ailL', 21.5, 80]);
+    surf.push([ctrlSurface(HS, new V3(s * 0.75, 0, 5.8), s, 0.06, 0.97, 0.62, panel), s > 0 ? 'stabR' : 'stabL', 25, 60]);
     g.add(part(wing(4.1, 4.7, 1.1, 2.1, 0.2, 0, s), body, s * 1.0, -0.05, 1.6));
     g.add(part(new THREE.CylinderGeometry(0.13, 0.13, 3.0, 8).rotateX(Math.PI / 2), white, s * 5.15, -0.05, 2.9));
     g.add(part(wing(2.3, 2.4, 0.9, 1.2, 0.12, -0.15, s), body, s * 0.75, 0, 5.8));
   }
   g.add(part(fin(3.3, 3.6, 1.2, 2.4, 0.16), body, 0, 0.75, 4.3));
+  surf.push([ctrlSurface(FN, new V3(0, 0.75, 4.3), 1, 0.06, 0.62, 0.3, panel, true), 'rud', 30, 120]);
   g.add(part(new THREE.SphereGeometry(1, 18, 10).scale(0.52, 0.5, 1.75), glass, 0, 0.78, -3.3));
-  g.add(part(new THREE.CylinderGeometry(0.58, 0.7, 1.3, 12).rotateX(Math.PI / 2), dark, 0, 0, 7.6));
+  const nozzle = part(new THREE.CylinderGeometry(0.58, 0.7, 1.3, 16, 1, true).rotateX(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x3a3632, roughness: 0.45, metalness: 0.7, side: THREE.DoubleSide }), 0, 0, 7.6);
+  g.add(nozzle);
   const flame = new THREE.Group();
-  const fo = new THREE.Mesh(new THREE.ConeGeometry(0.52, 5, 14, 1, true).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-  const fi = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2.6, 12, 1, true).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x9fc4ff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-  fo.position.z = 2.5; fi.position.z = 1.3; flame.add(fo, fi);
+  const fo = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.55, 5, 24, 16, true).rotateX(Math.PI / 2), flameMaterial(0));
+  const fi = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.36, 2.4, 20, 8, true).rotateX(Math.PI / 2), flameMaterial(1));
+  fo.position.z = 2.5; fi.position.z = 1.2; flame.add(fo, fi);
   const abLight = new THREE.PointLight(0xff8a3a, 0, 45, 2); abLight.position.z = 1.5; flame.add(abLight); flame.userData.light = abLight; flame.position.z = 8.25; flame.visible = false; g.add(flame);
-  gear.add(part(new THREE.BoxGeometry(0.12, 1.4, 0.12), white, 0, -1.25, -4.6), part(wheel(0.3), black, 0, -1.7, -4.6));
-  for (const s of [1, -1]) gear.add(part(new THREE.BoxGeometry(0.14, 1.2, 0.14), white, s * 1.15, -1.0, 0.9), part(wheel(0.38), black, s * 1.25, -1.62, 0.9));
+  gear.add(part(new THREE.BoxGeometry(0.12, 1.4, 0.12), white, 0, -1.25, -4.6), tire(0.3, black, 0, -1.7, -4.6));
+  for (const s of [1, -1]) gear.add(part(new THREE.BoxGeometry(0.14, 1.2, 0.14), white, s * 1.15, -1.0, 0.9), tire(0.38, black, s * 1.25, -1.62, 0.9));
   g.add(gear);
-  return { group: g, gear, flame, length: 15.6, span: 10.3, eye: new V3(0, 1.1, -3.5),
+  return { group: g, gear, flame, nozzle, surf, length: 15.6, span: 10.3, eye: new V3(0, 1.1, -3.5), beacons: [new V3(0, 4.0, 6.6)], strobeTail: true,
     wheels: [new V3(0, -2.0, 0.9), new V3(0, -2.0, -4.6)],
     body: [new V3(0, 0, -8.3), new V3(0, 0.1, 8.2), new V3(5.15, -0.05, 2.9), new V3(-5.15, -0.05, 2.9), new V3(0, 4.05, 6.5), new V3(3.05, -0.15, 6.7), new V3(-3.05, -0.15, 6.7)],
     tail: new V3(0, 0, 8.4), tips: [new V3(5.2, 0, 3.5), new V3(-5.2, 0, 3.5)], trails: [new V3(0, 0, 9)] };
@@ -992,7 +1482,11 @@ function buildP51() {
   g.add(part(new THREE.BoxGeometry(0.42, 0.06, 2.6), olive, 0, 0.9, -2.7));
   g.add(part(new THREE.BoxGeometry(0.8, 0.55, 2.6), body, 0, -0.98, 1.0));
   g.add(part(new THREE.BoxGeometry(0.66, 0.4, 0.06), black, 0, -1.0, -0.33));
+  const surf = [], WG = [5.1, 2.7, 1.25, 0.45, 0.24, 0.32], HS = [2.0, 1.45, 0.75, 0.3, 0.12, 0], FN = [1.75, 1.9, 0.75, 0.9, 0.12, 0];
+  const panel = mat(0xb4bac1, { m: 0.3, r: 0.38 });
   for (const s of [1, -1]) {
+    surf.push([ctrlSurface(WG, new V3(s * 0.55, -0.5, -0.4), s, 0.56, 0.95, 0.24, panel), s > 0 ? 'ailR' : 'ailL', 20, 70]);
+    surf.push([ctrlSurface(HS, new V3(s * 0.2, 0.25, 4.3), s, 0.1, 0.96, 0.36, panel), s > 0 ? 'elevR' : 'elevL', 10, 60]);
     g.add(part(wing(5.1, 2.7, 1.25, 0.45, 0.24, 0.32, s), body, s * 0.55, -0.5, -0.4));
     g.add(part(new THREE.BoxGeometry(0.5, 0.26, 2.0), black, s * 2.4, -0.42, -0.35));
     g.add(part(new THREE.BoxGeometry(0.5, 0.26, 1.9), white(), s * 2.95, -0.40, -0.33));
@@ -1000,14 +1494,15 @@ function buildP51() {
   }
   function white() { return mat(0xeeeeea); }
   g.add(part(fin(1.75, 1.9, 0.75, 0.9, 0.12), body, 0, 0.45, 3.9));
+  surf.push([ctrlSurface(FN, new V3(0, 0.45, 3.9), 1, 0.04, 0.9, 0.4, panel, true), 'rud', 20, 70]);
   g.add(part(new THREE.BoxGeometry(0.14, 0.45, 0.9), red, 0, 2.05, 4.85));
   g.add(part(new THREE.SphereGeometry(1, 18, 10).scale(0.47, 0.55, 1.15), glass, 0, 0.82, -0.1));
   const prop = propeller(4, 1.7, 0.2, dark); prop.position.z = -4.85; g.add(prop);
-  for (const s of [1, -1]) gear.add(part(new THREE.BoxGeometry(0.12, 1.3, 0.12), body, s * 1.6, -1.05, -1.2), part(wheel(0.42), black, s * 1.7, -1.58, -1.2));
+  for (const s of [1, -1]) gear.add(part(new THREE.BoxGeometry(0.12, 1.3, 0.12), body, s * 1.6, -1.05, -1.2), tire(0.42, black, s * 1.7, -1.58, -1.2));
   const ty = tailWheelY(A, -2.0, -1.2, 4.2);
-  gear.add(part(new THREE.BoxGeometry(0.08, 0.6, 0.08), body, 0, ty + 0.3, 4.2), part(wheel(0.15), black, 0, ty + 0.15, 4.2));
+  gear.add(part(new THREE.BoxGeometry(0.08, 0.6, 0.08), body, 0, ty + 0.3, 4.2), tire(0.15, black, 0, ty + 0.15, 4.2));
   g.add(gear);
-  return { group: g, gear, prop, length: 10.3, span: 11.3, eye: new V3(0, 1.18, -0.1),
+  return { group: g, gear, prop, surf, beacons: [], length: 10.3, span: 11.3, eye: new V3(0, 1.18, -0.1),
     wheels: [new V3(0, -2.0, -1.2), new V3(0, ty, 4.2)],
     body: [new V3(0, 0, -5.6), new V3(0, -1.7, -4.85), new V3(0, 0, 5.2), new V3(5.65, -0.18, 0.05), new V3(-5.65, -0.18, 0.05), new V3(0, 2.25, 4.9)],
     tail: new V3(0, 0, 5.3), tips: [new V3(5.65, -0.18, 0.1), new V3(-5.65, -0.18, 0.1)] };
@@ -1023,7 +1518,11 @@ function buildA380() {
   g.add(part(new THREE.BoxGeometry(2.6, 0.55, 1.4), dark, 0, 1.75, -33.4));
   const WR = 16.5, WT = 4.0, WS = 36.5, SW = 17, DH = 3.2, WX = 3.0, WY = -2.6, WZ = 3.0;
   const wingAt = ax => { const t = (ax - WX) / WS; return { t, le: WZ - WR / 2 * lerp(1, WT / WR, t) + SW * t, y: WY + DH * t }; };
+  const surf = [], panel = mat(0xe2e4e7, { flat: false, r: 0.42 }), bluep = mat(0x1a4589, { flat: false, r: 0.45 });
   for (const s of [1, -1]) {
+    surf.push([ctrlSurface([WS, WR, WT, SW, 1.3, DH], new V3(s * WX, WY, WZ), s, 0.7, 0.9, 0.2, panel), s > 0 ? 'ailR' : 'ailL', 25, 40]);
+    surf.push([ctrlSurface([WS, WR, WT, SW, 1.3, DH], new V3(s * WX, WY, WZ), s, 0.1, 0.62, 0.22, panel), s > 0 ? 'flapR' : 'flapL', 32, 6]);
+    surf.push([ctrlSurface([14.5, 9, 3.2, 7.5, 0.7, 1.2], new V3(s * 1.2, 0.8, 29), s, 0.12, 0.95, 0.3, panel), s > 0 ? 'elevR' : 'elevL', 30, 35]);
     g.add(part(wing(WS, WR, WT, SW, 1.3, DH, s), white, s * WX, WY, WZ));
     g.add(part(fin(2.6, 3.4, 1.4, 1.4, 0.2), blue, s * (WX + WS - 0.2), WY + DH, WZ + SW - 0.5));
     for (const ax of [11, 19.5]) {
@@ -1035,18 +1534,19 @@ function buildA380() {
     g.add(part(wing(14.5, 9, 3.2, 7.5, 0.7, 1.2, s), white, s * 1.2, 0.8, 29));
   }
   g.add(part(fin(13.5, 12.5, 4.6, 8.5, 0.8), blue, 0, 3.3, 26.5));
+  surf.push([ctrlSurface([13.5, 12.5, 4.6, 8.5, 0.8, 0], new V3(0, 3.3, 26.5), 1, 0.04, 0.95, 0.3, bluep, true), 'rud', 30, 40]);
   g.add(part(new THREE.BoxGeometry(5.5, 1.2, 16), grey, 0, -3.8, 3.5));
   gear.add(part(new THREE.BoxGeometry(0.35, 3.0, 0.35), grey, 0, -5.0, -27.5));
-  for (const s of [1, -1]) gear.add(part(wheel(0.65), black, s * 0.45, -6.55, -27.5));
+  for (const s of [1, -1]) gear.add(tire(0.65, black, s * 0.45, -6.55, -27.5));
   for (const bx of [2.4, 6.2]) for (const s of [1, -1]) {
     const z0 = bx < 4 ? 6.5 : 3.5;
     gear.add(part(new THREE.BoxGeometry(0.4, 2.6, 0.4), grey, s * bx, -4.9, z0));
     gear.add(part(new THREE.BoxGeometry(0.3, 0.3, 3.6), grey, s * bx, -6.5, z0));
-    for (const dz of [-1.4, 0, 1.4]) for (const dx of [-0.5, 0.5]) gear.add(part(wheel(0.7), black, s * bx + dx, -6.5, z0 + dz));
+    for (const dz of [-1.4, 0, 1.4]) for (const dx of [-0.5, 0.5]) gear.add(tire(0.7, black, s * bx + dx, -6.5, z0 + dz));
   }
   g.add(gear);
   const i = wingAt(11), o = wingAt(19.5);
-  return { group: g, gear, length: 73, span: 79.8, eye: new V3(0, 2.0, -32.6),
+  return { group: g, gear, surf, length: 73, span: 79.8, eye: new V3(0, 2.0, -32.6), beacons: [new V3(0, 4.35, 2), new V3(0, -4.45, 2)], doubleStrobe: true, strobeTail: true,
     wheels: [new V3(0, -7.2, 4.5), new V3(0, -7.2, -27.5)],
     body: [new V3(0, 0, -36.6), new V3(0, 0, 36.5), new V3(39.4, 0.6, 20), new V3(-39.4, 0.6, 20), new V3(0, 16.8, 35),
       new V3(11, i.y - 3.6, i.le - 1.6), new V3(-11, i.y - 3.6, i.le - 1.6), new V3(19.5, o.y - 3.6, o.le - 1.6), new V3(-19.5, o.y - 3.6, o.le - 1.6)],
@@ -1057,25 +1557,29 @@ function buildStunt() {
   const red = mat(0xd3282e, { r: 0.4 }), white = mat(0xf3f1ea, { r: 0.45 }), navy = mat(0x1d2a4a), glass = mat(0x2b3a4a, { r: 0.08, m: 0.6, op: 0.62, flat: false }), black = mat(0x16181a);
   g.add(part(lathe([[0.08, -3.7], [0.22, -3.1], [0.42, -1.6], [0.55, -0.2], [0.58, 0.9], [0.56, 1.7], [0.5, 2.5]], 14).scale(1, 1.2, 1), red));
   g.add(part(new THREE.ConeGeometry(0.3, 0.55, 12).rotateX(-Math.PI / 2), white, 0, 0, -2.78));
+  const surf = [], panelW = mat(0xe4e2da, { r: 0.45 }), panelR = mat(0xc22228, { r: 0.4 });
   for (const s of [1, -1]) {
+    surf.push([ctrlSurface([3.6, 1.95, 1.05, 0.2, 0.2, 0.05], new V3(s * 0.3, -0.25, -0.35), s, 0.12, 0.97, 0.3, panelW), s > 0 ? 'ailR' : 'ailL', 30, 160]);
+    surf.push([ctrlSurface([1.45, 0.95, 0.6, 0.15, 0.08, 0], new V3(s * 0.15, 0.1, 3.1), s, 0.06, 0.97, 0.45, panelW), s > 0 ? 'elevR' : 'elevL', 25, 120]);
     g.add(part(wing(3.6, 1.95, 1.05, 0.2, 0.2, 0.05, s), white, s * 0.3, -0.25, -0.35));
     g.add(part(new THREE.BoxGeometry(0.75, 0.05, 1.25), red, s * 3.35, -0.13, -0.18));
     g.add(part(new THREE.BoxGeometry(0.28, 0.05, 1.6), navy, s * 1.6, -0.12, -0.3));
     g.add(part(wing(1.45, 0.95, 0.6, 0.15, 0.08, 0, s), white, s * 0.15, 0.1, 3.1));
   }
   g.add(part(fin(1.15, 1.25, 0.7, 0.45, 0.08), red, 0, 0.35, 3.0));
+  surf.push([ctrlSurface([1.15, 1.25, 0.7, 0.45, 0.08, 0], new V3(0, 0.35, 3.0), 1, 0.02, 0.95, 0.5, panelR, true), 'rud', 30, 160]);
   g.add(part(new THREE.BoxGeometry(0.1, 0.5, 0.5), white, 0, 1.0, 3.4));
   g.add(part(new THREE.SphereGeometry(1, 16, 10).scale(0.42, 0.42, 1.05), glass, 0, 0.6, 0.15));
   const prop = propeller(3, 1.0, 0.16, black); prop.position.z = -2.58; g.add(prop);
   for (const s of [1, -1]) {
     const leg = part(new THREE.BoxGeometry(0.08, 0.9, 0.12), white, s * 0.6, -0.78, -0.9); leg.rotation.z = s * 0.75; gear.add(leg);
-    gear.add(part(wheel(0.2), black, s * 0.95, -1.05, -0.9));
+    gear.add(tire(0.2, black, s * 0.95, -1.05, -0.9));
     gear.add(part(new THREE.SphereGeometry(1, 10, 8).scale(0.13, 0.24, 0.5), red, s * 0.95, -0.98, -0.9));
   }
   const ty = tailWheelY(A, -1.25, -0.9, 3.35);
-  gear.add(part(wheel(0.08), black, 0, ty + 0.08, 3.35), part(new THREE.BoxGeometry(0.04, 0.2, 0.04), black, 0, ty + 0.2, 3.35));
+  gear.add(tire(0.08, black, 0, ty + 0.08, 3.35), part(new THREE.BoxGeometry(0.04, 0.2, 0.04), black, 0, ty + 0.2, 3.35));
   g.add(gear);
-  return { group: g, gear, prop, length: 6.8, span: 7.5, eye: new V3(0, 1.0, 0.3),
+  return { group: g, gear, prop, surf, beacons: [], length: 6.8, span: 7.5, eye: new V3(0, 1.0, 0.3),
     wheels: [new V3(0, -1.25, -0.9), new V3(0, ty, 3.35)],
     body: [new V3(0, 0, -3.06), new V3(0, -1.0, -2.58), new V3(3.9, -0.2, 0), new V3(-3.9, -0.2, 0), new V3(0, 0, 3.7), new V3(0, 1.5, 3.4)],
     tail: new V3(0, 0, 3.75), tips: [new V3(3.9, -0.2, 0), new V3(-3.9, -0.2, 0)] };
@@ -1355,6 +1859,10 @@ function loadPlane(id) {
   if (P.model) scene.remove(P.model.group);
   const A = P.spec = SPECS[id];
   P.model = BUILDERS[id]();
+  addSurfaces(P.model, P.model.surf ?? []);
+  P.model.tires = []; P.model.gear.traverse(o => { if (o.userData.tire) P.model.tires.push(o); });
+  P.model.group.add(navLights(P.model));
+  P.gearT = 1; P.ab = 0; P.heat = 0; P.wheelV = 0;
   P.cockpit = buildCockpit(id);
   { const box = new THREE.Box3(), eye = P.model.eye; P.model.hull = [];
     P.model.group.updateMatrixWorld(true);
@@ -1398,7 +1906,7 @@ function placeAirborne() {
   P.throttle = A.stats.cruiseThr; P.gearDown = !A.retract; P.flaps = false; P.onGround = false; P.airTime = 10;
   P.prevPos.copy(P.pos);
 }
-function spawn() { spawnMode === 'air' ? placeAirborne() : placeOnRunway(); syncModel(); camQ.copy(P.quat); flyby.pos = null; }
+function spawn() { spawnMode === 'air' ? placeAirborne() : placeOnRunway(); P.gearT = P.gearDown ? 1 : 0; P.ab = 0; syncModel(); camQ.copy(P.quat); flyby.pos = null; }
 
 /* ================================================================ ring course */
 const ringMats = {
@@ -1689,13 +2197,56 @@ function crash(reason) {
 
 /* ================================================================ model + effects */
 const flameScale = new V3();
-function syncModel() { P.model.group.position.copy(P.pos); P.model.group.quaternion.copy(P.quat); P.model.gear.visible = P.gearDown; }
+function syncModel() { P.model.group.position.copy(P.pos); P.model.group.quaternion.copy(P.quat); }
+/* Aircraft animation, every frame and in every mode: control surfaces through their actuators, wheels rolling with
+   the ground, gear folding up over three seconds, nozzle heat and the afterburner spooling. In the hangar the pilot
+   runs a control check: stick back and forth, side to side, then the rudder pedals. */
+function animateAircraft(dt) {
+  const A = P.spec, M = P.model, live = mode === 'fly' && !P.crashed;
+  let pitch = 0, roll = 0, yaw = 0;
+  if (live) { pitch = inp.pitch; roll = inp.roll; yaw = inp.yaw; }
+  else if (mode === 'menu') {
+    const t = (performance.now() / 1000) % 12, w = (a, b) => t > a && t < b ? Math.sin((t - a) / (b - a) * Math.PI * 2) : 0;
+    pitch = w(1, 3); roll = w(4, 6); yaw = w(7, 9);
+  }
+  const flaps = (mode === 'fly' ? P.flaps : A.flapsCL > 0) ? 1 : 0;
+  const lag = 1 - Math.exp(-dt * 20);
+  for (const s of M.surfaces) {
+    let c = 0;
+    switch (s.kind) {
+      case 'ailR': c = -roll + (A.id === 'f16' ? flaps * 0.9 : 0); break;
+      case 'ailL': c = roll + (A.id === 'f16' ? flaps * 0.9 : 0); break;
+      case 'stabR': c = -pitch - 0.35 * roll; break;
+      case 'stabL': c = -pitch + 0.35 * roll; break;
+      case 'elevR': case 'elevL': c = -pitch; break;
+      case 'rud': c = yaw; break;
+      case 'flapR': case 'flapL': c = flaps; break;
+    }
+    const target = clamp(c, -1, 1) * s.max;
+    s.cur += clamp(target - s.cur, -s.rate * dt, s.rate * dt);
+    s.out += (s.cur - s.out) * lag;
+    s.grp.userData.mesh.rotation.x = s.grp.userData.sgn * s.out;
+  }
+  // wheels: rolling at ground speed on the ground, spinning down in the air, braked to a stop as they retract
+  P.wheelV = live && P.onGround ? P.V : P.wheelV * Math.exp(-dt / (P.gearDown ? 4 : 0.3));
+  for (const t of M.tires) t.rotation.x -= P.wheelV / t.userData.tire * dt;
+  // gear: folds up into the airframe (shrinks toward it) over about three seconds
+  const gWant = mode === 'fly' ? (P.gearDown ? 1 : 0) : 1;
+  P.gearT += clamp(gWant - P.gearT, -dt / 3, dt / 3);
+  const ge = P.gearT * P.gearT * (3 - 2 * P.gearT);
+  M.gear.visible = P.gearT > 0.01; M.gear.scale.set(0.6 + 0.4 * ge, 0.08 + 0.92 * ge, 0.6 + 0.4 * ge);
+  // afterburner spool and nozzle heat
+  P.ab += ((live && P.boost ? 1 : 0) - P.ab) * (1 - Math.exp(-dt * 7));
+  P.heat += ((live ? smooth(0.55, 1, P.throttle) * 0.35 + (P.boost ? 1 : 0) : 0) - P.heat) * (1 - Math.exp(-dt * 1.5));
+  if (M.nozzle) { M.nozzle.material.emissive.setRGB(1, 0.3 + 0.35 * P.ab, 0.06 + 0.25 * P.ab); M.nozzle.material.emissiveIntensity = P.heat * 1.4; }
+}
 const SMOKE_COL = new THREE.Color(0xf6f4ee), VAPOR = new THREE.Color(0xffffff), DARK = new THREE.Color(0x4a4744);
 let smokeAcc = 0, vaporAcc = 0, wreckAcc = 0, trailAcc = 0;
 function effects(dt) {
   const A = P.spec, M = P.model;
   smokeFx.update(dt); fireFx.update(dt);
-  if (mode === 'menu') { syncModel(); if (M.prop) M.prop.rotation.z += dt * 2; return; }
+  animateAircraft(dt);
+  if (mode !== 'fly') { syncModel(); if (M.prop) M.prop.rotation.z += dt * 2; return; }
   if (P.crashed) {
     P.crashTime += dt; wreckAcc += dt * 14;
     if (P.crashTime < 12) while (wreckAcc > 1) { wreckAcc--; _t.set(Math.random() * 6 - 3, Math.random() * 4, Math.random() * 6 - 3); smokeFx.emit(P.pos, _t, 7, 6 * A.length / 15, 7 * A.length / 15, DARK, 0.3, 2.5); }
@@ -1708,9 +2259,10 @@ function effects(dt) {
     M.prop.userData.disc.material.opacity = 0.18 * P.throttle;
   }
   if (M.flame) {
-    M.flame.visible = P.boost;
-    if (P.boost) { const f = 0.85 + Math.random() * 0.3; M.flame.scale.set(1, 1, f); }
-    M.flame.userData.light.intensity = P.boost ? 60 * (0.8 + Math.random() * 0.4) : 0;
+    M.flame.visible = P.ab > 0.02;
+    M.flame.scale.set(0.8 + 0.2 * P.ab, 0.8 + 0.2 * P.ab, 0.35 + 0.65 * P.ab);
+    for (const c of M.flame.children) if (c.material?.uniforms) c.material.uniforms.amt.value = P.ab;
+    M.flame.userData.light.intensity = 60 * P.ab * (0.8 + Math.random() * 0.4);
   }
   if (P.smoke) {
     smokeAcc += dt * 70;
@@ -1755,6 +2307,7 @@ let menuAng = 0.6;
 function updateCamera(dt) {
   const A = P.spec;
   camera.up.set(0, 1, 0);
+  if (mode === 'glide') { glideCamera(dt); return; }
   if (mode === 'menu') {
     menuAng += dt * 0.12;
     const r = A.length * 1.55 + 6;
@@ -1814,12 +2367,14 @@ function resize() {
   W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio, 2);
   const Q = QUALITY[qLevel];
   renderer.setPixelRatio(Math.min(devicePixelRatio, Q.pr)); bloom.enabled = Q.post; uDetail.value = Q.detail;
+  if (rays) { rays.enabled = Q.post; rays.u.steps.value = Q.rays ?? 20; }
+  if (meadow) setMeadowCount(Q.meadow ?? 0);
   if (terrainLOD.mesh) terrainLOD.mesh.geometry = Q.lowTerrain ? terrainLOD.low : terrainLOD.high;
   if (cloudGeo) cloudGeo.instanceCount = Math.round(cloudGeo.userData.total * Q.clouds);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.set(Q.shadow, Q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   renderer.setSize(W, H, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix();
   hud.width = W * dpr; hud.height = H * dpr;
-  smokeFx.mat.uniforms.scale.value = fireFx.mat.uniforms.scale.value = H * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
+  smokeFx.mat.uniforms.scale.value = fireFx.mat.uniforms.scale.value = LIGHT_MAT.uniforms.uScale.value = H * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
 }
 addEventListener('resize', resize);
 // inside a website frame the window can change size without a resize event reaching us: watch the page itself too
@@ -1967,7 +2522,7 @@ let toastTimer = 0;
 function toast(msg, secs = 3) { const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.opacity = 0, secs * 1000); }
 
 /* ================================================================ input */
-function setCamMode(m) { camMode = m; flyby.pos = null; camQ.copy(P.quat); $('hCam').textContent = `${m.toUpperCase()} CAM${coarse ? '' : ' · H FOR HELP'}`; }
+function setCamMode(m) { if (mode === 'glide') return; camMode = m; flyby.pos = null; camQ.copy(P.quat); $('hCam').textContent = `${m.toUpperCase()} CAM${coarse ? '' : ' · H FOR HELP'}`; }
 const TOGGLES = {
   KeyG() { if (ctl === 'easy') return toast('Gear is automatic in Easy mode'); if (!P.spec.retract) return toast('The Extra has fixed gear'); if (P.onGround && P.gearDown) return toast('Gear stays down on the ground'); P.gearDown = !P.gearDown; toast(P.gearDown ? 'Gear down' : 'Gear up', 1.5); },
   KeyF() { if (ctl === 'easy') return toast('Flaps are automatic in Easy mode'); if (!P.spec.flapsCL) return toast('No flaps on this airplane'); P.flaps = !P.flaps; toast(P.flaps ? 'Flaps down' : 'Flaps up', 1.5); },
@@ -1980,8 +2535,14 @@ const TOGGLES = {
 };
 addEventListener('keydown', e => {
   if (e.metaKey) return;
-  if (mode === 'fly' && !paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
-  if (e.code === 'Escape' || e.code === 'KeyP') { if (mode === 'fly') paused ? resume() : openMenu(); return; }
+  if ((mode === 'fly' || mode === 'glide') && !paused && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
+  if (e.code === 'Escape' || e.code === 'KeyP') { if ((mode === 'fly' || mode === 'glide') && performance.now() - (G.menuAt ?? -1e9) > 400) paused ? resume() : openMenu(); return; }
+  if (mode === 'glide' && !paused) {
+    keys.add(e.code);
+    if (!e.repeat && /^Digit[1-6]$/.test(e.code)) glideTo(+e.code[5] - 1);
+    if (!e.repeat && (e.code === 'KeyM' || e.code === 'KeyH')) TOGGLES[e.code]();
+    return;
+  }
   if (mode !== 'fly' || paused) return;
   keys.add(e.code);
   if (!e.repeat && TOGGLES[e.code] && !(P.crashed && e.code !== 'KeyR' && e.code !== 'KeyM' && e.code !== 'KeyH')) TOGGLES[e.code]();
@@ -2018,10 +2579,10 @@ function readInputs(dt) {
   P.boost = want;
   P.brakes = k('KeyB') || touch.brake;
 }
-$('gl').addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || mode !== 'fly') return; look.drag = true; look.lx = e.clientX; look.ly = e.clientY; capture($('gl'), e.pointerId); });
-$('gl').addEventListener('pointermove', e => { if (!look.drag) return; look.yaw = clamp(look.yaw - (e.clientX - look.lx) * 0.005, -2.6, 2.6); look.pitch = clamp(look.pitch - (e.clientY - look.ly) * 0.004, -1.2, 1.2); look.lx = e.clientX; look.ly = e.clientY; });
-$('gl').addEventListener('pointerup', () => look.drag = false);
-$('gl').addEventListener('pointercancel', () => look.drag = false);
+$('gl').addEventListener('pointerdown', e => { if (mode === 'glide') return glidePointerDown(e); if (e.pointerType === 'touch' || mode !== 'fly') return; look.drag = true; look.lx = e.clientX; look.ly = e.clientY; capture($('gl'), e.pointerId); });
+$('gl').addEventListener('pointermove', e => { if (mode === 'glide') return glidePointerMove(e); if (!look.drag) return; look.yaw = clamp(look.yaw - (e.clientX - look.lx) * 0.005, -2.6, 2.6); look.pitch = clamp(look.pitch - (e.clientY - look.ly) * 0.004, -1.2, 1.2); look.lx = e.clientX; look.ly = e.clientY; });
+$('gl').addEventListener('pointerup', e => { look.drag = false; glidePointerUp(e); });
+$('gl').addEventListener('pointercancel', e => { look.drag = false; glidePointerUp(e); });
 
 // touch controls
 function capture(el, id) { try { el.setPointerCapture(id); } catch {} }
@@ -2045,6 +2606,113 @@ const coarse = matchMedia('(pointer: coarse)').matches;
       for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { touch[act] = false; b.classList.remove('on'); });
     } else b.addEventListener('click', () => { ({ gear: TOGGLES.KeyG, flaps: TOGGLES.KeyF, smoke: TOGGLES.KeyT, cam: TOGGLES.KeyC })[act](); });
   }
+}
+
+/* ================================================================ glide: a free camera, no airplane
+   Abyssal Garden's swimming, in air: the mouse looks, WASD and E/Q push, Shift goes faster, and velocity eases toward
+   what the keys ask for (time constant 1/4.5 s), so starts and stops are soft. The ground is solid: hit it and you
+   slide along it instead of stopping. On a touchscreen, hold a finger down to glide forward and slide it to steer;
+   a second finger goes faster. */
+const G = { pos: new V3(), vel: new V3(), yaw: 0, pitch: 0, touches: new Map(), spots: [] };
+const GLIDE_SLOW = 45, GLIDE_FAST = 240, GLIDE_CLEAR = 2.5;
+{
+  // six viewpoints, found from the terrain so they stay right if the valley changes
+  const look = (x, y, z, tx, ty, tz) => { const dx = tx - x, dy = ty - y, dz = tz - z; return { pos: new V3(x, y, z), yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }; };
+  const sx = SUN_DIR.x, sz = SUN_DIR.z;
+  G.spots.push(look(18, RW.h + 4, RW.len / 2 + 160, 0, RW.h + 30, -800));                       // 1 runway threshold, looking up the runway
+  { const x = 2600, z = -3000, h = groundAt(x, z); G.spots.push(look(x, h + 3, z, x - 900, h + 120, z - 2500)); } // 2 in the meadow
+  { let best = null; for (let i = 0; i < 4000; i++) { const a = i * 2.39996, d = 3000 + (i % 97) * 60, x = Math.cos(a) * d, z = Math.sin(a) * d, h = groundAt(x, z); if (h > 900 && h < 1500 && (!best || groundAt(x - sx * 600, z - sz * 600) < best.h - 250)) best = { x, z, h }; if (best && i > 1500) break; }
+    best ??= { x: 6000, z: 3000, h: groundAt(6000, 3000) };
+    G.spots.push(look(best.x - sx * 900, best.h + 120, best.z - sz * 900, best.x + sx * 4000, best.h + 1400, best.z + sz * 4000)); }  // 3 below a ridge, into the sun and its shafts
+  G.spots.push(look(-2000, CLOUD_H + 900, 2500, -2000 + sx * 5000, CLOUD_H + 600, 2500 + sz * 5000)); // 4 above the clouds
+  { let s = null; for (let i = 0; i < 3000 && !s; i++) { const x = Math.cos(i * 2.4) * (2000 + i * 3), z = Math.sin(i * 2.4) * (2000 + i * 3), h = groundAt(x, z); if (h > 40 && h < 500 && fbm(x / 2500 + 40, z / 2500, 3) > 0.3) s = { x, z, h }; }
+    s ??= { x: -4000, z: 2000, h: groundAt(-4000, 2000) }; G.spots.push(look(s.x, s.h + 6, s.z, s.x + 300, s.h + 30, s.z + 100)); } // 5 among the trees
+  { let s = null; for (let i = 0; i < 720 && !s; i++) { const a = i / 720 * 6.283, x = Math.cos(a) * 15500, z = Math.sin(a) * 15500, h = groundAt(x, z); if (h > 4 && h < 30) s = { x, z, h, a }; }
+    s ??= { x: 15500, z: 0, h: 10, a: 0 }; G.spots.push(look(s.x, s.h + 25, s.z, s.x + Math.cos(s.a) * 3000, s.h, s.z + Math.sin(s.a) * 3000)); } // 6 the coast, looking out to sea
+}
+function cloudSpot() {
+  // the nearest thick cloud (as it has drifted by now), and a spot in its sun shadow 250 m above ground, facing the sun
+  const cv = U.cloudTex.value?.image; if (!cv) return null;
+  const N = cv.width, d = cv.getContext('2d').getImageData(0, 0, N, N).data, off = U.cloudOff.value;
+  let best = null;
+  for (let j = 0; j < N; j += 2) for (let i = 0; i < N; i += 2) {
+    if (d[(j * N + i) * 4] < 200) continue;
+    let x = (i + 0.5) / N * CLOUD_SPAN - CLOUD_SPAN / 2 + off.x, z = (j + 0.5) / N * CLOUD_SPAN - CLOUD_SPAN / 2 + off.y;
+    x = ((x + CLOUD_SPAN * 1.5) % CLOUD_SPAN) - CLOUD_SPAN / 2; z = ((z + CLOUD_SPAN * 1.5) % CLOUD_SPAN) - CLOUD_SPAN / 2;
+    const dd = Math.hypot(x, z); if (dd > 9000 || (best && dd > best.dd)) continue;
+    for (const y0 of [250, 450, 700]) {
+      const s = (CLOUD_H - y0 - 300) / SUN_DIR.y, px = x - SUN_DIR.x * s, pz = z - SUN_DIR.z * s;
+      if (Math.abs(px) > 15000 || Math.abs(pz) > 15000) continue;
+      const y = surfaceAt(px, pz) + y0; if (y > CLOUD_H - 300) continue;
+      best = { dd, pos: new V3(px, y, pz) }; break;
+    }
+  }
+  if (!best) return null;
+  return { pos: best.pos, yaw: Math.atan2(-SUN_DIR.x, -SUN_DIR.z), pitch: 0.32 };
+}
+function planeSpot() {
+  // beside and behind the parked airplane, looking up the runway past it
+  const L = P.spec.length, p = P.pos;
+  const pos = new V3(p.x + L * 0.95 + 4, RW.h + L * 0.28 + 2, p.z + L * 1.5 + 6), tx = p.x - 4, tz = p.z - 900;
+  return { pos, yaw: Math.atan2(-(tx - pos.x), -(tz - pos.z)), pitch: Math.atan2(RW.h + 8 - pos.y, Math.hypot(tx - pos.x, tz - pos.z)) - 0.04 };
+}
+function glideTo(i) { const s = i === 0 ? planeSpot() : i === 2 ? cloudSpot() ?? G.spots[i] : G.spots[i]; if (!s) return; G.pos.copy(s.pos); G.yaw = s.yaw; G.pitch = s.pitch; G.vel.set(0, 0, 0); toast(`Viewpoint ${i + 1}`, 1.2); }
+function lockPointer() { if (!coarse && !document.pointerLockElement) try { const p = $('gl').requestPointerLock?.(); p?.catch?.(() => {}); } catch {} }
+function startGlide() {
+  Sound.init();
+  if (P.spec.id !== selected) loadPlane(selected);
+  placeOnRunway(); syncModel();
+  mode = 'glide'; paused = false; camMode = 'chase';
+  $('menu').hidden = true; $('hudui').hidden = false; $('touch').hidden = true; $('resume').hidden = true;
+  $('hudui').classList.add('glide'); $('help').classList.add('glide');
+  $('hName').textContent = 'Glide'; $('hCam').textContent = coarse ? 'FREE CAMERA' : 'FREE CAMERA · H FOR HELP';
+  glideTo(0); lockPointer();
+  toast(coarse ? 'Hold a finger down to glide, slide it to steer' : 'Mouse looks · WASD glides · E/Q up and down · Shift for speed · 1–6 viewpoints', 6);
+  if (!coarse) { $('help').hidden = false; setTimeout(() => $('help').hidden = true, 10000); }
+}
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && mode === 'glide' && !paused) openMenu(); });
+document.addEventListener('mousemove', e => {
+  if (mode !== 'glide' || paused || document.pointerLockElement !== $('gl')) return;
+  G.yaw -= e.movementX * 0.0022; G.pitch = clamp(G.pitch - e.movementY * 0.0022, -1.55, 1.55);
+});
+function glidePointerDown(e) {
+  if (paused) return;
+  if (e.pointerType === 'touch') { G.touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); capture($('gl'), e.pointerId); return; }
+  if (document.pointerLockElement) return;
+  lockPointer(); look.drag = true; look.lx = e.clientX; look.ly = e.clientY; capture($('gl'), e.pointerId);
+}
+function glidePointerMove(e) {
+  const t = G.touches.get(e.pointerId);
+  if (t) { if ([...G.touches.keys()][0] === e.pointerId) { G.yaw -= (e.clientX - t.x) * 0.005; G.pitch = clamp(G.pitch - (e.clientY - t.y) * 0.004, -1.55, 1.55); } t.x = e.clientX; t.y = e.clientY; return; }
+  if (!look.drag || document.pointerLockElement) return;
+  G.yaw -= (e.clientX - look.lx) * 0.004; G.pitch = clamp(G.pitch - (e.clientY - look.ly) * 0.004, -1.55, 1.55); look.lx = e.clientX; look.ly = e.clientY;
+}
+function glidePointerUp(e) { G.touches.delete(e.pointerId); }
+const _gn = new V3();
+function glideStep(dt) {
+  const k = c => keys.has(c) ? 1 : 0, nT = G.touches.size;
+  const sp = k('ShiftLeft') || k('ShiftRight') || nT > 1 ? GLIDE_FAST : GLIDE_SLOW, e = 1 - Math.exp(-dt * 4.5);
+  let mf = nT ? 0.7 : (k('KeyW') || k('ArrowUp')) - (k('KeyS') || k('ArrowDown')), mr = (k('KeyD') || k('ArrowRight')) - (k('KeyA') || k('ArrowLeft')), mu = k('KeyE') - k('KeyQ');
+  const mn = Math.hypot(mf, mr, mu); if (mn > 1) { mf /= mn; mr /= mn; mu /= mn; }   // diagonals are no faster
+  const cp = Math.cos(G.pitch), sy = Math.sin(G.yaw), cy = Math.cos(G.yaw);
+  let tx = -sy * cp * mf + cy * mr, ty = Math.sin(G.pitch) * mf + mu, tz = -cy * cp * mf - sy * mr;
+  const tn = Math.hypot(tx, ty, tz), ts = sp / Math.max(tn, 1);
+  G.vel.x += (tx * ts - G.vel.x) * e; G.vel.y += (ty * ts - G.vel.y) * e; G.vel.z += (tz * ts - G.vel.z) * e;
+  G.pos.addScaledVector(G.vel, dt);
+  G.pos.x = clamp(G.pos.x, -19500, 19500); G.pos.z = clamp(G.pos.z, -19500, 19500); G.pos.y = Math.min(G.pos.y, 7000);
+  // the ground is solid: lift back out and drop the velocity going into it, so you slide along the slope
+  const floor = surfaceAt(G.pos.x, G.pos.z) + GLIDE_CLEAR;
+  if (G.pos.y < floor) {
+    G.pos.y = floor;
+    _gn.set(surfaceAt(G.pos.x - 2, G.pos.z) - surfaceAt(G.pos.x + 2, G.pos.z), 4, surfaceAt(G.pos.x, G.pos.z - 2) - surfaceAt(G.pos.x, G.pos.z + 2)).normalize();
+    const vn = G.vel.dot(_gn); if (vn < 0) G.vel.addScaledVector(_gn, -vn);
+  }
+}
+function glideCamera(dt) {
+  camera.position.copy(G.pos);
+  _e.set(G.pitch, G.yaw, 0); camera.quaternion.setFromEuler(_e);
+  const fov = 68 + clamp(G.vel.length() / GLIDE_FAST, 0, 1) * 10;
+  camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix();
 }
 
 /* ================================================================ menu */
@@ -2085,7 +2753,7 @@ function startFlight() {
   Sound.init();
   if (P.spec.id !== selected) loadPlane(selected);
   spawn();
-  mode = 'fly'; paused = false;
+  mode = 'fly'; paused = false; $('hudui').classList.remove('glide'); $('help').classList.remove('glide');
   $('menu').hidden = true; $('hudui').hidden = false; $('touch').hidden = !coarse; $('resume').hidden = true;
   $('hName').textContent = P.spec.name;
   if (flights++ === 0 && !coarse) { $('help').hidden = false; setTimeout(() => $('help').hidden = true, 12000); }
@@ -2095,9 +2763,15 @@ function startFlight() {
   toast(tip, 6);
   ez.climb = ez.turn = 0; ez.flapsOn = P.flaps;
 }
-function openMenu() { paused = true; keys.clear(); $('menu').hidden = false; $('resume').hidden = false; $('touch').hidden = true; Sound.update(); }
-function resume() { paused = false; $('menu').hidden = true; $('touch').hidden = !coarse; }
+function openMenu() {
+  paused = true; keys.clear(); G.touches.clear(); G.menuAt = performance.now(); $('menu').hidden = false; $('resume').hidden = false; $('touch').hidden = true;
+  $('resume').textContent = mode === 'glide' ? 'Resume glide' : 'Resume flight';
+  if (document.pointerLockElement) document.exitPointerLock?.();
+  Sound.update();
+}
+function resume() { paused = false; $('menu').hidden = true; $('touch').hidden = !coarse || mode === 'glide'; if (mode === 'glide') lockPointer(); }
 $('fly').addEventListener('click', startFlight);
+$('glideBtn').addEventListener('click', startGlide);
 $('resume').addEventListener('click', resume);
 $('again').addEventListener('click', () => spawn());
 $('toHangar').addEventListener('click', openMenu);
@@ -2143,10 +2817,18 @@ function frameBody(now) {
     readInputs(dt);
     if (!P.crashed) { acc += dt; while (acc >= STEP) { if (ctl === 'easy') easyAssist(); physics(STEP); acc -= STEP; if (P.crashed) { acc = 0; break; } } }
   }
+  if (mode === 'glide' && !paused) glideStep(dt);
   if (!paused) { effects(dt); updateCamera(dt); }
   sky.position.copy(camera.position);
-  sun.position.copy(P.pos).addScaledVector(SUN_DIR, 1500); sun.target.position.copy(P.pos); sun.target.updateMatrixWorld();
+  const shC = mode === 'glide' ? camera.position : P.pos;
+  sun.position.copy(shC).addScaledVector(SUN_DIR, 1500); sun.target.position.copy(shC); sun.target.updateMatrixWorld();
   waterTime.value = now / 1000;
+  U.time.value = (now / 1000) % 3600;
+  const wd = (now / 1000) * WIND_SPEED; U.cloudOff.value.set((WIND.x * wd) % CLOUD_SPAN, (WIND.y * wd) % CLOUD_SPAN);   // each axis wraps on the tile's own period
+  U.planePos.value.copy(P.pos);
+  const pAgl = P.pos.y - surfaceAt(P.pos.x, P.pos.z);
+  U.blast.value = mode === 'fly' && !P.crashed ? (P.throttle * 0.8 + (P.boost ? 0.5 : 0)) * clamp(1 - pAgl / 25, 0, 1) : 0;
+  if (meadow) meadow.visible = meadow.userData.on && camera.position.y - surfaceAt(camera.position.x, camera.position.z) < 320;
   updateCockpit();
   const nearWant = camMode === 'cockpit' && mode === 'fly' ? 0.05 : 0.3;
   if (camera.near !== nearWant) { camera.near = nearWant; camera.updateProjectionMatrix(); }
@@ -2181,6 +2863,8 @@ window.__bench = (n = 15, opts = {}) => {
   bloom.enabled = sb; renderer.shadowMap.enabled = ss;
   return +((performance.now() - t) / n).toFixed(1);
 };
+window.__dbg = { shadowHeightAt, shadowH, SHN, SHC, U, bakeLight, groundAt, rays: () => rays };
+window.__glide = { G, start: () => startGlide(), to: i => glideTo(i), step: dt => glideStep(dt), keys };
 window.__sim = { P, inp, touch, SPECS, physics, spawn: (id, where) => { selected = id; spawnMode = where; loadPlane(id); startFlight(); }, groundAt, course: () => course, keys, setCam: m => setCamMode(m), hold: b => { paused = b; }, easyAssist: () => easyAssist(), ez, setCtl: c => setCtl(c), resetCourse: () => resetCourse(), get mode() { return mode; } };
 </script>
 </html>
