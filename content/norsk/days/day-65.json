@@ -57,7 +57,7 @@
    {
     "who": "Du",
     "no": "Jeg ville kanskje begynt med Norden, siden vi kjenner de kundene best.",
-    "en": "I'd probably start with the Nordics, since we know those customers best.",
+    "en": "Perhaps I'd start with the Nordics, since we know those customers best.",
     "alt": [
      "Jeg ville begynt med Norden, siden vi kjenner de kundene best.",
      "Jeg ville kanskje ha begynt med Norden, siden vi kjenner de kundene best."
@@ -161,7 +161,7 @@
    "map": "[S:Jeg] [M:ville] [R:kanskje] [V:begynt] [R:med Norden]",
    "example": {
     "no": "Jeg ville kanskje begynt med Norden.",
-    "en": "I'd probably start with the Nordics."
+    "en": "Perhaps I'd start with the Nordics."
    },
    "rule_ids": []
   }

@@ -9,8 +9,8 @@
   "lines": [
    {
     "who": "Lærer",
-    "no": "Siste time denne uka. Forklar meg først kort hva den skriftlige delen går ut på.",
-    "en": "Last lesson this week. First, briefly explain to me what the written part is about."
+    "no": "Siste time denne uka. Forklar meg først kort hva skriveoppgaven går ut på.",
+    "en": "Last lesson this week. First, briefly explain to me what the writing task is about."
    },
    {
     "who": "Du",
@@ -102,7 +102,7 @@
     "en": "All in all, I think programming is useful, but that it shouldn't be compulsory for everyone.",
     "alt": [
      "Alt i alt mener jeg at programmering er nyttig, men at det ikke bør være obligatorisk.",
-     "Til slutt vil jeg si at programmering er nyttig, men at det ikke bør være obligatorisk for alle."
+     "Alt i alt mener jeg at programmering er nyttig, men at det ikke bør være obligatorisk for alle elever."
     ]
    },
    {
@@ -784,10 +784,10 @@
  ],
  "talk": {
   "title": "Hele teksten",
-  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the week's review: first ask the learner to explain what the written part asks for, then walk through a whole text on «Bør alle elever lære programmering?» — introduction, thesis, arguments with connectors, a counterargument from you, and a conclusion. Use this week's words and frames.",
-  "opening": "Siste time denne uka. Forklar meg først kort hva den skriftlige delen går ut på.",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the week's review: first ask the learner to explain what the writing task (skriftlig produksjon) asks for, then walk through a whole text on «Bør alle elever lære programmering?» — introduction, thesis, arguments with connectors, a counterargument from you, and a conclusion. Use this week's words and frames.",
+  "opening": "Siste time denne uka. Forklar meg først kort hva skriveoppgaven går ut på.",
   "goals": [
-   "Explain what the written part of the test asks you to do",
+   "Explain what the writing task on the test asks you to do",
    "Give an introduction and a thesis",
    "Argue with dessuten, derimot and på den ene siden … på den andre siden",
    "Answer a counterargument from the tutor",

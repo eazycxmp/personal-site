@@ -51,8 +51,8 @@
    },
    {
     "who": "Lærer",
-    "no": "Nei, det er en argumenterende tekst. Du skal mene noe og begrunne det.",
-    "en": "No, it's an argumentative text. You have to take a view and back it up."
+    "no": "Nei, vanligvis er det en argumenterende tekst. Du skal mene noe og begrunne det.",
+    "en": "No, it's usually an argumentative text. You have to take a view and back it up."
    },
    {
     "who": "Du",
@@ -289,7 +289,7 @@
    "def": "testen",
    "plural": "tester",
    "plural_def": "testene",
-   "good": "Testen har fire deler."
+   "good": "Testen har flere deler."
   },
   {
    "en": "part",
@@ -298,7 +298,7 @@
    "def": "delen",
    "plural": "deler",
    "plural_def": "delene",
-   "good": "Den muntlige delen kommer til slutt."
+   "good": "Den muntlige delen er en egen prøve."
   },
   {
    "en": "text",
@@ -558,8 +558,8 @@
   {
    "id": "d85-06",
    "type": "pick",
-   "prompt": "Testen har fire ___.",
-   "en": "The test has four parts.",
+   "prompt": "Testen har flere ___.",
+   "en": "The test has several parts.",
    "options": [
     "deler",
     "delene",
@@ -570,8 +570,8 @@
     "noun-forms"
    ],
    "wrong_notes": {
-    "delene": "That's 'the parts'. After a number, use the indefinite plural: fire deler.",
-    "del": "Four of them, so plural: deler."
+    "delene": "That's 'the parts'. After flere, use the indefinite plural: flere deler.",
+    "del": "Several of them, so plural: deler."
    }
   },
   {
@@ -726,7 +726,7 @@
  ],
  "talk": {
   "title": "Hva er Bergenstesten?",
-  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the first session: find out why the learner is taking the test and explain its parts in general terms (reading, listening, writing an argumentative text, and an oral part). Don't invent exact scores, durations or rules; if asked for details you're unsure of, say they should check the official information. Use today's words and frames.",
+  "role": "You are the learner's Norwegian tutor (Lærer), preparing them for the written part of Test i norsk – høyere nivå (the Bergen test). Friendly but exacting: you speak clear, standard Bokmål, push for formal written register, and point out word-order mistakes (V2 after a fronted connector, ikke before the verb in at-/fordi-/som-clauses). This is the first session: find out why the learner is taking the test and explain its parts in general terms: a written test (reading, listening, a summary, grammar and vocabulary, and writing a longer text, usually an argumentative one) and a separate oral test. Don't invent exact scores, durations or rules; if asked for details you're unsure of, say they should check the official information. Use today's words and frames.",
   "opening": "Velkommen! Hvorfor vil du ta Bergenstesten?",
   "goals": [
    "Explain why you want to take the test, with a fordi-clause",
