@@ -442,7 +442,7 @@
    "en": "Don't be late!",
    "options": [
     "Ikke kom",
-    "Kom ikke",
+    "Kommer ikke",
     "Ikke komme"
    ],
    "answer": "Ikke kom",
@@ -450,8 +450,8 @@
     "ikke"
    ],
    "wrong_notes": {
-    "Kom ikke": "Grammatical, but stiff and old-fashioned. In everyday Norwegian, ikke comes first in a command.",
-    "Ikke komme": "A command uses the command form: kom, not komme."
+    "Ikke komme": "A command uses the command form: kom, not komme.",
+    "Kommer ikke": "kommer is the present tense ('(I'm) not coming late'). A command uses the command form: Ikke kom."
    }
   },
   {

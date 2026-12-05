@@ -42,11 +42,11 @@
    },
    {
     "who": "Du",
-    "no": "Du gjør det! Du burde bli med meg og klatre en gang.",
+    "no": "Det gjør du! Du burde bli med meg og klatre en gang.",
     "en": "You do! You should come climbing with me sometime.",
     "alt": [
-     "Du gjør det! Du burde bli med og klatre en gang.",
-     "Du gjør det! Du burde bli med meg på klatring en gang."
+     "Det gjør du! Du burde bli med og klatre en gang.",
+     "Det gjør du! Du burde bli med meg på klatring en gang."
     ]
    },
    {
@@ -559,7 +559,7 @@
    "answer": "tror",
    "rule_ids": [],
    "wrong_notes": {
-    "synes": "You can't know this yet, so it's a guess: tror. Synes is an opinion from your own experience.",
+    "synes": "You're not sure, so it's a guess: tror. Synes is an opinion from your own experience.",
     "tenker": "Tenker is thinking about or planning something. For a guess, use tror."
    }
   },

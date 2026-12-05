@@ -28,11 +28,11 @@
    },
    {
     "who": "Du",
-    "no": "Jeg tror det er fiskesuppe. Stemmer det, Tante?",
-    "en": "I think it's fish soup. Is that right, Tante?",
+    "no": "Jeg tror det er fiskesuppe. Stemmer det, tante?",
+    "en": "I think it's fish soup. Is that right, Auntie?",
     "alt": [
-     "Jeg tror det blir fiskesuppe. Stemmer det, Tante?",
-     "Jeg tror at det er fiskesuppe. Stemmer det, Tante?"
+     "Jeg tror det blir fiskesuppe. Stemmer det, tante?",
+     "Jeg tror at det er fiskesuppe. Stemmer det, tante?"
     ]
    },
    {
@@ -489,7 +489,7 @@
    "rule_ids": [],
    "wrong_notes": {
     "jo": "jo states a fact you both know. For a friendly guess with a question mark, use vel.",
-    "da": "da in the middle means 'then'. For 'I suppose …?', use vel."
+    "da": "Mid-sentence da protests or insists ('surely'); it doesn't make a friendly guess. For 'I suppose …?', use vel."
    }
   },
   {

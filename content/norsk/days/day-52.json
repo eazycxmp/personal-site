@@ -51,7 +51,7 @@
    {
     "who": "Ingrid",
     "no": "«Skjønner'u» er bare «skjønner du». Du klarte deg jo fint!",
-    "en": "'Skjønner'u' is just 'skjønner du' (do you get it?). You did fine, then!"
+    "en": "'Skjønner'u' is just 'skjønner du' (do you get it?). You managed fine, you know!"
    },
    {
     "who": "Du",
@@ -470,7 +470,7 @@
    ],
    "wrong_notes": {
     "jeg skjønte": "Derfor is in slot 1, so the verb comes next: Derfor skjønte jeg.",
-    "skjønner jeg": "It happened yesterday, so past tense: skjønte."
+    "skjønner jeg": "'Didn't understand' is past tense: skjønte."
    }
   },
   {
@@ -648,9 +648,7 @@
    "en": "Write normal Bokmål.",
    "answer": "Skriv vanlig bokmål.",
    "rule_ids": [],
-   "alt": [
-    "Skriv vanlig norsk."
-   ]
+   "alt": []
   },
   {
    "id": "d52-14",
