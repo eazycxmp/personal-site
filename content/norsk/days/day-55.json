@@ -1,0 +1,733 @@
+{
+ "id": "day-55",
+ "day": 55,
+ "week": 8,
+ "title": "Humor og ironi",
+ "en": "Humour and irony",
+ "scenario": {
+  "setting": "You go out for a climb with your cousin Sindre from Bergen, and it's pouring with rain.",
+  "lines": [
+   {
+    "who": "Sindre",
+    "no": "Nydelig vær i dag, hva?",
+    "en": "Lovely weather today, huh?"
+   },
+   {
+    "who": "Du",
+    "no": "Nydelig? Det øsregner jo!",
+    "en": "Lovely? It's pouring, you know!",
+    "alt": [
+     "Nydelig? Det regner jo masse!",
+     "Nydelig? Det pøsregner jo!"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Ja, perfekt klatrevær. Jeg tok med solkrem.",
+    "en": "Yeah, perfect climbing weather. I brought sunscreen."
+   },
+   {
+    "who": "Du",
+    "no": "Er du ironisk nå, eller mener du det?",
+    "en": "Are you being ironic now, or do you mean it?",
+    "alt": [
+     "Er du ironisk, eller mener du det?",
+     "Tuller du nå, eller mener du det?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Selvfølgelig er jeg ironisk! Det er bergensk humor, det.",
+    "en": "Of course I'm being ironic! That's Bergen humour for you."
+   },
+   {
+    "who": "Du",
+    "no": "Da skjønner jeg. Hjemme sier vi bare at været er dårlig.",
+    "en": "Then I get it. Back home we just say the weather's bad.",
+    "alt": [
+     "Nå skjønner jeg. Hjemme sier vi bare at været er dårlig.",
+     "Da forstår jeg. Hjemme sier vi bare at været er dårlig."
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Kjedelig! Nordmenn sier ofte det motsatte av det de mener.",
+    "en": "Boring! Norwegians often say the opposite of what they mean."
+   },
+   {
+    "who": "Du",
+    "no": "Så når du sa at turen var «litt lang», var den egentlig veldig lang?",
+    "en": "So when you said the hike was 'a bit long', was it actually really long?",
+    "alt": [
+     "Så når du sa at turen var litt lang, var den egentlig kjempelang?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Åtte timer. Det er jo bare en liten tur.",
+    "en": "Eight hours. That's just a little hike, after all."
+   },
+   {
+    "who": "Du",
+    "no": "Fantastisk. Jeg gleder meg sånn.",
+    "en": "Fantastic. I'm so looking forward to it. (ironic)",
+    "alt": [
+     "Fantastisk. Jeg gleder meg skikkelig.",
+     "Fantastisk! Jeg gleder meg sånn."
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Haha! Nå er du nesten norsk.",
+    "en": "Haha! Now you're almost Norwegian."
+   },
+   {
+    "who": "Du",
+    "no": "Takk. Men jeg klatrer ikke i regnet, altså.",
+    "en": "Thanks. But I'm not climbing in the rain, seriously.",
+    "alt": [
+     "Takk. Men jeg klatrer altså ikke i regnet.",
+     "Takk! Men jeg klatrer ikke i regnet, altså."
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Greit, vi tar en kaffe i stedet. Og det er ikke ironi.",
+    "en": "Fine, we'll have a coffee instead. And that's not irony."
+   },
+   {
+    "who": "Du",
+    "no": "Endelig et godt forslag!",
+    "en": "Finally, a good suggestion!",
+    "alt": [
+     "Endelig en god idé!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "Of course …: Selvfølgelig + verb + subject",
+   "pattern": "[X:Selvfølgelig] [V] [S] [rest]",
+   "map": "[X:Selvfølgelig] [V:er] [S:jeg] [R:ironisk]",
+   "example": {
+    "no": "Selvfølgelig er jeg ironisk!",
+    "en": "Of course I'm being ironic!"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "When …, verb comes first",
+   "pattern": "[C:Når] [S] [V] [rest] | [V] [S] [rest]",
+   "map": "[C:Når] [S:det] [V:regner] | [V:klatrer] [S:vi] [R:inne]",
+   "example": {
+    "no": "Når det regner, klatrer vi inne.",
+    "en": "When it rains, we climb indoors."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "We say that …",
+   "pattern": "[S] [V:sier] | [C:at] [S] [V] [rest]",
+   "map": "[S:Vi] [V:sier] | [C:at] [S:været] [V:er] [R:dårlig]",
+   "example": {
+    "no": "Vi sier at været er dårlig.",
+    "en": "We say the weather's bad."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Tag at the end: …, det.",
+   "pattern": "[S:Det] [V] [rest], det.",
+   "map": "[S:Det] [V:er] [R:bergensk humor, det]",
+   "example": {
+    "no": "Det er bergensk humor, det.",
+    "en": "That's Bergen humour for you."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "E",
+   "name": "Not …, seriously: … ikke …, altså",
+   "pattern": "[S] [V] [N:ikke] [rest], altså.",
+   "map": "[S:Jeg] [V:klatrer] [N:ikke] [R:i regnet, altså]",
+   "example": {
+    "no": "Jeg klatrer ikke i regnet, altså.",
+    "en": "I'm not climbing in the rain, seriously."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "mene",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Mener du det, eller tuller du?",
+    "en": "Do you mean it, or are you kidding?"
+   }
+  },
+  {
+   "inf": "tulle",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Selvfølgelig tuller jeg!",
+    "en": "Of course I'm kidding!"
+   }
+  },
+  {
+   "inf": "si",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Nordmenn sier det motsatte av det de mener.",
+    "en": "Norwegians say the opposite of what they mean."
+   }
+  },
+  {
+   "inf": "klatre",
+   "frames": [
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Når det regner, klatrer vi inne.",
+    "en": "When it rains, we climb indoors."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Det regner jo hele tiden.",
+    "en": "It rains all the time, you know."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Da skjønner jeg.",
+    "en": "Then I get it."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi tar en kaffe i stedet.",
+    "en": "We'll have a coffee instead."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg tror at han tuller.",
+    "en": "I think he's kidding."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Han synes han er morsom, han.",
+    "en": "He thinks he's funny, that one."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "Det er bergensk humor, det.",
+    "en": "That's Bergen humour for you."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "humour",
+   "gender": "en",
+   "indef": "humor",
+   "def": "humoren",
+   "plural": null,
+   "plural_def": null,
+   "good": "Humoren hans er tørr."
+  },
+  {
+   "en": "irony",
+   "gender": "en",
+   "indef": "ironi",
+   "def": "ironien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "joke",
+   "gender": "en",
+   "indef": "vits",
+   "def": "vitsen",
+   "plural": "vitser",
+   "plural_def": "vitsene",
+   "good": "Vitsen var dårlig."
+  },
+  {
+   "en": "joke, prank",
+   "gender": "en",
+   "indef": "spøk",
+   "def": "spøken",
+   "plural": "spøker",
+   "plural_def": "spøkene",
+   "good": null
+  },
+  {
+   "en": "suggestion",
+   "gender": "et",
+   "indef": "forslag",
+   "def": "forslaget",
+   "plural": "forslag",
+   "plural_def": "forslagene",
+   "good": null
+  },
+  {
+   "en": "opposite, contrast",
+   "gender": "en",
+   "indef": "motsetning",
+   "def": "motsetningen",
+   "plural": "motsetninger",
+   "plural_def": "motsetningene",
+   "good": null
+  },
+  {
+   "en": "coffee",
+   "gender": "en",
+   "indef": "kaffe",
+   "def": "kaffen",
+   "plural": null,
+   "plural_def": null,
+   "good": "Kaffen er varm."
+  },
+  {
+   "en": "laughter",
+   "gender": "en",
+   "indef": "latter",
+   "def": "latteren",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "smile",
+   "gender": "et",
+   "indef": "smil",
+   "def": "smilet",
+   "plural": "smil",
+   "plural_def": "smilene",
+   "good": null
+  },
+  {
+   "en": "exaggeration",
+   "gender": "en",
+   "indef": "overdrivelse",
+   "def": "overdrivelsen",
+   "plural": "overdrivelser",
+   "plural_def": "overdrivelsene",
+   "good": null
+  },
+  {
+   "en": "Norwegian (person)",
+   "gender": "en",
+   "indef": "nordmann",
+   "def": "nordmannen",
+   "plural": "nordmenn",
+   "plural_def": "nordmennene",
+   "good": null
+  },
+  {
+   "en": "path, trail",
+   "gender": "en",
+   "indef": "sti",
+   "def": "stien",
+   "plural": "stier",
+   "plural_def": "stiene",
+   "good": "Stien er glatt."
+  },
+  {
+   "en": "top, summit",
+   "gender": "en",
+   "indef": "topp",
+   "def": "toppen",
+   "plural": "topper",
+   "plural_def": "toppene",
+   "good": null
+  },
+  {
+   "en": "view",
+   "gender": "en",
+   "indef": "utsikt",
+   "def": "utsikten",
+   "plural": "utsikter",
+   "plural_def": "utsiktene",
+   "good": null
+  },
+  {
+   "en": "fog",
+   "gender": "ei",
+   "indef": "tåke",
+   "def": "tåka",
+   "alt_gender": "en",
+   "def_alt": "tåken",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "sun",
+   "gender": "ei",
+   "indef": "sol",
+   "def": "sola",
+   "alt_gender": "en",
+   "def_alt": "solen",
+   "plural": "soler",
+   "plural_def": "solene",
+   "good": null
+  },
+  {
+   "en": "knit hat",
+   "gender": "ei",
+   "indef": "lue",
+   "def": "lua",
+   "alt_gender": "en",
+   "def_alt": "luen",
+   "plural": "luer",
+   "plural_def": "luene",
+   "good": null
+  },
+  {
+   "en": "thermos",
+   "gender": "en",
+   "indef": "termos",
+   "def": "termosen",
+   "plural": "termoser",
+   "plural_def": "termosene",
+   "good": null
+  },
+  {
+   "en": "break",
+   "gender": "en",
+   "indef": "pause",
+   "def": "pausen",
+   "plural": "pauser",
+   "plural_def": "pausene",
+   "good": null
+  },
+  {
+   "en": "rain",
+   "gender": "et",
+   "indef": "regn",
+   "def": "regnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d55-01",
+   "type": "pick",
+   "prompt": "Selvfølgelig ___ ironisk!",
+   "en": "Of course I'm being ironic!",
+   "options": [
+    "er jeg",
+    "jeg er"
+   ],
+   "answer": "er jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg er": "Selvfølgelig is in slot 1, so the verb comes next: Selvfølgelig er jeg."
+   }
+  },
+  {
+   "id": "d55-02",
+   "type": "pick",
+   "prompt": "Når det regner, ___ inne.",
+   "en": "When it rains, we climb indoors.",
+   "options": [
+    "klatrer vi",
+    "vi klatrer"
+   ],
+   "answer": "klatrer vi",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "vi klatrer": "The whole når-clause is slot 1, so the verb comes right after the comma: klatrer vi."
+   }
+  },
+  {
+   "id": "d55-03",
+   "type": "pick",
+   "prompt": "«Nydelig vær i dag!» (in pouring rain) means ___",
+   "en": "Spot the irony",
+   "options": [
+    "The weather is awful",
+    "The weather is lovely",
+    "The rain will stop soon"
+   ],
+   "answer": "The weather is awful",
+   "rule_ids": [],
+   "wrong_notes": {
+    "The weather is lovely": "Not when it's pouring! Saying the opposite of what you mean is classic Norwegian irony.",
+    "The rain will stop soon": "Nothing about that. It's irony: 'lovely' means 'awful' here."
+   }
+  },
+  {
+   "id": "d55-04",
+   "type": "pick",
+   "prompt": "Jeg klatrer ___ i regnet, altså.",
+   "en": "I'm not climbing in the rain, seriously.",
+   "options": [
+    "ikke",
+    "jo",
+    "vel"
+   ],
+   "answer": "ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "jo": "jo would mean you ARE climbing ('as you know'). You need ikke.",
+    "vel": "vel would mean 'I suppose I'm climbing'. You need ikke."
+   }
+  },
+  {
+   "id": "d55-05",
+   "type": "pick",
+   "prompt": "Han sa at han ___ sliten.",
+   "en": "He said he wasn't tired.",
+   "options": [
+    "ikke var",
+    "var ikke"
+   ],
+   "answer": "ikke var",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "var ikke": "In an at-clause, ikke goes before the verb: at han ikke var."
+   }
+  },
+  {
+   "id": "d55-06",
+   "type": "pick",
+   "prompt": "Det er bergensk humor, ___.",
+   "en": "That's Bergen humour for you.",
+   "options": [
+    "det",
+    "den",
+    "jo"
+   ],
+   "answer": "det",
+   "rule_ids": [],
+   "wrong_notes": {
+    "den": "The tag repeats the subject, which is det: …, det.",
+    "jo": "jo goes after the verb (Det er jo …), not at the end."
+   }
+  },
+  {
+   "id": "d55-07",
+   "type": "build",
+   "en": "Of course I'm being ironic!",
+   "tiles": [
+    "Selvfølgelig",
+    "er",
+    "jeg",
+    "ironisk",
+    "jeg er"
+   ],
+   "answer": "Selvfølgelig er jeg ironisk!",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Selvfølgelig] [V:er] [S:jeg] [R:ironisk]"
+  },
+  {
+   "id": "d55-08",
+   "type": "build",
+   "en": "When it rains, we climb indoors.",
+   "tiles": [
+    "Når",
+    "det",
+    "regner",
+    "klatrer",
+    "vi",
+    "inne",
+    "vi klatrer"
+   ],
+   "answer": "Når det regner, klatrer vi inne.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Vi klatrer inne når det regner."
+   ],
+   "map": "[C:Når] [S:det] [V:regner] | [V:klatrer] [S:vi] [R:inne]"
+  },
+  {
+   "id": "d55-09",
+   "type": "build",
+   "en": "Back home we just say the weather's bad.",
+   "tiles": [
+    "Hjemme",
+    "sier",
+    "vi",
+    "bare",
+    "at",
+    "været",
+    "er",
+    "dårlig",
+    "vi sier"
+   ],
+   "answer": "Hjemme sier vi bare at været er dårlig.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d55-10",
+   "type": "build",
+   "en": "I'm not climbing in the rain, seriously.",
+   "tiles": [
+    "Jeg",
+    "klatrer",
+    "ikke",
+    "i regnet",
+    "altså",
+    "jo"
+   ],
+   "answer": "Jeg klatrer ikke i regnet, altså.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg klatrer altså ikke i regnet."
+   ]
+  },
+  {
+   "id": "d55-11",
+   "type": "build",
+   "en": "Are you being ironic, or do you mean it?",
+   "tiles": [
+    "Er",
+    "du",
+    "ironisk",
+    "eller",
+    "mener",
+    "du",
+    "det",
+    "du er"
+   ],
+   "answer": "Er du ironisk, eller mener du det?",
+   "rule_ids": []
+  },
+  {
+   "id": "d55-12",
+   "type": "type",
+   "en": "Lovely? It's pouring, you know!",
+   "answer": "Nydelig? Det øsregner jo!",
+   "rule_ids": [],
+   "alt": [
+    "Nydelig? Det pøsregner jo!",
+    "Nydelig? Det regner jo masse!",
+    "Nydelig? Det regner jo!"
+   ],
+   "cue": "Nydelig vær i dag, hva?",
+   "cueEn": "Lovely weather today, huh?"
+  },
+  {
+   "id": "d55-13",
+   "type": "type",
+   "en": "Are you kidding?",
+   "answer": "Tuller du?",
+   "rule_ids": [],
+   "alt": [
+    "Tuller du nå?",
+    "Tuller du med meg?"
+   ]
+  },
+  {
+   "id": "d55-14",
+   "type": "type",
+   "en": "Finally, a good suggestion!",
+   "answer": "Endelig et godt forslag!",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "alt": []
+  },
+  {
+   "id": "d55-15",
+   "type": "type",
+   "en": "Norwegians say the opposite of what they mean.",
+   "answer": "Nordmenn sier det motsatte av det de mener.",
+   "rule_ids": [],
+   "alt": [
+    "Nordmenn sier det motsatte av hva de mener."
+   ]
+  },
+  {
+   "id": "d55-16",
+   "type": "type",
+   "en": "I'm so looking forward to it.",
+   "answer": "Jeg gleder meg sånn.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg gleder meg skikkelig.",
+    "Jeg gleder meg så mye."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Ironi i regnet",
+  "role": "You are Sindre, the learner's cousin from Bergen, out on a climbing trip in pouring rain. Dry, ironic humour: you often say the opposite of what you mean, and admit it when asked. Mostly Bokmål. Use today's words and frames.",
+  "opening": "Nydelig vær i dag, hva?",
+  "goals": [
+   "Spot irony and ask if he means it",
+   "Answer with some irony of your own",
+   "Refuse a plan firmly (… ikke …, altså)",
+   "Suggest something else to do instead, and give a reason"
+  ]
+ },
+ "reviewed": false
+}

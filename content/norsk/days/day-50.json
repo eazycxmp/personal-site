@@ -1,0 +1,702 @@
+{
+ "id": "day-50",
+ "day": 50,
+ "week": 8,
+ "title": "jo, da, vel, altså",
+ "en": "Little words: jo, da, vel, altså",
+ "scenario": {
+  "setting": "Your cousin Ingrid picks you up at the airport and wants to plan a climbing day.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Hei! Du er vel sliten etter flyturen?",
+    "en": "Hi! You must be tired after the flight, I suppose?"
+   },
+   {
+    "who": "Du",
+    "no": "Litt, men det går jo bra. Jeg sov på flyet.",
+    "en": "A little, but it's going fine, you know. I slept on the plane.",
+    "alt": [
+     "Litt, men det går jo fint. Jeg sov på flyet.",
+     "Litt, men det går jo bra. Jeg sov på flyturen."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Bra! Skal vi klatre på lørdag, da?",
+    "en": "Great! So shall we go climbing on Saturday?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, gjerne! Men det skal vel regne hele helga?",
+    "en": "Yes, gladly! But it's supposed to rain all weekend, isn't it?",
+    "alt": [
+     "Ja, gjerne! Men det skal vel regne hele helgen?",
+     "Gjerne! Men det skal vel regne hele helga?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Det regner jo alltid i Norge. Vi klatrer inne.",
+    "en": "It always rains in Norway, you know. We'll climb indoors."
+   },
+   {
+    "who": "Du",
+    "no": "Greit, men jeg har ikke med klatresko.",
+    "en": "OK, but I didn't bring climbing shoes.",
+    "alt": [
+     "Greit, men jeg har ikke tatt med klatresko.",
+     "Ok, men jeg har ikke med klatresko."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Du kan jo låne skoene mine. Hvilken størrelse bruker du?",
+    "en": "You can just borrow my shoes. What size do you wear?"
+   },
+   {
+    "who": "Du",
+    "no": "Førtito. Du har vel ikke så store føtter?",
+    "en": "Forty-two. You don't have such big feet, do you?",
+    "alt": [
+     "42. Du har vel ikke så store føtter?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Nei, altså, jeg bruker trettiåtte. Vi leier sko der.",
+    "en": "No, I mean, I wear a thirty-eight. We'll rent shoes there."
+   },
+   {
+    "who": "Du",
+    "no": "Perfekt. Det blir jo gøy uansett!",
+    "en": "Perfect. It'll be fun anyway, you know!",
+    "alt": [
+     "Perfekt. Det blir gøy uansett, altså!",
+     "Perfekt! Det blir jo gøy uansett."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Du har altså ikke glemt hvordan man klatrer?",
+    "en": "So you haven't forgotten how to climb, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Nei da! Jeg klatrer jo tre ganger i uka hjemme.",
+    "en": "No, of course not! I climb three times a week back home, you know.",
+    "alt": [
+     "Nei da! Jeg klatrer jo tre ganger i uken hjemme.",
+     "Nei da! Hjemme klatrer jeg jo tre ganger i uka."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "jo: as you know, after all",
+   "pattern": "[S] [V] [R:jo] [rest]",
+   "map": "[S:Det] [V:regner] [R:jo] [R:alltid i Norge]",
+   "example": {
+    "no": "Det regner jo alltid i Norge.",
+    "en": "It always rains in Norway, you know."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "vel: I suppose / … right?",
+   "pattern": "[S] [V] [R:vel] [N:ikke] [rest]?",
+   "map": "[S:Du] [V:har] [R:vel] [N:ikke] [O:så store føtter]",
+   "example": {
+    "no": "Du har vel ikke så store føtter?",
+    "en": "You don't have such big feet, do you?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "da at the end: so …, then?",
+   "pattern": "[M] [S] [V] [rest], da?",
+   "map": "[M:Skal] [S:vi] [V:klatre] [R:på lørdag, da]",
+   "example": {
+    "no": "Skal vi klatre på lørdag, da?",
+    "en": "So shall we go climbing on Saturday?"
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "altså: so / I mean",
+   "pattern": "[S] [V:har] [R:altså] [N:ikke] [V] [O]?",
+   "map": "[S:Du] [V:har] [R:altså] [N:ikke] [V:glemt] [O:det]",
+   "example": {
+    "no": "Du har altså ikke glemt det?",
+    "en": "So you haven't forgotten it?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Fronted: I dag er det jo …",
+   "pattern": "[X] [V] [S] [R:jo] [rest]",
+   "map": "[X:I dag] [V:er] [S:det] [R:jo] [R:lørdag]",
+   "example": {
+    "no": "I dag er det jo lørdag.",
+    "en": "It's Saturday today, you know."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "klatre",
+   "frames": [
+    "A",
+    "C"
+   ],
+   "example": {
+    "no": "Skal vi klatre på lørdag, da?",
+    "en": "So shall we go climbing on Saturday?"
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Det regner jo alltid i Norge.",
+    "en": "It always rains in Norway, you know."
+   }
+  },
+  {
+   "inf": "leie",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi leier jo sko der.",
+    "en": "We'll just rent shoes there."
+   }
+  },
+  {
+   "inf": "bruke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Du bruker vel ikke størrelse førtito?",
+    "en": "You don't wear a size forty-two, do you?"
+   }
+  },
+  {
+   "inf": "glemme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Du har altså ikke glemt det?",
+    "en": "So you haven't forgotten it?"
+   }
+  },
+  {
+   "inf": "sove",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg sov jo på flyet.",
+    "en": "I slept on the plane, you know."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "A",
+    "E"
+   ],
+   "example": {
+    "no": "Det blir jo gøy!",
+    "en": "It'll be fun, you know!"
+   }
+  },
+  {
+   "inf": "ha",
+   "frames": [
+    "B",
+    "D"
+   ],
+   "example": {
+    "no": "Du har vel ikke tid?",
+    "en": "You don't have time, do you?"
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Kommer du, da?",
+    "en": "Are you coming, then?"
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "plane",
+   "gender": "et",
+   "indef": "fly",
+   "def": "flyet",
+   "plural": "fly",
+   "plural_def": "flyene",
+   "good": "Flyet var fullt."
+  },
+  {
+   "en": "weekend",
+   "gender": "ei",
+   "indef": "helg",
+   "def": "helga",
+   "alt_gender": "en",
+   "def_alt": "helgen",
+   "plural": "helger",
+   "plural_def": "helgene",
+   "good": "Helga var fin."
+  },
+  {
+   "en": "shoe",
+   "gender": "en",
+   "indef": "sko",
+   "def": "skoen",
+   "plural": "sko",
+   "plural_def": "skoene",
+   "good": null
+  },
+  {
+   "en": "size",
+   "gender": "en",
+   "indef": "størrelse",
+   "def": "størrelsen",
+   "plural": "størrelser",
+   "plural_def": "størrelsene",
+   "good": null
+  },
+  {
+   "en": "foot",
+   "gender": "en",
+   "indef": "fot",
+   "def": "foten",
+   "plural": "føtter",
+   "plural_def": "føttene",
+   "good": null
+  },
+  {
+   "en": "rope",
+   "gender": "et",
+   "indef": "tau",
+   "def": "tauet",
+   "plural": "tau",
+   "plural_def": "tauene",
+   "good": "Tauet er langt."
+  },
+  {
+   "en": "climbing gym",
+   "gender": "en",
+   "indef": "klatrehall",
+   "def": "klatrehallen",
+   "plural": "klatrehaller",
+   "plural_def": "klatrehallene",
+   "good": null
+  },
+  {
+   "en": "weather",
+   "gender": "et",
+   "indef": "vær",
+   "def": "været",
+   "plural": null,
+   "plural_def": null,
+   "good": "Været er dårlig."
+  },
+  {
+   "en": "rain",
+   "gender": "et",
+   "indef": "regn",
+   "def": "regnet",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "mountain",
+   "gender": "et",
+   "indef": "fjell",
+   "def": "fjellet",
+   "plural": "fjell",
+   "plural_def": "fjellene",
+   "good": null
+  },
+  {
+   "en": "trip, hike",
+   "gender": "en",
+   "indef": "tur",
+   "def": "turen",
+   "plural": "turer",
+   "plural_def": "turene",
+   "good": null
+  },
+  {
+   "en": "plan",
+   "gender": "en",
+   "indef": "plan",
+   "def": "planen",
+   "plural": "planer",
+   "plural_def": "planene",
+   "good": null
+  },
+  {
+   "en": "(male) cousin",
+   "gender": "en",
+   "indef": "fetter",
+   "def": "fetteren",
+   "plural": "fettere",
+   "plural_def": "fetterne",
+   "good": null
+  },
+  {
+   "en": "airport",
+   "gender": "en",
+   "indef": "flyplass",
+   "def": "flyplassen",
+   "plural": "flyplasser",
+   "plural_def": "flyplassene",
+   "good": null
+  },
+  {
+   "en": "luggage",
+   "gender": "en",
+   "indef": "bagasje",
+   "def": "bagasjen",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "suitcase",
+   "gender": "en",
+   "indef": "koffert",
+   "def": "kofferten",
+   "plural": "kofferter",
+   "plural_def": "koffertene",
+   "good": "Kofferten er tung."
+  },
+  {
+   "en": "jacket",
+   "gender": "ei",
+   "indef": "jakke",
+   "def": "jakka",
+   "alt_gender": "en",
+   "def_alt": "jakken",
+   "plural": "jakker",
+   "plural_def": "jakkene",
+   "good": null
+  },
+  {
+   "en": "backpack",
+   "gender": "en",
+   "indef": "sekk",
+   "def": "sekken",
+   "plural": "sekker",
+   "plural_def": "sekkene",
+   "good": null
+  },
+  {
+   "en": "wall",
+   "gender": "en",
+   "indef": "vegg",
+   "def": "veggen",
+   "plural": "vegger",
+   "plural_def": "veggene",
+   "good": null
+  },
+  {
+   "en": "word",
+   "gender": "et",
+   "indef": "ord",
+   "def": "ordet",
+   "plural": "ord",
+   "plural_def": "ordene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d50-01",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "You don't have time, do you?",
+   "options": [
+    "Du har vel ikke tid?",
+    "Du har ikke vel tid?",
+    "Du vel har ikke tid?"
+   ],
+   "answer": "Du har vel ikke tid?",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "wrong_notes": {
+    "Du har ikke vel tid?": "The little word comes before ikke: har vel ikke.",
+    "Du vel har ikke tid?": "The verb comes second, right after Du. Particles go after the verb."
+   }
+  },
+  {
+   "id": "d50-02",
+   "type": "pick",
+   "prompt": "Det er ___ søndag i dag, så butikken er stengt.",
+   "en": "It's Sunday today (as you know), so the shop is closed.",
+   "options": [
+    "jo",
+    "vel",
+    "da"
+   ],
+   "answer": "jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vel": "vel makes it a guess (\"it's Sunday, I suppose?\"). Here it's a fact you both know: jo.",
+    "da": "da in the middle means 'then' (time). Use jo for 'as you know'."
+   }
+  },
+  {
+   "id": "d50-03",
+   "type": "pick",
+   "prompt": "Kom igjen, ___!",
+   "en": "Come on, then!",
+   "options": [
+    "da",
+    "jo",
+    "vel"
+   ],
+   "answer": "da",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jo": "jo doesn't end a command. To soften or push a command at the end, use da.",
+    "vel": "vel at the end turns it into a guess or question. For 'come on, then!' use da."
+   }
+  },
+  {
+   "id": "d50-04",
+   "type": "pick",
+   "prompt": "Du kommer ___ i morgen?",
+   "en": "You're coming tomorrow, right?",
+   "options": [
+    "vel",
+    "jo",
+    "altså"
+   ],
+   "answer": "vel",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jo": "jo states it as a fact you both know. To check with 'right?', use vel.",
+    "altså": "altså means 'so' or 'I mean'. To check something with 'right?', use vel."
+   }
+  },
+  {
+   "id": "d50-05",
+   "type": "pick",
+   "prompt": "I dag ___ kaldt.",
+   "en": "It's cold today, you know.",
+   "options": [
+    "er det jo",
+    "det er jo",
+    "er jo det"
+   ],
+   "answer": "er det jo",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "det er jo": "I dag is in slot 1, so the verb comes next: I dag er det …",
+    "er jo det": "A short pronoun like det goes right after the verb, before jo: er det jo."
+   }
+  },
+  {
+   "id": "d50-06",
+   "type": "pick",
+   "prompt": "Det var gøy, ___!",
+   "en": "That was really fun, I have to say!",
+   "options": [
+    "altså",
+    "jo",
+    "vel"
+   ],
+   "answer": "altså",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jo": "jo goes after the verb (Det var jo gøy), not at the end.",
+    "vel": "With vel at the end it becomes a question: 'That was fun, wasn't it?'"
+   }
+  },
+  {
+   "id": "d50-07",
+   "type": "build",
+   "en": "You don't have time, do you?",
+   "tiles": [
+    "Du",
+    "har",
+    "vel",
+    "ikke",
+    "tid",
+    "jo"
+   ],
+   "answer": "Du har vel ikke tid?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Du] [V:har] [R:vel] [N:ikke] [O:tid]"
+  },
+  {
+   "id": "d50-08",
+   "type": "build",
+   "en": "It always rains in Norway, you know.",
+   "tiles": [
+    "Det",
+    "regner",
+    "jo",
+    "alltid",
+    "i Norge",
+    "vel",
+    "regne"
+   ],
+   "answer": "Det regner jo alltid i Norge.",
+   "rule_ids": [],
+   "map": "[S:Det] [V:regner] [R:jo] [R:alltid i Norge]"
+  },
+  {
+   "id": "d50-09",
+   "type": "build",
+   "en": "It's Saturday today, you know.",
+   "tiles": [
+    "I dag",
+    "er",
+    "det",
+    "jo",
+    "lørdag",
+    "vel"
+   ],
+   "answer": "I dag er det jo lørdag.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Det er jo lørdag i dag."
+   ],
+   "map": "[X:I dag] [V:er] [S:det] [R:jo] [R:lørdag]"
+  },
+  {
+   "id": "d50-10",
+   "type": "build",
+   "en": "So shall we go climbing on Saturday?",
+   "tiles": [
+    "Skal",
+    "vi",
+    "klatre",
+    "på lørdag",
+    "da",
+    "jo"
+   ],
+   "answer": "Skal vi klatre på lørdag, da?",
+   "rule_ids": []
+  },
+  {
+   "id": "d50-11",
+   "type": "build",
+   "en": "So you haven't forgotten it?",
+   "tiles": [
+    "Du",
+    "har",
+    "altså",
+    "ikke",
+    "glemt",
+    "det",
+    "glemte"
+   ],
+   "answer": "Du har altså ikke glemt det?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[S:Du] [V:har] [R:altså] [N:ikke] [V:glemt] [O:det]"
+  },
+  {
+   "id": "d50-12",
+   "type": "type",
+   "en": "You can just borrow my shoes.",
+   "answer": "Du kan jo låne skoene mine.",
+   "rule_ids": [],
+   "alt": [
+    "Du kan jo bare låne skoene mine."
+   ]
+  },
+  {
+   "id": "d50-13",
+   "type": "type",
+   "en": "It's raining, you know.",
+   "answer": "Det regner jo.",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d50-14",
+   "type": "type",
+   "en": "You must be tired, I suppose?",
+   "answer": "Du er vel sliten?",
+   "rule_ids": [],
+   "alt": [
+    "Du er vel trøtt?"
+   ]
+  },
+  {
+   "id": "d50-15",
+   "type": "type",
+   "en": "No, of course not! I climb three times a week, you know.",
+   "answer": "Nei da! Jeg klatrer jo tre ganger i uka.",
+   "rule_ids": [],
+   "alt": [
+    "Nei da! Jeg klatrer jo tre ganger i uken."
+   ],
+   "cue": "Har du glemt hvordan man klatrer?",
+   "cueEn": "Have you forgotten how to climb?"
+  },
+  {
+   "id": "d50-16",
+   "type": "type",
+   "en": "I'm not tired, you know.",
+   "answer": "Jeg er jo ikke sliten.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg er jo ikke trøtt."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Småord på flyplassen",
+  "role": "You are Ingrid, the learner's cousin from Oslo, picking them up at the airport. Friendly and quick, you use the little words jo, da, vel and altså all the time, always after the verb and before ikke. Use today's words and frames.",
+  "opening": "Hei! Du er vel sliten etter flyturen?",
+  "goals": [
+   "Say something you both know, with jo after the verb",
+   "Check something with vel (… right?)",
+   "Soften a question or suggestion with da at the end",
+   "Say you don't have or haven't done something, with the little word before ikke"
+  ]
+ },
+ "reviewed": false
+}

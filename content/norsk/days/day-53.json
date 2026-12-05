@@ -1,0 +1,721 @@
+{
+ "id": "day-53",
+ "day": 53,
+ "week": 8,
+ "title": "Dialekter: Oslo, Bergen, Trøndelag",
+ "en": "Dialects: Oslo, Bergen, Trøndelag",
+ "scenario": {
+  "setting": "At a family party you meet your cousin Sindre from Bergen, who is proud of his dialect.",
+  "lines": [
+   {
+    "who": "Sindre",
+    "no": "Hei! Eg e Sindre, fetteren din fra Bergen.",
+    "en": "Hi! I'm Sindre, your cousin from Bergen. (eg e = Bergen for jeg er)"
+   },
+   {
+    "who": "Du",
+    "no": "Hei! Unnskyld, kan du si det en gang til? Litt saktere?",
+    "en": "Hi! Sorry, can you say that again? A bit slower?",
+    "alt": [
+     "Hei! Unnskyld, kan du si det igjen? Litt saktere?",
+     "Hei! Beklager, kan du si det en gang til? Litt saktere?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Haha, «eg e» betyr «jeg er». Vi snakker bergensk.",
+    "en": "Haha, 'eg e' means 'jeg er'. We speak the Bergen dialect."
+   },
+   {
+    "who": "Du",
+    "no": "Ah, nå skjønner jeg. Er det stor forskjell fra Oslo?",
+    "en": "Ah, now I get it. Is it very different from Oslo?",
+    "alt": [
+     "Ah, nå forstår jeg. Er det stor forskjell fra Oslo?",
+     "Å, nå skjønner jeg. Er det stor forskjell fra Oslo?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Ja! I Bergen sier vi «ka» for «hva», og alt som er gøy, er «kjekt».",
+    "en": "Yes! In Bergen we say 'ka' for 'hva' (what), and everything fun is 'kjekt'."
+   },
+   {
+    "who": "Du",
+    "no": "Og i Trøndelag sier de «æ» i stedet for «jeg», ikke sant?",
+    "en": "And in Trøndelag they say 'æ' instead of 'jeg', right?",
+    "alt": [
+     "Og i Trøndelag sier de «æ» istedenfor «jeg», ikke sant?",
+     "Og i Trøndelag sier de «æ» for «jeg», ikke sant?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Stemmer! Og «ikke» blir «itj». Hvilken dialekt liker du best?",
+    "en": "That's right! And 'ikke' becomes 'itj'. Which dialect do you like best?"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg liker bergensk best, men østlandsk er lettest å forstå.",
+    "en": "I like the Bergen dialect best, but Eastern Norwegian is easiest to understand.",
+    "alt": [
+     "Jeg liker bergensk best, men østlandsk er lettest å skjønne.",
+     "Bergensk liker jeg best, men østlandsk er lettest å forstå."
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Det sier alle fra Oslo! Dere tror jo at dere snakker «riktig».",
+    "en": "Everyone from Oslo says that! You lot think you speak 'properly', of course."
+   },
+   {
+    "who": "Du",
+    "no": "Jeg er ikke fra Oslo, jeg er fra USA!",
+    "en": "I'm not from Oslo, I'm from the US!",
+    "alt": [
+     "Jeg er ikke fra Oslo. Jeg er fra USA!",
+     "Jeg er ikke fra Oslo, jeg er fra Amerika!"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Javel, da er du unnskyldt. Men du må besøke oss i Bergen!",
+    "en": "Oh right, then you're excused. But you have to visit us in Bergen!"
+   },
+   {
+    "who": "Du",
+    "no": "Gjerne! Men regner det ikke hele tiden der?",
+    "en": "Sure! But doesn't it rain all the time there?",
+    "alt": [
+     "Gjerne! Men regner det ikke hele tiden i Bergen?",
+     "Ja, gjerne! Men regner det ikke hele tiden der?"
+    ]
+   },
+   {
+    "who": "Sindre",
+    "no": "Jo, men det er derfor vi har så mange paraplyer!",
+    "en": "Yes, it does, but that's why we have so many umbrellas!"
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "In … they say …",
+   "pattern": "[X:I + place] [V:sier] [S] [O]",
+   "map": "[X:I Bergen] [V:sier] [S:de] [O:«ka»] [R:for «hva»]",
+   "example": {
+    "no": "I Bergen sier de «ka» for «hva».",
+    "en": "In Bergen they say 'ka' for 'hva'."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Negative question: Regner det ikke …?",
+   "pattern": "[V] [S] [N:ikke] [rest]?",
+   "map": "[V:Regner] [S:det] [N:ikke] [R:hele tiden]",
+   "example": {
+    "no": "Regner det ikke hele tiden?",
+    "en": "Doesn't it rain all the time?"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Jo: yes to a negative question",
+   "pattern": "[K:Jo,] [S] [V] [O]",
+   "map": "[K:Jo] [S:det] [V:gjør] [O:det]",
+   "example": {
+    "no": "Jo, det gjør det.",
+    "en": "Yes, it does."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "…, ikke sant? (…, right?)",
+   "pattern": "[X] [V] [S] [O], ikke sant?",
+   "map": "[X:I Trøndelag] [V:sier] [S:de] [O:«æ»] [R:ikke sant]",
+   "example": {
+    "no": "I Trøndelag sier de «æ», ikke sant?",
+    "en": "In Trøndelag they say 'æ', right?"
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Easiest to understand: lettest å forstå",
+   "pattern": "[S] [V:er] [R:lettest] [R:å + verb]",
+   "map": "[S:Østlandsk] [V:er] [R:lettest] [R:å forstå]",
+   "example": {
+    "no": "Østlandsk er lettest å forstå.",
+    "en": "Eastern Norwegian is the easiest to understand."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "si",
+   "frames": [
+    "A",
+    "D"
+   ],
+   "example": {
+    "no": "I Bergen sier de «ka».",
+    "en": "In Bergen they say 'ka'."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi snakker bergensk.",
+    "en": "We speak the Bergen dialect."
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Nå skjønner jeg.",
+    "en": "Now I get it."
+   }
+  },
+  {
+   "inf": "forstå",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Østlandsk er lettest å forstå.",
+    "en": "Eastern Norwegian is the easiest to understand."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Hvilken dialekt liker du best?",
+    "en": "Which dialect do you like best?"
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Dere tror jo at dere snakker riktig.",
+    "en": "You think you speak properly, of course."
+   }
+  },
+  {
+   "inf": "regne",
+   "frames": [
+    "B",
+    "C"
+   ],
+   "example": {
+    "no": "Regner det ikke hele tiden der?",
+    "en": "Doesn't it rain all the time there?"
+   }
+  },
+  {
+   "inf": "besøke",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Du må besøke oss i Bergen!",
+    "en": "You have to visit us in Bergen!"
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Han kommer fra Trøndelag, ikke sant?",
+    "en": "He's from Trøndelag, right?"
+   }
+  },
+  {
+   "inf": "bo",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "I Trondheim bor det mange studenter.",
+    "en": "Lots of students live in Trondheim."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "dialect",
+   "gender": "en",
+   "indef": "dialekt",
+   "def": "dialekten",
+   "plural": "dialekter",
+   "plural_def": "dialektene",
+   "good": "Dialekten er vanskelig."
+  },
+  {
+   "en": "difference",
+   "gender": "en",
+   "indef": "forskjell",
+   "def": "forskjellen",
+   "plural": "forskjeller",
+   "plural_def": "forskjellene",
+   "good": null
+  },
+  {
+   "en": "town, city",
+   "gender": "en",
+   "indef": "by",
+   "def": "byen",
+   "plural": "byer",
+   "plural_def": "byene",
+   "good": null
+  },
+  {
+   "en": "umbrella",
+   "gender": "en",
+   "indef": "paraply",
+   "def": "paraplyen",
+   "plural": "paraplyer",
+   "plural_def": "paraplyene",
+   "good": null
+  },
+  {
+   "en": "county",
+   "gender": "et",
+   "indef": "fylke",
+   "def": "fylket",
+   "plural": "fylker",
+   "plural_def": "fylkene",
+   "good": null
+  },
+  {
+   "en": "region (of the country)",
+   "gender": "en",
+   "indef": "landsdel",
+   "def": "landsdelen",
+   "plural": "landsdeler",
+   "plural_def": "landsdelene",
+   "good": null
+  },
+  {
+   "en": "fjord",
+   "gender": "en",
+   "indef": "fjord",
+   "def": "fjorden",
+   "plural": "fjorder",
+   "plural_def": "fjordene",
+   "good": null
+  },
+  {
+   "en": "fish",
+   "gender": "en",
+   "indef": "fisk",
+   "def": "fisken",
+   "plural": "fisker",
+   "plural_def": "fiskene",
+   "good": "Fisken er fersk."
+  },
+  {
+   "en": "market",
+   "gender": "et",
+   "indef": "marked",
+   "def": "markedet",
+   "plural": "markeder",
+   "plural_def": "markedene",
+   "good": null
+  },
+  {
+   "en": "wharf, dock",
+   "gender": "ei",
+   "indef": "brygge",
+   "def": "brygga",
+   "alt_gender": "en",
+   "def_alt": "bryggen",
+   "plural": "brygger",
+   "plural_def": "bryggene",
+   "good": null
+  },
+  {
+   "en": "rain jacket",
+   "gender": "ei",
+   "indef": "regnjakke",
+   "def": "regnjakka",
+   "alt_gender": "en",
+   "def_alt": "regnjakken",
+   "plural": "regnjakker",
+   "plural_def": "regnjakkene",
+   "good": null
+  },
+  {
+   "en": "family",
+   "gender": "en",
+   "indef": "familie",
+   "def": "familien",
+   "plural": "familier",
+   "plural_def": "familiene",
+   "good": "Familien er stor."
+  },
+  {
+   "en": "neighbour",
+   "gender": "en",
+   "indef": "nabo",
+   "def": "naboen",
+   "plural": "naboer",
+   "plural_def": "naboene",
+   "good": null
+  },
+  {
+   "en": "train",
+   "gender": "et",
+   "indef": "tog",
+   "def": "toget",
+   "plural": "tog",
+   "plural_def": "togene",
+   "good": null
+  },
+  {
+   "en": "tunnel",
+   "gender": "en",
+   "indef": "tunnel",
+   "def": "tunnelen",
+   "plural": "tunneler",
+   "plural_def": "tunnelene",
+   "good": null
+  },
+  {
+   "en": "wind",
+   "gender": "en",
+   "indef": "vind",
+   "def": "vinden",
+   "plural": "vinder",
+   "plural_def": "vindene",
+   "good": "Vinden er kald."
+  },
+  {
+   "en": "house",
+   "gender": "et",
+   "indef": "hus",
+   "def": "huset",
+   "plural": "hus",
+   "plural_def": "husene",
+   "good": null
+  },
+  {
+   "en": "street",
+   "gender": "ei",
+   "indef": "gate",
+   "def": "gata",
+   "alt_gender": "en",
+   "def_alt": "gaten",
+   "plural": "gater",
+   "plural_def": "gatene",
+   "good": null
+  },
+  {
+   "en": "tourist",
+   "gender": "en",
+   "indef": "turist",
+   "def": "turisten",
+   "plural": "turister",
+   "plural_def": "turistene",
+   "good": null
+  },
+  {
+   "en": "name",
+   "gender": "et",
+   "indef": "navn",
+   "def": "navnet",
+   "plural": "navn",
+   "plural_def": "navnene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d53-01",
+   "type": "pick",
+   "prompt": "Regner det ikke hele tiden? – ___, det gjør det.",
+   "en": "Doesn't it rain all the time? – Yes, it does.",
+   "options": [
+    "Jo",
+    "Ja",
+    "Nei"
+   ],
+   "answer": "Jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Ja": "After a negative question (… ikke …?), 'yes' is jo, not ja.",
+    "Nei": "Nei would mean 'no, it doesn't', but you're agreeing that it does."
+   }
+  },
+  {
+   "id": "d53-02",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "Doesn't it rain there?",
+   "options": [
+    "Regner det ikke der?",
+    "Regner ikke det der?",
+    "Ikke regner det der?"
+   ],
+   "answer": "Regner det ikke der?",
+   "rule_ids": [
+    "ikke",
+    "v2"
+   ],
+   "wrong_notes": {
+    "Regner ikke det der?": "A short pronoun like det goes before ikke: Regner det ikke …?",
+    "Ikke regner det der?": "A question starts with the verb here: Regner det ikke der?"
+   }
+  },
+  {
+   "id": "d53-03",
+   "type": "pick",
+   "prompt": "I Bergen ___ «ka».",
+   "en": "In Bergen they say 'ka'.",
+   "options": [
+    "sier de",
+    "de sier",
+    "sier dem"
+   ],
+   "answer": "sier de",
+   "rule_ids": [
+    "v2",
+    "pron-subj-obj"
+   ],
+   "wrong_notes": {
+    "de sier": "I Bergen is in slot 1, so the verb comes next: I Bergen sier de.",
+    "sier dem": "The subject form is de. (Many Oslo speakers say dem, but write de.)"
+   }
+  },
+  {
+   "id": "d53-04",
+   "type": "pick",
+   "prompt": "«Æ vet itj» = «Jeg vet ___»",
+   "en": "Trøndelag: 'I don't know'",
+   "options": [
+    "ikke",
+    "nå",
+    "det"
+   ],
+   "answer": "ikke",
+   "rule_ids": [],
+   "wrong_notes": {
+    "nå": "itj is the Trøndelag form of ikke, not 'now'.",
+    "det": "itj is the Trøndelag form of ikke, not 'it'."
+   }
+  },
+  {
+   "id": "d53-05",
+   "type": "pick",
+   "prompt": "Østlandsk er ___ å forstå.",
+   "en": "Eastern Norwegian is the easiest to understand.",
+   "options": [
+    "lettest",
+    "lettere",
+    "lett"
+   ],
+   "answer": "lettest",
+   "rule_ids": [],
+   "wrong_notes": {
+    "lettere": "lettere means 'easier'. 'Easiest' is lettest.",
+    "lett": "lett means 'easy'. 'Easiest' is lettest."
+   }
+  },
+  {
+   "id": "d53-06",
+   "type": "pick",
+   "prompt": "Dere tror ___ at dere snakker riktig.",
+   "en": "You lot think you speak properly, of course.",
+   "options": [
+    "jo",
+    "vel",
+    "da"
+   ],
+   "answer": "jo",
+   "rule_ids": [],
+   "wrong_notes": {
+    "vel": "vel turns it into a guess: 'I suppose you think …'. For 'of course', use jo.",
+    "da": "da in the middle means 'then'. For 'of course', use jo."
+   }
+  },
+  {
+   "id": "d53-07",
+   "type": "build",
+   "en": "In Bergen they say 'ka'.",
+   "tiles": [
+    "I Bergen",
+    "sier",
+    "de",
+    "«ka»",
+    "dem"
+   ],
+   "answer": "I Bergen sier de «ka».",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:I Bergen] [V:sier] [S:de] [O:«ka»]"
+  },
+  {
+   "id": "d53-08",
+   "type": "build",
+   "en": "Doesn't it rain all the time?",
+   "tiles": [
+    "Regner",
+    "det",
+    "ikke",
+    "hele tiden",
+    "regne"
+   ],
+   "answer": "Regner det ikke hele tiden?",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[V:Regner] [S:det] [N:ikke] [R:hele tiden]"
+  },
+  {
+   "id": "d53-09",
+   "type": "build",
+   "en": "Now I get it.",
+   "tiles": [
+    "Nå",
+    "skjønner",
+    "jeg",
+    "det",
+    "skjønte"
+   ],
+   "answer": "Nå skjønner jeg det.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Nå skjønner jeg."
+   ],
+   "map": "[X:Nå] [V:skjønner] [S:jeg] [O:det]"
+  },
+  {
+   "id": "d53-10",
+   "type": "build",
+   "en": "I'm not from Oslo, I'm from the US.",
+   "tiles": [
+    "Jeg",
+    "er",
+    "ikke",
+    "fra Oslo",
+    "jeg",
+    "er",
+    "fra USA",
+    "i"
+   ],
+   "answer": "Jeg er ikke fra Oslo, jeg er fra USA.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d53-11",
+   "type": "build",
+   "en": "You have to visit us in Bergen!",
+   "tiles": [
+    "Du",
+    "må",
+    "besøke",
+    "oss",
+    "i Bergen",
+    "vi"
+   ],
+   "answer": "Du må besøke oss i Bergen!",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d53-12",
+   "type": "type",
+   "en": "Yes, but that's why we have umbrellas.",
+   "answer": "Jo, men det er derfor vi har paraplyer.",
+   "rule_ids": [],
+   "alt": [
+    "Jo, men derfor har vi paraplyer."
+   ],
+   "cue": "Regner det ikke hele tiden i Bergen?",
+   "cueEn": "Doesn't it rain all the time in Bergen?"
+  },
+  {
+   "id": "d53-13",
+   "type": "type",
+   "en": "Can you say that again, a bit slower?",
+   "answer": "Kan du si det en gang til, litt saktere?",
+   "rule_ids": [],
+   "alt": [
+    "Kan du si det igjen, litt saktere?"
+   ]
+  },
+  {
+   "id": "d53-14",
+   "type": "type",
+   "en": "Is there a big difference?",
+   "answer": "Er det stor forskjell?",
+   "rule_ids": [],
+   "alt": [
+    "Er det en stor forskjell?",
+    "Er det mye forskjell?"
+   ]
+  },
+  {
+   "id": "d53-15",
+   "type": "type",
+   "en": "In Trøndelag they say 'æ'.",
+   "answer": "I Trøndelag sier de «æ».",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "De sier «æ» i Trøndelag."
+   ]
+  },
+  {
+   "id": "d53-16",
+   "type": "type",
+   "en": "Which dialect do you like best?",
+   "answer": "Hvilken dialekt liker du best?",
+   "rule_ids": [],
+   "alt": []
+  }
+ ],
+ "talk": {
+  "title": "Fetteren fra Bergen",
+  "role": "You are Sindre, the learner's cousin from Bergen, at a family party. Proud of your dialect and you tease people from Oslo. Speak mostly Bokmål, with a few Bergen words (eg, ka, kjekt) that you explain when asked. Use today's words and frames.",
+  "opening": "Hei! Eg e Sindre. Ka synes du om bergensk?",
+  "goals": [
+   "Ask him to repeat or explain a dialect word",
+   "Answer a negative question with jo",
+   "Compare two dialects and say which you like best",
+   "Clear up a misunderstanding about where you're from"
+  ]
+ },
+ "reviewed": false
+}

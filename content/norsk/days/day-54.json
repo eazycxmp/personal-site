@@ -1,0 +1,693 @@
+{
+ "id": "day-54",
+ "day": 54,
+ "week": 8,
+ "title": "Tekstmeldinger",
+ "en": "Text messages",
+ "scenario": {
+  "setting": "Your cousin Ingrid texts you to make plans for dinner tonight.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Skjer? Er du ledig i kveld?",
+    "en": "What's up? (Skjer? = Hva skjer?) Are you free tonight?"
+   },
+   {
+    "who": "Du",
+    "no": "Hei! Jeg jobber til fem, men etterpå er jeg ledig. Hvorfor?",
+    "en": "Hi! I'm working till five, but after that I'm free. Why?",
+    "alt": [
+     "Hei! Jobber til fem, men etterpå er jeg ledig. Hvorfor?",
+     "Hei! Jeg jobber til fem, men jeg er ledig etterpå. Hvorfor?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Tenkte vi kunne spise sushi. Kl. 18 på Grünerløkka?",
+    "en": "Thought we could have sushi. 6 pm (kl. = klokka) in Grünerløkka?"
+   },
+   {
+    "who": "Du",
+    "no": "Høres bra ut! Men jeg rekker vel ikke å være der før halv sju.",
+    "en": "Sounds good! But I probably won't make it there before 6:30.",
+    "alt": [
+     "Høres bra ut! Men jeg rekker vel ikke å være der før 18.30.",
+     "Høres bra ut! Men jeg rekker nok ikke å være der før halv sju."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Ok, halv sju da. Skal jeg bestille bord?",
+    "en": "OK, 6:30 then. Shall I book a table?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja takk! Forresten, kan Sindre også bli med? Han er i byen.",
+    "en": "Yes please! By the way, can Sindre come too? He's in town.",
+    "alt": [
+     "Ja takk! Kan Sindre også bli med, forresten? Han er i byen.",
+     "Ja takk! Forresten, kan Sindre bli med? Han er i byen."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Haha, han kommer vel til å snakke bergensk hele kvelden.",
+    "en": "Haha, he'll probably speak Bergen dialect all evening."
+   },
+   {
+    "who": "Du",
+    "no": "Sikkert! Men han er jo morsom. Jeg sender ham en melding.",
+    "en": "Definitely! But he's funny, you know. I'll send him a message.",
+    "alt": [
+     "Sikkert! Men han er jo morsom. Jeg sender en melding til ham.",
+     "Sikkert! Men han er jo gøy. Jeg sender ham en melding."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Supert. Bordet er bestilt. Ikke kom for sent, da!",
+    "en": "Great. The table's booked. Don't be late, then!"
+   },
+   {
+    "who": "Du",
+    "no": "Jeg kommer aldri for sent!",
+    "en": "I'm never late!",
+    "alt": [
+     "Jeg kommer aldri for sent, jeg!"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Hehe, forrige gang kom du førti minutter for sent.",
+    "en": "Hehe, last time you were forty minutes late."
+   },
+   {
+    "who": "Du",
+    "no": "Det var bussens feil! Jeg skal være der i tide i dag, altså.",
+    "en": "That was the bus's fault! I'll be there on time today, I promise.",
+    "alt": [
+     "Det var bussen sin feil! Jeg skal være der i tide i dag, altså.",
+     "Det var bussens skyld! Jeg skal være der i tide i dag, altså."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "After that I'm free: Etterpå er jeg …",
+   "pattern": "[X:Etterpå] [V] [S] [rest]",
+   "map": "[X:Etterpå] [V:er] [S:jeg] [R:ledig]",
+   "example": {
+    "no": "Etterpå er jeg ledig.",
+    "en": "After that I'm free."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Don't …! Ikke + command",
+   "pattern": "[N:Ikke] [V:command] [rest]",
+   "map": "[N:Ikke] [V:kom] [R:for sent]",
+   "example": {
+    "no": "Ikke kom for sent!",
+    "en": "Don't be late!"
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Probably not: rekker vel ikke å …",
+   "pattern": "[S] [V] [R:vel] [N:ikke] [R:å + verb]",
+   "map": "[S:Jeg] [V:rekker] [R:vel] [N:ikke] [R:å være der før halv sju]",
+   "example": {
+    "no": "Jeg rekker vel ikke å være der før halv sju.",
+    "en": "I probably won't make it there before 6:30."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Last time: Forrige gang kom du …",
+   "pattern": "[X:Forrige gang] [V] [S] [rest]",
+   "map": "[X:Forrige gang] [V:kom] [S:du] [R:for sent]",
+   "example": {
+    "no": "Forrige gang kom du for sent.",
+    "en": "Last time you were late."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "halv sju = 6:30 (half to seven)",
+   "pattern": "[S] [V] [R:halv + next hour]",
+   "map": "[S:Vi] [V:møtes] [R:halv sju]",
+   "example": {
+    "no": "Vi møtes halv sju.",
+    "en": "We'll meet at 6:30."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "sende",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg sender ham en melding.",
+    "en": "I'll send him a message."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Ikke skriv så lange meldinger!",
+    "en": "Don't write such long messages!"
+   }
+  },
+  {
+   "inf": "svare",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Han svarer vel ikke før i kveld.",
+    "en": "He probably won't answer until tonight."
+   }
+  },
+  {
+   "inf": "bestille",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Skal jeg bestille bord til halv sju?",
+    "en": "Shall I book a table for 6:30?"
+   }
+  },
+  {
+   "inf": "komme",
+   "frames": [
+    "B",
+    "D"
+   ],
+   "example": {
+    "no": "Ikke kom for sent!",
+    "en": "Don't be late!"
+   }
+  },
+  {
+   "inf": "møte",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi møtes halv sju.",
+    "en": "We'll meet at 6:30."
+   }
+  },
+  {
+   "inf": "jobbe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg jobber til fem.",
+    "en": "I'm working till five."
+   }
+  },
+  {
+   "inf": "tenke",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Tenkte vi kunne spise sushi.",
+    "en": "Thought we could have sushi."
+   }
+  },
+  {
+   "inf": "spise",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vi spiser halv sju.",
+    "en": "We're eating at 6:30."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "message, text",
+   "gender": "en",
+   "indef": "melding",
+   "def": "meldingen",
+   "plural": "meldinger",
+   "plural_def": "meldingene",
+   "good": "Meldingen var kort."
+  },
+  {
+   "en": "mobile phone",
+   "gender": "en",
+   "indef": "mobil",
+   "def": "mobilen",
+   "plural": "mobiler",
+   "plural_def": "mobilene",
+   "good": null
+  },
+  {
+   "en": "phone",
+   "gender": "en",
+   "indef": "telefon",
+   "def": "telefonen",
+   "plural": "telefoner",
+   "plural_def": "telefonene",
+   "good": null
+  },
+  {
+   "en": "table",
+   "gender": "et",
+   "indef": "bord",
+   "def": "bordet",
+   "plural": "bord",
+   "plural_def": "bordene",
+   "good": null
+  },
+  {
+   "en": "restaurant",
+   "gender": "en",
+   "indef": "restaurant",
+   "def": "restauranten",
+   "plural": "restauranter",
+   "plural_def": "restaurantene",
+   "good": null
+  },
+  {
+   "en": "sushi",
+   "gender": "en",
+   "indef": "sushi",
+   "def": "sushien",
+   "plural": null,
+   "plural_def": null,
+   "good": null
+  },
+  {
+   "en": "clock, watch",
+   "gender": "ei",
+   "indef": "klokke",
+   "def": "klokka",
+   "alt_gender": "en",
+   "def_alt": "klokken",
+   "plural": "klokker",
+   "plural_def": "klokkene",
+   "good": null
+  },
+  {
+   "en": "minute",
+   "gender": "et",
+   "indef": "minutt",
+   "def": "minuttet",
+   "plural": "minutter",
+   "plural_def": "minuttene",
+   "good": null
+  },
+  {
+   "en": "hour",
+   "gender": "en",
+   "indef": "time",
+   "def": "timen",
+   "plural": "timer",
+   "plural_def": "timene",
+   "good": null
+  },
+  {
+   "en": "emoji",
+   "gender": "en",
+   "indef": "emoji",
+   "def": "emojien",
+   "plural": "emojier",
+   "plural_def": "emojiene",
+   "good": null
+  },
+  {
+   "en": "abbreviation",
+   "gender": "en",
+   "indef": "forkortelse",
+   "def": "forkortelsen",
+   "plural": "forkortelser",
+   "plural_def": "forkortelsene",
+   "good": null
+  },
+  {
+   "en": "screen",
+   "gender": "en",
+   "indef": "skjerm",
+   "def": "skjermen",
+   "plural": "skjermer",
+   "plural_def": "skjermene",
+   "good": null
+  },
+  {
+   "en": "battery",
+   "gender": "et",
+   "indef": "batteri",
+   "def": "batteriet",
+   "plural": "batterier",
+   "plural_def": "batteriene",
+   "good": "Batteriet er tomt."
+  },
+  {
+   "en": "charger",
+   "gender": "en",
+   "indef": "lader",
+   "def": "laderen",
+   "plural": "ladere",
+   "plural_def": "laderne",
+   "good": null
+  },
+  {
+   "en": "booking, order",
+   "gender": "en",
+   "indef": "bestilling",
+   "def": "bestillingen",
+   "plural": "bestillinger",
+   "plural_def": "bestillingene",
+   "good": null
+  },
+  {
+   "en": "plan, deal",
+   "gender": "en",
+   "indef": "avtale",
+   "def": "avtalen",
+   "plural": "avtaler",
+   "plural_def": "avtalene",
+   "good": null
+  },
+  {
+   "en": "excuse, apology",
+   "gender": "en",
+   "indef": "unnskyldning",
+   "def": "unnskyldningen",
+   "plural": "unnskyldninger",
+   "plural_def": "unnskyldningene",
+   "good": null
+  },
+  {
+   "en": "office",
+   "gender": "et",
+   "indef": "kontor",
+   "def": "kontoret",
+   "plural": "kontorer",
+   "plural_def": "kontorene",
+   "good": null
+  },
+  {
+   "en": "meeting",
+   "gender": "et",
+   "indef": "møte",
+   "def": "møtet",
+   "plural": "møter",
+   "plural_def": "møtene",
+   "good": "Møtet var langt."
+  },
+  {
+   "en": "map",
+   "gender": "et",
+   "indef": "kart",
+   "def": "kartet",
+   "plural": "kart",
+   "plural_def": "kartene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d54-01",
+   "type": "pick",
+   "prompt": "___ for sent!",
+   "en": "Don't be late!",
+   "options": [
+    "Ikke kom",
+    "Kom ikke",
+    "Ikke komme"
+   ],
+   "answer": "Ikke kom",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Kom ikke": "Grammatical, but stiff and old-fashioned. In everyday Norwegian, ikke comes first in a command.",
+    "Ikke komme": "A command uses the command form: kom, not komme."
+   }
+  },
+  {
+   "id": "d54-02",
+   "type": "pick",
+   "prompt": "Vi møtes halv ___.",
+   "en": "We'll meet at 6:30.",
+   "options": [
+    "sju",
+    "seks"
+   ],
+   "answer": "sju",
+   "rule_ids": [],
+   "wrong_notes": {
+    "seks": "halv seks is 5:30. Norwegians count half towards the next hour: 6:30 = halv sju."
+   }
+  },
+  {
+   "id": "d54-03",
+   "type": "pick",
+   "prompt": "Etterpå ___ ledig.",
+   "en": "After that I'm free.",
+   "options": [
+    "er jeg",
+    "jeg er"
+   ],
+   "answer": "er jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg er": "Etterpå is in slot 1, so the verb comes next: Etterpå er jeg."
+   }
+  },
+  {
+   "id": "d54-04",
+   "type": "pick",
+   "prompt": "Jeg rekker ___ å komme før sju.",
+   "en": "I probably won't make it before seven.",
+   "options": [
+    "vel ikke",
+    "ikke vel"
+   ],
+   "answer": "vel ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke vel": "Little words like vel and jo come before ikke: rekker vel ikke."
+   }
+  },
+  {
+   "id": "d54-05",
+   "type": "pick",
+   "prompt": "Forrige gang ___ for sent.",
+   "en": "Last time you were late.",
+   "options": [
+    "kom du",
+    "du kom",
+    "kommer du"
+   ],
+   "answer": "kom du",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "du kom": "Forrige gang is in slot 1, so the verb comes next: Forrige gang kom du.",
+    "kommer du": "Last time is in the past: kom."
+   }
+  },
+  {
+   "id": "d54-06",
+   "type": "pick",
+   "prompt": "«Skjer?» in a text means ___",
+   "en": "A one-word text from a friend",
+   "options": [
+    "What's up?",
+    "Is it happening?",
+    "Are you sure?"
+   ],
+   "answer": "What's up?",
+   "rule_ids": [],
+   "wrong_notes": {
+    "Is it happening?": "Skjer? is short for Hva skjer?, 'What's up?'.",
+    "Are you sure?": "That would be Er du sikker? Skjer? is short for Hva skjer?"
+   }
+  },
+  {
+   "id": "d54-07",
+   "type": "build",
+   "en": "After that I'm free.",
+   "tiles": [
+    "Etterpå",
+    "er",
+    "jeg",
+    "ledig",
+    "jeg er"
+   ],
+   "answer": "Etterpå er jeg ledig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg er ledig etterpå."
+   ],
+   "map": "[X:Etterpå] [V:er] [S:jeg] [R:ledig]"
+  },
+  {
+   "id": "d54-08",
+   "type": "build",
+   "en": "Don't be late!",
+   "tiles": [
+    "Ikke",
+    "kom",
+    "for sent",
+    "komme"
+   ],
+   "answer": "Ikke kom for sent!",
+   "rule_ids": [
+    "ikke"
+   ],
+   "map": "[N:Ikke] [V:kom] [R:for sent]"
+  },
+  {
+   "id": "d54-09",
+   "type": "build",
+   "en": "Shall I book a table?",
+   "tiles": [
+    "Skal",
+    "jeg",
+    "bestille",
+    "et",
+    "bord",
+    "bestiller"
+   ],
+   "answer": "Skal jeg bestille bord?",
+   "rule_ids": [],
+   "alt": [
+    "Skal jeg bestille et bord?"
+   ]
+  },
+  {
+   "id": "d54-10",
+   "type": "build",
+   "en": "I'll send him a message.",
+   "tiles": [
+    "Jeg",
+    "sender",
+    "ham",
+    "en melding",
+    "han"
+   ],
+   "answer": "Jeg sender ham en melding.",
+   "rule_ids": [
+    "pron-subj-obj"
+   ]
+  },
+  {
+   "id": "d54-11",
+   "type": "build",
+   "en": "Last time you were forty minutes late.",
+   "tiles": [
+    "Forrige gang",
+    "kom",
+    "du",
+    "førti minutter",
+    "for sent",
+    "du kom"
+   ],
+   "answer": "Forrige gang kom du førti minutter for sent.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d54-12",
+   "type": "type",
+   "en": "I'm working till five, but after that I'm free.",
+   "answer": "Jeg jobber til fem, men etterpå er jeg ledig.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg jobber til fem, men jeg er ledig etterpå."
+   ],
+   "cue": "Er du ledig i kveld?",
+   "cueEn": "Are you free tonight?"
+  },
+  {
+   "id": "d54-13",
+   "type": "type",
+   "en": "Sounds good!",
+   "answer": "Høres bra ut!",
+   "rule_ids": [],
+   "alt": [
+    "Det høres bra ut!",
+    "Høres fint ut!"
+   ]
+  },
+  {
+   "id": "d54-14",
+   "type": "type",
+   "en": "I'm never late!",
+   "answer": "Jeg kommer aldri for sent!",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d54-15",
+   "type": "type",
+   "en": "The table is booked.",
+   "answer": "Bordet er bestilt.",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d54-16",
+   "type": "type",
+   "en": "Can Sindre come too?",
+   "answer": "Kan Sindre også bli med?",
+   "rule_ids": [],
+   "alt": [
+    "Kan Sindre bli med også?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Meldinger med Ingrid",
+  "role": "You are Ingrid, the learner's cousin from Oslo, texting to plan dinner. Write short, casual text messages (Skjer?, kl., hehe, jo/vel/da), but in normal Bokmål. Tease them a little about being late last time. Use today's words and frames.",
+  "opening": "Skjer? Er du ledig i kveld?",
+  "goals": [
+   "Say when you're free, with the time first (Etterpå er jeg …)",
+   "Suggest a later time using halv",
+   "Ask if someone else can come along",
+   "Promise you won't be late, and blame the bus for last time"
+  ]
+ },
+ "reviewed": false
+}

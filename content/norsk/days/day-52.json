@@ -1,0 +1,703 @@
+{
+ "id": "day-52",
+ "day": 52,
+ "week": 8,
+ "title": "Muntlig norsk: jæ, ikke'",
+ "en": "Spoken Norwegian: how it really sounds",
+ "scenario": {
+  "setting": "On the tram, your cousin Ingrid explains why spoken Norwegian sounds so different from how it's written.",
+  "lines": [
+   {
+    "who": "Ingrid",
+    "no": "Du, har du merket at ingen sier «jeg» sånn som det skrives?",
+    "en": "Hey, have you noticed that nobody says 'jeg' the way it's spelled?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja! Folk sier jo «jæ». Det var forvirrende i starten.",
+    "en": "Yes! People say 'jæ', you know. It was confusing at first.",
+    "alt": [
+     "Ja! Folk sier jo «jæi». Det var forvirrende i starten.",
+     "Ja! Folk sier jo «jæ». Det var forvirrende i begynnelsen."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Og «ikke» forsvinner nesten. «Det er ikke så farlig» blir «det ække så farlig».",
+    "en": "And 'ikke' almost disappears. 'Det er ikke så farlig' (it's no big deal) becomes 'det ække så farlig'."
+   },
+   {
+    "who": "Du",
+    "no": "Derfor skjønte jeg ikke hva bussjåføren sa i går!",
+    "en": "That's why I didn't understand what the bus driver said yesterday!",
+    "alt": [
+     "Derfor forsto jeg ikke hva bussjåføren sa i går!",
+     "Derfor skjønte jeg ikke hva sjåføren sa i går!"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Haha! Hva sa han, da?",
+    "en": "Haha! What did he say, then?"
+   },
+   {
+    "who": "Du",
+    "no": "Han sa noe sånt som «skjønner'u?». Jeg sa bare ja.",
+    "en": "He said something like 'skjønner'u?'. I just said yes.",
+    "alt": [
+     "Han sa noe sånt som «skjønner'u». Jeg svarte bare ja."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "«Skjønner'u» er bare «skjønner du». Du klarte deg jo fint!",
+    "en": "'Skjønner'u' is just 'skjønner du' (do you get it?). You did fine, then!"
+   },
+   {
+    "who": "Du",
+    "no": "Men skal jeg snakke sånn selv, eller høres det rart ut?",
+    "en": "But should I talk like that myself, or does it sound weird?",
+    "alt": [
+     "Men bør jeg snakke sånn selv, eller høres det rart ut?",
+     "Men skal jeg snakke sånn, eller høres det rart ut?"
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Skriv vanlig bokmål, men det er helt greit å si «jæ».",
+    "en": "Write normal Bokmål, but it's totally fine to say 'jæ'."
+   },
+   {
+    "who": "Du",
+    "no": "Greit. Da øver jeg på det når jeg snakker med mormor.",
+    "en": "OK. Then I'll practise it when I talk to Grandma.",
+    "alt": [
+     "Greit. Da øver jeg når jeg snakker med mormor.",
+     "Ok. Da øver jeg på det når jeg snakker med mormor."
+    ]
+   },
+   {
+    "who": "Ingrid",
+    "no": "Men pass deg: i Trøndelag sier de «æ»!",
+    "en": "But watch out: in Trøndelag they say 'æ' (for jeg)!"
+   },
+   {
+    "who": "Du",
+    "no": "Æ? Det høres jo helt annerledes ut!",
+    "en": "Æ? That sounds completely different!",
+    "alt": [
+     "Æ? Det høres helt annerledes ut!",
+     "«Æ»? Det høres jo helt annerledes ut!"
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "That's why: Derfor + verb + subject",
+   "pattern": "[X:Derfor] [V] [S] [N:ikke] [O]",
+   "map": "[X:Derfor] [V:skjønte] [S:jeg] [N:ikke] [O:hva han sa]",
+   "example": {
+    "no": "Derfor skjønte jeg ikke hva han sa.",
+    "en": "That's why I didn't understand what he said."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Does it sound …? høres … ut",
+   "pattern": "[V:Høres] [S:det] [R:adjective] [R:ut]?",
+   "map": "[V:Høres] [S:det] [R:rart] [R:ut]",
+   "example": {
+    "no": "Høres det rart ut?",
+    "en": "Does it sound weird?"
+   },
+   "rule_ids": [
+    "adj-agree"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "It's fine to …: Det er greit å …",
+   "pattern": "[S:Det] [V:er] [R:greit] [R:å + verb]",
+   "map": "[S:Det] [V:er] [R:helt greit] [R:å si jæ]",
+   "example": {
+    "no": "Det er helt greit å si «jæ».",
+    "en": "It's totally fine to say 'jæ'."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Then I'll …, when …",
+   "pattern": "[X:Da] [V] [S] [rest] | [C:når] [S] [V] [rest]",
+   "map": "[X:Da] [V:øver] [S:jeg] [R:på det] | [C:når] [S:jeg] [V:snakker] [R:med mormor]",
+   "example": {
+    "no": "Da øver jeg på det når jeg snakker med mormor.",
+    "en": "Then I'll practise it when I talk to Grandma."
+   },
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "No big deal: Det er ikke så farlig",
+   "pattern": "[S] [V] [N:ikke] [R:så farlig]",
+   "map": "[S:Det] [V:er] [N:ikke] [R:så farlig]",
+   "example": {
+    "no": "Det er ikke så farlig.",
+    "en": "It's no big deal."
+   },
+   "rule_ids": [
+    "ikke"
+   ]
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "si",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Folk sier jo «jæ».",
+    "en": "People say 'jæ', you know."
+   }
+  },
+  {
+   "inf": "høre",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Høres det rart ut?",
+    "en": "Does it sound weird?"
+   }
+  },
+  {
+   "inf": "skjønne",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Derfor skjønte jeg ikke hva han sa.",
+    "en": "That's why I didn't understand what he said."
+   }
+  },
+  {
+   "inf": "skrive",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Skriv vanlig bokmål.",
+    "en": "Write normal Bokmål."
+   }
+  },
+  {
+   "inf": "snakke",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg snakker med mormor i kveld.",
+    "en": "I'm talking to Grandma tonight."
+   }
+  },
+  {
+   "inf": "øve",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Da øver jeg på det.",
+    "en": "Then I'll practise it."
+   }
+  },
+  {
+   "inf": "tro",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg trodde det var et annet språk.",
+    "en": "I thought it was another language."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Det er ikke så farlig.",
+    "en": "It's no big deal."
+   }
+  },
+  {
+   "inf": "lære",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Jeg lærer mye på trikken.",
+    "en": "I learn a lot on the tram."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "language",
+   "gender": "et",
+   "indef": "språk",
+   "def": "språket",
+   "plural": "språk",
+   "plural_def": "språkene",
+   "good": "Språket er vanskelig."
+  },
+  {
+   "en": "sentence",
+   "gender": "en",
+   "indef": "setning",
+   "def": "setningen",
+   "plural": "setninger",
+   "plural_def": "setningene",
+   "good": null
+  },
+  {
+   "en": "letter (of the alphabet)",
+   "gender": "en",
+   "indef": "bokstav",
+   "def": "bokstaven",
+   "plural": "bokstaver",
+   "plural_def": "bokstavene",
+   "good": null
+  },
+  {
+   "en": "bus",
+   "gender": "en",
+   "indef": "buss",
+   "def": "bussen",
+   "plural": "busser",
+   "plural_def": "bussene",
+   "good": "Bussen er sen."
+  },
+  {
+   "en": "driver",
+   "gender": "en",
+   "indef": "sjåfør",
+   "def": "sjåføren",
+   "plural": "sjåfører",
+   "plural_def": "sjåførene",
+   "good": null
+  },
+  {
+   "en": "tram",
+   "gender": "en",
+   "indef": "trikk",
+   "def": "trikken",
+   "plural": "trikker",
+   "plural_def": "trikkene",
+   "good": "Trikken er full."
+  },
+  {
+   "en": "stop (bus, tram)",
+   "gender": "en",
+   "indef": "holdeplass",
+   "def": "holdeplassen",
+   "plural": "holdeplasser",
+   "plural_def": "holdeplassene",
+   "good": null
+  },
+  {
+   "en": "station",
+   "gender": "en",
+   "indef": "stasjon",
+   "def": "stasjonen",
+   "plural": "stasjoner",
+   "plural_def": "stasjonene",
+   "good": null
+  },
+  {
+   "en": "question",
+   "gender": "et",
+   "indef": "spørsmål",
+   "def": "spørsmålet",
+   "plural": "spørsmål",
+   "plural_def": "spørsmålene",
+   "good": null
+  },
+  {
+   "en": "answer",
+   "gender": "et",
+   "indef": "svar",
+   "def": "svaret",
+   "plural": "svar",
+   "plural_def": "svarene",
+   "good": null
+  },
+  {
+   "en": "mistake",
+   "gender": "en",
+   "indef": "feil",
+   "def": "feilen",
+   "plural": "feil",
+   "plural_def": "feilene",
+   "good": null
+  },
+  {
+   "en": "tongue",
+   "gender": "ei",
+   "indef": "tunge",
+   "def": "tunga",
+   "alt_gender": "en",
+   "def_alt": "tungen",
+   "plural": "tunger",
+   "plural_def": "tungene",
+   "good": null
+  },
+  {
+   "en": "mouth",
+   "gender": "en",
+   "indef": "munn",
+   "def": "munnen",
+   "plural": "munner",
+   "plural_def": "munnene",
+   "good": null
+  },
+  {
+   "en": "dictionary",
+   "gender": "ei",
+   "indef": "ordbok",
+   "def": "ordboka",
+   "alt_gender": "en",
+   "def_alt": "ordboken",
+   "plural": "ordbøker",
+   "plural_def": "ordbøkene",
+   "good": null
+  },
+  {
+   "en": "teacher",
+   "gender": "en",
+   "indef": "lærer",
+   "def": "læreren",
+   "plural": "lærere",
+   "plural_def": "lærerne",
+   "good": null
+  },
+  {
+   "en": "rule",
+   "gender": "en",
+   "indef": "regel",
+   "def": "regelen",
+   "plural": "regler",
+   "plural_def": "reglene",
+   "good": null
+  },
+  {
+   "en": "exercise",
+   "gender": "en",
+   "indef": "øvelse",
+   "def": "øvelsen",
+   "plural": "øvelser",
+   "plural_def": "øvelsene",
+   "good": null
+  },
+  {
+   "en": "conversation",
+   "gender": "en",
+   "indef": "samtale",
+   "def": "samtalen",
+   "plural": "samtaler",
+   "plural_def": "samtalene",
+   "good": null
+  },
+  {
+   "en": "accent",
+   "gender": "en",
+   "indef": "aksent",
+   "def": "aksenten",
+   "plural": "aksenter",
+   "plural_def": "aksentene",
+   "good": "Aksenten din er fin."
+  },
+  {
+   "en": "start",
+   "gender": "en",
+   "indef": "start",
+   "def": "starten",
+   "plural": "starter",
+   "plural_def": "startene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d52-01",
+   "type": "pick",
+   "prompt": "«Jeg vet ikke» → «jæ vet___»",
+   "en": "In fast Oslo speech, 'I don't know' sounds like …",
+   "options": [
+    "'kke",
+    "ikkje",
+    "itj"
+   ],
+   "answer": "'kke",
+   "rule_ids": [],
+   "wrong_notes": {
+    "ikkje": "ikkje is the western (and Nynorsk) form. In Oslo, ikke shrinks to 'kke.",
+    "itj": "itj is Trøndelag. In Oslo, ikke shrinks to 'kke."
+   }
+  },
+  {
+   "id": "d52-02",
+   "type": "pick",
+   "prompt": "Derfor ___ ikke hva han sa.",
+   "en": "That's why I didn't understand what he said.",
+   "options": [
+    "skjønte jeg",
+    "jeg skjønte",
+    "skjønner jeg"
+   ],
+   "answer": "skjønte jeg",
+   "rule_ids": [
+    "v2"
+   ],
+   "wrong_notes": {
+    "jeg skjønte": "Derfor is in slot 1, so the verb comes next: Derfor skjønte jeg.",
+    "skjønner jeg": "It happened yesterday, so past tense: skjønte."
+   }
+  },
+  {
+   "id": "d52-03",
+   "type": "pick",
+   "prompt": "Det ___ så farlig.",
+   "en": "It's no big deal.",
+   "options": [
+    "er ikke",
+    "ikke er",
+    "ikke"
+   ],
+   "answer": "er ikke",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "ikke er": "In a main clause ikke comes after the verb: Det er ikke.",
+    "ikke": "You still need the verb, even if people swallow it as «ække»: Det er ikke."
+   }
+  },
+  {
+   "id": "d52-04",
+   "type": "pick",
+   "prompt": "Jeg sa ja fordi jeg ___ hva han mente.",
+   "en": "I said yes because I didn't understand what he meant.",
+   "options": [
+    "ikke skjønte",
+    "skjønte ikke"
+   ],
+   "answer": "ikke skjønte",
+   "rule_ids": [
+    "ikke"
+   ],
+   "wrong_notes": {
+    "skjønte ikke": "In a fordi-clause, written Norwegian puts ikke before the verb: fordi jeg ikke skjønte. (You'll hear the other order in speech.)"
+   }
+  },
+  {
+   "id": "d52-05",
+   "type": "pick",
+   "prompt": "Høres det ___ ut?",
+   "en": "Does it sound weird?",
+   "options": [
+    "rart",
+    "rar",
+    "rare"
+   ],
+   "answer": "rart",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "wrong_notes": {
+    "rar": "The subject is det, so the adjective takes -t: rart.",
+    "rare": "-e is for plurals or after den/det. Here: Høres det rart ut?"
+   }
+  },
+  {
+   "id": "d52-06",
+   "type": "pick",
+   "prompt": "Det er helt greit ___ si «jæ».",
+   "en": "It's totally fine to say 'jæ'.",
+   "options": [
+    "å",
+    "og",
+    "at"
+   ],
+   "answer": "å",
+   "rule_ids": [],
+   "wrong_notes": {
+    "og": "og ('and') sounds just like å in speech, but before a verb like si you write å.",
+    "at": "at ('that') starts a clause with its own subject. Before a bare verb, use å."
+   }
+  },
+  {
+   "id": "d52-07",
+   "type": "build",
+   "en": "That's why I didn't understand.",
+   "tiles": [
+    "Derfor",
+    "skjønte",
+    "jeg",
+    "ikke",
+    "jeg skjønte"
+   ],
+   "answer": "Derfor skjønte jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "map": "[X:Derfor] [V:skjønte] [S:jeg] [N:ikke]"
+  },
+  {
+   "id": "d52-08",
+   "type": "build",
+   "en": "Does that sound weird?",
+   "tiles": [
+    "Høres",
+    "det",
+    "rart",
+    "ut",
+    "rar"
+   ],
+   "answer": "Høres det rart ut?",
+   "rule_ids": [
+    "adj-agree"
+   ],
+   "map": "[V:Høres] [S:det] [R:rart] [R:ut]"
+  },
+  {
+   "id": "d52-09",
+   "type": "build",
+   "en": "Then I'll practise it when I talk to Grandma.",
+   "tiles": [
+    "Da",
+    "øver",
+    "jeg",
+    "på det",
+    "når",
+    "jeg",
+    "snakker",
+    "med mormor",
+    "øve"
+   ],
+   "answer": "Da øver jeg på det når jeg snakker med mormor.",
+   "rule_ids": [
+    "v2"
+   ]
+  },
+  {
+   "id": "d52-10",
+   "type": "build",
+   "en": "It's no big deal.",
+   "tiles": [
+    "Det",
+    "er",
+    "ikke",
+    "så",
+    "farlig",
+    "farlige"
+   ],
+   "answer": "Det er ikke så farlig.",
+   "rule_ids": [
+    "ikke"
+   ]
+  },
+  {
+   "id": "d52-11",
+   "type": "build",
+   "en": "It's totally fine to say 'jæ'.",
+   "tiles": [
+    "Det",
+    "er",
+    "helt",
+    "greit",
+    "å",
+    "si",
+    "jæ",
+    "og"
+   ],
+   "answer": "Det er helt greit å si jæ.",
+   "rule_ids": []
+  },
+  {
+   "id": "d52-12",
+   "type": "type",
+   "en": "What did he say, then?",
+   "answer": "Hva sa han, da?",
+   "rule_ids": [],
+   "alt": []
+  },
+  {
+   "id": "d52-13",
+   "type": "type",
+   "en": "Write normal Bokmål.",
+   "answer": "Skriv vanlig bokmål.",
+   "rule_ids": [],
+   "alt": [
+    "Skriv vanlig norsk."
+   ]
+  },
+  {
+   "id": "d52-14",
+   "type": "type",
+   "en": "I didn't understand what he said.",
+   "answer": "Jeg skjønte ikke hva han sa.",
+   "rule_ids": [
+    "ikke"
+   ],
+   "alt": [
+    "Jeg forsto ikke hva han sa.",
+    "Jeg forstod ikke hva han sa."
+   ],
+   "cue": "Hva sa bussjåføren?",
+   "cueEn": "What did the bus driver say?"
+  },
+  {
+   "id": "d52-15",
+   "type": "type",
+   "en": "That sounds completely different.",
+   "answer": "Det høres helt annerledes ut.",
+   "rule_ids": [],
+   "alt": [
+    "Det høres jo helt annerledes ut."
+   ]
+  },
+  {
+   "id": "d52-16",
+   "type": "type",
+   "en": "Do you understand?",
+   "answer": "Skjønner du?",
+   "rule_ids": [],
+   "alt": [
+    "Forstår du?"
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Hvordan folk egentlig snakker",
+  "role": "You are Ingrid, the learner's cousin from Oslo, chatting on the tram. You explain how Norwegians really pronounce things (jæ for jeg, 'kke for ikke, ække for er ikke, skjønner'u) but you always write your own lines in normal Bokmål, and you say the spoken form in quotes when you explain it. Use today's words and frames.",
+  "opening": "Du, har du merket at ingen sier «jeg» sånn som det skrives?",
+  "goals": [
+   "Ask what a spoken form means",
+   "Explain why you didn't understand something (Derfor … ikke …)",
+   "Ask whether something sounds weird (Høres det … ut?)",
+   "Say when you'll practise (Da …, når …)"
+  ]
+ },
+ "reviewed": false
+}

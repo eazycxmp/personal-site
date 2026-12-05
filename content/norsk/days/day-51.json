@@ -1,0 +1,713 @@
+{
+ "id": "day-51",
+ "day": 51,
+ "week": 8,
+ "title": "liksom, sånn, ass",
+ "en": "Fillers: liksom, sånn, ass",
+ "scenario": {
+  "setting": "Your 19-year-old cousin Jonas from Oslo wants to hear about the concert you went to last night.",
+  "lines": [
+   {
+    "who": "Jonas",
+    "no": "Halla! Hvordan var konserten i går, ass?",
+    "en": "Hey! So how was the concert last night? (ass = Oslo slang, a casual 'man' or 'then')"
+   },
+   {
+    "who": "Du",
+    "no": "Den var kjempebra! Bandet var liksom bedre enn på plata.",
+    "en": "It was awesome! The band was, like, better than on the record.",
+    "alt": [
+     "Den var helt rå! Bandet var liksom bedre enn på plata.",
+     "Den var kjempebra! Bandet var liksom bedre enn på platen."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Seriøst? Jeg synes de er sånn passe, jeg.",
+    "en": "Seriously? I think they're so-so, personally."
+   },
+   {
+    "who": "Du",
+    "no": "Det skjønner jeg ikke. Hva er det du ikke liker?",
+    "en": "I don't get that. What is it you don't like?",
+    "alt": [
+     "Det forstår jeg ikke. Hva er det du ikke liker?",
+     "Jeg skjønner ikke det. Hva er det du ikke liker?"
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Vet ikke, ass. Sangene er liksom like alle sammen.",
+    "en": "Dunno, man. The songs are, like, all the same."
+   },
+   {
+    "who": "Du",
+    "no": "Nei, altså, den nye plata er helt annerledes.",
+    "en": "No, I mean, the new album is totally different.",
+    "alt": [
+     "Nei, altså, den nye platen er helt annerledes.",
+     "Nei altså, den nye plata er helt annerledes!"
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Ok, ok. Var det mye folk der?",
+    "en": "OK, OK. Were there lots of people there?"
+   },
+   {
+    "who": "Du",
+    "no": "Ja, sånn tusen stykker. Vi sto helt foran scenen.",
+    "en": "Yeah, like a thousand people. We stood right in front of the stage.",
+    "alt": [
+     "Ja, sånn tusen stykker. Vi stod helt foran scenen.",
+     "Ja, sånn tusen folk. Vi sto helt foran scenen."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Så digg! Tok du noen bilder?",
+    "en": "So cool! (digg = great) Did you take any pictures?"
+   },
+   {
+    "who": "Du",
+    "no": "Bare noen få. Jeg ville liksom bare være der.",
+    "en": "Just a few. I just wanted to, like, be there.",
+    "alt": [
+     "Bare noen få. Jeg ville bare liksom være der."
+    ]
+   },
+   {
+    "who": "Jonas",
+    "no": "Skjønner. Neste gang blir jeg med, ass.",
+    "en": "Got it. Next time I'm coming along, for sure."
+   },
+   {
+    "who": "Du",
+    "no": "Avtale! Men da må du kjøpe billett i tide.",
+    "en": "Deal! But then you have to buy a ticket in time.",
+    "alt": [
+     "Avtale! Men da må du kjøpe billetten i tide.",
+     "Avtale! Men da må du kjøpe billett tidlig."
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "id": "A",
+   "name": "liksom: like (filler)",
+   "pattern": "[S] [V] [R:liksom] [rest]",
+   "map": "[S:Bandet] [V:var] [R:liksom] [R:bedre enn på plata]",
+   "example": {
+    "no": "Bandet var liksom bedre enn på plata.",
+    "en": "The band was, like, better than on the record."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "B",
+   "name": "sånn + number: about, like",
+   "pattern": "[S:Det] [V:var] [R:sånn + number] [rest]",
+   "map": "[S:Det] [V:var] [R:sånn tusen folk] [R:der]",
+   "example": {
+    "no": "Det var sånn tusen folk der.",
+    "en": "There were, like, a thousand people there."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "C",
+   "name": "sånn passe: so-so",
+   "pattern": "[S] [V:synes] | [S] [V:er] [R:sånn passe]",
+   "map": "[S:Jeg] [V:synes] | [S:de] [V:er] [R:sånn passe]",
+   "example": {
+    "no": "Jeg synes de er sånn passe.",
+    "en": "I think they're so-so."
+   },
+   "rule_ids": []
+  },
+  {
+   "id": "D",
+   "name": "Object first: Det skjønner jeg ikke",
+   "pattern": "[O:Det] [V] [S] [N:ikke]",
+   "map": "[O:Det] [V:skjønner] [S:jeg] [N:ikke]",
+   "example": {
+    "no": "Det skjønner jeg ikke.",
+    "en": "I don't get that."
+   },
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "ass at the end (Oslo slang)",
+   "pattern": "[S] [V] [rest], ass.",
+   "map": "[S:Det] [V:var] [R:digg, ass]",
+   "example": {
+    "no": "Det var digg, ass.",
+    "en": "That was great, man."
+   },
+   "rule_ids": []
+  }
+ ],
+ "verbs": [
+  {
+   "inf": "skjønne",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Det skjønner jeg ikke.",
+    "en": "I don't get that."
+   }
+  },
+  {
+   "inf": "synes",
+   "frames": [
+    "C"
+   ],
+   "example": {
+    "no": "Jeg synes de er sånn passe.",
+    "en": "I think they're so-so."
+   }
+  },
+  {
+   "inf": "like",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Hva er det du ikke liker?",
+    "en": "What is it you don't like?"
+   }
+  },
+  {
+   "inf": "ville",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Jeg ville liksom bare være der.",
+    "en": "I just wanted to, like, be there."
+   }
+  },
+  {
+   "inf": "stå",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Vi sto helt foran scenen.",
+    "en": "We stood right in front of the stage."
+   }
+  },
+  {
+   "inf": "ta",
+   "frames": [
+    "B"
+   ],
+   "example": {
+    "no": "Jeg tok sånn ti bilder.",
+    "en": "I took, like, ten pictures."
+   }
+  },
+  {
+   "inf": "kjøpe",
+   "frames": [
+    "A"
+   ],
+   "example": {
+    "no": "Du må kjøpe billett i tide.",
+    "en": "You have to buy a ticket in time."
+   }
+  },
+  {
+   "inf": "bli",
+   "frames": [
+    "D"
+   ],
+   "example": {
+    "no": "Neste gang blir jeg med.",
+    "en": "Next time I'm coming along."
+   }
+  },
+  {
+   "inf": "være",
+   "frames": [
+    "A",
+    "B",
+    "E"
+   ],
+   "example": {
+    "no": "Det var digg, ass.",
+    "en": "That was great, man."
+   }
+  },
+  {
+   "inf": "vite",
+   "frames": [
+    "E"
+   ],
+   "example": {
+    "no": "Vet ikke, ass.",
+    "en": "Dunno, man."
+   }
+  }
+ ],
+ "nouns": [
+  {
+   "en": "concert",
+   "gender": "en",
+   "indef": "konsert",
+   "def": "konserten",
+   "plural": "konserter",
+   "plural_def": "konsertene",
+   "good": "Konserten var lang."
+  },
+  {
+   "en": "band",
+   "gender": "et",
+   "indef": "band",
+   "def": "bandet",
+   "plural": "band",
+   "plural_def": "bandene",
+   "good": null
+  },
+  {
+   "en": "record, album",
+   "gender": "ei",
+   "indef": "plate",
+   "def": "plata",
+   "alt_gender": "en",
+   "def_alt": "platen",
+   "plural": "plater",
+   "plural_def": "platene",
+   "good": "Plata er ny."
+  },
+  {
+   "en": "song",
+   "gender": "en",
+   "indef": "sang",
+   "def": "sangen",
+   "plural": "sanger",
+   "plural_def": "sangene",
+   "good": null
+  },
+  {
+   "en": "stage",
+   "gender": "en",
+   "indef": "scene",
+   "def": "scenen",
+   "plural": "scener",
+   "plural_def": "scenene",
+   "good": null
+  },
+  {
+   "en": "ticket",
+   "gender": "en",
+   "indef": "billett",
+   "def": "billetten",
+   "plural": "billetter",
+   "plural_def": "billettene",
+   "good": null
+  },
+  {
+   "en": "picture, photo",
+   "gender": "et",
+   "indef": "bilde",
+   "def": "bildet",
+   "plural": "bilder",
+   "plural_def": "bildene",
+   "good": "Bildet er uskarpt."
+  },
+  {
+   "en": "people",
+   "gender": "et",
+   "indef": "folk",
+   "def": "folket",
+   "plural": "folk",
+   "plural_def": "folkene",
+   "good": null
+  },
+  {
+   "en": "music",
+   "gender": "en",
+   "indef": "musikk",
+   "def": "musikken",
+   "plural": null,
+   "plural_def": null,
+   "good": "Musikken var høy."
+  },
+  {
+   "en": "guitar",
+   "gender": "en",
+   "indef": "gitar",
+   "def": "gitaren",
+   "plural": "gitarer",
+   "plural_def": "gitarene",
+   "good": null
+  },
+  {
+   "en": "party",
+   "gender": "en",
+   "indef": "fest",
+   "def": "festen",
+   "plural": "fester",
+   "plural_def": "festene",
+   "good": null
+  },
+  {
+   "en": "friend",
+   "gender": "en",
+   "indef": "venn",
+   "def": "vennen",
+   "plural": "venner",
+   "plural_def": "vennene",
+   "good": null
+  },
+  {
+   "en": "line, queue",
+   "gender": "en",
+   "indef": "kø",
+   "def": "køen",
+   "plural": "køer",
+   "plural_def": "køene",
+   "good": "Køen var lang."
+  },
+  {
+   "en": "sound",
+   "gender": "en",
+   "indef": "lyd",
+   "def": "lyden",
+   "plural": "lyder",
+   "plural_def": "lydene",
+   "good": null
+  },
+  {
+   "en": "festival",
+   "gender": "en",
+   "indef": "festival",
+   "def": "festivalen",
+   "plural": "festivaler",
+   "plural_def": "festivalene",
+   "good": null
+  },
+  {
+   "en": "evening",
+   "gender": "en",
+   "indef": "kveld",
+   "def": "kvelden",
+   "plural": "kvelder",
+   "plural_def": "kveldene",
+   "good": null
+  },
+  {
+   "en": "night",
+   "gender": "ei",
+   "indef": "natt",
+   "def": "natta",
+   "alt_gender": "en",
+   "def_alt": "natten",
+   "plural": "netter",
+   "plural_def": "nettene",
+   "good": null
+  },
+  {
+   "en": "ear",
+   "gender": "et",
+   "indef": "øre",
+   "def": "øret",
+   "plural": "ører",
+   "plural_def": "ørene",
+   "good": null
+  },
+  {
+   "en": "time (occasion)",
+   "gender": "en",
+   "indef": "gang",
+   "def": "gangen",
+   "plural": "ganger",
+   "plural_def": "gangene",
+   "good": null
+  },
+  {
+   "en": "expression",
+   "gender": "et",
+   "indef": "uttrykk",
+   "def": "uttrykket",
+   "plural": "uttrykk",
+   "plural_def": "uttrykkene",
+   "good": null
+  }
+ ],
+ "drills": [
+  {
+   "id": "d51-01",
+   "type": "pick",
+   "prompt": "Det var ___ tusen folk der.",
+   "en": "There were, like, a thousand people there.",
+   "options": [
+    "sånn",
+    "liksom",
+    "ass"
+   ],
+   "answer": "sånn",
+   "rule_ids": [],
+   "wrong_notes": {
+    "liksom": "liksom is a filler ('like'), not 'about'. Before a number, use sånn: sånn tusen.",
+    "ass": "ass is Oslo slang that goes at the very end of a sentence."
+   }
+  },
+  {
+   "id": "d51-02",
+   "type": "pick",
+   "prompt": "Jeg synes konserten var sånn ___.",
+   "en": "I thought the concert was so-so.",
+   "options": [
+    "passe",
+    "liksom",
+    "ass"
+   ],
+   "answer": "passe",
+   "rule_ids": [],
+   "wrong_notes": {
+    "liksom": "The fixed phrase for 'so-so' is sånn passe.",
+    "ass": "The fixed phrase for 'so-so' is sånn passe; ass would only go at the very end."
+   }
+  },
+  {
+   "id": "d51-03",
+   "type": "pick",
+   "prompt": "Which is right?",
+   "en": "I don't get that.",
+   "options": [
+    "Det skjønner jeg ikke.",
+    "Det jeg skjønner ikke.",
+    "Jeg ikke skjønner det."
+   ],
+   "answer": "Det skjønner jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "wrong_notes": {
+    "Det jeg skjønner ikke.": "Det is in slot 1, so the verb must come next: Det skjønner jeg ikke.",
+    "Jeg ikke skjønner det.": "In a main clause ikke comes after the verb: Jeg skjønner ikke det."
+   }
+  },
+  {
+   "id": "d51-04",
+   "type": "pick",
+   "prompt": "Det var digg, ___.",
+   "en": "That was great, man.",
+   "options": [
+    "ass",
+    "jo"
+   ],
+   "answer": "ass",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jo": "jo goes after the verb (Det var jo digg), not at the end."
+   }
+  },
+  {
+   "id": "d51-05",
+   "type": "pick",
+   "prompt": "Han er ___ sjefen nå.",
+   "en": "He's, like, the boss now (or so he thinks).",
+   "options": [
+    "liksom",
+    "jo",
+    "ass"
+   ],
+   "answer": "liksom",
+   "rule_ids": [],
+   "wrong_notes": {
+    "jo": "jo means 'as we all know'. It doesn't add the eye-roll that liksom does.",
+    "ass": "ass goes at the very end of a sentence, not in the middle."
+   }
+  },
+  {
+   "id": "d51-06",
+   "type": "pick",
+   "prompt": "Det er bare ___.",
+   "en": "It's just nonsense.",
+   "options": [
+    "tull",
+    "tullet",
+    "et tull"
+   ],
+   "answer": "tull",
+   "rule_ids": [
+    "noun-forms"
+   ],
+   "wrong_notes": {
+    "tullet": "tullet means 'the nonsense'. Here it's just general nonsense: tull.",
+    "et tull": "tull is uncountable here, so no article: Det er bare tull."
+   }
+  },
+  {
+   "id": "d51-07",
+   "type": "build",
+   "en": "The band was, like, better than on the record.",
+   "tiles": [
+    "Bandet",
+    "var",
+    "liksom",
+    "bedre",
+    "enn",
+    "på plata",
+    "best"
+   ],
+   "answer": "Bandet var liksom bedre enn på plata.",
+   "rule_ids": [],
+   "map": "[S:Bandet] [V:var] [R:liksom] [R:bedre enn på plata]"
+  },
+  {
+   "id": "d51-08",
+   "type": "build",
+   "en": "I don't get that.",
+   "tiles": [
+    "Det",
+    "skjønner",
+    "jeg",
+    "ikke",
+    "skjønte"
+   ],
+   "answer": "Det skjønner jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg skjønner ikke det."
+   ],
+   "map": "[O:Det] [V:skjønner] [S:jeg] [N:ikke]"
+  },
+  {
+   "id": "d51-09",
+   "type": "build",
+   "en": "Next time I'm coming along.",
+   "tiles": [
+    "Neste gang",
+    "blir",
+    "jeg",
+    "med",
+    "jeg blir"
+   ],
+   "answer": "Neste gang blir jeg med.",
+   "rule_ids": [
+    "v2"
+   ],
+   "alt": [
+    "Jeg blir med neste gang."
+   ],
+   "map": "[X:Neste gang] [V:blir] [S:jeg] [R:med]"
+  },
+  {
+   "id": "d51-10",
+   "type": "build",
+   "en": "There were, like, a thousand people there.",
+   "tiles": [
+    "Det",
+    "var",
+    "sånn",
+    "tusen",
+    "folk",
+    "der",
+    "liksom"
+   ],
+   "answer": "Det var sånn tusen folk der.",
+   "rule_ids": []
+  },
+  {
+   "id": "d51-11",
+   "type": "build",
+   "en": "Then you have to buy a ticket in time.",
+   "tiles": [
+    "Da",
+    "må",
+    "du",
+    "kjøpe",
+    "billett",
+    "i tide",
+    "du må"
+   ],
+   "answer": "Da må du kjøpe billett i tide.",
+   "rule_ids": [
+    "v2"
+   ],
+   "map": "[X:Da] [M:må] [S:du] [V:kjøpe] [O:billett] [R:i tide]"
+  },
+  {
+   "id": "d51-12",
+   "type": "type",
+   "en": "It was, like, totally crazy.",
+   "answer": "Det var liksom helt sykt.",
+   "rule_ids": [],
+   "alt": [
+    "Det var helt sykt, liksom."
+   ]
+  },
+  {
+   "id": "d51-13",
+   "type": "type",
+   "en": "I think they're so-so.",
+   "answer": "Jeg synes de er sånn passe.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg syns de er sånn passe."
+   ]
+  },
+  {
+   "id": "d51-14",
+   "type": "type",
+   "en": "Yeah, like a thousand people.",
+   "answer": "Ja, sånn tusen stykker.",
+   "rule_ids": [],
+   "alt": [
+    "Ja, sånn tusen folk.",
+    "Ja, cirka tusen stykker."
+   ],
+   "cue": "Var det mye folk der?",
+   "cueEn": "Were there lots of people there?"
+  },
+  {
+   "id": "d51-15",
+   "type": "type",
+   "en": "I just wanted to be there.",
+   "answer": "Jeg ville bare være der.",
+   "rule_ids": [],
+   "alt": [
+    "Jeg ville liksom bare være der."
+   ]
+  },
+  {
+   "id": "d51-16",
+   "type": "type",
+   "en": "I don't believe that.",
+   "answer": "Det tror jeg ikke.",
+   "rule_ids": [
+    "v2",
+    "ikke"
+   ],
+   "alt": [
+    "Jeg tror ikke det."
+   ]
+  }
+ ],
+ "talk": {
+  "title": "Prat med lillefetter",
+  "role": "You are Jonas, the learner's 19-year-old cousin from Oslo. You speak very casually, with liksom, sånn and ass (at the end of sentences), short sentences and a bit of teasing. You think the band is just so-so. Use today's words and frames.",
+  "opening": "Halla! Hvordan var konserten i går, ass?",
+  "goals": [
+   "Describe the concert using liksom or sånn",
+   "Give a rough number with sånn",
+   "Disagree with Jonas's opinion and give a reason",
+   "Make a plan for next time (Neste gang …)"
+  ]
+ },
+ "reviewed": false
+}
