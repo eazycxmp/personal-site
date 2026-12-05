@@ -19,23 +19,31 @@ export function WordSlots({ tiles, order, placed, setPlaced, slots, disabled }: 
   slots: number;
   disabled: boolean;
 }) {
-  const [drag, setDrag] = useState<Drag | null>(null);
+  // The live drag is in a ref (pointer events can outrun renders); the state copy is only for drawing.
+  const live = useRef<Drag | null>(null);
+  const [drag, setDragState] = useState<Drag | null>(null);
+  const setDrag = (d: Drag | null) => {
+    live.current = d;
+    setDragState(d);
+  };
   const justDragged = useRef(false);
   const n = Math.max(slots, placed.length);
 
   const start = (e: React.PointerEvent, k: number) => {
     if (disabled || e.button > 0) return;
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    justDragged.current = false;
     setDrag({ k, text: tiles[k], x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false });
   };
   const move = (e: React.PointerEvent) => {
-    if (!drag) return;
-    const moved = drag.moved || Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6;
-    setDrag({ ...drag, x: e.clientX, y: e.clientY, moved });
+    const d = live.current;
+    if (!d) return;
+    const moved = d.moved || Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > 6;
+    setDrag({ ...d, x: e.clientX, y: e.clientY, moved });
   };
   const end = (e: React.PointerEvent) => {
-    if (!drag) return;
-    const d = drag;
+    const d = live.current;
+    if (!d) return;
     setDrag(null);
     if (!d.moved) return; // a tap: the click handler does it
     justDragged.current = true;

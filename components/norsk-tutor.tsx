@@ -1469,7 +1469,8 @@ export function NorskTutor() {
             </div>
           </div>
 
-          {speech.hasVoice === false && view.kind !== "results" && ui === "simple" && (
+          {/* Home only: the browser can report its voices late, and a notice appearing mid-lesson would shift the page. */}
+          {speech.hasVoice === false && view.kind === "home" && ui === "simple" && !simpleLesson && !checkup && (
             <div className="mb-5 rounded-2xl bg-white/60 border border-white backdrop-blur px-4 py-3 text-[var(--color-ink-soft)]" data-testid="no-voice">
               🔇 This device has no Norwegian voice, so you won&apos;t hear the words. You can still read along.
             </div>

@@ -774,7 +774,7 @@ export function BuildRound({
                 : "Pick"
               : d.type === "build"
                 ? simple
-                  ? "Tap the words in order"
+                  ? "Put the words in order"
                   : "Build the sentence"
                 : "Write it"}
           </span>
