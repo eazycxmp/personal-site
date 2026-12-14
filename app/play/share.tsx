@@ -9,6 +9,7 @@ export const SHARES = {
   vortex: { emoji: "🏉", title: "Vortex Rugby", line: "Catch the up-and-under, beat the line and dive for the try.", from: "#1f6feb", to: "#14b88a", path: "/play/vortex" },
   blackjack: { emoji: "🃏", title: "Blackjack", line: "Beat the dealer, learn to count cards, and a coach grades every move.", from: "#0f7a3a", to: "#2bb36b", path: "/play/blackjack" },
   norsk: { emoji: "🇳🇴", title: "Norsk", line: "Learn real Norwegian for talking with family: grammar fixes, the dinner table and slang.", from: "#ba0c2f", to: "#00205b", path: "/play/norsk" },
+  espanol: { emoji: "🇪🇸", title: "Español", line: "Spanish, simple first: three grammar steps, the 50 most common verbs, then real conversations.", from: "#f59e0b", to: "#c2410c", path: "/play/espanol" },
   piano: { emoji: "🎹", title: "Piano", line: "A piano teacher that listens: play on a real piano and it checks every note and your timing.", from: "#f43f5e", to: "#7c3aed", path: "/play/piano" },
 } satisfies Record<string, Share>;
 

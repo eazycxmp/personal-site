@@ -8,6 +8,13 @@ export const metadata = shareMetadata(SHARES["play"], "Play — Espen Campbell")
 /* Newest first. Release dates are when each game first shipped to /play (git history). */
 const GAMES = [
   {
+    slug: "espanol",
+    title: "Español",
+    tag: "Language · Tutor",
+    body: "Spanish, simple first. Three short grammar steps, each with a handful of words and phrases and a quick quiz. Then the 50 most common verbs with typed drills, and scenarios (café, meeting people, getting around, shopping, hotel, climbing, the doctor, work), each with the five conversations you'll have most, from two lines up to sorting out a problem. Audio, speaking practice and an AI tutor to role-play them.",
+    released: "Dec 2026",
+  },
+  {
     slug: "piano",
     title: "Piano",
     tag: "Music · Tutor",
